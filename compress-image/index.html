@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>    
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    
+    <title>Compress Image Online | Reduce Photo Size to KB | PrintsJob</title>        
+    
+    <meta name="description" content="Easily reduce image file size in seconds. Compress photos by percentage or set an exact target KB size. 100% free, private, and no quality loss.">    
+    <meta name="keywords" content="compress image, reduce photo size, compress image to 50kb, shrink image size, photo compressor online, PrintsJob">    
+    
+    <link rel="canonical" href="https://printsjob.com/compress-image">
+
+    <meta name="theme-color" content="#050505">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/web-app-manifest-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/web-app-manifest-512x512.png">
+
+    <meta property="og:title" content="Free Online Image Compressor | PrintsJob">
+    <meta property="og:description" content="Easily reduce image file size in seconds without losing visual quality.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://printsjob.com/compress-image">
+    <meta property="og:image" content="https://printsjob.com/mainlogo.png">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online Image Compressor | PrintsJob">
+    <meta name="twitter:description" content="Easily reduce image file size in seconds without losing visual quality.">
+    <meta name="twitter:image" content="https://printsjob.com/mainlogo.png">
+
+    <script id="cookieyes" type="text/javascript" defer src="https://cdn-cookieyes.com/client_data/081a06f9e51cdfa1d8a344090c24f93e/script.js"></script> 
+    
+    <style>
+        /* GLOBAL FIX */
+        * { box-sizing: border-box; }
+        html, body { overflow-x: hidden; width: 100%; }
+
+        /* BODY SCROLL LOCK FOR MOBILE MENU */
+        body.no-scroll { overflow: hidden !important; touch-action: none; }
+
+        /* MASTER STYLES */
+        :root {
+            --dark-bg: #050505;
+            --box-grey: #121212;
+            --text-white: #ffffff;
+            --text-grey: #a0a0a0;
+            --theme-red: #ff3131;
+            --theme-red-gradient: linear-gradient(135deg, #ff3131 0%, #b21f1f 100%);
+        }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--dark-bg); color: var(--text-white); font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh;}
+
+        /* =========================================================
+           MODERN HEADER LAYOUT (3 Columns)
+           ========================================================= */        
+        header {            
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 9999;            
+            display: flex; justify-content: space-between; align-items: center;            
+            padding: 15px 4%;              
+            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);            
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }                
+        
+        .header-left { flex: 1; display: flex; justify-content: flex-start; }
+        .header-center { flex: 2; display: flex; justify-content: center; align-items: center; }
+        .header-right { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 15px; }
+
+        .logo { font-size: 1.8rem; font-weight: bold; text-decoration: none; color: #fff; letter-spacing: 1px; }        
+        .logo span { color: var(--theme-red); }
+
+        /* =========================================================
+           THE PREMIUM CAPSULE NAVIGATION (Desktop)
+           ========================================================= */ 
+        .nav-capsule-wrapper {
+            position: relative; display: flex; border-radius: 50px; padding: 1.5px; 
+            background: rgba(255, 255, 255, 0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 1;
+        }
+
+        .nav-capsule-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50px; overflow: hidden; z-index: -1;
+        }
+
+        .nav-capsule-bg::before {
+            content: ''; position: absolute; top: 50%; left: 50%; width: 200%; height: 300%;
+            background: conic-gradient(from 0deg, transparent 60%, var(--theme-red) 100%);
+            animation: spin 3s linear infinite; transform-origin: center; transform: translate(-50%, -50%);
+        }
+
+        @keyframes spin { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        nav#navMenu {
+            position: relative; z-index: 10; background: #11131a; border-radius: 48px;
+            display: flex; align-items: center; gap: 5px; padding: 6px 10px;
+        }
+
+        nav#navMenu > a, .dropdown { 
+            color: #d1d5db; text-decoration: none; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.5px;
+            padding: 10px 20px; border-radius: 30px; transition: all 0.3s ease; display: flex; align-items: center; gap: 6px;
+        }
+        
+        .dropbtn { 
+            color: inherit; text-decoration: none; font-size: inherit; font-weight: inherit; letter-spacing: inherit; 
+            border: none; background: none; outline: none; font-family: inherit; display: flex; align-items: center; gap: 6px;
+            padding: 0; margin: 0; cursor: pointer;
+        }
+
+        nav#navMenu > a:hover, .dropdown:hover { background: var(--theme-red-gradient); color: #ffffff; box-shadow: 0 4px 15px rgba(255, 49, 49, 0.3); }
+
+        .dropbtn svg { width: 12px; height: 12px; transition: transform 0.3s ease; fill: currentColor; }
+        .dropdown:hover .dropbtn svg { transform: rotate(180deg); }
+
+        .dropdown { position: relative; }
+        .dropdown::after { content: ''; position: absolute; bottom: -20px; left: 0; width: 100%; height: 20px; }
+
+        .dropdown-content {
+            visibility: hidden; opacity: 0; pointer-events: none; position: absolute; background-color: #161824;
+            min-width: 220px; box-shadow: 0px 15px 35px rgba(0,0,0,0.8); z-index: 99; border-radius: 12px; border: 1px solid #1f2233; 
+            top: calc(100% + 15px); left: 50%; transform: translateX(-50%) translateY(10px);
+            padding: 10px 0; text-align: left; transition: all 0.3s ease;
+        }
+        
+        .dropdown:hover .dropdown-content { visibility: visible; opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+        .dropdown-content a {
+            color: #d1d5db; padding: 12px 20px; text-decoration: none; display: block; font-size: 0.95rem; font-weight: 600; transition: 0.2s;
+            border-radius: 0; background: transparent;
+        }
+        .dropdown-content a:hover { background-color: #1f2233; color: var(--theme-red); padding-left: 25px; box-shadow: none; }
+
+        /* =========================================================
+           HOVER-TO-EXPAND SEARCH BUTTON (Desktop)
+           ========================================================= */
+        .search-wrapper { position: relative; display: flex; align-items: center; justify-content: flex-end; }
+        .search-input {
+            width: 48px; height: 48px; padding: 10px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.1); 
+            background: #11131a; color: var(--text-white); font-size: 15px !important; outline: none; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            font-family: inherit; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .search-input::placeholder { color: transparent; transition: color 0.3s; font-weight: 600;}
+        .search-icon { position: absolute; right: 16px; color: #ffffff; pointer-events: none; transition: 0.3s; font-size: 16px; }
+        
+        .search-wrapper:hover .search-input, .search-input:focus { width: 250px; cursor: text; padding: 10px 45px 10px 20px; background: #11131a; border-color: var(--theme-red); }
+        .search-wrapper:hover .search-input::placeholder, .search-input:focus::placeholder { color: #8b949e; }
+        .search-wrapper:hover .search-icon, .search-input:focus + .search-icon { color: var(--theme-red); }
+        
+        .search-results {
+            display: none; position: absolute; top: calc(100% + 15px); right: 0; width: 280px;
+            background: #161824; border: 1px solid #1f2233; border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8); z-index: 1005; max-height: 300px; overflow-y: auto; text-align: left;
+        }
+        .search-results.active { display: block; animation: dropFadeSearch 0.2s ease; }
+        @keyframes dropFadeSearch { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .search-item { display: block; padding: 12px 20px; color: #d1d5db; text-decoration: none; border-bottom: 1px solid #1f2233; transition: 0.2s; font-size: 0.95rem; font-weight: 600;}
+        .search-item:last-child { border-bottom: none; }
+        .search-item:hover { background: #1f2233; color: var(--theme-red); padding-left: 25px; }
+
+        /* =========================================================
+           STRICT DESKTOP RULES
+           ========================================================= */
+        @media (min-width: 1025px) {
+            .mobile-sidebar, 
+            .mobile-controls, 
+            .mobile-search-wrapper { 
+                display: none !important; 
+            }
+        }
+
+        /* =========================================================
+           MOBILE ARCHITECTURE & LAYOUT
+           ========================================================= */        
+        @media (max-width: 1024px) {            
+            header { padding: 15px 5%; }
+            
+            .header-center { display: none !important; }
+            .header-right .search-wrapper { display: none !important; } 
+            
+            .mobile-controls { display: flex !important; align-items: center; gap: 20px; z-index: 10001; }
+            .mobile-search-btn { background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; padding: 0; outline: none; }
+
+            .menu-toggle { display: flex; flex-direction: column; cursor: pointer; gap: 6px; z-index: 10001; }
+            .menu-toggle span { width: 30px; height: 3px; background-color: #fff; transition: 0.3s; border-radius: 2px; }
+            .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+            
+            /* Mobile Search Overlay */
+            .mobile-search-wrapper { 
+                display: none; position: absolute; top: 65px; left: 0; width: 100%; margin: 0; 
+                padding: 15px 5%; background: #050505; border-bottom: 1px solid #1f2233; z-index: 999; 
+            }
+            .mobile-search-wrapper.mobile-active { display: flex; animation: slideDown 0.3s ease; }
+            .mobile-search-input { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #333; background: #121212; color: #fff; outline: none; font-size: 16px;}
+            
+            /* THE BULLETPROOF MOBILE SIDEBAR */
+            .mobile-sidebar {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; height: 100dvh; 
+                background: #050505; z-index: 9998; display: flex; flex-direction: column;
+                padding: 80px 5% 50px; overflow-y: auto; transition: right 0.3s ease-in-out;
+            }
+
+            .mobile-sidebar.active { right: 0; }
+
+            /* Mobile Links & Accordions */
+            .mobile-link {
+                display: flex; width: 100%; padding: 20px 0; font-size: 1.3rem;
+                color: #d1d5db; text-decoration: none; border-bottom: 1px solid #1a1a1a;
+                font-weight: 600; justify-content: center; transition: 0.2s;
+            }
+            .mobile-dropdown { width: 100%; border-bottom: 1px solid #1a1a1a; display: flex; flex-direction: column; }
+            .mobile-dropdown-btn {
+                display: flex; align-items: center; justify-content: center; width: 100%;
+                padding: 20px 0; font-size: 1.3rem; color: #d1d5db; font-weight: 600;
+                background: transparent; border: none; cursor: pointer; font-family: inherit; transition: 0.2s;
+            }
+            .mobile-link:hover, .mobile-dropdown-btn:hover { color: var(--theme-red); }
+            .mobile-dropdown-btn svg { width: 14px; height: 14px; margin-left: 8px; fill: currentColor; transition: transform 0.3s;}
+            .mobile-dropdown.active .mobile-dropdown-btn svg { transform: rotate(180deg); color: var(--theme-red); }
+            
+            .mobile-dropdown-content { 
+                display: none; background: #0a0a0a; border-radius: 8px; border: 1px solid #1a1a1a; 
+                margin-bottom: 15px; width: 95%; margin-left: auto; margin-right: auto; overflow: hidden;
+            }
+            .mobile-dropdown.active .mobile-dropdown-content { display: block; animation: dropFade 0.3s ease; }
+            .mobile-dropdown-content a {
+                display: block; text-align: center; padding: 15px; font-size: 1.1rem;
+                color: #a0a0a0; text-decoration: none; border-bottom: 1px solid #151515; transition: 0.2s;
+            }
+            .mobile-dropdown-content a:last-child { border-bottom: none; }
+            .mobile-dropdown-content a:hover { color: #ffffff; background: #151515; }
+            
+            .main-content { padding-top: 80px; } 
+
+            /* 🚀 MOBILE HERO FIX: Forces homepage text/buttons up into visible space */
+            .hero {
+                min-height: auto !important; 
+                padding-top: 40px !important; 
+                padding-bottom: 80px !important; 
+                justify-content: flex-start !important; 
+            }
+            
+            footer { flex-direction: column; text-align: center; align-items: center; }    
+            .footer-col { width: 100%; display: flex; flex-direction: column; align-items: center; }
+            .footer-col p { margin-left: auto; margin-right: auto; text-align: center; }    
+        }
+        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes dropFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .main-content { padding-top: 100px; flex: 1; padding-bottom: 50px; }
+
+        /* FOOTER */
+        footer { background: #000; border-top: 1px solid #111; padding: 60px 8%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin-top: auto; }
+        .footer-col { min-width: 200px; display: flex; flex-direction: column; }
+        .footer-col h3 { color: var(--theme-red); margin-top: 0; margin-bottom: 25px; font-size: 1.2rem; }
+        .footer-col a { display: block; color: var(--text-grey); text-decoration: none; margin-bottom: 12px; font-size: 0.95rem; transition: 0.3s; }
+        .footer-col a:hover { color: var(--text-white); padding-left: 5px; }
+    </style>
+    
+    
+    <style>
+        /* TOOL SPECIFIC VARIABLES */
+        :root {
+            --editor-bg: #0a0a0a;
+            --border-line: #333333;
+            --tool-bg: #1a1a1a;
+            --active-red: rgba(255, 49, 49, 0.1);
+        }
+
+        .tool-container, .tool-container * { box-sizing: border-box; }
+
+        /* MAIN TOOL CONTAINER */
+        .tool-container { 
+            max-width: 1200px; 
+            margin: 0 auto 40px auto; 
+            padding: 0 20px; 
+            width: 100%; 
+            flex: 1; 
+        }
+        
+        .tool-header { text-align: center; margin-bottom: 30px; }
+        .tool-header h1 { font-size: 38px; color: var(--text-white); margin-bottom: 10px; line-height: 1.2; }
+        .tool-header p { font-size: 16px; color: var(--text-grey); }
+
+        /* DRAG & DROP UPLOAD ZONE */
+        .upload-zone {
+            background: var(--editor-bg); border: 2px dashed var(--border-line);
+            border-radius: 12px; padding: 60px 20px; text-align: center;
+            cursor: pointer; transition: 0.3s ease; margin-bottom: 30px;
+        }
+        .upload-zone:hover, .upload-zone.dragover { border-color: var(--theme-red); background: var(--tool-bg); }
+        .upload-zone h3 { margin: 0 0 10px 0; font-size: 24px; color: var(--text-white); }
+        .upload-zone p { color: var(--text-grey); margin: 0 0 20px 0; }
+        input[type="file"] { display: none; }
+
+        /* WORKSPACE GRID */
+        .workspace { display: none; gap: 30px; align-items: flex-start; margin-bottom: 40px; width: 100%; }
+        
+        /* IMAGE PREVIEW AREA */
+        .preview-wrapper {
+            flex: 1; background: var(--box-grey); border: 1px solid var(--border-line);
+            border-radius: 8px; padding: 20px; text-align: center; min-height: 400px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .preview-wrapper img { max-width: 100%; max-height: 500px; border-radius: 6px; object-fit: contain; }
+
+        /* LIVE STATS BADGES */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; width: 100%; margin-top: 20px; }
+        .stat-badge { background: var(--editor-bg); border: 1px solid var(--border-line); padding: 15px 10px; border-radius: 6px; text-align: center; }
+        .stat-label { font-size: 11px; color: var(--text-grey); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 5px; font-weight: bold;}
+        .stat-value { font-size: 18px; color: var(--text-white); font-weight: bold; }
+        .stat-saved { color: #00e676; }
+
+        /* CONTROL PANEL */
+        .control-panel {
+            width: 400px; background: var(--box-grey); border: 1px solid var(--border-line);
+            border-radius: 8px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); flex-shrink: 0;
+        }
+
+        .control-group { margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid var(--border-line); }
+        .control-group:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+        .control-group h3 { margin: 0 0 15px 0; color: var(--text-white); font-size: 15px; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* MODE TABS */
+        .mode-tabs { display: flex; border-bottom: 2px solid var(--border-line); margin-bottom: 20px; }
+        .mode-tab { flex: 1; text-align: center; padding: 10px; cursor: pointer; font-weight: bold; color: var(--text-grey); transition: 0.3s; border-bottom: 2px solid transparent; margin-bottom: -2px; font-size: 14px; }
+        .mode-tab:hover { color: var(--text-white); }
+        .mode-tab.active { color: var(--theme-red); border-bottom-color: var(--theme-red); }
+
+        .mode-content { display: none; }
+        .mode-content.active { display: block; }
+
+        /* SLIDERS & INPUTS */
+        .slider-wrapper label { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-white); margin-bottom: 15px; font-weight: bold;}
+        .slider-wrapper input[type="range"] { width: 100%; appearance: none; height: 6px; background: var(--border-line); border-radius: 3px; outline: none; cursor: pointer; }
+        .slider-wrapper input[type="range"]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--theme-red); cursor: pointer; transition: 0.2s; }
+        
+        .input-wrapper { display: flex; gap: 10px; align-items: center; }
+        .input-wrapper input, .format-select { flex: 1; padding: 12px; background: var(--editor-bg); color: var(--text-white); border: 1px solid var(--border-line); border-radius: 4px; font-size: 16px !important; text-align: center; font-weight: bold; color-scheme: dark;}
+        .input-wrapper input:focus, .format-select:focus { outline: none; border-color: var(--theme-red); }
+        .input-wrapper span { font-weight: bold; color: var(--text-grey); }
+
+        /* UNIFIED BUTTON THEME */
+        .signature-btn { 
+            background: transparent; color: var(--theme-red); border: 2px solid var(--theme-red); padding: 15px 20px; font-size: 16px; border-radius: 4px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; width: 100%; display: block; text-align: center; margin-top: 20px; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .signature-btn:hover { background: var(--theme-red); color: white; box-shadow: 0 4px 20px rgba(255, 71, 87, 0.4); }
+
+        .btn-ghost { background: transparent; color: var(--text-white); border: 2px solid var(--border-line); padding: 12px 20px; font-size: 14px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: 0.3s ease; text-transform: uppercase; letter-spacing: 1px; width: 100%; text-align: center; display: block; margin-bottom: 10px; }
+        .btn-ghost:hover { border-color: var(--text-white); }
+        
+        .btn-magic { background: var(--editor-bg); color: var(--theme-red); border: 1px solid var(--theme-red); padding: 12px; width: 100%; font-weight: bold; border-radius: 4px; cursor: pointer; transition: 0.3s; text-transform: uppercase; margin-top: 15px; font-size: 13px;}
+        .btn-magic:hover { background: var(--theme-red); color: white; }
+
+        /* SEO CONTENT SECTION */
+        .seo-content { background: var(--box-grey); padding: 50px; border-radius: 12px; border: 1px solid var(--border-line); margin-bottom: 50px; line-height: 1.8; }
+        .seo-content h2 { color: var(--text-white); margin-top: 30px; font-size: 24px; }
+        .seo-content h3 { color: var(--theme-red); font-size: 20px; margin-top: 25px; }
+        .seo-content p, .seo-content ul { color: var(--text-grey); font-size: 16px; margin-bottom: 15px; }
+        .seo-content li { margin-bottom: 8px; }
+
+        /* MOBILE FIXES */
+        @media (max-width: 900px) {
+            .workspace { flex-direction: column; width: 100%; }
+            .control-panel { width: 100%; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+        }
+        @media (max-width: 768px) {
+            .seo-content { padding: 30px 20px; }
+            .tool-header h1 { font-size: 28px; }
+        }
+    </style>
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8R7SHTW8JZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8R7SHTW8JZ');
+    </script>    
+</head>
+
+<body>
+    <header>        
+        <div class="header-left">
+            <a href="/" class="logo" style="margin-bottom: 0px;">Prints<span>Job</span></a>        
+        </div>
+        
+        <div class="header-center">
+            <div class="nav-capsule-wrapper" id="navWrapper">
+                <div class="nav-capsule-bg"></div>
+                <nav id="navMenu">            
+                    <div class="dropdown">
+                        <a href="/academy" class="dropbtn">Academy 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/tutorials">Tutorials</a>
+                            <a href="/courses">Courses</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <a href="/tools" class="dropbtn">Our Tools 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/tools#video-tools">Video Editing Tools</a>
+                            <a href="/tools#image-tools">Image & Design Tools</a>
+                            <a href="/tools#pdf-tools">PDF Utilities</a>
+                            <a href="/tools#text-tools">Text & Audio Tools</a>
+                            <a href="/tools#web-tools">Web & Utility Tools</a>
+                        </div>
+                    </div>            
+                    
+                    <a href="/resume-maker">Resume Maker</a>
+                    
+                    <div class="dropdown">
+                        <a href="/typing-hub" class="dropbtn">Typing Hub 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/typing-hub/typing-test">Typing Test</a>
+                            <a href="/typing-hub/typing-word-game">Word Play Game</a>
+                        </div>
+                    </div>
+
+                    <a href="https://printsjob.com/blog">Blogs</a>            
+                </nav> 
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="search-wrapper">
+                <input type="text" class="search-input" id="desktopSearchInput" placeholder="Search..." autocomplete="off">
+                <span class="search-icon"><i class="fas fa-search"></i></span>
+                <div class="search-results" id="desktopSearchResults"></div>
+            </div>
+
+            <div class="mobile-controls">
+                <button class="mobile-search-btn" onclick="toggleMobileSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+                <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav id="mobileSidebar" class="mobile-sidebar">
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Academy <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/tutorials">Tutorials</a>
+                <a href="/courses">Courses</a>
+            </div>
+        </div>
+
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Our Tools <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/tools#video-tools">Video Editing Tools</a>
+                <a href="/tools#image-tools">Image & Design Tools</a>
+                <a href="/tools#pdf-tools">PDF Utilities</a>
+                <a href="/tools#text-tools">Text & Audio Tools</a>
+                <a href="/tools#web-tools">Web & Utility Tools</a>
+            </div>
+        </div>
+
+        <a href="/resume-maker" class="mobile-link">Resume Maker</a>
+
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Typing Hub <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/typing-hub/typing-test">Typing Test</a>
+                <a href="/typing-hub/typing-word-game">Word Play Game</a>
+            </div>
+        </div>
+
+        <a href="https://printsjob.com/blog" class="mobile-link">Blogs</a>
+    </nav>
+
+    <div class="mobile-search-wrapper" id="mobileSearchWrapper">
+        <input type="text" class="mobile-search-input" id="mobileSearchInput" placeholder="Search courses, tools, resume..." autocomplete="off">
+        <div class="search-results" id="mobileSearchResults" style="top: 100%; right: 5%; width: 90%;"></div>
+    </div>
+
+    <main class="main-content">
+        
+<div class="tool-container">
+    <div class="tool-header">
+        <h1>Compress Image Size</h1>
+        <p>Reduce photo file sizes instantly while keeping the visual quality perfectly clear.</p>
+    </div>
+
+    <div class="upload-zone" id="dropZone" onclick="document.getElementById('imageUpload').click()">
+        <h3>📥 Drop your image here</h3>
+        <p>or click to browse your files (JPG, PNG, WebP)</p>
+        <div class="btn-ghost" style="max-width: 250px; margin: 0 auto;">Select Image</div>
+        <input type="file" id="imageUpload" accept="image/png, image/jpeg, image/webp">
+    </div>
+
+    <div class="workspace" id="workspace">
+        
+        <div class="preview-wrapper">
+            <img id="imagePreview" alt="Image Preview">
+            
+            <div class="stats-grid">
+                <div class="stat-badge">
+                    <span class="stat-label">Resolution</span>
+                    <span class="stat-value" id="statRes">0x0</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-label">Original Size</span>
+                    <span class="stat-value" id="statOriginal">0 KB</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-label">New Size</span>
+                    <span class="stat-value" id="statNew">0 KB</span>
+                </div>
+                <div class="stat-badge" style="border-color: #00e676; background: rgba(0, 230, 118, 0.05);">
+                    <span class="stat-label" style="color: #00e676;">Space Saved</span>
+                    <span class="stat-value stat-saved" id="statSaved">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-panel">
+            <div class="control-group">
+                <h3>1. Output Format</h3>
+                <select id="outputFormat" class="format-select" onchange="triggerRecompression()">
+                    <option value="image/jpeg">JPG (Best Compression)</option>
+                    <option value="image/webp">WebP (Modern, High Quality)</option>
+                    <option value="image/png">PNG (Preserve Transparency)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <h3>2. Compression Settings</h3>
+                
+                <div class="mode-tabs">
+                    <div class="mode-tab active" onclick="switchMode('slider')">Manual Slider</div>
+                    <div class="mode-tab" onclick="switchMode('target')">Target Size (KB)</div>
+                </div>
+
+                <div id="modeSlider" class="mode-content active">
+                    <p style="font-size: 13px; color: var(--text-grey); margin-bottom: 20px;">Move the slider to find the perfect balance between file size and picture quality.</p>
+                    <div class="slider-wrapper">
+                        <label><span>Quality Level</span> <span id="valQuality">70%</span></label>
+                        <input type="range" id="qualitySlider" min="1" max="100" value="70">
+                    </div>
+                </div>
+
+                <div id="modeTarget" class="mode-content">
+                    <p style="font-size: 13px; color: var(--text-grey); margin-bottom: 20px;">Perfect for online forms. Enter the exact maximum size you need (e.g., 50 KB).</p>
+                    <div class="input-wrapper">
+                        <input type="number" id="targetKB" placeholder="e.g. 50">
+                        <span>KB</span>
+                    </div>
+                    <button class="btn-magic" onclick="autoCompressToTarget()">✨ Auto-Calculate</button>
+                    <p id="targetMsg" style="font-size: 12px; color: var(--theme-red); text-align: center; margin-top: 10px; display: none;">Calculating best quality...</p>
+                </div>
+            </div>
+
+            <div class="control-group" style="border: none;">
+                <button class="signature-btn" onclick="downloadImage()">💾 Download Image</button>
+                <button class="btn-ghost" onclick="resetTool()" style="margin-top: 15px;">📁 Choose Different Image</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="seo-content">
+        <h2>How to Compress Images Online for Free</h2>
+        <p>Welcome to the most advanced, yet completely free way to reduce your photo size. Whether you have a heavy photograph taken from a modern smartphone or a high-resolution scanned document, this tool shrinks the file size in seconds without destroying the way it looks.</p>
+
+        <h3>How to Use This Smart Image Compressor</h3>
+        <p>We designed this tool to give you ultimate control, packaged in a very simple layout. Just follow these easy steps:</p>
+        <ul>
+            <li><strong>Upload:</strong> Drag and drop your image into the box above, or click to select a file from your phone or computer.</li>
+            <li><strong>Select Output Format:</strong> Choose between JPG (best for photos), WebP (modern websites), or PNG (if you need to keep a transparent background).</li>
+            <li><strong>Choose Your Mode:</strong> 
+                <br><em>Manual Slider:</em> Drag the quality slider left and right. Our Live Stats board will instantly show you exactly how small the new file will be.
+                <br><em>Target Size (KB):</em> If a website is demanding your photo be "Under 100KB", simply type "100" into the box and click Auto-Calculate. Our software will mathematically find the perfect quality setting to hit your goal.
+            </li>
+            <li><strong>Download:</strong> Once you are happy with the size shown on the screen, click the red Download button to save the newly optimized photo.</li>
+        </ul>
+
+        <h3>Why Do You Need to Make Photos Smaller?</h3>
+        <p>Large image files can cause massive headaches on the internet. If you are filling out an online application for government exams, banking jobs, passport renewals, or university admissions, they strictly require a tiny photo and signature file. If your original camera photo is 4 Megabytes (MB), the website form will instantly reject it. This tool quickly brings that 4MB photo down to 50 Kilobytes (KB) so it uploads flawlessly.</p>
+        <p>It is also essential for general sharing. Smaller photos send much faster on WhatsApp, attach perfectly to emails without bouncing back, and save valuable storage space on your hard drive.</p>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <p><strong>Is my personal photo safe and private?</strong><br>
+        Yes, it is 100% secure. Your photos never leave your device. All the complex resizing calculations happen directly inside your web browser. We do not upload, save, or store your pictures on any external servers.</p>
+
+        <p><strong>Is this tool completely free?</strong><br>
+        Absolutely! You can compress as many pictures as you want. There are no premium subscriptions, no annoying watermarks placed on your images, and no daily limits.</p>
+
+        <p><strong>Will my picture become blurry and ugly?</strong><br>
+        No. Our compressor uses advanced "Lossy" compression for JPEG and WebP formats. This removes the hidden, invisible digital data from the image file, massively reducing the size while keeping the actual picture crisp and clear to the human eye.</p>
+    </div>
+</div>
+
+<script>
+    // --- GLOBAL VARIABLES ---
+    const dropZone = document.getElementById('dropZone');
+    const imageUpload = document.getElementById('imageUpload');
+    const workspace = document.getElementById('workspace');
+    const imagePreview = document.getElementById('imagePreview');
+    const outputFormat = document.getElementById('outputFormat');
+    
+    // Stats
+    const statRes = document.getElementById('statRes');
+    const statOriginal = document.getElementById('statOriginal');
+    const statNew = document.getElementById('statNew');
+    const statSaved = document.getElementById('statSaved');
+    
+    // Controls
+    const qualitySlider = document.getElementById('qualitySlider');
+    const valQuality = document.getElementById('valQuality');
+    const targetKBInput = document.getElementById('targetKB');
+    const targetMsg = document.getElementById('targetMsg');
+
+    let originalFile = null;
+    let originalSize = 0; 
+    let compressedDataUrl = "";
+    
+    // Internal Canvas
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    let loadedImageObj = new Image();
+
+    // --- DRAG AND DROP EVENTS ---
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+
+    imageUpload.addEventListener('change', function(e) {
+        if (e.target.files.length) handleFile(e.target.files[0]);
+    });
+
+    // --- CORE FILE HANDLING ---
+    function handleFile(file) {
+        if (!file.type.match('image.*')) {
+            alert("Please upload a valid image file.");
+            return;
+        }
+
+        originalFile = file;
+        originalSize = file.size;
+        statOriginal.innerText = formatBytes(originalSize);
+
+        // Auto-select dropdown based on uploaded file type
+        if(file.type === 'image/png') outputFormat.value = 'image/png';
+        else if(file.type === 'image/webp') outputFormat.value = 'image/webp';
+        else outputFormat.value = 'image/jpeg';
+
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            loadedImageObj.onload = function() {
+                canvas.width = loadedImageObj.width;
+                canvas.height = loadedImageObj.height;
+                statRes.innerText = `${canvas.width} x ${canvas.height}`;
+                
+                dropZone.style.display = 'none';
+                workspace.style.display = 'flex';
+                
+                runCompression(qualitySlider.value / 100);
+            }
+            loadedImageObj.src = event.target.result;
+        }
+        reader.readAsDataURL(file);
+    }
+
+    // --- COMPRESSION ENGINE ---
+    function runCompression(qualityFloat) {
+        const format = outputFormat.value;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // If converting a PNG to JPG, we MUST fill the background with white, 
+        // otherwise the transparent parts turn black.
+        if (format === 'image/jpeg') {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        
+        ctx.drawImage(loadedImageObj, 0, 0);
+        
+        compressedDataUrl = canvas.toDataURL(format, qualityFloat);
+        imagePreview.src = compressedDataUrl;
+        
+        const base64str = compressedDataUrl.split(',')[1];
+        const newSizeBytes = Math.round(base64str.length * 0.75);
+        
+        statNew.innerText = formatBytes(newSizeBytes);
+        
+        if (newSizeBytes < originalSize) {
+            let savingsPercent = Math.round(((originalSize - newSizeBytes) / originalSize) * 100);
+            statSaved.innerText = savingsPercent + "%";
+            statSaved.style.color = "#00e676";
+        } else {
+            statSaved.innerText = "0%";
+            statSaved.style.color = "var(--text-grey)";
+        }
+
+        // Warning if PNG is selected (PNG compression ignores the quality slider mostly)
+        if (format === 'image/png' && document.getElementById('modeSlider').classList.contains('active')) {
+             valQuality.innerText = "N/A (Lossless)";
+        } else {
+             valQuality.innerText = Math.round(qualityFloat * 100) + '%';
+        }
+
+        return newSizeBytes;
+    }
+
+    // --- INTERACTION LOGIC ---
+    function triggerRecompression() {
+        runCompression(qualitySlider.value / 100);
+    }
+
+    qualitySlider.addEventListener('input', function() {
+        runCompression(this.value / 100);
+    });
+
+    function autoCompressToTarget() {
+        const targetStr = targetKBInput.value;
+        if (!targetStr || isNaN(targetStr) || targetStr <= 0) {
+            alert("Please enter a valid target size in KB.");
+            return;
+        }
+
+        if (outputFormat.value === 'image/png') {
+            alert("Target size calculation works best with JPG or WebP. PNG is lossless and cannot be strictly sized.");
+            return;
+        }
+
+        const targetBytes = parseFloat(targetStr) * 1024;
+        targetMsg.style.display = 'block';
+        targetMsg.innerText = "Calculating best quality...";
+        targetMsg.style.color = "var(--text-white)";
+
+        setTimeout(() => {
+            let low = 0.01;
+            let high = 1.0;
+            let bestQuality = 0.1;
+            let currentBytes = 0;
+            let attempts = 0;
+
+            while (low <= high && attempts < 10) {
+                let mid = (low + high) / 2;
+                currentBytes = runCompression(mid);
+
+                if (currentBytes <= targetBytes) {
+                    bestQuality = mid; 
+                    low = mid + 0.05; 
+                } else {
+                    high = mid - 0.05; 
+                }
+                attempts++;
+            }
+
+            const finalBytes = runCompression(bestQuality);
+            qualitySlider.value = Math.round(bestQuality * 100);
+
+            if (finalBytes > targetBytes) {
+                targetMsg.innerText = "Warning: Reached max compression, but still slightly larger than target.";
+                targetMsg.style.color = "var(--theme-red)";
+            } else {
+                targetMsg.innerText = "✅ Optimized perfectly!";
+                targetMsg.style.color = "#00e676";
+            }
+            setTimeout(() => { targetMsg.style.display = 'none'; }, 4000);
+        }, 100);
+    }
+
+    function switchMode(mode) {
+        document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.mode-content').forEach(c => c.classList.remove('active'));
+        
+        if(mode === 'slider') {
+            document.querySelectorAll('.mode-tab')[0].classList.add('active');
+            document.getElementById('modeSlider').classList.add('active');
+        } else {
+            document.querySelectorAll('.mode-tab')[1].classList.add('active');
+            document.getElementById('modeTarget').classList.add('active');
+        }
+    }
+
+    function formatBytes(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    function downloadImage() {
+        if (!compressedDataUrl) return;
+        const link = document.createElement('a');
+        
+        const cleanName = originalFile.name.replace(/\.[^/.]+$/, "");
+        const format = outputFormat.value;
+        let ext = ".jpg";
+        if (format === 'image/png') ext = ".png";
+        if (format === 'image/webp') ext = ".webp";
+
+        link.download = `${cleanName}_PrintsJob${ext}`;
+        link.href = compressedDataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    function resetTool() {
+        workspace.style.display = 'none';
+        dropZone.style.display = 'block';
+        imageUpload.value = '';
+        originalFile = null;
+        compressedDataUrl = "";
+        targetKBInput.value = "";
+    }
+</script>
+
+    </main>
+
+    <footer>
+        <div class="footer-col">
+            <a href="/" class="logo" style="margin-bottom: 20px; display: block;">Prints<span>Job</span></a>
+            <p style="color: #666; font-size: 0.9rem; max-width: 250px;">Your trusted platform for career growth, premium courses, and fast, secure online utilities.</p>
+            <p style="color: #444; font-size: 0.8rem; margin-top: 30px;">&copy; 2026 PrintsJob. All Rights Reserved.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Menu</h3>
+            <a href="/academy">Academy</a>
+            <a href="/tools">Our Tools</a>
+            <a href="/resume-maker">Resume Maker</a>
+            <a href="/typing-hub">Typing Hub</a>
+            <a href="https://printsjob.com/blog">Blogs</a>
+        </div>
+        <div class="footer-col">
+            <h3>Support & Legal</h3>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact Us</a>            
+            <a href="/privacy-policy">Privacy Policy</a>            
+            <a href="/terms-of-use">Terms of Use</a>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // --- MOBILE UI LOGIC ---
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('mobileSidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            const searchWrapper = document.getElementById('mobileSearchWrapper');
+            const body = document.body;
+
+            sidebar.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+            searchWrapper.classList.remove('mobile-active');
+
+            // Toggle Body Scroll Lock
+            if (sidebar.classList.contains('active')) {
+                body.classList.add('no-scroll');
+            } else {
+                body.classList.remove('no-scroll');
+            }
+        }
+
+        function toggleMobileSearch() {
+            const searchWrapper = document.getElementById('mobileSearchWrapper');
+            const searchInput = document.getElementById('mobileSearchInput');
+            const sidebar = document.getElementById('mobileSidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            const body = document.body;
+
+            searchWrapper.classList.toggle('mobile-active');
+            
+            if (searchWrapper.classList.contains('mobile-active')) {
+                searchInput.focus();
+            }
+
+            // Ensure sidebar closes when search opens
+            sidebar.classList.remove('active');
+            menuToggle.classList.remove('active');
+            body.classList.remove('no-scroll');
+        }
+
+        function toggleMobileDropdown(event) {
+            event.preventDefault();
+            // Toggle the active class on the parent .mobile-dropdown container
+            event.currentTarget.parentElement.classList.toggle('active');
+        }
+
+        // Auto-close sidebar and unlock scroll when a mobile link is clicked
+        document.querySelectorAll('.mobile-sidebar a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileSidebar').classList.remove('active');
+                document.getElementById('menuToggle').classList.remove('active');
+                document.body.classList.remove('no-scroll');
+            });
+        });
+
+        // --- SMART SEARCH ENGINE LOGIC ---
+        const siteTools = [
+            { name: "PrintsJob Academy (All Courses)", url: "/academy" },
+            { name: "Course: Cyber Security & OSINT", url: "/academy" },
+            { name: "Course: Computer Network Fundamentals", url: "/academy" },
+            { name: "Course: Data Science Interviews", url: "/academy" },
+            { name: "Course: SEBI Grade A IT Mock Tests", url: "/academy" },
+            
+            // NEW VIDEO TOOLS ADDED HERE
+            { name: "Video Cropper & Trimmer", url: "/video-cropper-trimmer" },
+            { name: "Video Compressor", url: "/video-compressor" },
+            { name: "Audio & Video Mixer", url: "/audio-mixer" },
+            { name: "Video Sequence Merger", url: "/video-merger" },
+            { name: "Cinematic Enhancer & Branding Studio", url: "/cinematic-studio" },
+
+            { name: "Image Editor & Cropper", url: "/image-editor" },
+            { name: "Voice to Text", url: "/voice-to-text" },
+            { name: "Photo Enhancer", url: "/photo-enhancer" },
+            { name: "Meme Generator", url: "/meme-generator" },
+            { name: "Compress Image", url: "/compress-image" },
+            { name: "Resize Image", url: "/resize-image" },
+            { name: "JPG to PNG", url: "/jpg-to-png" },
+            { name: "Image to PDF", url: "/image-to-pdf" },
+            { name: "Split PDF", url: "/split-pdf" },
+            { name: "Merge PDF", url: "/merge-pdf" },
+            { name: "PDF to Text", url: "/pdf-to-text-extraction" },
+            { name: "Text Compare", url: "/text-compare" },
+            { name: "Word Counter", url: "/word-counter" },
+            { name: "Text to Speech", url: "/text-to-speech" },
+            { name: "PPT to Text", url: "/ppt-to-text-extraction" },
+            { name: "QR Code Generator", url: "/qr-code-generator" },
+            { name: "Unit Converter", url: "/unit-converter" },
+            { name: "URL Encode Decode", url: "/url-encode-decode" },
+            { name: "HTML Encode Decode", url: "/html-encode-decode" },
+            { name: "Resume Maker", url: "/resume-maker" },
+            { name: "Typing Hub Main Menu", url: "/typing-hub" },
+            { name: "Typing Test (Speed & Accuracy)", url: "/typing-hub/typing-test" },
+            { name: "Word Play Game", url: "/typing-hub/typing-word-game" }
+        ];
+
+        function attachSearchLogic(inputId, resultsId) {
+            const input = document.getElementById(inputId);
+            const results = document.getElementById(resultsId);
+
+            if(input && results) {
+                input.addEventListener('keyup', function() {
+                    const query = this.value.toLowerCase().trim();
+                    results.innerHTML = ''; 
+
+                    if (query.length > 0) {
+                        const matches = siteTools.filter(tool => tool.name.toLowerCase().includes(query));
+                        
+                        if (matches.length > 0) {
+                            matches.forEach(tool => {
+                                const link = document.createElement('a');
+                                link.href = tool.url;
+                                link.className = 'search-item';
+                                if (tool.name.startsWith("Course:")) {
+                                    link.innerHTML = `<span style="color: var(--theme-red);">🎓 ${tool.name}</span>`;
+                                } else {
+                                    link.textContent = tool.name;
+                                }
+                                results.appendChild(link);
+                            });
+                            results.classList.add('active');
+                        } else {
+                            const noResult = document.createElement('div');
+                            noResult.className = 'search-item';
+                            noResult.textContent = "No courses or tools found...";
+                            noResult.style.color = "var(--text-grey)";
+                            results.appendChild(noResult);
+                            results.classList.add('active');
+                        }
+                    } else {
+                        results.classList.remove('active');
+                    }
+                });
+
+                document.addEventListener('click', function(event) {
+                    if (!input.contains(event.target) && !results.contains(event.target)) {
+                        results.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        attachSearchLogic('desktopSearchInput', 'desktopSearchResults');
+        attachSearchLogic('mobileSearchInput', 'mobileSearchResults');
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2a68eb1a01ad4abcb02a60d63680d934","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>    
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    
+    <title>Free Image Resizer | Resize Photo Dimensions to Exact Pixels | PrintsJob</title>        
+    
+    <meta name="description" content="Instantly resize images, photos, and signatures to exact pixel dimensions. Use smart presets for passport size and social media. 100% free and private.">    
+    <meta name="keywords" content="resize image, photo resizer, resize image to 200x230, change picture dimensions, passport photo resizer, PrintsJob">    
+    
+    <link rel="canonical" href="https://printsjob.com/resize-image">
+
+    <meta name="theme-color" content="#050505">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/web-app-manifest-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/web-app-manifest-512x512.png">
+
+    <meta property="og:title" content="Free Advanced Image Resizer | PrintsJob">
+    <meta property="og:description" content="Instantly resize images, photos, and signatures to exact pixel dimensions for free.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://printsjob.com/resize-image">
+    <meta property="og:image" content="https://printsjob.com/mainlogo.png">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Advanced Image Resizer | PrintsJob">
+    <meta name="twitter:description" content="Instantly resize images, photos, and signatures to exact pixel dimensions for free.">
+    <meta name="twitter:image" content="https://printsjob.com/mainlogo.png">
+
+    <script id="cookieyes" type="text/javascript" defer src="https://cdn-cookieyes.com/client_data/081a06f9e51cdfa1d8a344090c24f93e/script.js"></script> 
+    
+    <style>
+        /* GLOBAL FIX */
+        * { box-sizing: border-box; }
+        html, body { overflow-x: hidden; width: 100%; }
+
+        /* BODY SCROLL LOCK FOR MOBILE MENU */
+        body.no-scroll { overflow: hidden !important; touch-action: none; }
+
+        /* MASTER STYLES */
+        :root {
+            --dark-bg: #050505;
+            --box-grey: #121212;
+            --text-white: #ffffff;
+            --text-grey: #a0a0a0;
+            --theme-red: #ff3131;
+            --theme-red-gradient: linear-gradient(135deg, #ff3131 0%, #b21f1f 100%);
+        }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--dark-bg); color: var(--text-white); font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh;}
+
+        /* =========================================================
+           MODERN HEADER LAYOUT (3 Columns)
+           ========================================================= */        
+        header {            
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 9999;            
+            display: flex; justify-content: space-between; align-items: center;            
+            padding: 15px 4%;              
+            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);            
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }                
+        
+        .header-left { flex: 1; display: flex; justify-content: flex-start; }
+        .header-center { flex: 2; display: flex; justify-content: center; align-items: center; }
+        .header-right { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 15px; }
+
+        .logo { font-size: 1.8rem; font-weight: bold; text-decoration: none; color: #fff; letter-spacing: 1px; }        
+        .logo span { color: var(--theme-red); }
+
+        /* =========================================================
+           THE PREMIUM CAPSULE NAVIGATION (Desktop)
+           ========================================================= */ 
+        .nav-capsule-wrapper {
+            position: relative; display: flex; border-radius: 50px; padding: 1.5px; 
+            background: rgba(255, 255, 255, 0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 1;
+        }
+
+        .nav-capsule-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50px; overflow: hidden; z-index: -1;
+        }
+
+        .nav-capsule-bg::before {
+            content: ''; position: absolute; top: 50%; left: 50%; width: 200%; height: 300%;
+            background: conic-gradient(from 0deg, transparent 60%, var(--theme-red) 100%);
+            animation: spin 3s linear infinite; transform-origin: center; transform: translate(-50%, -50%);
+        }
+
+        @keyframes spin { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        nav#navMenu {
+            position: relative; z-index: 10; background: #11131a; border-radius: 48px;
+            display: flex; align-items: center; gap: 5px; padding: 6px 10px;
+        }
+
+        nav#navMenu > a, .dropdown { 
+            color: #d1d5db; text-decoration: none; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.5px;
+            padding: 10px 20px; border-radius: 30px; transition: all 0.3s ease; display: flex; align-items: center; gap: 6px;
+        }
+        
+        .dropbtn { 
+            color: inherit; text-decoration: none; font-size: inherit; font-weight: inherit; letter-spacing: inherit; 
+            border: none; background: none; outline: none; font-family: inherit; display: flex; align-items: center; gap: 6px;
+            padding: 0; margin: 0; cursor: pointer;
+        }
+
+        nav#navMenu > a:hover, .dropdown:hover { background: var(--theme-red-gradient); color: #ffffff; box-shadow: 0 4px 15px rgba(255, 49, 49, 0.3); }
+
+        .dropbtn svg { width: 12px; height: 12px; transition: transform 0.3s ease; fill: currentColor; }
+        .dropdown:hover .dropbtn svg { transform: rotate(180deg); }
+
+        .dropdown { position: relative; }
+        .dropdown::after { content: ''; position: absolute; bottom: -20px; left: 0; width: 100%; height: 20px; }
+
+        .dropdown-content {
+            visibility: hidden; opacity: 0; pointer-events: none; position: absolute; background-color: #161824;
+            min-width: 220px; box-shadow: 0px 15px 35px rgba(0,0,0,0.8); z-index: 99; border-radius: 12px; border: 1px solid #1f2233; 
+            top: calc(100% + 15px); left: 50%; transform: translateX(-50%) translateY(10px);
+            padding: 10px 0; text-align: left; transition: all 0.3s ease;
+        }
+        
+        .dropdown:hover .dropdown-content { visibility: visible; opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+        .dropdown-content a {
+            color: #d1d5db; padding: 12px 20px; text-decoration: none; display: block; font-size: 0.95rem; font-weight: 600; transition: 0.2s;
+            border-radius: 0; background: transparent;
+        }
+        .dropdown-content a:hover { background-color: #1f2233; color: var(--theme-red); padding-left: 25px; box-shadow: none; }
+
+        /* =========================================================
+           HOVER-TO-EXPAND SEARCH BUTTON (Desktop)
+           ========================================================= */
+        .search-wrapper { position: relative; display: flex; align-items: center; justify-content: flex-end; }
+        .search-input {
+            width: 48px; height: 48px; padding: 10px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.1); 
+            background: #11131a; color: var(--text-white); font-size: 15px !important; outline: none; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            font-family: inherit; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .search-input::placeholder { color: transparent; transition: color 0.3s; font-weight: 600;}
+        .search-icon { position: absolute; right: 16px; color: #ffffff; pointer-events: none; transition: 0.3s; font-size: 16px; }
+        
+        .search-wrapper:hover .search-input, .search-input:focus { width: 250px; cursor: text; padding: 10px 45px 10px 20px; background: #11131a; border-color: var(--theme-red); }
+        .search-wrapper:hover .search-input::placeholder, .search-input:focus::placeholder { color: #8b949e; }
+        .search-wrapper:hover .search-icon, .search-input:focus + .search-icon { color: var(--theme-red); }
+        
+        .search-results {
+            display: none; position: absolute; top: calc(100% + 15px); right: 0; width: 280px;
+            background: #161824; border: 1px solid #1f2233; border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8); z-index: 1005; max-height: 300px; overflow-y: auto; text-align: left;
+        }
+        .search-results.active { display: block; animation: dropFadeSearch 0.2s ease; }
+        @keyframes dropFadeSearch { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .search-item { display: block; padding: 12px 20px; color: #d1d5db; text-decoration: none; border-bottom: 1px solid #1f2233; transition: 0.2s; font-size: 0.95rem; font-weight: 600;}
+        .search-item:last-child { border-bottom: none; }
+        .search-item:hover { background: #1f2233; color: var(--theme-red); padding-left: 25px; }
+
+        /* =========================================================
+           STRICT DESKTOP RULES
+           ========================================================= */
+        @media (min-width: 1025px) {
+            .mobile-sidebar, 
+            .mobile-controls, 
+            .mobile-search-wrapper { 
+                display: none !important; 
+            }
+        }
+
+        /* =========================================================
+           MOBILE ARCHITECTURE & LAYOUT
+           ========================================================= */        
+        @media (max-width: 1024px) {            
+            header { padding: 15px 5%; }
+            
+            .header-center { display: none !important; }
+            .header-right .search-wrapper { display: none !important; } 
+            
+            .mobile-controls { display: flex !important; align-items: center; gap: 20px; z-index: 10001; }
+            .mobile-search-btn { background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; padding: 0; outline: none; }
+
+            .menu-toggle { display: flex; flex-direction: column; cursor: pointer; gap: 6px; z-index: 10001; }
+            .menu-toggle span { width: 30px; height: 3px; background-color: #fff; transition: 0.3s; border-radius: 2px; }
+            .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+            
+            /* Mobile Search Overlay */
+            .mobile-search-wrapper { 
+                display: none; position: absolute; top: 65px; left: 0; width: 100%; margin: 0; 
+                padding: 15px 5%; background: #050505; border-bottom: 1px solid #1f2233; z-index: 999; 
+            }
+            .mobile-search-wrapper.mobile-active { display: flex; animation: slideDown 0.3s ease; }
+            .mobile-search-input { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #333; background: #121212; color: #fff; outline: none; font-size: 16px;}
+            
+            /* THE BULLETPROOF MOBILE SIDEBAR */
+            .mobile-sidebar {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; height: 100dvh; 
+                background: #050505; z-index: 9998; display: flex; flex-direction: column;
+                padding: 80px 5% 50px; overflow-y: auto; transition: right 0.3s ease-in-out;
+            }
+
+            .mobile-sidebar.active { right: 0; }
+
+            /* Mobile Links & Accordions */
+            .mobile-link {
+                display: flex; width: 100%; padding: 20px 0; font-size: 1.3rem;
+                color: #d1d5db; text-decoration: none; border-bottom: 1px solid #1a1a1a;
+                font-weight: 600; justify-content: center; transition: 0.2s;
+            }
+            .mobile-dropdown { width: 100%; border-bottom: 1px solid #1a1a1a; display: flex; flex-direction: column; }
+            .mobile-dropdown-btn {
+                display: flex; align-items: center; justify-content: center; width: 100%;
+                padding: 20px 0; font-size: 1.3rem; color: #d1d5db; font-weight: 600;
+                background: transparent; border: none; cursor: pointer; font-family: inherit; transition: 0.2s;
+            }
+            .mobile-link:hover, .mobile-dropdown-btn:hover { color: var(--theme-red); }
+            .mobile-dropdown-btn svg { width: 14px; height: 14px; margin-left: 8px; fill: currentColor; transition: transform 0.3s;}
+            .mobile-dropdown.active .mobile-dropdown-btn svg { transform: rotate(180deg); color: var(--theme-red); }
+            
+            .mobile-dropdown-content { 
+                display: none; background: #0a0a0a; border-radius: 8px; border: 1px solid #1a1a1a; 
+                margin-bottom: 15px; width: 95%; margin-left: auto; margin-right: auto; overflow: hidden;
+            }
+            .mobile-dropdown.active .mobile-dropdown-content { display: block; animation: dropFade 0.3s ease; }
+            .mobile-dropdown-content a {
+                display: block; text-align: center; padding: 15px; font-size: 1.1rem;
+                color: #a0a0a0; text-decoration: none; border-bottom: 1px solid #151515; transition: 0.2s;
+            }
+            .mobile-dropdown-content a:last-child { border-bottom: none; }
+            .mobile-dropdown-content a:hover { color: #ffffff; background: #151515; }
+            
+            .main-content { padding-top: 80px; } 
+
+            /* 🚀 MOBILE HERO FIX: Forces homepage text/buttons up into visible space */
+            .hero {
+                min-height: auto !important; 
+                padding-top: 40px !important; 
+                padding-bottom: 80px !important; 
+                justify-content: flex-start !important; 
+            }
+            
+            footer { flex-direction: column; text-align: center; align-items: center; }    
+            .footer-col { width: 100%; display: flex; flex-direction: column; align-items: center; }
+            .footer-col p { margin-left: auto; margin-right: auto; text-align: center; }    
+        }
+        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes dropFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .main-content { padding-top: 100px; flex: 1; padding-bottom: 50px; }
+
+        /* FOOTER */
+        footer { background: #000; border-top: 1px solid #111; padding: 60px 8%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin-top: auto; }
+        .footer-col { min-width: 200px; display: flex; flex-direction: column; }
+        .footer-col h3 { color: var(--theme-red); margin-top: 0; margin-bottom: 25px; font-size: 1.2rem; }
+        .footer-col a { display: block; color: var(--text-grey); text-decoration: none; margin-bottom: 12px; font-size: 0.95rem; transition: 0.3s; }
+        .footer-col a:hover { color: var(--text-white); padding-left: 5px; }
+    </style>
+    
+    
+    <style>
+        /* TOOL SPECIFIC VARIABLES */
+        :root {
+            --editor-bg: #0a0a0a;
+            --border-line: #333333;
+            --tool-bg: #1a1a1a;
+            --active-red: rgba(255, 49, 49, 0.1);
+        }
+
+        .tool-container, .tool-container * { box-sizing: border-box; }
+
+        /* MAIN TOOL CONTAINER - FIXED DOUBLE MARGIN */
+        .tool-container { 
+            max-width: 1200px; 
+            margin: 0 auto 40px auto; 
+            padding: 0 20px; 
+            width: 100%; 
+            flex: 1; 
+        }
+        
+        .tool-header { text-align: center; margin-bottom: 30px; }
+        .tool-header h1 { font-size: 38px; color: var(--text-white); margin-bottom: 10px; line-height: 1.2; }
+        .tool-header p { font-size: 16px; color: var(--text-grey); }
+
+        /* DRAG & DROP UPLOAD ZONE */
+        .upload-zone {
+            background: var(--editor-bg); border: 2px dashed var(--border-line);
+            border-radius: 12px; padding: 60px 20px; text-align: center;
+            cursor: pointer; transition: 0.3s ease; margin-bottom: 30px;
+        }
+        .upload-zone:hover, .upload-zone.dragover { border-color: var(--theme-red); background: var(--tool-bg); }
+        .upload-zone h3 { margin: 0 0 10px 0; font-size: 24px; color: var(--text-white); }
+        .upload-zone p { color: var(--text-grey); margin: 0 0 20px 0; }
+        input[type="file"] { display: none; }
+
+        /* WORKSPACE GRID (Shows after upload) */
+        .workspace { display: none; gap: 30px; align-items: flex-start; margin-bottom: 40px; width: 100%; }
+        
+        /* IMAGE PREVIEW AREA */
+        .preview-wrapper {
+            flex: 1; background: var(--box-grey); border: 1px solid var(--border-line);
+            border-radius: 8px; padding: 20px; text-align: center; min-height: 400px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .preview-wrapper img { max-width: 100%; max-height: 500px; border-radius: 6px; object-fit: contain; }
+
+        /* LIVE STATS BADGES */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%; margin-top: 20px; }
+        .stat-badge { background: var(--editor-bg); border: 1px solid var(--border-line); padding: 15px; border-radius: 6px; text-align: center; }
+        .stat-label { font-size: 12px; color: var(--text-grey); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 5px; font-weight: bold;}
+        .stat-value { font-size: 20px; color: var(--text-white); font-weight: bold; }
+        .stat-highlight { color: var(--theme-red); } 
+
+        /* CONTROL PANEL */
+        .control-panel {
+            width: 400px; background: var(--box-grey); border: 1px solid var(--border-line);
+            border-radius: 8px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); flex-shrink: 0;
+        }
+
+        .control-group { margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid var(--border-line); }
+        .control-group:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+        .control-group h3 { margin: 0 0 15px 0; color: var(--text-white); font-size: 15px; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* INPUTS & LOCK TOGGLE */
+        .dimensions-row { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .input-wrapper { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+        .input-wrapper label { font-size: 12px; color: var(--text-grey); font-weight: bold; text-transform: uppercase; }
+        .input-wrapper input { width: 100%; padding: 12px; background: var(--editor-bg); color: var(--text-white); border: 1px solid var(--border-line); border-radius: 4px; font-size: 16px !important; text-align: center; font-weight: bold;}
+        .input-wrapper input:focus { outline: none; border-color: var(--theme-red); }
+
+        .lock-btn { background: var(--tool-bg); border: 1px solid var(--border-line); color: var(--text-grey); width: 40px; height: 40px; border-radius: 4px; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: 0.3s; margin-top: 18px;}
+        .lock-btn.locked { background: var(--active-red); border-color: var(--theme-red); color: var(--theme-red); }
+        .lock-btn:hover { border-color: var(--text-white); }
+
+        /* PERCENTAGE SLIDER */
+        .slider-wrapper label { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-white); margin-bottom: 15px; font-weight: bold;}
+        .slider-wrapper input[type="range"] { width: 100%; appearance: none; height: 6px; background: var(--border-line); border-radius: 3px; outline: none; cursor: pointer; }
+        .slider-wrapper input[type="range"]::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--theme-red); cursor: pointer; transition: 0.2s; }
+
+        /* SMART PRESETS */
+        .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .preset-btn { background: var(--tool-bg); border: 1px solid var(--border-line); color: var(--text-grey); padding: 10px; border-radius: 6px; cursor: pointer; transition: 0.3s; font-size: 12px; font-weight: bold; text-align: center; }
+        .preset-btn:hover { border-color: var(--text-white); color: var(--text-white); }
+        
+        /* EXPORT FORMAT */
+        select { width: 100%; padding: 12px; background: var(--editor-bg); color: var(--text-white); border: 1px solid var(--border-line); border-radius: 4px; font-size: 16px; margin-bottom: 15px; cursor: pointer; font-weight: bold;}
+        select:focus { outline: none; border-color: var(--theme-red); }
+
+        /* BUTTONS */
+        .btn-ghost { background: transparent; color: var(--text-white); border: 2px solid var(--border-line); padding: 12px 20px; font-size: 14px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: 0.3s ease; text-transform: uppercase; letter-spacing: 1px; width: 100%; text-align: center; display: block; margin-bottom: 10px; }
+        .btn-ghost:hover { border-color: var(--text-white); }
+
+        .btn-action { background: var(--theme-red); color: white; border: 2px solid var(--theme-red); padding: 16px 20px; font-size: 16px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: 0.3s ease; text-transform: uppercase; letter-spacing: 1px; width: 100%; text-align: center; display: block; margin-top: 15px; }
+        .btn-action:hover { box-shadow: 0 0 15px rgba(255, 49, 49, 0.5); transform: translateY(-2px); }
+
+        /* SEO CONTENT SECTION */
+        .seo-content { background: var(--box-grey); padding: 50px; border-radius: 12px; border: 1px solid var(--border-line); margin-bottom: 50px; line-height: 1.8; }
+        .seo-content h2 { color: var(--text-white); margin-top: 30px; font-size: 24px; }
+        .seo-content h3 { color: var(--theme-red); font-size: 20px; margin-top: 25px; }
+        .seo-content p, .seo-content ul { color: var(--text-grey); font-size: 16px; margin-bottom: 15px; }
+        .seo-content li { margin-bottom: 8px; }
+
+        /* MOBILE FIXES */
+        @media (max-width: 900px) {
+            .workspace { flex-direction: column; width: 100%; }
+            .control-panel { width: 100%; }
+        }
+        @media (max-width: 768px) {
+            .seo-content { padding: 30px 20px; }
+            .tool-header h1 { font-size: 28px; }
+            .stats-grid { grid-template-columns: 1fr; gap: 10px; }
+        }
+    </style>
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8R7SHTW8JZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8R7SHTW8JZ');
+    </script>    
+</head>
+
+<body>
+    <header>        
+        <div class="header-left">
+            <a href="/" class="logo" style="margin-bottom: 0px;">Prints<span>Job</span></a>        
+        </div>
+        
+        <div class="header-center">
+            <div class="nav-capsule-wrapper" id="navWrapper">
+                <div class="nav-capsule-bg"></div>
+                <nav id="navMenu">            
+                    <div class="dropdown">
+                        <a href="/academy" class="dropbtn">Academy 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/tutorials">Tutorials</a>
+                            <a href="/courses">Courses</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <a href="/tools" class="dropbtn">Our Tools 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/tools#video-tools">Video Editing Tools</a>
+                            <a href="/tools#image-tools">Image & Design Tools</a>
+                            <a href="/tools#pdf-tools">PDF Utilities</a>
+                            <a href="/tools#text-tools">Text & Audio Tools</a>
+                            <a href="/tools#web-tools">Web & Utility Tools</a>
+                        </div>
+                    </div>            
+                    
+                    <a href="/resume-maker">Resume Maker</a>
+                    
+                    <div class="dropdown">
+                        <a href="/typing-hub" class="dropbtn">Typing Hub 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/typing-hub/typing-test">Typing Test</a>
+                            <a href="/typing-hub/typing-word-game">Word Play Game</a>
+                        </div>
+                    </div>
+
+                    <a href="https://printsjob.com/blog">Blogs</a>            
+                </nav> 
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="search-wrapper">
+                <input type="text" class="search-input" id="desktopSearchInput" placeholder="Search..." autocomplete="off">
+                <span class="search-icon"><i class="fas fa-search"></i></span>
+                <div class="search-results" id="desktopSearchResults"></div>
+            </div>
+
+            <div class="mobile-controls">
+                <button class="mobile-search-btn" onclick="toggleMobileSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+                <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav id="mobileSidebar" class="mobile-sidebar">
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Academy <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/tutorials">Tutorials</a>
+                <a href="/courses">Courses</a>
+            </div>
+        </div>
+
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Our Tools <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/tools#video-tools">Video Editing Tools</a>
+                <a href="/tools#image-tools">Image & Design Tools</a>
+                <a href="/tools#pdf-tools">PDF Utilities</a>
+                <a href="/tools#text-tools">Text & Audio Tools</a>
+                <a href="/tools#web-tools">Web & Utility Tools</a>
+            </div>
+        </div>
+
+        <a href="/resume-maker" class="mobile-link">Resume Maker</a>
+
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Typing Hub <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/typing-hub/typing-test">Typing Test</a>
+                <a href="/typing-hub/typing-word-game">Word Play Game</a>
+            </div>
+        </div>
+
+        <a href="https://printsjob.com/blog" class="mobile-link">Blogs</a>
+    </nav>
+
+    <div class="mobile-search-wrapper" id="mobileSearchWrapper">
+        <input type="text" class="mobile-search-input" id="mobileSearchInput" placeholder="Search courses, tools, resume..." autocomplete="off">
+        <div class="search-results" id="mobileSearchResults" style="top: 100%; right: 5%; width: 90%;"></div>
+    </div>
+
+    <main class="main-content">
+        
+<div class="tool-container">
+    <div class="tool-header">
+        <h1>Advanced Image Resizer</h1>
+        <p>Change photo dimensions instantly. Perfect for online forms, passports, and social media.</p>
+    </div>
+
+    <div class="upload-zone" id="dropZone" onclick="document.getElementById('imageUpload').click()">
+        <h3>📥 Drop your image here</h3>
+        <p>or click to browse your files (JPG, PNG, WebP)</p>
+        <div class="btn-ghost" style="max-width: 250px; margin: 0 auto; color: var(--theme-red); border-color: var(--theme-red);">Select Image</div>
+        <input type="file" id="imageUpload" accept="image/png, image/jpeg, image/webp">
+    </div>
+
+    <div class="workspace" id="workspace">
+        
+        <div class="preview-wrapper">
+            <img id="imagePreview" alt="Image Preview">
+            
+            <div class="stats-grid">
+                <div class="stat-badge">
+                    <span class="stat-label">Original Resolution</span>
+                    <span class="stat-value" id="statOriginal">0 x 0 px</span>
+                </div>
+                <div class="stat-badge" style="border-color: var(--theme-red);">
+                    <span class="stat-label" style="color: var(--theme-red);">New Resolution</span>
+                    <span class="stat-value stat-highlight" id="statNew">0 x 0 px</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-panel">
+            
+            <div class="control-group">
+                <h3>📐 Exact Dimensions</h3>
+                <div class="dimensions-row">
+                    <div class="input-wrapper">
+                        <label>Width (px)</label>
+                        <input type="number" id="resizeW" oninput="handleDimensionChange('width')">
+                    </div>
+                    
+                    <button class="lock-btn locked" id="lockBtn" onclick="toggleLock()" title="Lock Proportions">
+                        <svg id="iconLocked" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <svg id="iconUnlocked" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
+                    </button>
+
+                    <div class="input-wrapper">
+                        <label>Height (px)</label>
+                        <input type="number" id="resizeH" oninput="handleDimensionChange('height')">
+                    </div>
+                </div>
+
+                <div class="slider-wrapper" style="margin-top: 25px;">
+                    <label><span>Scale by Percentage</span> <span id="valScale">100%</span></label>
+                    <input type="range" id="scaleSlider" min="1" max="200" value="100" oninput="handleSliderChange()">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>⚡ Smart Presets</h3>
+                <div class="preset-grid">
+                    <button class="preset-btn" onclick="applyPreset(200, 230)">🛂 Passport (200x230)</button>
+                    <button class="preset-btn" onclick="applyPreset(140, 60)">✍️ Signature (140x60)</button>
+                    <button class="preset-btn" onclick="applyPreset(1080, 1080)">⬛ Insta Square (1:1)</button>
+                    <button class="preset-btn" onclick="applyPreset(1920, 1080)">🖥️ Full HD (16:9)</button>
+                </div>
+                <p style="font-size: 11px; color: var(--text-grey); margin-top: 10px; text-align: center;">Clicking a preset automatically turns off the proportion lock to match exact sizes.</p>
+            </div>
+
+            <div class="control-group" style="border: none;">
+                <h3>💾 Export Settings</h3>
+                <select id="exportFormat">
+                    <option value="image/jpeg">Download as JPG</option>
+                    <option value="image/png">Download as PNG</option>
+                    <option value="image/webp">Download as WebP</option>
+                </select>
+
+                <button class="btn-action" onclick="downloadImage()">⬇️ Download Resized Image</button>
+                <button class="btn-ghost" onclick="resetTool()" style="margin-top: 15px;">📁 Choose Different Image</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="seo-content">
+        <h2>The Best Free Online Photo Resizer Tool</h2>
+        <p>Have you ever tried to upload a photo to a website, only to get an error message saying "Image dimensions are invalid"? This happens constantly when filling out online forms, applying for exams, or creating social media posts. Our Advanced Image Resizer solves this problem instantly by giving you complete control over the exact pixel width and height of your picture.</p>
+
+        <h3>How to Resize Your Photo Perfectly</h3>
+        <p>You don't need expensive photo editing software to fix your pictures. Just follow these easy steps:</p>
+        <ul>
+            <li><strong>Upload:</strong> Drag and drop your image into the box, or click to choose a file.</li>
+            <li><strong>Choose Dimensions:</strong> Type the exact Width and Height you need into the boxes. If the "Lock" icon is red, the tool will automatically calculate the other side to prevent your image from looking stretched or distorted!</li>
+            <li><strong>Use Smart Presets:</strong> If you are applying for a job or uploading a profile picture, click one of our 1-Click Smart Presets. It will instantly snap your photo to the exact required size, such as 200x230 for passport photos or 140x60 for digital signatures.</li>
+            <li><strong>Download:</strong> Choose your favorite image format (JPG, PNG, or WebP) and click download. It takes less than a second.</li>
+        </ul>
+
+        <h3>Perfect for Exam Forms and Online Applications</h3>
+        <p>Government, banking, and university portals (like SSC, UPSC, and IBPS) have extremely strict uploading rules. If your photo is off by a single pixel, the computer will reject it. Our tool allows you to bypass these annoying errors. By typing the exact numbers they request into our control panel, you are guaranteed a 100% accepted upload every time.</p>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <p><strong>Is my personal photo safe here?</strong><br>
+        Absolutely. Your privacy is guaranteed. Unlike other websites, this tool uses "client-side processing." That means the resizing math happens entirely inside your own web browser. Your personal photos, selfies, and signatures are never uploaded, sent, or saved to our servers.</p>
+
+        <p><strong>Is this tool free to use?</strong><br>
+        Yes! You can resize as many photos, signatures, and documents as you need without paying anything or dealing with annoying daily limits.</p>
+    </div>
+</div>
+
+<canvas id="processCanvas" style="display:none;"></canvas>
+
+<script>
+    // --- GLOBAL VARIABLES ---
+    const dropZone = document.getElementById('dropZone');
+    const imageUpload = document.getElementById('imageUpload');
+    const workspace = document.getElementById('workspace');
+    const imagePreview = document.getElementById('imagePreview');
+    const processCanvas = document.getElementById('processCanvas');
+    const ctx = processCanvas.getContext('2d');
+    
+    // Stats & Inputs
+    const statOriginal = document.getElementById('statOriginal');
+    const statNew = document.getElementById('statNew');
+    const inputW = document.getElementById('resizeW');
+    const inputH = document.getElementById('resizeH');
+    const scaleSlider = document.getElementById('scaleSlider');
+    const valScale = document.getElementById('valScale');
+    const exportFormat = document.getElementById('exportFormat');
+    
+    // Lock Logic
+    const lockBtn = document.getElementById('lockBtn');
+    const iconLocked = document.getElementById('iconLocked');
+    const iconUnlocked = document.getElementById('iconUnlocked');
+    let isLocked = true;
+    let originalRatio = 1;
+
+    let originalFile = null;
+    let originalName = "";
+    let loadedImageObj = new Image();
+
+    // --- DRAG AND DROP EVENTS ---
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+
+    imageUpload.addEventListener('change', function(e) {
+        if (e.target.files.length) handleFile(e.target.files[0]);
+    });
+
+    // --- CORE FILE HANDLING ---
+    function handleFile(file) {
+        if (!file.type.match('image.*')) {
+            alert("Please upload a valid image file.");
+            return;
+        }
+
+        originalFile = file;
+        originalName = file.name.replace(/\.[^/.]+$/, "");
+
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            loadedImageObj.onload = function() {
+                // Setup original stats
+                originalRatio = loadedImageObj.width / loadedImageObj.height;
+                statOriginal.innerText = `${loadedImageObj.width} x ${loadedImageObj.height} px`;
+                
+                // Set initial inputs
+                inputW.value = loadedImageObj.width;
+                inputH.value = loadedImageObj.height;
+                updateLiveStats();
+
+                // Show Workspace
+                dropZone.style.display = 'none';
+                workspace.style.display = 'flex';
+                
+                // Show preview
+                imagePreview.src = loadedImageObj.src;
+            }
+            loadedImageObj.src = event.target.result;
+        }
+        reader.readAsDataURL(file);
+    }
+
+    // --- LOCK TOGGLE LOGIC ---
+    function toggleLock() {
+        isLocked = !isLocked;
+        if (isLocked) {
+            lockBtn.classList.add('locked');
+            iconLocked.style.display = 'block';
+            iconUnlocked.style.display = 'none';
+            // Instantly fix ratio based on current width
+            handleDimensionChange('width');
+        } else {
+            lockBtn.classList.remove('locked');
+            iconLocked.style.display = 'none';
+            iconUnlocked.style.display = 'block';
+        }
+    }
+
+    // --- DIMENSION MATH LOGIC ---
+    function handleDimensionChange(source) {
+        let w = parseInt(inputW.value) || 0;
+        let h = parseInt(inputH.value) || 0;
+
+        if (isLocked) {
+            if (source === 'width') {
+                h = Math.round(w / originalRatio);
+                inputH.value = h;
+            } else if (source === 'height') {
+                w = Math.round(h * originalRatio);
+                inputW.value = w;
+            }
+        }
+
+        // Update percentage slider visually
+        if (loadedImageObj.width > 0) {
+            let currentScale = Math.round((w / loadedImageObj.width) * 100);
+            if (currentScale > 200) currentScale = 200;
+            if (currentScale < 1) currentScale = 1;
+            scaleSlider.value = currentScale;
+            valScale.innerText = currentScale + '%';
+        }
+
+        updateLiveStats();
+    }
+
+    function handleSliderChange() {
+        const percent = parseInt(scaleSlider.value);
+        valScale.innerText = percent + '%';
+
+        // Slider strictly forces locked proportions
+        if(!isLocked) toggleLock();
+
+        const newW = Math.round(loadedImageObj.width * (percent / 100));
+        const newH = Math.round(loadedImageObj.height * (percent / 100));
+
+        inputW.value = newW;
+        inputH.value = newH;
+        
+        updateLiveStats();
+    }
+
+    function applyPreset(width, height) {
+        // Presets force unlock because they are exact hardcoded dimensions
+        if (isLocked) toggleLock();
+        
+        inputW.value = width;
+        inputH.value = height;
+        updateLiveStats();
+        
+        // Reset scale slider to avoid confusion
+        scaleSlider.value = 100;
+        valScale.innerText = 'Preset';
+    }
+
+    function updateLiveStats() {
+        const w = inputW.value || 0;
+        const h = inputH.value || 0;
+        statNew.innerText = `${w} x ${h} px`;
+    }
+
+    // --- DOWNLOAD LOGIC ---
+    function downloadImage() {
+        const targetW = parseInt(inputW.value);
+        const targetH = parseInt(inputH.value);
+
+        if (!targetW || !targetH || targetW <= 0 || targetH <= 0) {
+            alert("Please enter valid dimensions greater than 0.");
+            return;
+        }
+
+        // Resize using hidden canvas
+        processCanvas.width = targetW;
+        processCanvas.height = targetH;
+        
+        // If they export to JPEG but uploaded a transparent PNG, fill white background
+        const format = exportFormat.value;
+        if(format === 'image/jpeg') {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, targetW, targetH);
+        }
+        
+        // Draw image at new size
+        ctx.drawImage(loadedImageObj, 0, 0, targetW, targetH);
+
+        // Get Data URL (Quality 1.0 ensures no loss during resize)
+        const resizedDataUrl = processCanvas.toDataURL(format, 1.0);
+        
+        // Trigger Download
+        const link = document.createElement('a');
+        const ext = format.split('/')[1]; // grabs 'jpeg', 'png', or 'webp'
+        link.download = `${originalName}_${targetW}x${targetH}.${ext}`;
+        link.href = resizedDataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    function resetTool() {
+        workspace.style.display = 'none';
+        dropZone.style.display = 'block';
+        imageUpload.value = '';
+        originalFile = null;
+        
+        // Reset lock to default
+        if(!isLocked) toggleLock();
+        scaleSlider.value = 100;
+        valScale.innerText = '100%';
+    }
+</script>
+
+    </main>
+
+    <footer>
+        <div class="footer-col">
+            <a href="/" class="logo" style="margin-bottom: 20px; display: block;">Prints<span>Job</span></a>
+            <p style="color: #666; font-size: 0.9rem; max-width: 250px;">Your trusted platform for career growth, premium courses, and fast, secure online utilities.</p>
+            <p style="color: #444; font-size: 0.8rem; margin-top: 30px;">&copy; 2026 PrintsJob. All Rights Reserved.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Menu</h3>
+            <a href="/academy">Academy</a>
+            <a href="/tools">Our Tools</a>
+            <a href="/resume-maker">Resume Maker</a>
+            <a href="/typing-hub">Typing Hub</a>
+            <a href="https://printsjob.com/blog">Blogs</a>
+        </div>
+        <div class="footer-col">
+            <h3>Support & Legal</h3>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact Us</a>            
+            <a href="/privacy-policy">Privacy Policy</a>            
+            <a href="/terms-of-use">Terms of Use</a>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // --- MOBILE UI LOGIC ---
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('mobileSidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            const searchWrapper = document.getElementById('mobileSearchWrapper');
+            const body = document.body;
+
+            sidebar.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+            searchWrapper.classList.remove('mobile-active');
+
+            // Toggle Body Scroll Lock
+            if (sidebar.classList.contains('active')) {
+                body.classList.add('no-scroll');
+            } else {
+                body.classList.remove('no-scroll');
+            }
+        }
+
+        function toggleMobileSearch() {
+            const searchWrapper = document.getElementById('mobileSearchWrapper');
+            const searchInput = document.getElementById('mobileSearchInput');
+            const sidebar = document.getElementById('mobileSidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            const body = document.body;
+
+            searchWrapper.classList.toggle('mobile-active');
+            
+            if (searchWrapper.classList.contains('mobile-active')) {
+                searchInput.focus();
+            }
+
+            // Ensure sidebar closes when search opens
+            sidebar.classList.remove('active');
+            menuToggle.classList.remove('active');
+            body.classList.remove('no-scroll');
+        }
+
+        function toggleMobileDropdown(event) {
+            event.preventDefault();
+            // Toggle the active class on the parent .mobile-dropdown container
+            event.currentTarget.parentElement.classList.toggle('active');
+        }
+
+        // Auto-close sidebar and unlock scroll when a mobile link is clicked
+        document.querySelectorAll('.mobile-sidebar a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileSidebar').classList.remove('active');
+                document.getElementById('menuToggle').classList.remove('active');
+                document.body.classList.remove('no-scroll');
+            });
+        });
+
+        // --- SMART SEARCH ENGINE LOGIC ---
+        const siteTools = [
+            { name: "PrintsJob Academy (All Courses)", url: "/academy" },
+            { name: "Course: Cyber Security & OSINT", url: "/academy" },
+            { name: "Course: Computer Network Fundamentals", url: "/academy" },
+            { name: "Course: Data Science Interviews", url: "/academy" },
+            { name: "Course: SEBI Grade A IT Mock Tests", url: "/academy" },
+            
+            // NEW VIDEO TOOLS ADDED HERE
+            { name: "Video Cropper & Trimmer", url: "/video-cropper-trimmer" },
+            { name: "Video Compressor", url: "/video-compressor" },
+            { name: "Audio & Video Mixer", url: "/audio-mixer" },
+            { name: "Video Sequence Merger", url: "/video-merger" },
+            { name: "Cinematic Enhancer & Branding Studio", url: "/cinematic-studio" },
+
+            { name: "Image Editor & Cropper", url: "/image-editor" },
+            { name: "Voice to Text", url: "/voice-to-text" },
+            { name: "Photo Enhancer", url: "/photo-enhancer" },
+            { name: "Meme Generator", url: "/meme-generator" },
+            { name: "Compress Image", url: "/compress-image" },
+            { name: "Resize Image", url: "/resize-image" },
+            { name: "JPG to PNG", url: "/jpg-to-png" },
+            { name: "Image to PDF", url: "/image-to-pdf" },
+            { name: "Split PDF", url: "/split-pdf" },
+            { name: "Merge PDF", url: "/merge-pdf" },
+            { name: "PDF to Text", url: "/pdf-to-text-extraction" },
+            { name: "Text Compare", url: "/text-compare" },
+            { name: "Word Counter", url: "/word-counter" },
+            { name: "Text to Speech", url: "/text-to-speech" },
+            { name: "PPT to Text", url: "/ppt-to-text-extraction" },
+            { name: "QR Code Generator", url: "/qr-code-generator" },
+            { name: "Unit Converter", url: "/unit-converter" },
+            { name: "URL Encode Decode", url: "/url-encode-decode" },
+            { name: "HTML Encode Decode", url: "/html-encode-decode" },
+            { name: "Resume Maker", url: "/resume-maker" },
+            { name: "Typing Hub Main Menu", url: "/typing-hub" },
+            { name: "Typing Test (Speed & Accuracy)", url: "/typing-hub/typing-test" },
+            { name: "Word Play Game", url: "/typing-hub/typing-word-game" }
+        ];
+
+        function attachSearchLogic(inputId, resultsId) {
+            const input = document.getElementById(inputId);
+            const results = document.getElementById(resultsId);
+
+            if(input && results) {
+                input.addEventListener('keyup', function() {
+                    const query = this.value.toLowerCase().trim();
+                    results.innerHTML = ''; 
+
+                    if (query.length > 0) {
+                        const matches = siteTools.filter(tool => tool.name.toLowerCase().includes(query));
+                        
+                        if (matches.length > 0) {
+                            matches.forEach(tool => {
+                                const link = document.createElement('a');
+                                link.href = tool.url;
+                                link.className = 'search-item';
+                                if (tool.name.startsWith("Course:")) {
+                                    link.innerHTML = `<span style="color: var(--theme-red);">🎓 ${tool.name}</span>`;
+                                } else {
+                                    link.textContent = tool.name;
+                                }
+                                results.appendChild(link);
+                            });
+                            results.classList.add('active');
+                        } else {
+                            const noResult = document.createElement('div');
+                            noResult.className = 'search-item';
+                            noResult.textContent = "No courses or tools found...";
+                            noResult.style.color = "var(--text-grey)";
+                            results.appendChild(noResult);
+                            results.classList.add('active');
+                        }
+                    } else {
+                        results.classList.remove('active');
+                    }
+                });
+
+                document.addEventListener('click', function(event) {
+                    if (!input.contains(event.target) && !results.contains(event.target)) {
+                        results.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        attachSearchLogic('desktopSearchInput', 'desktopSearchResults');
+        attachSearchLogic('mobileSearchInput', 'mobileSearchResults');
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2a68eb1a01ad4abcb02a60d63680d934","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

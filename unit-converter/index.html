@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>    
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    
+    <title>Universal Unit Converter | Length, Weight, Temp & More | PrintsJob</title>        
+    
+    <meta name="description" content="Free, advanced online unit converter. Instantly convert length, weight, temperature, area, volume, speed, time, and digital data with exact precision.">    
+    <meta name="keywords" content="unit converter, length converter, weight converter, temperature converter, convert kg to lbs, convert cm to inches, online calculator">    
+    
+    <link rel="canonical" href="https://printsjob.com/unit-converter">
+
+    <meta name="theme-color" content="#050505">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/web-app-manifest-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/web-app-manifest-512x512.png">
+
+    <meta property="og:title" content="Premium Universal Unit Converter | PrintsJob">
+    <meta property="og:description" content="Instantly convert length, weight, temperature, area, volume, speed, and more. 100% free and fast.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://printsjob.com/unit-converter">
+    <meta property="og:image" content="https://printsjob.com/mainlogo.png">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Premium Universal Unit Converter | PrintsJob">
+    <meta name="twitter:description" content="Instantly convert length, weight, temperature, area, volume, speed, and more. 100% free and fast.">
+    <meta name="twitter:image" content="https://printsjob.com/mainlogo.png">
+
+    <script id="cookieyes" type="text/javascript" defer src="https://cdn-cookieyes.com/client_data/081a06f9e51cdfa1d8a344090c24f93e/script.js"></script> 
+    
+    <style>
+        /* GLOBAL FIX */
+        * { box-sizing: border-box; }
+        html, body { overflow-x: hidden; width: 100%; }
+
+        /* BODY SCROLL LOCK FOR MOBILE MENU */
+        body.no-scroll { overflow: hidden !important; touch-action: none; }
+
+        /* MASTER STYLES */
+        :root {
+            --dark-bg: #050505;
+            --box-grey: #121212;
+            --text-white: #ffffff;
+            --text-grey: #a0a0a0;
+            --theme-red: #ff3131;
+            --theme-red-gradient: linear-gradient(135deg, #ff3131 0%, #b21f1f 100%);
+        }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--dark-bg); color: var(--text-white); font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh;}
+
+        /* =========================================================
+           MODERN HEADER LAYOUT (3 Columns)
+           ========================================================= */        
+        header {            
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 9999;            
+            display: flex; justify-content: space-between; align-items: center;            
+            padding: 15px 4%;              
+            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);            
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }                
+        
+        .header-left { flex: 1; display: flex; justify-content: flex-start; }
+        .header-center { flex: 2; display: flex; justify-content: center; align-items: center; }
+        .header-right { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 15px; }
+
+        .logo { font-size: 1.8rem; font-weight: bold; text-decoration: none; color: #fff; letter-spacing: 1px; }        
+        .logo span { color: var(--theme-red); }
+
+        /* =========================================================
+           THE PREMIUM CAPSULE NAVIGATION (Desktop)
+           ========================================================= */ 
+        .nav-capsule-wrapper {
+            position: relative; display: flex; border-radius: 50px; padding: 1.5px; 
+            background: rgba(255, 255, 255, 0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 1;
+        }
+
+        .nav-capsule-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50px; overflow: hidden; z-index: -1;
+        }
+
+        .nav-capsule-bg::before {
+            content: ''; position: absolute; top: 50%; left: 50%; width: 200%; height: 300%;
+            background: conic-gradient(from 0deg, transparent 60%, var(--theme-red) 100%);
+            animation: spin 3s linear infinite; transform-origin: center; transform: translate(-50%, -50%);
+        }
+
+        @keyframes spin { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        nav#navMenu {
+            position: relative; z-index: 10; background: #11131a; border-radius: 48px;
+            display: flex; align-items: center; gap: 5px; padding: 6px 10px;
+        }
+
+        nav#navMenu > a, .dropdown { 
+            color: #d1d5db; text-decoration: none; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.5px;
+            padding: 10px 20px; border-radius: 30px; transition: all 0.3s ease; display: flex; align-items: center; gap: 6px;
+        }
+        
+        .dropbtn { 
+            color: inherit; text-decoration: none; font-size: inherit; font-weight: inherit; letter-spacing: inherit; 
+            border: none; background: none; outline: none; font-family: inherit; display: flex; align-items: center; gap: 6px;
+            padding: 0; margin: 0; cursor: pointer;
+        }
+
+        nav#navMenu > a:hover, .dropdown:hover { background: var(--theme-red-gradient); color: #ffffff; box-shadow: 0 4px 15px rgba(255, 49, 49, 0.3); }
+
+        .dropbtn svg { width: 12px; height: 12px; transition: transform 0.3s ease; fill: currentColor; }
+        .dropdown:hover .dropbtn svg { transform: rotate(180deg); }
+
+        .dropdown { position: relative; }
+        .dropdown::after { content: ''; position: absolute; bottom: -20px; left: 0; width: 100%; height: 20px; }
+
+        .dropdown-content {
+            visibility: hidden; opacity: 0; pointer-events: none; position: absolute; background-color: #161824;
+            min-width: 220px; box-shadow: 0px 15px 35px rgba(0,0,0,0.8); z-index: 99; border-radius: 12px; border: 1px solid #1f2233; 
+            top: calc(100% + 15px); left: 50%; transform: translateX(-50%) translateY(10px);
+            padding: 10px 0; text-align: left; transition: all 0.3s ease;
+        }
+        
+        .dropdown:hover .dropdown-content { visibility: visible; opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+        .dropdown-content a {
+            color: #d1d5db; padding: 12px 20px; text-decoration: none; display: block; font-size: 0.95rem; font-weight: 600; transition: 0.2s;
+            border-radius: 0; background: transparent;
+        }
+        .dropdown-content a:hover { background-color: #1f2233; color: var(--theme-red); padding-left: 25px; box-shadow: none; }
+
+        /* =========================================================
+           HOVER-TO-EXPAND SEARCH BUTTON (Desktop)
+           ========================================================= */
+        .search-wrapper { position: relative; display: flex; align-items: center; justify-content: flex-end; }
+        .search-input {
+            width: 48px; height: 48px; padding: 10px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.1); 
+            background: #11131a; color: var(--text-white); font-size: 15px !important; outline: none; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            font-family: inherit; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .search-input::placeholder { color: transparent; transition: color 0.3s; font-weight: 600;}
+        .search-icon { position: absolute; right: 16px; color: #ffffff; pointer-events: none; transition: 0.3s; font-size: 16px; }
+        
+        .search-wrapper:hover .search-input, .search-input:focus { width: 250px; cursor: text; padding: 10px 45px 10px 20px; background: #11131a; border-color: var(--theme-red); }
+        .search-wrapper:hover .search-input::placeholder, .search-input:focus::placeholder { color: #8b949e; }
+        .search-wrapper:hover .search-icon, .search-input:focus + .search-icon { color: var(--theme-red); }
+        
+        .search-results {
+            display: none; position: absolute; top: calc(100% + 15px); right: 0; width: 280px;
+            background: #161824; border: 1px solid #1f2233; border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8); z-index: 1005; max-height: 300px; overflow-y: auto; text-align: left;
+        }
+        .search-results.active { display: block; animation: dropFadeSearch 0.2s ease; }
+        @keyframes dropFadeSearch { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .search-item { display: block; padding: 12px 20px; color: #d1d5db; text-decoration: none; border-bottom: 1px solid #1f2233; transition: 0.2s; font-size: 0.95rem; font-weight: 600;}
+        .search-item:last-child { border-bottom: none; }
+        .search-item:hover { background: #1f2233; color: var(--theme-red); padding-left: 25px; }
+
+        /* =========================================================
+           STRICT DESKTOP RULES
+           ========================================================= */
+        @media (min-width: 1025px) {
+            .mobile-sidebar, 
+            .mobile-controls, 
+            .mobile-search-wrapper { 
+                display: none !important; 
+            }
+        }
+
+        /* =========================================================
+           MOBILE ARCHITECTURE & LAYOUT
+           ========================================================= */        
+        @media (max-width: 1024px) {            
+            header { padding: 15px 5%; }
+            
+            .header-center { display: none !important; }
+            .header-right .search-wrapper { display: none !important; } 
+            
+            .mobile-controls { display: flex !important; align-items: center; gap: 20px; z-index: 10001; }
+            .mobile-search-btn { background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; padding: 0; outline: none; }
+
+            .menu-toggle { display: flex; flex-direction: column; cursor: pointer; gap: 6px; z-index: 10001; }
+            .menu-toggle span { width: 30px; height: 3px; background-color: #fff; transition: 0.3s; border-radius: 2px; }
+            .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+            
+            /* Mobile Search Overlay */
+            .mobile-search-wrapper { 
+                display: none; position: absolute; top: 65px; left: 0; width: 100%; margin: 0; 
+                padding: 15px 5%; background: #050505; border-bottom: 1px solid #1f2233; z-index: 999; 
+            }
+            .mobile-search-wrapper.mobile-active { display: flex; animation: slideDown 0.3s ease; }
+            .mobile-search-input { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #333; background: #121212; color: #fff; outline: none; font-size: 16px;}
+            
+            /* THE BULLETPROOF MOBILE SIDEBAR */
+            .mobile-sidebar {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; height: 100dvh; 
+                background: #050505; z-index: 9998; display: flex; flex-direction: column;
+                padding: 80px 5% 50px; overflow-y: auto; transition: right 0.3s ease-in-out;
+            }
+
+            .mobile-sidebar.active { right: 0; }
+
+            /* Mobile Links & Accordions */
+            .mobile-link {
+                display: flex; width: 100%; padding: 20px 0; font-size: 1.3rem;
+                color: #d1d5db; text-decoration: none; border-bottom: 1px solid #1a1a1a;
+                font-weight: 600; justify-content: center; transition: 0.2s;
+            }
+            .mobile-dropdown { width: 100%; border-bottom: 1px solid #1a1a1a; display: flex; flex-direction: column; }
+            .mobile-dropdown-btn {
+                display: flex; align-items: center; justify-content: center; width: 100%;
+                padding: 20px 0; font-size: 1.3rem; color: #d1d5db; font-weight: 600;
+                background: transparent; border: none; cursor: pointer; font-family: inherit; transition: 0.2s;
+            }
+            .mobile-link:hover, .mobile-dropdown-btn:hover { color: var(--theme-red); }
+            .mobile-dropdown-btn svg { width: 14px; height: 14px; margin-left: 8px; fill: currentColor; transition: transform 0.3s;}
+            .mobile-dropdown.active .mobile-dropdown-btn svg { transform: rotate(180deg); color: var(--theme-red); }
+            
+            .mobile-dropdown-content { 
+                display: none; background: #0a0a0a; border-radius: 8px; border: 1px solid #1a1a1a; 
+                margin-bottom: 15px; width: 95%; margin-left: auto; margin-right: auto; overflow: hidden;
+            }
+            .mobile-dropdown.active .mobile-dropdown-content { display: block; animation: dropFade 0.3s ease; }
+            .mobile-dropdown-content a {
+                display: block; text-align: center; padding: 15px; font-size: 1.1rem;
+                color: #a0a0a0; text-decoration: none; border-bottom: 1px solid #151515; transition: 0.2s;
+            }
+            .mobile-dropdown-content a:last-child { border-bottom: none; }
+            .mobile-dropdown-content a:hover { color: #ffffff; background: #151515; }
+            
+            .main-content { padding-top: 80px; } 
+
+            /* 🚀 MOBILE HERO FIX: Forces homepage text/buttons up into visible space */
+            .hero {
+                min-height: auto !important; 
+                padding-top: 40px !important; 
+                padding-bottom: 80px !important; 
+                justify-content: flex-start !important; 
+            }
+            
+            footer { flex-direction: column; text-align: center; align-items: center; }    
+            .footer-col { width: 100%; display: flex; flex-direction: column; align-items: center; }
+            .footer-col p { margin-left: auto; margin-right: auto; text-align: center; }    
+        }
+        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes dropFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .main-content { padding-top: 100px; flex: 1; padding-bottom: 50px; }
+
+        /* FOOTER */
+        footer { background: #000; border-top: 1px solid #111; padding: 60px 8%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin-top: auto; }
+        .footer-col { min-width: 200px; display: flex; flex-direction: column; }
+        .footer-col h3 { color: var(--theme-red); margin-top: 0; margin-bottom: 25px; font-size: 1.2rem; }
+        .footer-col a { display: block; color: var(--text-grey); text-decoration: none; margin-bottom: 12px; font-size: 0.95rem; transition: 0.3s; }
+        .footer-col a:hover { color: var(--text-white); padding-left: 5px; }
+    </style>
+    
+    
+    <style>
+        /* PREMIUM DARK THEME VARIABLES */
+        :root {
+            --theme-red: #ff4757;
+            --editor-bg: #0a0a0a;
+            --tool-bg: #1a1a1a;
+            --border-line: #333333;
+            --text-white: #ffffff;
+            --text-grey: #a0a0a0;
+            --highlight-bg: rgba(255, 71, 87, 0.1);
+        }
+
+        .tool-container, .tool-container * { box-sizing: border-box; }
+
+        /* WIDER PREMIUM CONTAINER */
+        .tool-container { 
+            max-width: 1200px; 
+            margin: -20px auto 40px auto; 
+            padding: 0 20px; 
+            width: 100%; 
+            flex: 1; 
+        }
+        
+        .tool-header { text-align: center; margin-bottom: 40px; }
+        .tool-header h1 { font-size: 38px; color: var(--text-white); margin-bottom: 10px; line-height: 1.2; }
+        .tool-header p { font-size: 16px; color: var(--text-grey); }
+
+        /* --- CATEGORY GRID --- */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .cat-btn {
+            background: var(--tool-bg); border: 1px solid var(--border-line); border-radius: 8px;
+            padding: 20px 10px; text-align: center; cursor: pointer; transition: 0.3s ease;
+            color: var(--text-grey); font-weight: bold; font-size: 15px;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+        }
+        .cat-icon { font-size: 24px; transition: 0.3s; filter: grayscale(100%); opacity: 0.7;}
+        
+        .cat-btn:hover { border-color: #666; color: var(--text-white); }
+        .cat-btn.active { background: var(--highlight-bg); border-color: var(--theme-red); color: var(--text-white); box-shadow: 0 4px 15px rgba(255, 71, 87, 0.15); }
+        .cat-btn.active .cat-icon { filter: grayscale(0%); opacity: 1; transform: scale(1.1); }
+
+        /* --- CONVERTER WORKSPACE --- */
+        .converter-panel {
+            background: var(--tool-bg); border: 1px solid var(--border-line);
+            border-radius: 12px; padding: 40px; max-width: 900px; margin: 0 auto;
+            position: relative;
+        }
+
+        .input-row { display: flex; gap: 20px; align-items: center; }
+        .input-group { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+        .input-group label { color: var(--text-grey); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
+        
+        /* Modern Inputs */
+        input[type="number"], input[type="text"] {
+            width: 100%; background: var(--editor-bg); color: var(--text-white);
+            border: 1px solid var(--border-line); padding: 20px; border-radius: 8px;
+            font-size: 24px; font-weight: bold; font-family: 'Courier New', Courier, monospace;
+            transition: 0.3s;
+        }
+        select {
+            width: 100%; background: var(--editor-bg); color: var(--theme-red);
+            border: 1px solid var(--border-line); padding: 15px 20px; border-radius: 8px;
+            font-size: 16px; font-weight: bold; cursor: pointer; outline: none; transition: 0.3s;
+        }
+        input:focus, select:focus { border-color: var(--theme-red); outline: none; box-shadow: 0 0 10px rgba(255, 71, 87, 0.1); }
+        
+        /* Swap Button & Formula */
+        .middle-actions { display: flex; flex-direction: column; align-items: center; margin: 30px 0; gap: 15px; }
+        .btn-swap {
+            background: var(--editor-bg); color: var(--text-white); border: 1px solid var(--border-line);
+            width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 20px; cursor: pointer; transition: 0.3s ease; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .btn-swap:hover { border-color: var(--theme-red); color: var(--theme-red); transform: rotate(180deg); }
+        .formula-display { color: var(--text-grey); font-size: 15px; font-weight: bold; text-align: center; background: var(--editor-bg); padding: 8px 20px; border-radius: 20px; border: 1px solid var(--border-line); }
+
+        /* Bottom Toolbar */
+        .bottom-toolbar { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--border-line); flex-wrap: wrap; gap: 15px; }
+        
+        .precision-ctrl { display: flex; align-items: center; gap: 10px; color: var(--text-grey); font-size: 14px; font-weight: bold; }
+        .precision-ctrl select { width: auto; padding: 8px 15px; font-size: 14px; color: var(--text-white); }
+
+        /* SIGNATURE BUTTONS */
+        .btn-signature {
+            background: transparent; color: var(--text-white); border: 2px solid var(--theme-red);
+            padding: 12px 30px; font-size: 15px; font-weight: bold; border-radius: 6px;
+            cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .btn-signature:hover { background-color: var(--theme-red); color: white; box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4); }
+
+        /* SEO SECTION */
+        .seo-section { background: var(--tool-bg); padding: 50px; border-radius: 8px; border: 1px solid var(--border-line); margin-top: 50px; margin-bottom: 50px; line-height: 1.8; }
+        .seo-section h2 { color: var(--text-white); margin-top: 0; font-size: 24px; }
+        .seo-section h3 { color: var(--text-white); font-size: 18px; margin-top: 25px; border-left: 3px solid var(--theme-red); padding-left: 10px;}
+        .seo-section p, .seo-section ul { color: var(--text-grey); font-size: 15px; margin-bottom: 15px; }
+        .seo-section li { margin-bottom: 8px; }
+
+        /* MOBILE FIXES */
+        @media (max-width: 900px) {
+            .category-grid { grid-template-columns: repeat(4, 1fr); }
+            .input-row { flex-direction: column; }
+        }
+        @media (max-width: 600px) {
+            .category-grid { grid-template-columns: repeat(2, 1fr); }
+            .converter-panel { padding: 25px 20px; }
+            .bottom-toolbar { flex-direction: column; justify-content: center; }
+            .btn-signature { width: 100%; justify-content: center; }
+        }
+    </style>
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8R7SHTW8JZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8R7SHTW8JZ');
+    </script>    
+</head>
+
+<body>
+    <header>        
+        <div class="header-left">
+            <a href="/" class="logo" style="margin-bottom: 0px;">Prints<span>Job</span></a>        
+        </div>
+        
+        <div class="header-center">
+            <div class="nav-capsule-wrapper" id="navWrapper">
+                <div class="nav-capsule-bg"></div>
+                <nav id="navMenu">            
+                    <div class="dropdown">
+                        <a href="/academy" class="dropbtn">Academy 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/tutorials">Tutorials</a>
+                            <a href="/courses">Courses</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <a href="/tools" class="dropbtn">Our Tools 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/tools#video-tools">Video Editing Tools</a>
+                            <a href="/tools#image-tools">Image & Design Tools</a>
+                            <a href="/tools#pdf-tools">PDF Utilities</a>
+                            <a href="/tools#text-tools">Text & Audio Tools</a>
+                            <a href="/tools#web-tools">Web & Utility Tools</a>
+                        </div>
+                    </div>            
+                    
+                    <a href="/resume-maker">Resume Maker</a>
+                    
+                    <div class="dropdown">
+                        <a href="/typing-hub" class="dropbtn">Typing Hub 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/typing-hub/typing-test">Typing Test</a>
+                            <a href="/typing-hub/typing-word-game">Word Play Game</a>
+                        </div>
+                    </div>
+
+                    <a href="https://printsjob.com/blog">Blogs</a>            
+                </nav> 
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="search-wrapper">
+                <input type="text" class="search-input" id="desktopSearchInput" placeholder="Search..." autocomplete="off">
+                <span class="search-icon"><i class="fas fa-search"></i></span>
+                <div class="search-results" id="desktopSearchResults"></div>
+            </div>
+
+            <div class="mobile-controls">
+                <button class="mobile-search-btn" onclick="toggleMobileSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+                <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav id="mobileSidebar" class="mobile-sidebar">
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Academy <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/tutorials">Tutorials</a>
+                <a href="/courses">Courses</a>
+            </div>
+        </div>
+
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Our Tools <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/tools#video-tools">Video Editing Tools</a>
+                <a href="/tools#image-tools">Image & Design Tools</a>
+                <a href="/tools#pdf-tools">PDF Utilities</a>
+                <a href="/tools#text-tools">Text & Audio Tools</a>
+                <a href="/tools#web-tools">Web & Utility Tools</a>
+            </div>
+        </div>
+
+        <a href="/resume-maker" class="mobile-link">Resume Maker</a>
+
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Typing Hub <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/typing-hub/typing-test">Typing Test</a>
+                <a href="/typing-hub/typing-word-game">Word Play Game</a>
+            </div>
+        </div>
+
+        <a href="https://printsjob.com/blog" class="mobile-link">Blogs</a>
+    </nav>
+
+    <div class="mobile-search-wrapper" id="mobileSearchWrapper">
+        <input type="text" class="mobile-search-input" id="mobileSearchInput" placeholder="Search courses, tools, resume..." autocomplete="off">
+        <div class="search-results" id="mobileSearchResults" style="top: 100%; right: 5%; width: 90%;"></div>
+    </div>
+
+    <main class="main-content">
+        
+<div class="tool-container">
+    <div class="tool-header">
+        <h1>Universal Unit Converter</h1>
+        <p>Instantly calculate highly accurate conversions for 8 different measurement categories.</p>
+    </div>
+
+    <div class="category-grid" id="categoryGrid">
+        </div>
+
+    <div class="converter-panel">
+        
+        <div class="input-row">
+            <div class="input-group">
+                <label>From Value</label>
+                <input type="number" id="inpValue" value="1" oninput="calculate()">
+            </div>
+            <div class="input-group">
+                <label>From Unit</label>
+                <select id="selFrom" onchange="calculate()"></select>
+            </div>
+        </div>
+
+        <div class="middle-actions">
+            <button class="btn-swap" onclick="swapUnits()" title="Swap Units">⇅</button>
+            <div class="formula-display" id="formulaDisplay">1 Unit = 1 Unit</div>
+        </div>
+
+        <div class="input-row">
+            <div class="input-group">
+                <label>Converted Value</label>
+                <input type="text" id="outValue" readonly style="background: var(--tool-bg); border-color: var(--border-line); cursor: text;">
+            </div>
+            <div class="input-group">
+                <label>To Unit</label>
+                <select id="selTo" onchange="calculate()"></select>
+            </div>
+        </div>
+
+        <div class="bottom-toolbar">
+            <div class="precision-ctrl">
+                Rounding: 
+                <select id="selPrecision" onchange="calculate()">
+                    <option value="2">2 Decimals</option>
+                    <option value="4">4 Decimals</option>
+                    <option value="6" selected>6 Decimals</option>
+                    <option value="max">Maximum Precision</option>
+                </select>
+            </div>
+            <button class="btn-signature" onclick="copyResult()" id="btnCopy">📋 Copy Result</button>
+        </div>
+
+    </div>
+
+    <div class="seo-section">
+        <h2>Free Advanced Unit Converter Calculator</h2>
+        <p>Whether you are trying to decipher a recipe written in ounces, solving complex physics problems in kilometers, or buying digital hard drives measured in Terabytes, mathematical conversions can be incredibly confusing. Our Universal Unit Converter eliminates the need for calculators and complex formulas by providing instant, highly precise answers.</p>
+
+        <h3>8 Professional Conversion Tools in One</h3>
+        <p>We have upgraded this tool to be a massive, all-in-one dashboard. Instead of jumping between multiple websites, you can use our dynamic category grid to instantly switch between:</p>
+        <ul>
+            <li><strong>Length & Distance:</strong> Convert Meters, Centimeters, Kilometers, Miles, Yards, Feet, Inches, and even Nautical Miles.</li>
+            <li><strong>Weight & Mass:</strong> Seamlessly swap between Kilograms, Grams, Milligrams, Metric Tons, Pounds, Ounces, and Stones.</li>
+            <li><strong>Temperature:</strong> Instantly convert Celsius, Fahrenheit, and scientific Kelvin scales.</li>
+            <li><strong>Area & Volume:</strong> Perfect for real estate and cooking. Convert Square Meters, Acres, Hectares, Liters, Gallons, Quarts, and Cups.</li>
+            <li><strong>Digital Storage & Time:</strong> Easily calculate Megabytes to Gigabytes, or convert Weeks and Days into exact Seconds.</li>
+        </ul>
+
+        <h3>Smart Formula Display & Precision Control</h3>
+        <p>For students preparing for exams (like SSC, Railways, or university entrance tests), simply getting the answer isn't enough—you need to know <em>why</em>. Our advanced engine features a <strong>Live Formula Display</strong> that shows you the exact multiplier being used (e.g., "1 Kilogram = 2.2046 Pounds").</p>
+        <p>Furthermore, engineers and scientists can utilize the <strong>Rounding Control</strong> feature to extract highly precise measurements up to the maximum decimal limit, preventing rounding errors in sensitive data.</p>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <p><strong>Is the math accurate?</strong><br>
+        Absolutely. We use strict international mathematical constants for our multipliers. Because this tool runs locally on your browser's JavaScript engine, calculations are mathematically pure without server latency or compression errors.</p>
+
+        <p><strong>Is my data tracked or saved?</strong><br>
+        No. This utility acts as a 100% Client-Side application. It operates entirely offline inside your web browser, ensuring absolute privacy. No search queries or typed numbers are ever transmitted to our servers.</p>
+    </div>
+</div>
+
+<script>
+    // --- MASSIVE UNIT DATABASE ---
+    // Architecture: Every unit has a multiplier defining "How many of this unit makes 1 Base Unit".
+    // Example: Base is Meter. 1000 Meters = 1 Kilometer. So factor is 1000.
+    const db = {
+        length: {
+            icon: '📏', name: 'Length',
+            units: {
+                "Meter": 1,
+                "Kilometer": 1000,
+                "Centimeter": 0.01,
+                "Millimeter": 0.001,
+                "Micrometer": 0.000001,
+                "Nanometer": 1e-9,
+                "Mile": 1609.344,
+                "Yard": 0.9144,
+                "Foot": 0.3048,
+                "Inch": 0.0254,
+                "Nautical Mile": 1852
+            }
+        },
+        weight: {
+            icon: '⚖️', name: 'Weight',
+            units: {
+                "Kilogram": 1,
+                "Gram": 0.001,
+                "Milligram": 0.000001,
+                "Metric Ton": 1000,
+                "Pound": 0.45359237,
+                "Ounce": 0.028349523,
+                "Stone": 6.35029318
+            }
+        },
+        temperature: {
+            icon: '🌡️', name: 'Temp',
+            units: { "Celsius": "C", "Fahrenheit": "F", "Kelvin": "K" } // Handled via special formulas
+        },
+        area: {
+            icon: '📐', name: 'Area',
+            units: {
+                "Square Meter": 1,
+                "Square Kilometer": 1e6,
+                "Square Centimeter": 0.0001,
+                "Square Millimeter": 1e-6,
+                "Hectare": 10000,
+                "Acre": 4046.8564224,
+                "Square Mile": 2589988.11,
+                "Square Yard": 0.83612736,
+                "Square Foot": 0.09290304,
+                "Square Inch": 0.00064516
+            }
+        },
+        volume: {
+            icon: '💧', name: 'Volume',
+            units: {
+                "Cubic Meter": 1,
+                "Liter": 0.001,
+                "Milliliter": 1e-6,
+                "US Gallon": 0.00378541,
+                "US Quart": 0.0009463525,
+                "US Pint": 0.000473176,
+                "US Cup": 0.000236588,
+                "US Fluid Ounce": 0.0000295735,
+                "Cubic Foot": 0.0283168,
+                "Cubic Inch": 0.0000163871
+            }
+        },
+        speed: {
+            icon: '🚀', name: 'Speed',
+            units: {
+                "Meter per second": 1,
+                "Kilometer per hour": 0.277777778,
+                "Mile per hour": 0.44704,
+                "Foot per second": 0.3048,
+                "Knot": 0.514444444
+            }
+        },
+        time: {
+            icon: '⏱️', name: 'Time',
+            units: {
+                "Second": 1,
+                "Millisecond": 0.001,
+                "Microsecond": 1e-6,
+                "Minute": 60,
+                "Hour": 3600,
+                "Day": 86400,
+                "Week": 604800,
+                "Year": 31536000
+            }
+        },
+        data: {
+            icon: '💾', name: 'Data',
+            units: {
+                "Byte": 1,
+                "Bit": 0.125,
+                "Kilobyte (KB)": 1024,
+                "Megabyte (MB)": 1048576,
+                "Gigabyte (GB)": 1073741824,
+                "Terabyte (TB)": 1099511627776
+            }
+        }
+    };
+
+    let activeCategory = 'length';
+
+    // --- INITIALIZATION ---
+    function initUI() {
+        const grid = document.getElementById("categoryGrid");
+        grid.innerHTML = "";
+
+        Object.keys(db).forEach(key => {
+            const cat = db[key];
+            const btn = document.createElement("div");
+            btn.className = `cat-btn ${key === activeCategory ? 'active' : ''}`;
+            btn.onclick = () => selectCategory(key);
+            btn.innerHTML = `<span class="cat-icon">${cat.icon}</span><span>${cat.name}</span>`;
+            grid.appendChild(btn);
+        });
+
+        populateDropdowns();
+    }
+
+    function selectCategory(key) {
+        activeCategory = key;
+        
+        // Update active styling
+        document.querySelectorAll(".cat-btn").forEach((btn, index) => {
+            btn.classList.toggle("active", Object.keys(db)[index] === key);
+        });
+
+        populateDropdowns();
+    }
+
+    function populateDropdowns() {
+        const selFrom = document.getElementById("selFrom");
+        const selTo = document.getElementById("selTo");
+        
+        const unitsList = Object.keys(db[activeCategory].units);
+        
+        let html = "";
+        unitsList.forEach(unit => {
+            html += `<option value="${unit}">${unit}</option>`;
+        });
+
+        selFrom.innerHTML = html;
+        selTo.innerHTML = html;
+
+        // Smart defaults
+        selFrom.selectedIndex = 0;
+        if(unitsList.length > 1) selTo.selectedIndex = 1;
+        
+        calculate();
+    }
+
+    // --- MATH ENGINE ---
+    function formatNumber(num, precisionStr) {
+        if (num === 0) return "0";
+        
+        // If exact integer, return integer
+        if (Number.isInteger(num)) return num.toString();
+
+        if (precisionStr === "max") return parseFloat(num.toPrecision(12)).toString();
+        
+        const decimals = parseInt(precisionStr);
+        return parseFloat(num.toFixed(decimals)).toString();
+    }
+
+    function calculate() {
+        const inpVal = parseFloat(document.getElementById("inpValue").value);
+        const fromUnit = document.getElementById("selFrom").value;
+        const toUnit = document.getElementById("selTo").value;
+        const precision = document.getElementById("selPrecision").value;
+        const outBox = document.getElementById("outValue");
+        const formulaDisplay = document.getElementById("formulaDisplay");
+
+        if (isNaN(inpVal)) {
+            outBox.value = "";
+            formulaDisplay.innerText = "Invalid Input";
+            return;
+        }
+
+        let result = 0;
+        let formulaStr = "";
+
+        // SPECIAL CASE: Temperature (Non-linear)
+        if (activeCategory === "temperature") {
+            let celsiusVal;
+            if (fromUnit === "Celsius") celsiusVal = inpVal;
+            else if (fromUnit === "Fahrenheit") celsiusVal = (inpVal - 32) * 5/9;
+            else if (fromUnit === "Kelvin") celsiusVal = inpVal - 273.15;
+
+            if (toUnit === "Celsius") result = celsiusVal;
+            else if (toUnit === "Fahrenheit") result = (celsiusVal * 9/5) + 32;
+            else if (toUnit === "Kelvin") result = celsiusVal + 273.15;
+            
+            formulaStr = `Formula applied dynamically`;
+        } 
+        // STANDARD CASE: Linear Multipliers
+        else {
+            const factorFrom = db[activeCategory].units[fromUnit];
+            const factorTo = db[activeCategory].units[toUnit];
+
+            // 1. Convert input to Base Unit
+            const valInBase = inpVal * factorFrom;
+            // 2. Convert Base Unit to Target Unit
+            result = valInBase / factorTo;
+
+            // Generate formula representation
+            let rate = factorFrom / factorTo;
+            formulaStr = `1 ${fromUnit} = ${formatNumber(rate, precision)} ${toUnit}`;
+        }
+
+        // Output formatting
+        outBox.value = formatNumber(result, precision);
+        formulaDisplay.innerText = formulaStr;
+    }
+
+    // --- ACTIONS ---
+    function swapUnits() {
+        const selFrom = document.getElementById("selFrom");
+        const selTo = document.getElementById("selTo");
+        
+        const temp = selFrom.value;
+        selFrom.value = selTo.value;
+        selTo.value = temp;
+
+        calculate();
+    }
+
+    function copyResult() {
+        const outBox = document.getElementById("outValue");
+        if(outBox.value.trim() === "") return;
+
+        const val = outBox.value;
+        const unit = document.getElementById("selTo").value;
+        
+        // Create a temporary textarea to copy from
+        const tempText = document.createElement("textarea");
+        tempText.value = `${val} ${unit}`;
+        document.body.appendChild(tempText);
+        tempText.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempText);
+
+        const btn = document.getElementById("btnCopy");
+        const orig = btn.innerText;
+        btn.innerText = "✅ COPIED!";
+        btn.style.backgroundColor = "var(--theme-red)";
+        btn.style.color = "white";
+        
+        setTimeout(() => {
+            btn.innerText = orig;
+            btn.style.backgroundColor = "transparent";
+            btn.style.color = "var(--text-white)";
+        }, 2000);
+    }
+
+    // Boot up
+    window.onload = initUI;
+</script>
+
+    </main>
+
+    <footer>
+        <div class="footer-col">
+            <a href="/" class="logo" style="margin-bottom: 20px; display: block;">Prints<span>Job</span></a>
+            <p style="color: #666; font-size: 0.9rem; max-width: 250px;">Your trusted platform for career growth, premium courses, and fast, secure online utilities.</p>
+            <p style="color: #444; font-size: 0.8rem; margin-top: 30px;">&copy; 2026 PrintsJob. All Rights Reserved.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Menu</h3>
+            <a href="/academy">Academy</a>
+            <a href="/tools">Our Tools</a>
+            <a href="/resume-maker">Resume Maker</a>
+            <a href="/typing-hub">Typing Hub</a>
+            <a href="https://printsjob.com/blog">Blogs</a>
+        </div>
+        <div class="footer-col">
+            <h3>Support & Legal</h3>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact Us</a>            
+            <a href="/privacy-policy">Privacy Policy</a>            
+            <a href="/terms-of-use">Terms of Use</a>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // --- MOBILE UI LOGIC ---
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('mobileSidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            const searchWrapper = document.getElementById('mobileSearchWrapper');
+            const body = document.body;
+
+            sidebar.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+            searchWrapper.classList.remove('mobile-active');
+
+            // Toggle Body Scroll Lock
+            if (sidebar.classList.contains('active')) {
+                body.classList.add('no-scroll');
+            } else {
+                body.classList.remove('no-scroll');
+            }
+        }
+
+        function toggleMobileSearch() {
+            const searchWrapper = document.getElementById('mobileSearchWrapper');
+            const searchInput = document.getElementById('mobileSearchInput');
+            const sidebar = document.getElementById('mobileSidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            const body = document.body;
+
+            searchWrapper.classList.toggle('mobile-active');
+            
+            if (searchWrapper.classList.contains('mobile-active')) {
+                searchInput.focus();
+            }
+
+            // Ensure sidebar closes when search opens
+            sidebar.classList.remove('active');
+            menuToggle.classList.remove('active');
+            body.classList.remove('no-scroll');
+        }
+
+        function toggleMobileDropdown(event) {
+            event.preventDefault();
+            // Toggle the active class on the parent .mobile-dropdown container
+            event.currentTarget.parentElement.classList.toggle('active');
+        }
+
+        // Auto-close sidebar and unlock scroll when a mobile link is clicked
+        document.querySelectorAll('.mobile-sidebar a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileSidebar').classList.remove('active');
+                document.getElementById('menuToggle').classList.remove('active');
+                document.body.classList.remove('no-scroll');
+            });
+        });
+
+        // --- SMART SEARCH ENGINE LOGIC ---
+        const siteTools = [
+            { name: "PrintsJob Academy (All Courses)", url: "/academy" },
+            { name: "Course: Cyber Security & OSINT", url: "/academy" },
+            { name: "Course: Computer Network Fundamentals", url: "/academy" },
+            { name: "Course: Data Science Interviews", url: "/academy" },
+            { name: "Course: SEBI Grade A IT Mock Tests", url: "/academy" },
+            
+            // NEW VIDEO TOOLS ADDED HERE
+            { name: "Video Cropper & Trimmer", url: "/video-cropper-trimmer" },
+            { name: "Video Compressor", url: "/video-compressor" },
+            { name: "Audio & Video Mixer", url: "/audio-mixer" },
+            { name: "Video Sequence Merger", url: "/video-merger" },
+            { name: "Cinematic Enhancer & Branding Studio", url: "/cinematic-studio" },
+
+            { name: "Image Editor & Cropper", url: "/image-editor" },
+            { name: "Voice to Text", url: "/voice-to-text" },
+            { name: "Photo Enhancer", url: "/photo-enhancer" },
+            { name: "Meme Generator", url: "/meme-generator" },
+            { name: "Compress Image", url: "/compress-image" },
+            { name: "Resize Image", url: "/resize-image" },
+            { name: "JPG to PNG", url: "/jpg-to-png" },
+            { name: "Image to PDF", url: "/image-to-pdf" },
+            { name: "Split PDF", url: "/split-pdf" },
+            { name: "Merge PDF", url: "/merge-pdf" },
+            { name: "PDF to Text", url: "/pdf-to-text-extraction" },
+            { name: "Text Compare", url: "/text-compare" },
+            { name: "Word Counter", url: "/word-counter" },
+            { name: "Text to Speech", url: "/text-to-speech" },
+            { name: "PPT to Text", url: "/ppt-to-text-extraction" },
+            { name: "QR Code Generator", url: "/qr-code-generator" },
+            { name: "Unit Converter", url: "/unit-converter" },
+            { name: "URL Encode Decode", url: "/url-encode-decode" },
+            { name: "HTML Encode Decode", url: "/html-encode-decode" },
+            { name: "Resume Maker", url: "/resume-maker" },
+            { name: "Typing Hub Main Menu", url: "/typing-hub" },
+            { name: "Typing Test (Speed & Accuracy)", url: "/typing-hub/typing-test" },
+            { name: "Word Play Game", url: "/typing-hub/typing-word-game" }
+        ];
+
+        function attachSearchLogic(inputId, resultsId) {
+            const input = document.getElementById(inputId);
+            const results = document.getElementById(resultsId);
+
+            if(input && results) {
+                input.addEventListener('keyup', function() {
+                    const query = this.value.toLowerCase().trim();
+                    results.innerHTML = ''; 
+
+                    if (query.length > 0) {
+                        const matches = siteTools.filter(tool => tool.name.toLowerCase().includes(query));
+                        
+                        if (matches.length > 0) {
+                            matches.forEach(tool => {
+                                const link = document.createElement('a');
+                                link.href = tool.url;
+                                link.className = 'search-item';
+                                if (tool.name.startsWith("Course:")) {
+                                    link.innerHTML = `<span style="color: var(--theme-red);">🎓 ${tool.name}</span>`;
+                                } else {
+                                    link.textContent = tool.name;
+                                }
+                                results.appendChild(link);
+                            });
+                            results.classList.add('active');
+                        } else {
+                            const noResult = document.createElement('div');
+                            noResult.className = 'search-item';
+                            noResult.textContent = "No courses or tools found...";
+                            noResult.style.color = "var(--text-grey)";
+                            results.appendChild(noResult);
+                            results.classList.add('active');
+                        }
+                    } else {
+                        results.classList.remove('active');
+                    }
+                });
+
+                document.addEventListener('click', function(event) {
+                    if (!input.contains(event.target) && !results.contains(event.target)) {
+                        results.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        attachSearchLogic('desktopSearchInput', 'desktopSearchResults');
+        attachSearchLogic('mobileSearchInput', 'mobileSearchResults');
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2a68eb1a01ad4abcb02a60d63680d934","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>    
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    
+    <title>PrintsJob | Free Premium Online Tools & IT Courses</title>        
+    
+    <meta name="description" content="Your best place for career growth. Get great tech courses, build a professional resume, and use quick online tools for free.">    
+    <meta name="keywords" content="free online tools, pdf converter, video editor, image resizer, extract text from pdf, free resume maker, it courses, PrintsJob Academy">    
+    
+    <link rel="canonical" href="https://printsjob.com/">
+
+    <meta name="theme-color" content="#050505">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/web-app-manifest-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/web-app-manifest-512x512.png">
+
+    <meta property="og:title" content="PrintsJob | Career Tools & Premium Courses">
+    <meta property="og:description" content="Improve your skills with simple tech courses, fast video editors, and online utilities. No account needed.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://printsjob.com/">
+    <meta property="og:image" content="https://printsjob.com/mainlogo.png">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PrintsJob | Career Tools & Premium Courses">
+    <meta name="twitter:description" content="Improve your skills with simple tech courses and fast online tools. No account needed.">
+    <meta name="twitter:image" content="https://printsjob.com/mainlogo.png">
+
+    <script id="cookieyes" type="text/javascript" defer src="https://cdn-cookieyes.com/client_data/081a06f9e51cdfa1d8a344090c24f93e/script.js"></script> 
+    
+    <style>
+        /* GLOBAL FIX */
+        * { box-sizing: border-box; }
+        html, body { overflow-x: hidden; width: 100%; }
+
+        /* BODY SCROLL LOCK FOR MOBILE MENU */
+        body.no-scroll { overflow: hidden !important; touch-action: none; }
+
+        /* MASTER STYLES */
+        :root {
+            --dark-bg: #050505;
+            --box-grey: #121212;
+            --text-white: #ffffff;
+            --text-grey: #a0a0a0;
+            --theme-red: #ff3131;
+            --theme-red-gradient: linear-gradient(135deg, #ff3131 0%, #b21f1f 100%);
+        }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--dark-bg); color: var(--text-white); font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh;}
+
+        /* =========================================================
+           MODERN HEADER LAYOUT (3 Columns)
+           ========================================================= */        
+        header {            
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 9999;            
+            display: flex; justify-content: space-between; align-items: center;            
+            padding: 15px 4%;              
+            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);            
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }                
+        
+        .header-left { flex: 1; display: flex; justify-content: flex-start; }
+        .header-center { flex: 2; display: flex; justify-content: center; align-items: center; }
+        .header-right { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 15px; }
+
+        .logo { font-size: 1.8rem; font-weight: bold; text-decoration: none; color: #fff; letter-spacing: 1px; }        
+        .logo span { color: var(--theme-red); }
+
+        /* =========================================================
+           THE PREMIUM CAPSULE NAVIGATION (Desktop)
+           ========================================================= */ 
+        .nav-capsule-wrapper {
+            position: relative; display: flex; border-radius: 50px; padding: 1.5px; 
+            background: rgba(255, 255, 255, 0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 1;
+        }
+
+        .nav-capsule-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50px; overflow: hidden; z-index: -1;
+        }
+
+        .nav-capsule-bg::before {
+            content: ''; position: absolute; top: 50%; left: 50%; width: 200%; height: 300%;
+            background: conic-gradient(from 0deg, transparent 60%, var(--theme-red) 100%);
+            animation: spin 3s linear infinite; transform-origin: center; transform: translate(-50%, -50%);
+        }
+
+        @keyframes spin { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        nav#navMenu {
+            position: relative; z-index: 10; background: #11131a; border-radius: 48px;
+            display: flex; align-items: center; gap: 5px; padding: 6px 10px;
+        }
+
+        nav#navMenu > a, .dropdown { 
+            color: #d1d5db; text-decoration: none; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.5px;
+            padding: 10px 20px; border-radius: 30px; transition: all 0.3s ease; display: flex; align-items: center; gap: 6px;
+        }
+        
+        .dropbtn { 
+            color: inherit; text-decoration: none; font-size: inherit; font-weight: inherit; letter-spacing: inherit; 
+            border: none; background: none; outline: none; font-family: inherit; display: flex; align-items: center; gap: 6px;
+            padding: 0; margin: 0; cursor: pointer;
+        }
+
+        nav#navMenu > a:hover, .dropdown:hover { background: var(--theme-red-gradient); color: #ffffff; box-shadow: 0 4px 15px rgba(255, 49, 49, 0.3); }
+
+        .dropbtn svg { width: 12px; height: 12px; transition: transform 0.3s ease; fill: currentColor; }
+        .dropdown:hover .dropbtn svg { transform: rotate(180deg); }
+
+        .dropdown { position: relative; }
+        .dropdown::after { content: ''; position: absolute; bottom: -20px; left: 0; width: 100%; height: 20px; }
+
+        .dropdown-content {
+            visibility: hidden; opacity: 0; pointer-events: none; position: absolute; background-color: #161824;
+            min-width: 220px; box-shadow: 0px 15px 35px rgba(0,0,0,0.8); z-index: 99; border-radius: 12px; border: 1px solid #1f2233; 
+            top: calc(100% + 15px); left: 50%; transform: translateX(-50%) translateY(10px);
+            padding: 10px 0; text-align: left; transition: all 0.3s ease;
+        }
+        
+        .dropdown:hover .dropdown-content { visibility: visible; opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+        .dropdown-content a {
+            color: #d1d5db; padding: 12px 20px; text-decoration: none; display: block; font-size: 0.95rem; font-weight: 600; transition: 0.2s;
+            border-radius: 0; background: transparent;
+        }
+        .dropdown-content a:hover { background-color: #1f2233; color: var(--theme-red); padding-left: 25px; box-shadow: none; }
+
+        /* =========================================================
+           HOVER-TO-EXPAND SEARCH BUTTON (Desktop)
+           ========================================================= */
+        .search-wrapper { position: relative; display: flex; align-items: center; justify-content: flex-end; }
+        .search-input {
+            width: 48px; height: 48px; padding: 10px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.1); 
+            background: #11131a; color: var(--text-white); font-size: 15px !important; outline: none; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            font-family: inherit; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .search-input::placeholder { color: transparent; transition: color 0.3s; font-weight: 600;}
+        .search-icon { position: absolute; right: 16px; color: #ffffff; pointer-events: none; transition: 0.3s; font-size: 16px; }
+        
+        .search-wrapper:hover .search-input, .search-input:focus { width: 250px; cursor: text; padding: 10px 45px 10px 20px; background: #11131a; border-color: var(--theme-red); }
+        .search-wrapper:hover .search-input::placeholder, .search-input:focus::placeholder { color: #8b949e; }
+        .search-wrapper:hover .search-icon, .search-input:focus + .search-icon { color: var(--theme-red); }
+        
+        .search-results {
+            display: none; position: absolute; top: calc(100% + 15px); right: 0; width: 280px;
+            background: #161824; border: 1px solid #1f2233; border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8); z-index: 1005; max-height: 300px; overflow-y: auto; text-align: left;
+        }
+        .search-results.active { display: block; animation: dropFadeSearch 0.2s ease; }
+        @keyframes dropFadeSearch { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .search-item { display: block; padding: 12px 20px; color: #d1d5db; text-decoration: none; border-bottom: 1px solid #1f2233; transition: 0.2s; font-size: 0.95rem; font-weight: 600;}
+        .search-item:last-child { border-bottom: none; }
+        .search-item:hover { background: #1f2233; color: var(--theme-red); padding-left: 25px; }
+
+        /* =========================================================
+           STRICT DESKTOP RULES
+           ========================================================= */
+        @media (min-width: 1025px) {
+            .mobile-sidebar, 
+            .mobile-controls, 
+            .mobile-search-wrapper { 
+                display: none !important; 
+            }
+        }
+
+        /* =========================================================
+           MOBILE ARCHITECTURE & LAYOUT
+           ========================================================= */        
+        @media (max-width: 1024px) {            
+            header { padding: 15px 5%; }
+            
+            .header-center { display: none !important; }
+            .header-right .search-wrapper { display: none !important; } 
+            
+            .mobile-controls { display: flex !important; align-items: center; gap: 20px; z-index: 10001; }
+            .mobile-search-btn { background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; padding: 0; outline: none; }
+
+            .menu-toggle { display: flex; flex-direction: column; cursor: pointer; gap: 6px; z-index: 10001; }
+            .menu-toggle span { width: 30px; height: 3px; background-color: #fff; transition: 0.3s; border-radius: 2px; }
+            .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+            
+            /* Mobile Search Overlay */
+            .mobile-search-wrapper { 
+                display: none; position: absolute; top: 65px; left: 0; width: 100%; margin: 0; 
+                padding: 15px 5%; background: #050505; border-bottom: 1px solid #1f2233; z-index: 999; 
+            }
+            .mobile-search-wrapper.mobile-active { display: flex; animation: slideDown 0.3s ease; }
+            .mobile-search-input { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #333; background: #121212; color: #fff; outline: none; font-size: 16px;}
+            
+            /* THE BULLETPROOF MOBILE SIDEBAR */
+            .mobile-sidebar {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; height: 100dvh; 
+                background: #050505; z-index: 9998; display: flex; flex-direction: column;
+                padding: 80px 5% 50px; overflow-y: auto; transition: right 0.3s ease-in-out;
+            }
+
+            .mobile-sidebar.active { right: 0; }
+
+            /* Mobile Links & Accordions */
+            .mobile-link {
+                display: flex; width: 100%; padding: 20px 0; font-size: 1.3rem;
+                color: #d1d5db; text-decoration: none; border-bottom: 1px solid #1a1a1a;
+                font-weight: 600; justify-content: center; transition: 0.2s;
+            }
+            .mobile-dropdown { width: 100%; border-bottom: 1px solid #1a1a1a; display: flex; flex-direction: column; }
+            .mobile-dropdown-btn {
+                display: flex; align-items: center; justify-content: center; width: 100%;
+                padding: 20px 0; font-size: 1.3rem; color: #d1d5db; font-weight: 600;
+                background: transparent; border: none; cursor: pointer; font-family: inherit; transition: 0.2s;
+            }
+            .mobile-link:hover, .mobile-dropdown-btn:hover { color: var(--theme-red); }
+            .mobile-dropdown-btn svg { width: 14px; height: 14px; margin-left: 8px; fill: currentColor; transition: transform 0.3s;}
+            .mobile-dropdown.active .mobile-dropdown-btn svg { transform: rotate(180deg); color: var(--theme-red); }
+            
+            .mobile-dropdown-content { 
+                display: none; background: #0a0a0a; border-radius: 8px; border: 1px solid #1a1a1a; 
+                margin-bottom: 15px; width: 95%; margin-left: auto; margin-right: auto; overflow: hidden;
+            }
+            .mobile-dropdown.active .mobile-dropdown-content { display: block; animation: dropFade 0.3s ease; }
+            .mobile-dropdown-content a {
+                display: block; text-align: center; padding: 15px; font-size: 1.1rem;
+                color: #a0a0a0; text-decoration: none; border-bottom: 1px solid #151515; transition: 0.2s;
+            }
+            .mobile-dropdown-content a:last-child { border-bottom: none; }
+            .mobile-dropdown-content a:hover { color: #ffffff; background: #151515; }
+            
+            .main-content { padding-top: 80px; } 
+
+            /* 🚀 MOBILE HERO FIX: Forces homepage text/buttons up into visible space */
+            .hero {
+                min-height: auto !important; 
+                padding-top: 40px !important; 
+                padding-bottom: 80px !important; 
+                justify-content: flex-start !important; 
+            }
+            
+            footer { flex-direction: column; text-align: center; align-items: center; }    
+            .footer-col { width: 100%; display: flex; flex-direction: column; align-items: center; }
+            .footer-col p { margin-left: auto; margin-right: auto; text-align: center; }    
+        }
+        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes dropFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .main-content { padding-top: 100px; flex: 1; padding-bottom: 50px; }
+
+        /* FOOTER */
+        footer { background: #000; border-top: 1px solid #111; padding: 60px 8%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin-top: auto; }
+        .footer-col { min-width: 200px; display: flex; flex-direction: column; }
+        .footer-col h3 { color: var(--theme-red); margin-top: 0; margin-bottom: 25px; font-size: 1.2rem; }
+        .footer-col a { display: block; color: var(--text-grey); text-decoration: none; margin-bottom: 12px; font-size: 0.95rem; transition: 0.3s; }
+        .footer-col a:hover { color: var(--text-white); padding-left: 5px; }
+    </style>
+    
+    
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#050505">
+    
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <link rel="icon" sizes="192x192" href="/favicon.png">
+    <link rel="icon" sizes="512x512" href="/blog_logo.png">
+
+    <script type="application/ld+json">
+    [{
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "PrintsJob",
+      "alternateName": ["Prints Job", "printsjob"],
+      "url": "https://printsjob.com/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://printsjob.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "PrintsJob",
+      "url": "https://printsjob.com/",
+      "logo": "https://printsjob.com/blog_logo.png",
+      "sameAs": [
+        "https://printsjob.com"
+      ]
+    }]
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "Are the IT Courses for beginners or professionals?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both! We offer basic courses for complete beginners (like learning simple networking) and advanced mock tests for experienced professionals preparing for big tech exams."
+        }
+      },{
+        "@type": "Question",
+        "name": "Can I use this site to format official application photos?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, absolutely. Our Image Resizer and Compressor tools are perfect for students. You can quickly fix your passport-size photos and signature files to meet the exact size rules for government forms."
+        }
+      },{
+        "@type": "Question",
+        "name": "Do I need to create an account to use the tools?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. You can use every single web tool on PrintsJob without signing up or giving us your email. It is totally open for you to use right now."
+        }
+      }]
+    }
+    </script>
+
+    <style>        
+        /* INDEX PAGE SPECIFIC STYLES */
+        
+        /* 🚀 THE PERFECT "MIDDLE LEFT" HERO LAYOUT FIX */        
+        .hero {            
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            
+            /* Vertically centers the content in the available space */
+            justify-content: center; 
+            /* Keeps everything locked perfectly to the left */
+            align-items: flex-start; 
+            text-align: left;            
+            
+            /* Desktop padding: top padding offsets header, bottom padding pushes content into the sweet spot */
+            padding: 100px 8% 180px 8%; 
+            
+            background: linear-gradient(to bottom, rgba(5,5,5,0.8), rgba(5,5,5,1)), url('/background.webp');            
+            background-size: cover; 
+            background-position: center;        
+        }        
+        .hero h1 { 
+            font-size: 4.5rem; margin-bottom: 20px; line-height: 1.1; font-weight: 800;
+        } 
+        /* Premium Text Gradient */
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-red {
+            background: var(--theme-red-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .typewrite-cursor {
+            display: inline-block;
+            width: 4px;
+            height: 1em;
+            background-color: var(--theme-red);
+            margin-left: 5px;
+            vertical-align: bottom;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+                
+        .hero p { color: var(--text-grey); font-size: 1.25rem; max-width: 650px; margin-bottom: 40px; line-height: 1.6; }
+        
+        .hero-buttons { display: flex; gap: 20px; }
+        
+        /* =========================================================
+           UNIVERSAL ANIMATED BUTTONS (With Red Shadow)
+           ========================================================= */
+        .btn-red {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: max-content;
+            padding: 15px 35px;
+            font-weight: 700;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 8px;
+            overflow: hidden;
+            z-index: 1;
+            color: #fff;
+            border: none;
+            background: transparent;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 49, 49, 0.4); 
+        }
+
+        .btn-red::before {
+            content: '';
+            position: absolute;
+            width: 150%; height: 250%;
+            background: conic-gradient(transparent, transparent, transparent, #ffffff);
+            animation: rotate-border 2.5s linear infinite;
+            z-index: -2;
+        }
+
+        .btn-red::after {
+            content: '';
+            position: absolute;
+            inset: 2px; 
+            background: var(--dark-bg);
+            border-radius: 6px;
+            z-index: -1;
+            transition: 0.3s ease;
+        }
+        
+        .btn-red:hover::after {
+            background: var(--theme-red);
+        }
+
+        .btn-red:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 49, 49, 0.7);
+        }
+
+        @keyframes rotate-border {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* SECTIONS */        
+        .section { padding: 100px 8%; max-width: 1400px; margin: 0 auto; }        
+        .section-title { font-size: 2.5rem; border-left: 5px solid var(--theme-red); padding-left: 20px; margin-bottom: 40px; display: flex; align-items: center; justify-content: space-between;}
+
+        /* GRIDS */        
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }                
+        
+        /* PREMIUM CARDS */        
+        .card {            
+            background: #11131a; border: 1px solid #1f2233; padding: 35px 30px;            
+            border-radius: 12px; text-decoration: none; color: inherit;                
+            display: flex; flex-direction: column; transition: all 0.3s ease; cursor: pointer; position: relative; overflow: hidden;
+        }        
+        .card:hover { 
+            border-color: var(--theme-red); transform: translateY(-8px); 
+            background: #161824; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 49, 49, 0.1); 
+        }        
+        .card h3 { color: #fff; margin-top: 0; font-size: 1.3rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }        
+        .card p { color: var(--text-grey); line-height: 1.6; margin-bottom: 25px; font-size: 0.95rem; flex-grow: 1; }        
+        .card-link { color: var(--theme-red); font-weight: bold; letter-spacing: 1px; font-size: 0.9rem; transition: 0.3s; }
+        .card:hover .card-link { transform: translateX(5px); }
+
+        /* ACADEMY SPECIFIC STYLES */
+        .academy-img { height: 140px; border-radius: 8px; margin-bottom: 25px; display: flex; align-items: center; justify-content: center; font-size: 45px; position: relative; }
+        .tag { position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.8); color: white; padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; border: 1px solid rgba(255,255,255,0.1); }
+        
+        /* INFO BOXES */        
+        .info-box { background: #11131a; border: 1px solid #1f2233; padding: 60px; border-radius: 16px; position: relative; overflow: hidden;}        
+        .info-box::before { content: ''; position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: var(--theme-red-gradient); }
+        .info-box p { color: var(--text-grey); line-height: 1.8; font-size: 1.1rem; margin-bottom: 35px; max-width: 800px; }
+
+        /* TESTIMONIAL MARQUEE */
+        .marquee-container {
+            display: flex; overflow: hidden; user-select: none; gap: 20px;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .marquee-content {
+            display: flex; flex-shrink: 0; align-items: stretch; justify-content: flex-start;
+            gap: 20px; min-width: 100%; animation: scroll 30s linear infinite;
+        }
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(-100% - 20px)); }
+        }
+        .testimonial-card {
+            background: #11131a; border: 1px solid #1f2233; border-radius: 12px; padding: 25px; width: 350px;
+            display: flex; flex-direction: column; gap: 15px; transition: 0.3s; height: auto; justify-content: space-between;
+        }
+        .testimonial-card:hover { border-color: #333; background: #161824; transform: translateY(-5px); }
+        .user-info { display: flex; align-items: center; gap: 15px; }
+        .avatar { width: 45px; height: 45px; background: var(--theme-red-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #fff; font-size: 1.2rem; }
+        .user-info h4 { margin: 0; color: #fff; font-size: 1.1rem; }
+        .stars { color: #f59e0b; font-size: 0.9rem; margin-top: 5px;}
+        .testimonial-card p { margin: 0; color: var(--text-grey); font-size: 1rem; line-height: 1.6; font-style: italic; flex-grow: 1; display: flex; align-items: center;}
+
+        /* FLOATING ICONS ANIMATION (Tools Hub) */
+        @keyframes floatTool1 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-15px) rotate(10deg); } }
+        @keyframes floatTool2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(-10deg); } }
+        @keyframes floatTool3 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(10px) rotate(5deg); } }
+        @keyframes floatTool4 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(15px) rotate(-5deg); } }
+
+        /* FAQ SECTION */
+        .faq-container { display: flex; flex-direction: column; gap: 20px; }
+        .faq-item { background: #11131a; border: 1px solid #1f2233; padding: 35px; border-radius: 12px; transition: 0.3s;}
+        .faq-item:hover { border-color: #333; background: #161824; }
+        .faq-item h3 { color: var(--text-white); margin-top: 0; margin-bottom: 15px; font-size: 1.25rem; display: flex; align-items: center; gap: 10px; }
+        .faq-item h3::before { content: 'Q.'; color: var(--theme-red); font-weight: 900;}
+        .faq-item p { color: var(--text-grey); margin: 0; line-height: 1.7; font-size: 1.05rem; }
+
+        /* =========================================================
+           MOBILE ARCHITECTURE & RESPONSIVENESS
+           ========================================================= */        
+        @media (max-width: 1024px) {            
+            .hero { 
+                /* FIX: Reduced top padding and massively increased bottom padding to push text up */
+                padding: 40px 5% 150px 5%; 
+                text-align: center; 
+                align-items: center; 
+                justify-content: center;
+            }            
+            .hero h1 { 
+                font-size: 2.4rem; 
+                line-height: 1.15; 
+            }            
+            .hero p { 
+                font-size: 1rem; 
+                margin-bottom: 25px; 
+                line-height: 1.5;
+                padding: 0 10px; 
+            }
+            
+            .hero-buttons { flex-direction: column; width: 100%; gap: 12px; }
+            .btn-red { 
+                margin: 0 auto; 
+                display: flex; 
+                width: 100%; 
+                max-width: 280px; 
+                padding: 14px 20px;
+                font-size: 1rem;
+            } 
+            
+            .section { padding: 80px 5%; }            
+            .section-title { font-size: 2rem; flex-direction: column; align-items: flex-start; gap: 15px; border-left: none; border-top: 5px solid var(--theme-red); padding-left: 0; padding-top: 15px;}
+            .info-box { padding: 40px 25px !important; text-align: center; }
+            .info-box p { text-align: center; margin-left: auto; margin-right: auto;}
+            
+            .grid { grid-template-columns: 1fr; }              
+        }    
+    </style>
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8R7SHTW8JZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8R7SHTW8JZ');
+    </script>    
+</head>
+
+<body>
+    <header>        
+        <div class="header-left">
+            <a href="/" class="logo" style="margin-bottom: 0px;">Prints<span>Job</span></a>        
+        </div>
+        
+        <div class="header-center">
+            <div class="nav-capsule-wrapper" id="navWrapper">
+                <div class="nav-capsule-bg"></div>
+                <nav id="navMenu">            
+                    <div class="dropdown">
+                        <a href="/academy" class="dropbtn">Academy 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/tutorials">Tutorials</a>
+                            <a href="/courses">Courses</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <a href="/tools" class="dropbtn">Our Tools 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/tools#video-tools">Video Editing Tools</a>
+                            <a href="/tools#image-tools">Image & Design Tools</a>
+                            <a href="/tools#pdf-tools">PDF Utilities</a>
+                            <a href="/tools#text-tools">Text & Audio Tools</a>
+                            <a href="/tools#web-tools">Web & Utility Tools</a>
+                        </div>
+                    </div>            
+                    
+                    <a href="/resume-maker">Resume Maker</a>
+                    
+                    <div class="dropdown">
+                        <a href="/typing-hub" class="dropbtn">Typing Hub 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/typing-hub/typing-test">Typing Test</a>
+                            <a href="/typing-hub/typing-word-game">Word Play Game</a>
+                        </div>
+                    </div>
+
+                    <a href="https://printsjob.com/blog">Blogs</a>            
+                </nav> 
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="search-wrapper">
+                <input type="text" class="search-input" id="desktopSearchInput" placeholder="Search..." autocomplete="off">
+                <span class="search-icon"><i class="fas fa-search"></i></span>
+                <div class="search-results" id="desktopSearchResults"></div>
+            </div>
+
+            <div class="mobile-controls">
+                <button class="mobile-search-btn" onclick="toggleMobileSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+                <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav id="mobileSidebar" class="mobile-sidebar">
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Academy <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/tutorials">Tutorials</a>
+                <a href="/courses">Courses</a>
+            </div>
+        </div>
+
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Our Tools <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/tools#video-tools">Video Editing Tools</a>
+                <a href="/tools#image-tools">Image & Design Tools</a>
+                <a href="/tools#pdf-tools">PDF Utilities</a>
+                <a href="/tools#text-tools">Text & Audio Tools</a>
+                <a href="/tools#web-tools">Web & Utility Tools</a>
+            </div>
+        </div>
+
+        <a href="/resume-maker" class="mobile-link">Resume Maker</a>
+
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Typing Hub <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/typing-hub/typing-test">Typing Test</a>
+                <a href="/typing-hub/typing-word-game">Word Play Game</a>
+            </div>
+        </div>
+
+        <a href="https://printsjob.com/blog" class="mobile-link">Blogs</a>
+    </nav>
+
+    <div class="mobile-search-wrapper" id="mobileSearchWrapper">
+        <input type="text" class="mobile-search-input" id="mobileSearchInput" placeholder="Search courses, tools, resume..." autocomplete="off">
+        <div class="search-results" id="mobileSearchResults" style="top: 100%; right: 5%; width: 90%;"></div>
+    </div>
+
+    <main class="main-content">
+        
+<section class="hero">        
+    <h1>
+        <span class="text-gradient">Master Tech Skills &</span><br>
+        <span class="text-gradient-red" id="typewriter-text"></span><span class="typewrite-cursor"></span>
+    </h1>        
+    <p>Your one stop place for career growth. Get great tech courses, build a resume that easily passes job filters, and use quick online tools—all without creating an account.</p>        
+    <div class="hero-buttons">
+        <a href="/academy" class="btn-red">BROWSE COURSES</a>
+        <a href="/tools" class="btn-red">EXPLORE TOOLS</a>
+    </div>
+</section>
+
+<section id="academy-teaser" class="section" style="background: #080808;">
+    <div style="text-align: center; margin-bottom: 60px;">
+        <h2 class="section-title" style="border: none; padding: 0; display: inline-block; margin-bottom: 15px;">🎓 PrintsJob <span style="color: var(--theme-red);">Academy</span></h2>
+        <p style="color: var(--text-grey); font-size: 1.15rem; max-width: 650px; margin: 0 auto; line-height: 1.6;">Join 27,000+ learners. Improve your career with simple, easy-to-follow technical courses and expert practice tests.</p>
+    </div>
+    
+    <div class="grid">
+        <a href="/academy" class="card">
+            <div class="academy-img" style="background: linear-gradient(135deg, #1a2a6c, #b21f1f);">
+                <span class="tag">Cyber Security</span>🕵️‍♂️
+            </div>
+            <h3>Social Engineering & OSINT</h3>
+            <p>Learn how hackers think. Master footprinting, tracking information online, and Kali Linux with simple steps.</p>
+            <span class="card-link">VIEW COURSE ➔</span>
+        </a>
+
+        <a href="/academy" class="card">
+            <div class="academy-img" style="background: linear-gradient(135deg, #232526, #414345);">
+                <span class="tag">Interview Prep</span>📊
+            </div>
+            <h3>Data Science Interviews</h3>
+            <p>Learn the exact Python and SQL skills you need to pass tough tech job interviews easily.</p>
+            <span class="card-link">VIEW COURSE ➔</span>
+        </a>
+
+        <a href="/academy" class="card">
+            <div class="academy-img" style="background: linear-gradient(135deg, #141E30, #243B55);">
+                <span class="tag">Exam Prep</span>📝
+            </div>
+            <h3>SEBI Grade A IT Mock Tests</h3>
+            <p>6 complete practice exams with very clear explanations designed specifically for Phase 1 Paper 2.</p>
+            <span class="card-link">VIEW COURSE ➔</span>
+        </a>
+    </div>
+    
+    <div style="text-align: center; margin-top: 50px;">
+        <a href="/courses" class="btn-red">VIEW ALL COURSES</a>
+    </div>
+</section>
+
+<section id="testimonials" class="section" style="overflow: hidden;">
+    <h2 class="section-title">What Our Learners Say</h2>
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="avatar">D</div>
+                    <div>
+                        <h4>Daniel W</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>"Excellent Presentation"</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="avatar" style="background: linear-gradient(135deg, #1f2233, #333);">A</div>
+                    <div>
+                        <h4>Ayush</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>"He is an amazing teacher explained everything clearly"</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="avatar">R</div>
+                    <div>
+                        <h4>Rekha</h4>
+                        <div class="stars">★★★★<span style="background: linear-gradient(90deg, #f59e0b 50%, #444 50%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">★</span></div>
+                    </div>
+                </div>
+                <p>"Amazing course, Go for it guys 👍"</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="avatar" style="background: linear-gradient(135deg, #1f2233, #333);">M</div>
+                    <div>
+                        <h4>Mohamed Hassan</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>"It was a very profitable course. Thank you for preparing this amazing course."</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="avatar">D</div>
+                    <div>
+                        <h4>Dolly</h4>
+                        <div class="stars">★★★★☆</div>
+                    </div>
+                </div>
+                <p>"I am very happy and highly satisfied with this course."</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="avatar" style="background: linear-gradient(135deg, #1f2233, #333);">A</div>
+                    <div>
+                        <h4>Agababyoona</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>"Very well explained concepts"</p>
+            </div>
+        </div>
+        
+        <div class="marquee-content">
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="avatar">D</div>
+                    <div>
+                        <h4>Daniel W</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>"Excellent Presentation"</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="avatar" style="background: linear-gradient(135deg, #1f2233, #333);">A</div>
+                    <div>
+                        <h4>Ayush</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>"He is an amazing teacher explained everything clearly"</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="avatar">R</div>
+                    <div>
+                        <h4>Rekha</h4>
+                        <div class="stars">★★★★<span style="background: linear-gradient(90deg, #f59e0b 50%, #444 50%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">★</span></div>
+                    </div>
+                </div>
+                <p>"Amazing course, Go for it guys 👍"</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="avatar" style="background: linear-gradient(135deg, #1f2233, #333);">M</div>
+                    <div>
+                        <h4>Mohamed Hassan</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>"It was a very profitable course. Thank you for preparing this amazing course."</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="avatar">D</div>
+                    <div>
+                        <h4>Dolly</h4>
+                        <div class="stars">★★★★☆</div>
+                    </div>
+                </div>
+                <p>"I am very happy and highly satisfied with this course."</p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="user-info">
+                    <div class="avatar" style="background: linear-gradient(135deg, #1f2233, #333);">A</div>
+                    <div>
+                        <h4>Agababyoona</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p>"Very well explained concepts"</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="tools-hub" class="section" style="background: #080808;">        
+    <h2 class="section-title">Free Premium Online Tools</h2>
+    <div class="info-box" style="padding: 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 30px;">
+        <div style="flex: 1; min-width: 280px;">
+            <h3 style="color: #fff; font-size: 1.8rem; margin-top: 0; margin-bottom: 15px;">The Ultimate Tools Hub</h3>
+            <p style="margin-bottom: 25px; font-size: 1.05rem;">We put all our free online tools in one easy spot. Edit videos, enhance pictures, fix PDFs, or convert text entirely inside your browser without any accounts or hidden fees.</p>
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap;">
+                <a href="/video-cropper-trimmer" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; color: #d1d5db; text-decoration: none; transition: 0.2s;">🎥 Video Editor</a>
+                <a href="/image-editor" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; color: #d1d5db; text-decoration: none; transition: 0.2s;">📸 Image Editor</a>
+                <a href="/merge-pdf" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; color: #d1d5db; text-decoration: none; transition: 0.2s;">🔗 Merge PDF</a>
+            </div>
+            
+            <a href="/tools" class="btn-red">ENTER TOOLS HUB</a>
+        </div>
+        
+        <div style="flex: 1; min-width: 250px; display: flex; justify-content: center;">
+            <div style="position: relative; width: 100%; max-width: 250px; aspect-ratio: 1; background: radial-gradient(circle, rgba(255,49,49,0.1) 0%, transparent 70%);">
+                <div style="font-size: 3rem; position: absolute; top: 10%; left: 15%; animation: floatTool1 4s ease-in-out infinite;">🗜️</div>
+                <div style="font-size: 3.5rem; position: absolute; top: 40%; right: 10%; animation: floatTool2 5s ease-in-out infinite reverse;">✂️</div>
+                <div style="font-size: 3rem; position: absolute; bottom: 15%; left: 30%; animation: floatTool3 4.5s ease-in-out infinite;">🖼️</div>
+                <div style="font-size: 2.5rem; position: absolute; bottom: 10%; right: 25%; animation: floatTool4 5s ease-in-out infinite;">🎥</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="resume-section" class="section">
+    <h2 class="section-title">Build Your Career</h2>
+    <div class="info-box">
+        <h3 style="color: #fff; font-size: 2rem; margin-top: 0; margin-bottom: 15px;">Free ATS Resume Maker</h3>
+        <p>Getting ready for a big interview or government exam? Easily make a professional resume right here in your browser. Choose simple templates, add your details, and download it instantly as a clean PDF file. It is 100% free to use.</p>
+        <a href="/resume-maker" class="btn-red">CREATE MY RESUME</a>
+    </div>
+</section>
+
+<section id="typing-test-section" class="section" style="background: #080808;">
+    <h2 class="section-title">Test Your Skills</h2>
+    <div class="info-box">
+        <h3 style="color: #fff; font-size: 2rem; margin-top: 0; margin-bottom: 15px;">Advanced Typing Test & Word Game</h3>
+        <p>Increase your typing speed with our free tests and fun Word Play games. Track how fast you type and practice with real paragraphs to get ready for government exams or just improve your daily computer skills.</p>
+        <a href="/typing-hub" class="btn-red">ENTER TYPING HUB</a>
+    </div>
+</section>
+
+<section id="blogs" class="section">        
+    <h2 class="section-title">Latest Tech & SEO Insights</h2>
+    <p style="color: var(--text-grey); font-size: 1.15rem; margin-bottom: 40px; max-width: 700px; line-height: 1.6;">Want to learn easy digital marketing, simple SEO tricks, or Python basics? Read our clear, easy-to-understand guides.</p>
+    
+    <div class="grid">
+        
+        <a href="/blog/merge-combine-pdf-files-free-securely" class="card" style="padding: 0; gap: 0;">
+            
+            
+                <img src="/static/uploads/blog/Merge_PDF_Files_Free_Optimized.webp" alt="How to Combine Multiple PDF Files into One (Safely &amp; Free)" loading="lazy" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #1f2233;">
+            
+
+            <div style="padding: 30px;">
+                <h3 style="margin-bottom: 15px;">How to Combine Multiple PDF Files into One (Safely &amp; Free)</h3>
+                <p style="margin-bottom: 25px; display: block;">
+                    Need to send multiple PDFs as one document? Learn how to merge and combine PDF files instantly for f...
+                </p>
+                <span class="card-link">READ FULL GUIDE ➔</span>
+            </div>
+        </a>
+        
+        <a href="/blog/compress-image-file-size-free-without-losing-quality" class="card" style="padding: 0; gap: 0;">
+            
+            
+                <img src="/static/uploads/blog/Compress_Image_Size_Free_1_Optimized.webp" alt="How to Shrink Image File Size Without Losing Quality (And Why It Matters)" loading="lazy" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #1f2233;">
+            
+
+            <div style="padding: 30px;">
+                <h3 style="margin-bottom: 15px;">How to Shrink Image File Size Without Losing Quality (And Why It Matters)</h3>
+                <p style="margin-bottom: 25px; display: block;">
+                    Is your photo too heavy to email or upload? Learn how to quickly compress JPG, PNG, and WebP images ...
+                </p>
+                <span class="card-link">READ FULL GUIDE ➔</span>
+            </div>
+        </a>
+        
+        <a href="/blog/convert-jpg-to-pdf-free-no-watermark" class="card" style="padding: 0; gap: 0;">
+            
+            
+                <img src="/static/uploads/blog/Convert_JPG_to_PDF_Free__No_Watermarks_No_Daily_Limits_Optimized.webp" alt="Convert JPG to PDF Free: No Watermarks, No Daily Limits" loading="lazy" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #1f2233;">
+            
+
+            <div style="padding: 30px;">
+                <h3 style="margin-bottom: 15px;">Convert JPG to PDF Free: No Watermarks, No Daily Limits</h3>
+                <p style="margin-bottom: 25px; display: block;">
+                    Need to turn a photo of your homework or receipt into a PDF? Learn how to convert pictures to PDF sa...
+                </p>
+                <span class="card-link">READ FULL GUIDE ➔</span>
+            </div>
+        </a>
+        
+        <a href="/blog/how-to-combine-pdf-files-into-one" class="card" style="padding: 0; gap: 0;">
+            
+            
+                <img src="/static/uploads/blog/How_to_Merge_PDF_Files_into_One_Document_for_Free.webp" alt="How to Merge PDF Files into One Document for Free" loading="lazy" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #1f2233;">
+            
+
+            <div style="padding: 30px;">
+                <h3 style="margin-bottom: 15px;">How to Merge PDF Files into One Document for Free</h3>
+                <p style="margin-bottom: 25px; display: block;">
+                    Need to put several PDF files together? Learn how to merge your school assignments or work papers in...
+                </p>
+                <span class="card-link">READ FULL GUIDE ➔</span>
+            </div>
+        </a>
+        
+        <a href="/blog/how-to-write-first-resume-with-no-experience" class="card" style="padding: 0; gap: 0;">
+            
+            
+                <img src="/static/uploads/blog/How_to_Make_a_Great_Resume_When_You_Have_Zero_Experience_Optimized.webp" alt="How to Make a Great Resume When You Have Zero Experience" loading="lazy" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #1f2233;">
+            
+
+            <div style="padding: 30px;">
+                <h3 style="margin-bottom: 15px;">How to Make a Great Resume When You Have Zero Experience</h3>
+                <p style="margin-bottom: 25px; display: block;">
+                    Worried about your first job application because you have no experience? Don&#39;t be! Learn how to make...
+                </p>
+                <span class="card-link">READ FULL GUIDE ➔</span>
+            </div>
+        </a>
+        
+        <a href="/blog/convert-heic-to-jpg-free-iphone-photo-fix" class="card" style="padding: 0; gap: 0;">
+            
+            
+                <img src="/static/uploads/blog/Convert_HEIC_to_JPG_Free_Optimized.webp" alt="Why Your iPhone Photos Won&#39;t Open on Your PC (And the 2-Second Fix)" loading="lazy" style="width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #1f2233;">
+            
+
+            <div style="padding: 30px;">
+                <h3 style="margin-bottom: 15px;">Why Your iPhone Photos Won&#39;t Open on Your PC (And the 2-Second Fix)</h3>
+                <p style="margin-bottom: 25px; display: block;">
+                    Getting an &#34;unsupported file type&#34; error when uploading your iPhone photos? Learn why Apple uses HEI...
+                </p>
+                <span class="card-link">READ FULL GUIDE ➔</span>
+            </div>
+        </a>
+        
+    </div>
+
+    <div style="text-align: center; margin-top: 50px;">
+        <a href="/blog" class="btn-red">VIEW ALL BLOGS</a>
+    </div>
+</section>
+
+<section class="section" style="background: #080808;">
+    <h2 class="section-title">Why Choose PrintsJob?</h2>
+    <div class="grid">
+        <article class="faq-item" style="border: 1px solid #1f2233; background: #11131a;">
+            <h3 style="color: #fff;"><span style="font-size: 1.5rem; margin-right: 10px;">🚀</span> 100% Free to Use</h3>
+            <p>We believe helpful web tools should be free. There are no hidden fees, no subscriptions to cancel, and no limits on how many files you want to fix today.</p>
+        </article>
+        <article class="faq-item" style="border: 1px solid #1f2233; background: #11131a;">
+            <h3 style="color: #fff;"><span style="font-size: 1.5rem; margin-right: 10px;">🛡️</span> Total Privacy & Security</h3>
+            <p>Your safety is our top rule. Most of our tools process files directly inside your browser. That means your personal pictures and videos are never stored on our servers.</p>
+        </article>
+        <article class="faq-item" style="border: 1px solid #1f2233; background: #11131a;">
+            <h3 style="color: #fff;"><span style="font-size: 1.5rem; margin-right: 10px;">⚡</span> Fast & Easy</h3>
+            <p>No need to download heavy software or log into an account. Just open the website on your phone or computer, pick your tool, and get instant results.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-container">
+        <article class="faq-item">
+            <h3>Are the IT Courses for beginners or professionals?</h3>
+            <p>Both! We offer basic courses for complete beginners (like learning simple networking) and advanced mock tests for experienced professionals preparing for big tech exams.</p>
+        </article>
+        <article class="faq-item">
+            <h3>Can I use this site to format official application photos?</h3>
+            <p>Yes, absolutely. Our Image Resizer and Compressor tools are perfect for students. You can quickly fix your passport-size photos and signature files to meet the exact size rules for government forms.</p>
+        </article>
+        <article class="faq-item">
+            <h3>Do I need to create an account to use the tools?</h3>
+            <p>No. You can use every single web tool on PrintsJob without signing up or giving us your email. It is totally open for you to use right now.</p>
+        </article>
+    </div>
+</section>
+
+<script>
+    // --- HERO TYPEWRITER LOGIC ---
+    const phrases = ["Boost Productivity", "Grow Your Career", "Save Your Time"];
+    let i = 0;
+    let j = 0;
+    let currentPhrase = [];
+    let isDeleting = false;
+    let isEnd = false;
+    const typeTarget = document.getElementById('typewriter-text');
+
+    function loop() {
+        isEnd = false;
+        typeTarget.innerHTML = currentPhrase.join('');
+
+        if (i < phrases.length) {
+            if (!isDeleting && j <= phrases[i].length) {
+                currentPhrase.push(phrases[i][j]);
+                j++;
+                typeTarget.innerHTML = currentPhrase.join('');
+            }
+
+            if(isDeleting && j <= phrases[i].length) {
+                currentPhrase.pop(phrases[i][j]);
+                j--;
+                typeTarget.innerHTML = currentPhrase.join('');
+            }
+
+            if (j == phrases[i].length) {
+                isEnd = true;
+                isDeleting = true;
+            }
+
+            if (isDeleting && j === 0) {
+                currentPhrase = [];
+                isDeleting = false;
+                i++;
+                if (i == phrases.length) { i = 0; }
+            }
+        }
+        const spedUp = Math.random() * (80 -50) + 50;
+        const normalSpeed = Math.random() * (150 -100) + 100;
+        const time = isEnd ? 2000 : isDeleting ? spedUp : normalSpeed;
+        setTimeout(loop, time);
+    }
+    loop();
+</script>
+
+    </main>
+
+    <footer>
+        <div class="footer-col">
+            <a href="/" class="logo" style="margin-bottom: 20px; display: block;">Prints<span>Job</span></a>
+            <p style="color: #666; font-size: 0.9rem; max-width: 250px;">Your trusted platform for career growth, premium courses, and fast, secure online utilities.</p>
+            <p style="color: #444; font-size: 0.8rem; margin-top: 30px;">&copy; 2026 PrintsJob. All Rights Reserved.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Menu</h3>
+            <a href="/academy">Academy</a>
+            <a href="/tools">Our Tools</a>
+            <a href="/resume-maker">Resume Maker</a>
+            <a href="/typing-hub">Typing Hub</a>
+            <a href="https://printsjob.com/blog">Blogs</a>
+        </div>
+        <div class="footer-col">
+            <h3>Support & Legal</h3>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact Us</a>            
+            <a href="/privacy-policy">Privacy Policy</a>            
+            <a href="/terms-of-use">Terms of Use</a>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // --- MOBILE UI LOGIC ---
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('mobileSidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            const searchWrapper = document.getElementById('mobileSearchWrapper');
+            const body = document.body;
+
+            sidebar.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+            searchWrapper.classList.remove('mobile-active');
+
+            // Toggle Body Scroll Lock
+            if (sidebar.classList.contains('active')) {
+                body.classList.add('no-scroll');
+            } else {
+                body.classList.remove('no-scroll');
+            }
+        }
+
+        function toggleMobileSearch() {
+            const searchWrapper = document.getElementById('mobileSearchWrapper');
+            const searchInput = document.getElementById('mobileSearchInput');
+            const sidebar = document.getElementById('mobileSidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            const body = document.body;
+
+            searchWrapper.classList.toggle('mobile-active');
+            
+            if (searchWrapper.classList.contains('mobile-active')) {
+                searchInput.focus();
+            }
+
+            // Ensure sidebar closes when search opens
+            sidebar.classList.remove('active');
+            menuToggle.classList.remove('active');
+            body.classList.remove('no-scroll');
+        }
+
+        function toggleMobileDropdown(event) {
+            event.preventDefault();
+            // Toggle the active class on the parent .mobile-dropdown container
+            event.currentTarget.parentElement.classList.toggle('active');
+        }
+
+        // Auto-close sidebar and unlock scroll when a mobile link is clicked
+        document.querySelectorAll('.mobile-sidebar a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileSidebar').classList.remove('active');
+                document.getElementById('menuToggle').classList.remove('active');
+                document.body.classList.remove('no-scroll');
+            });
+        });
+
+        // --- SMART SEARCH ENGINE LOGIC ---
+        const siteTools = [
+            { name: "PrintsJob Academy (All Courses)", url: "/academy" },
+            { name: "Course: Cyber Security & OSINT", url: "/academy" },
+            { name: "Course: Computer Network Fundamentals", url: "/academy" },
+            { name: "Course: Data Science Interviews", url: "/academy" },
+            { name: "Course: SEBI Grade A IT Mock Tests", url: "/academy" },
+            
+            // NEW VIDEO TOOLS ADDED HERE
+            { name: "Video Cropper & Trimmer", url: "/video-cropper-trimmer" },
+            { name: "Video Compressor", url: "/video-compressor" },
+            { name: "Audio & Video Mixer", url: "/audio-mixer" },
+            { name: "Video Sequence Merger", url: "/video-merger" },
+            { name: "Cinematic Enhancer & Branding Studio", url: "/cinematic-studio" },
+
+            { name: "Image Editor & Cropper", url: "/image-editor" },
+            { name: "Voice to Text", url: "/voice-to-text" },
+            { name: "Photo Enhancer", url: "/photo-enhancer" },
+            { name: "Meme Generator", url: "/meme-generator" },
+            { name: "Compress Image", url: "/compress-image" },
+            { name: "Resize Image", url: "/resize-image" },
+            { name: "JPG to PNG", url: "/jpg-to-png" },
+            { name: "Image to PDF", url: "/image-to-pdf" },
+            { name: "Split PDF", url: "/split-pdf" },
+            { name: "Merge PDF", url: "/merge-pdf" },
+            { name: "PDF to Text", url: "/pdf-to-text-extraction" },
+            { name: "Text Compare", url: "/text-compare" },
+            { name: "Word Counter", url: "/word-counter" },
+            { name: "Text to Speech", url: "/text-to-speech" },
+            { name: "PPT to Text", url: "/ppt-to-text-extraction" },
+            { name: "QR Code Generator", url: "/qr-code-generator" },
+            { name: "Unit Converter", url: "/unit-converter" },
+            { name: "URL Encode Decode", url: "/url-encode-decode" },
+            { name: "HTML Encode Decode", url: "/html-encode-decode" },
+            { name: "Resume Maker", url: "/resume-maker" },
+            { name: "Typing Hub Main Menu", url: "/typing-hub" },
+            { name: "Typing Test (Speed & Accuracy)", url: "/typing-hub/typing-test" },
+            { name: "Word Play Game", url: "/typing-hub/typing-word-game" }
+        ];
+
+        function attachSearchLogic(inputId, resultsId) {
+            const input = document.getElementById(inputId);
+            const results = document.getElementById(resultsId);
+
+            if(input && results) {
+                input.addEventListener('keyup', function() {
+                    const query = this.value.toLowerCase().trim();
+                    results.innerHTML = ''; 
+
+                    if (query.length > 0) {
+                        const matches = siteTools.filter(tool => tool.name.toLowerCase().includes(query));
+                        
+                        if (matches.length > 0) {
+                            matches.forEach(tool => {
+                                const link = document.createElement('a');
+                                link.href = tool.url;
+                                link.className = 'search-item';
+                                if (tool.name.startsWith("Course:")) {
+                                    link.innerHTML = `<span style="color: var(--theme-red);">🎓 ${tool.name}</span>`;
+                                } else {
+                                    link.textContent = tool.name;
+                                }
+                                results.appendChild(link);
+                            });
+                            results.classList.add('active');
+                        } else {
+                            const noResult = document.createElement('div');
+                            noResult.className = 'search-item';
+                            noResult.textContent = "No courses or tools found...";
+                            noResult.style.color = "var(--text-grey)";
+                            results.appendChild(noResult);
+                            results.classList.add('active');
+                        }
+                    } else {
+                        results.classList.remove('active');
+                    }
+                });
+
+                document.addEventListener('click', function(event) {
+                    if (!input.contains(event.target) && !results.contains(event.target)) {
+                        results.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        attachSearchLogic('desktopSearchInput', 'desktopSearchResults');
+        attachSearchLogic('mobileSearchInput', 'mobileSearchResults');
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2a68eb1a01ad4abcb02a60d63680d934","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

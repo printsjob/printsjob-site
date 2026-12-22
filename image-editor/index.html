@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>    
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    
+    <title>Free Pro Image Editor - Canva Alternative, Layers & WebP Export | PrintsJob</title>        
+    
+    <meta name="description" content="A totally free and simple online image editor. Add shapes, text, manage layers, and download your pictures in WebP, PNG, or JPG formats without signing up.">    
+    <meta name="keywords" content="free image editor, canva alternative online, edit photo online without watermark, add text to image, PrintsJob picture editor">    
+    
+    <link rel="canonical" href="https://printsjob.com/image-editor">
+
+    <meta name="theme-color" content="#050505">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/web-app-manifest-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/web-app-manifest-512x512.png">
+
+    <meta property="og:title" content="PrintsJob | Free Premium Online Tools">
+    <meta property="og:description" content="Use PrintsJob for fast, free, and secure online tools. Edit videos, convert Word to PDF, compress images, and extract text instantly.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://printsjob.com/image-editor">
+    <meta property="og:image" content="https://printsjob.com/mainlogo.png">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PrintsJob | Free Premium Online Tools">
+    <meta name="twitter:description" content="Use PrintsJob for fast, free, and secure online tools. Your files are safe, private, and processed locally.">
+    <meta name="twitter:image" content="https://printsjob.com/mainlogo.png">
+
+    <script id="cookieyes" type="text/javascript" defer src="https://cdn-cookieyes.com/client_data/081a06f9e51cdfa1d8a344090c24f93e/script.js"></script> 
+    
+    <style>
+        /* GLOBAL FIX */
+        * { box-sizing: border-box; }
+        html, body { overflow-x: hidden; width: 100%; }
+
+        /* BODY SCROLL LOCK FOR MOBILE MENU */
+        body.no-scroll { overflow: hidden !important; touch-action: none; }
+
+        /* MASTER STYLES */
+        :root {
+            --dark-bg: #050505;
+            --box-grey: #121212;
+            --text-white: #ffffff;
+            --text-grey: #a0a0a0;
+            --theme-red: #ff3131;
+            --theme-red-gradient: linear-gradient(135deg, #ff3131 0%, #b21f1f 100%);
+        }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--dark-bg); color: var(--text-white); font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh;}
+
+        /* =========================================================
+           MODERN HEADER LAYOUT (3 Columns)
+           ========================================================= */        
+        header {            
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 9999;            
+            display: flex; justify-content: space-between; align-items: center;            
+            padding: 15px 4%;              
+            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);            
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }                
+        
+        .header-left { flex: 1; display: flex; justify-content: flex-start; }
+        .header-center { flex: 2; display: flex; justify-content: center; align-items: center; }
+        .header-right { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 15px; }
+
+        .logo { font-size: 1.8rem; font-weight: bold; text-decoration: none; color: #fff; letter-spacing: 1px; }        
+        .logo span { color: var(--theme-red); }
+
+        /* =========================================================
+           THE PREMIUM CAPSULE NAVIGATION (Desktop)
+           ========================================================= */ 
+        .nav-capsule-wrapper {
+            position: relative; display: flex; border-radius: 50px; padding: 1.5px; 
+            background: rgba(255, 255, 255, 0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 1;
+        }
+
+        .nav-capsule-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50px; overflow: hidden; z-index: -1;
+        }
+
+        .nav-capsule-bg::before {
+            content: ''; position: absolute; top: 50%; left: 50%; width: 200%; height: 300%;
+            background: conic-gradient(from 0deg, transparent 60%, var(--theme-red) 100%);
+            animation: spin 3s linear infinite; transform-origin: center; transform: translate(-50%, -50%);
+        }
+
+        @keyframes spin { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        nav#navMenu {
+            position: relative; z-index: 10; background: #11131a; border-radius: 48px;
+            display: flex; align-items: center; gap: 5px; padding: 6px 10px;
+        }
+
+        nav#navMenu > a, .dropdown { 
+            color: #d1d5db; text-decoration: none; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.5px;
+            padding: 10px 20px; border-radius: 30px; transition: all 0.3s ease; display: flex; align-items: center; gap: 6px;
+        }
+        
+        .dropbtn { 
+            color: inherit; text-decoration: none; font-size: inherit; font-weight: inherit; letter-spacing: inherit; 
+            border: none; background: none; outline: none; font-family: inherit; display: flex; align-items: center; gap: 6px;
+            padding: 0; margin: 0; cursor: pointer;
+        }
+
+        nav#navMenu > a:hover, .dropdown:hover { background: var(--theme-red-gradient); color: #ffffff; box-shadow: 0 4px 15px rgba(255, 49, 49, 0.3); }
+
+        .dropbtn svg { width: 12px; height: 12px; transition: transform 0.3s ease; fill: currentColor; }
+        .dropdown:hover .dropbtn svg { transform: rotate(180deg); }
+
+        .dropdown { position: relative; }
+        .dropdown::after { content: ''; position: absolute; bottom: -20px; left: 0; width: 100%; height: 20px; }
+
+        .dropdown-content {
+            visibility: hidden; opacity: 0; pointer-events: none; position: absolute; background-color: #161824;
+            min-width: 220px; box-shadow: 0px 15px 35px rgba(0,0,0,0.8); z-index: 99; border-radius: 12px; border: 1px solid #1f2233; 
+            top: calc(100% + 15px); left: 50%; transform: translateX(-50%) translateY(10px);
+            padding: 10px 0; text-align: left; transition: all 0.3s ease;
+        }
+        
+        .dropdown:hover .dropdown-content { visibility: visible; opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+        .dropdown-content a {
+            color: #d1d5db; padding: 12px 20px; text-decoration: none; display: block; font-size: 0.95rem; font-weight: 600; transition: 0.2s;
+            border-radius: 0; background: transparent;
+        }
+        .dropdown-content a:hover { background-color: #1f2233; color: var(--theme-red); padding-left: 25px; box-shadow: none; }
+
+        /* =========================================================
+           HOVER-TO-EXPAND SEARCH BUTTON (Desktop)
+           ========================================================= */
+        .search-wrapper { position: relative; display: flex; align-items: center; justify-content: flex-end; }
+        .search-input {
+            width: 48px; height: 48px; padding: 10px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.1); 
+            background: #11131a; color: var(--text-white); font-size: 15px !important; outline: none; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            font-family: inherit; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .search-input::placeholder { color: transparent; transition: color 0.3s; font-weight: 600;}
+        .search-icon { position: absolute; right: 16px; color: #ffffff; pointer-events: none; transition: 0.3s; font-size: 16px; }
+        
+        .search-wrapper:hover .search-input, .search-input:focus { width: 250px; cursor: text; padding: 10px 45px 10px 20px; background: #11131a; border-color: var(--theme-red); }
+        .search-wrapper:hover .search-input::placeholder, .search-input:focus::placeholder { color: #8b949e; }
+        .search-wrapper:hover .search-icon, .search-input:focus + .search-icon { color: var(--theme-red); }
+        
+        .search-results {
+            display: none; position: absolute; top: calc(100% + 15px); right: 0; width: 280px;
+            background: #161824; border: 1px solid #1f2233; border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8); z-index: 1005; max-height: 300px; overflow-y: auto; text-align: left;
+        }
+        .search-results.active { display: block; animation: dropFadeSearch 0.2s ease; }
+        @keyframes dropFadeSearch { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .search-item { display: block; padding: 12px 20px; color: #d1d5db; text-decoration: none; border-bottom: 1px solid #1f2233; transition: 0.2s; font-size: 0.95rem; font-weight: 600;}
+        .search-item:last-child { border-bottom: none; }
+        .search-item:hover { background: #1f2233; color: var(--theme-red); padding-left: 25px; }
+
+        /* =========================================================
+           STRICT DESKTOP RULES
+           ========================================================= */
+        @media (min-width: 1025px) {
+            .mobile-sidebar, 
+            .mobile-controls, 
+            .mobile-search-wrapper { 
+                display: none !important; 
+            }
+        }
+
+        /* =========================================================
+           MOBILE ARCHITECTURE & LAYOUT
+           ========================================================= */        
+        @media (max-width: 1024px) {            
+            header { padding: 15px 5%; }
+            
+            .header-center { display: none !important; }
+            .header-right .search-wrapper { display: none !important; } 
+            
+            .mobile-controls { display: flex !important; align-items: center; gap: 20px; z-index: 10001; }
+            .mobile-search-btn { background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; padding: 0; outline: none; }
+
+            .menu-toggle { display: flex; flex-direction: column; cursor: pointer; gap: 6px; z-index: 10001; }
+            .menu-toggle span { width: 30px; height: 3px; background-color: #fff; transition: 0.3s; border-radius: 2px; }
+            .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+            
+            /* Mobile Search Overlay */
+            .mobile-search-wrapper { 
+                display: none; position: absolute; top: 65px; left: 0; width: 100%; margin: 0; 
+                padding: 15px 5%; background: #050505; border-bottom: 1px solid #1f2233; z-index: 999; 
+            }
+            .mobile-search-wrapper.mobile-active { display: flex; animation: slideDown 0.3s ease; }
+            .mobile-search-input { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #333; background: #121212; color: #fff; outline: none; font-size: 16px;}
+            
+            /* THE BULLETPROOF MOBILE SIDEBAR */
+            .mobile-sidebar {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; height: 100dvh; 
+                background: #050505; z-index: 9998; display: flex; flex-direction: column;
+                padding: 80px 5% 50px; overflow-y: auto; transition: right 0.3s ease-in-out;
+            }
+
+            .mobile-sidebar.active { right: 0; }
+
+            /* Mobile Links & Accordions */
+            .mobile-link {
+                display: flex; width: 100%; padding: 20px 0; font-size: 1.3rem;
+                color: #d1d5db; text-decoration: none; border-bottom: 1px solid #1a1a1a;
+                font-weight: 600; justify-content: center; transition: 0.2s;
+            }
+            .mobile-dropdown { width: 100%; border-bottom: 1px solid #1a1a1a; display: flex; flex-direction: column; }
+            .mobile-dropdown-btn {
+                display: flex; align-items: center; justify-content: center; width: 100%;
+                padding: 20px 0; font-size: 1.3rem; color: #d1d5db; font-weight: 600;
+                background: transparent; border: none; cursor: pointer; font-family: inherit; transition: 0.2s;
+            }
+            .mobile-link:hover, .mobile-dropdown-btn:hover { color: var(--theme-red); }
+            .mobile-dropdown-btn svg { width: 14px; height: 14px; margin-left: 8px; fill: currentColor; transition: transform 0.3s;}
+            .mobile-dropdown.active .mobile-dropdown-btn svg { transform: rotate(180deg); color: var(--theme-red); }
+            
+            .mobile-dropdown-content { 
+                display: none; background: #0a0a0a; border-radius: 8px; border: 1px solid #1a1a1a; 
+                margin-bottom: 15px; width: 95%; margin-left: auto; margin-right: auto; overflow: hidden;
+            }
+            .mobile-dropdown.active .mobile-dropdown-content { display: block; animation: dropFade 0.3s ease; }
+            .mobile-dropdown-content a {
+                display: block; text-align: center; padding: 15px; font-size: 1.1rem;
+                color: #a0a0a0; text-decoration: none; border-bottom: 1px solid #151515; transition: 0.2s;
+            }
+            .mobile-dropdown-content a:last-child { border-bottom: none; }
+            .mobile-dropdown-content a:hover { color: #ffffff; background: #151515; }
+            
+            .main-content { padding-top: 80px; } 
+
+            /* 🚀 MOBILE HERO FIX: Forces homepage text/buttons up into visible space */
+            .hero {
+                min-height: auto !important; 
+                padding-top: 40px !important; 
+                padding-bottom: 80px !important; 
+                justify-content: flex-start !important; 
+            }
+            
+            footer { flex-direction: column; text-align: center; align-items: center; }    
+            .footer-col { width: 100%; display: flex; flex-direction: column; align-items: center; }
+            .footer-col p { margin-left: auto; margin-right: auto; text-align: center; }    
+        }
+        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes dropFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .main-content { padding-top: 100px; flex: 1; padding-bottom: 50px; }
+
+        /* FOOTER */
+        footer { background: #000; border-top: 1px solid #111; padding: 60px 8%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin-top: auto; }
+        .footer-col { min-width: 200px; display: flex; flex-direction: column; }
+        .footer-col h3 { color: var(--theme-red); margin-top: 0; margin-bottom: 25px; font-size: 1.2rem; }
+        .footer-col a { display: block; color: var(--text-grey); text-decoration: none; margin-bottom: 12px; font-size: 0.95rem; transition: 0.3s; }
+        .footer-col a:hover { color: var(--text-white); padding-left: 5px; }
+    </style>
+    
+    
+    <!-- Load Fabric.js for Canvas Manipulation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    
+    <!-- Google WebFont Loader (CRITICAL FOR INSTANT FONT RENDERING) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"></script>
+    
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Caveat:wght@400;700&family=Cinzel:wght@400;700&family=Comic+Neue:wght@400;700&family=Dancing+Script:wght@400;700&family=Montserrat:wght@400;700;900&family=Oswald:wght@400;700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@400;600;800&family=Righteous&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           TOOL SPECIFIC VARIABLES & THEME
+           ========================================================= */
+        :root {
+            --editor-bg: transparent;
+            --border-line: #333333;
+            --tool-bg: #1a1a1a;
+            --active-red: rgba(255, 49, 49, 0.1);
+            --theme-red: #ff3131;
+        }
+
+        .tool-container, .tool-container * { box-sizing: border-box; }
+
+        .tool-container { 
+            max-width: 1500px; 
+            margin: 0 auto 40px auto; 
+            padding: 40px 20px 0 20px; 
+            width: 100%; 
+            flex: 1; 
+        }
+        
+        .tool-header { text-align: center; margin-bottom: 30px; }
+        .tool-header h1 { font-size: 38px; color: #ffffff; margin-bottom: 10px; line-height: 1.2; }
+        .tool-header p { font-size: 16px; color: #8b949e; }
+
+        /* =========================================================
+           WORK AREA: CANVAS (LEFT) + CONTROLS (RIGHT)
+           ========================================================= */
+        .workspace { display: flex; gap: 30px; align-items: flex-start; margin-bottom: 40px; width: 100%; }
+        
+        /* CANVAS AREA */
+        .canvas-container-wrapper {
+            flex: 1; background: #050505; border: 2px dashed #333333;
+            border-radius: 12px; min-height: 600px; position: relative;
+            display: flex; justify-content: center; align-items: center; width: 100%; overflow: hidden;
+            background-image: radial-gradient(#333333 1px, transparent 1px);
+            background-size: 20px 20px; 
+            padding: 20px;
+        }
+
+        .placeholder-text { 
+            text-align: center; color: #8b949e; width: 100%; padding: 0 20px; 
+            position: absolute; z-index: 10; background: transparent;
+        }
+
+        .canvas-scale-wrapper {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            background: transparent;
+            transition: transform 0.2s ease;
+        }
+
+        /* CONTROL PANEL */
+        .control-panel {
+            width: 420px; background: #11131a; border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px; padding: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); flex-shrink: 0;
+            max-height: 850px; overflow-y: auto;
+        }
+
+        .control-panel::-webkit-scrollbar { width: 6px; }
+        .control-panel::-webkit-scrollbar-track { background: transparent; }
+        .control-panel::-webkit-scrollbar-thumb { background: #333333; border-radius: 3px; }
+        .control-panel::-webkit-scrollbar-thumb:hover { background: #ff3131; }
+
+        .control-group { margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid var(--border-line); }
+        .control-group:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+        .control-group h3 { margin: 0 0 15px 0; color: #ffffff; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 8px;}
+
+        /* GRIDS & ACTIONS */
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+        .btn-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 15px; }
+        .btn-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 15px; }
+
+        .action-btn {
+            background: #12141d; border: 1px solid #333333; color: #8b949e;
+            padding: 12px 5px; border-radius: 8px; cursor: pointer; transition: 0.3s; font-size: 12px; font-weight: bold;
+            display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+        }
+        .action-btn:hover { border-color: #ffffff; color: #ffffff; transform: translateY(-2px); box-shadow: 0 4px 10px rgba(255,49,49,0.1); }
+        .action-btn.active { border-color: #ff3131; color: #ff3131; background: rgba(255,49,49,0.05); }
+
+        /* INPUTS */
+        .input-row { display: flex; gap: 10px; align-items: center; margin-bottom: 15px; }
+        .input-row input, .custom-select { width: 100%; padding: 12px; background: #050505; color: #ffffff; border: 1px solid #333333; border-radius: 6px; font-size: 15px; text-align: center; outline: none; } 
+        .input-row input:focus, .custom-select:focus { border-color: #ff3131; }
+        .input-row span { color: #8b949e; font-size: 14px; font-weight: bold; }
+        
+        .custom-select { text-align: left; cursor: pointer; }
+        .color-picker { width: 100%; height: 42px; padding: 0; border: none; background: transparent; cursor: pointer; border-radius: 6px; overflow: hidden; }
+
+        .slider-wrapper { margin-bottom: 15px; }
+        .slider-wrapper label { display: flex; justify-content: space-between; font-size: 13px; color: #8b949e; margin-bottom: 8px; font-weight: bold;}
+        .slider-wrapper input[type="range"] { width: 100%; appearance: none; height: 6px; background: #333333; border-radius: 3px; outline: none; cursor: pointer; }
+        .slider-wrapper input[type="range"]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #ff3131; cursor: pointer; transition: 0.2s; box-shadow: 0 0 8px rgba(255,49,49,0.6); }
+        
+        /* THEME BUTTONS */
+        .btn-red {
+            background: transparent;
+            color: var(--theme-red);
+            border: 2px solid var(--theme-red);
+            padding: 15px 20px;
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            display: block;
+        }
+        .btn-red:hover {
+            background: var(--theme-red);
+            color: #ffffff;
+            box-shadow: 0 5px 15px rgba(255, 49, 49, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost { 
+            background: transparent; color: #8b949e; border: 2px solid #333333; 
+            padding: 12px 20px; font-size: 14px; font-weight: bold; border-radius: 6px; 
+            cursor: pointer; transition: 0.3s ease; text-transform: uppercase; letter-spacing: 1px; 
+            width: 100%; text-align: center; display: block; margin-bottom: 10px; 
+        }
+        .btn-ghost:hover { border-color: #ffffff; color: #ffffff; }
+
+        input[type="file"] { display: none; }
+
+        .dynamic-menu {
+            display: none; background: rgba(255,49,49,0.03); padding: 20px; 
+            border-radius: 8px; border: 1px solid rgba(255,49,49,0.15); margin-bottom: 20px;
+        }
+
+        .format-toolbar { display: flex; gap: 5px; margin-bottom: 15px; }
+        .format-btn { flex: 1; background: #050505; border: 1px solid #333; color: #fff; padding: 8px; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.2s;}
+        .format-btn:hover { background: #333; }
+        .format-btn.active { background: rgba(255,49,49,0.2); border-color: #ff3131; color: #ff3131; }
+
+        .seo-article {
+            background: #11131a; padding: 50px; border-radius: 12px; 
+            border: 1px solid rgba(255,255,255,0.05); margin-bottom: 50px; line-height: 1.8;
+            color: #d1d5db; font-size: 16px;
+        }
+        .seo-article h2 { color: #ffffff; margin-top: 40px; font-size: 26px; border-bottom: 1px solid #333333; padding-bottom: 10px; font-weight: bold;}
+        .seo-article h2:first-child { margin-top: 0; }
+        .seo-article h3 { color: #ff3131; font-size: 20px; margin-top: 30px; font-weight: bold;}
+
+        /* MOBILE FIXES & RESPONSIVENESS */
+        @media (max-width: 1024px) {
+            .workspace { flex-direction: column; width: 100%; }
+            .canvas-container-wrapper { width: 100%; min-height: 400px; padding: 10px;}
+            .control-panel { width: 100%; max-height: none; }
+            .seo-article { padding: 30px 20px; }
+        }
+        @media (max-width: 600px) {
+            .btn-grid-3, .btn-grid-4 { grid-template-columns: 1fr 1fr; } 
+            .tool-header h1 { font-size: 28px; }
+            .canvas-container-wrapper { min-height: 300px; }
+            .format-toolbar { flex-wrap: wrap; }
+            .format-btn { min-width: 40px; }
+        }
+    </style>
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8R7SHTW8JZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8R7SHTW8JZ');
+    </script>    
+</head>
+
+<body>
+    <header>        
+        <div class="header-left">
+            <a href="/" class="logo" style="margin-bottom: 0px;">Prints<span>Job</span></a>        
+        </div>
+        
+        <div class="header-center">
+            <div class="nav-capsule-wrapper" id="navWrapper">
+                <div class="nav-capsule-bg"></div>
+                <nav id="navMenu">            
+                    <div class="dropdown">
+                        <a href="/academy" class="dropbtn">Academy 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/tutorials">Tutorials</a>
+                            <a href="/courses">Courses</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <a href="/tools" class="dropbtn">Our Tools 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/tools#video-tools">Video Editing Tools</a>
+                            <a href="/tools#image-tools">Image & Design Tools</a>
+                            <a href="/tools#pdf-tools">PDF Utilities</a>
+                            <a href="/tools#text-tools">Text & Audio Tools</a>
+                            <a href="/tools#web-tools">Web & Utility Tools</a>
+                        </div>
+                    </div>            
+                    
+                    <a href="/resume-maker">Resume Maker</a>
+                    
+                    <div class="dropdown">
+                        <a href="/typing-hub" class="dropbtn">Typing Hub 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/typing-hub/typing-test">Typing Test</a>
+                            <a href="/typing-hub/typing-word-game">Word Play Game</a>
+                        </div>
+                    </div>
+
+                    <a href="https://printsjob.com/blog">Blogs</a>            
+                </nav> 
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="search-wrapper">
+                <input type="text" class="search-input" id="desktopSearchInput" placeholder="Search..." autocomplete="off">
+                <span class="search-icon"><i class="fas fa-search"></i></span>
+                <div class="search-results" id="desktopSearchResults"></div>
+            </div>
+
+            <div class="mobile-controls">
+                <button class="mobile-search-btn" onclick="toggleMobileSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+                <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav id="mobileSidebar" class="mobile-sidebar">
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Academy <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/tutorials">Tutorials</a>
+                <a href="/courses">Courses</a>
+            </div>
+        </div>
+
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Our Tools <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/tools#video-tools">Video Editing Tools</a>
+                <a href="/tools#image-tools">Image & Design Tools</a>
+                <a href="/tools#pdf-tools">PDF Utilities</a>
+                <a href="/tools#text-tools">Text & Audio Tools</a>
+                <a href="/tools#web-tools">Web & Utility Tools</a>
+            </div>
+        </div>
+
+        <a href="/resume-maker" class="mobile-link">Resume Maker</a>
+
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Typing Hub <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/typing-hub/typing-test">Typing Test</a>
+                <a href="/typing-hub/typing-word-game">Word Play Game</a>
+            </div>
+        </div>
+
+        <a href="https://printsjob.com/blog" class="mobile-link">Blogs</a>
+    </nav>
+
+    <div class="mobile-search-wrapper" id="mobileSearchWrapper">
+        <input type="text" class="mobile-search-input" id="mobileSearchInput" placeholder="Search courses, tools, resume..." autocomplete="off">
+        <div class="search-results" id="mobileSearchResults" style="top: 100%; right: 5%; width: 90%;"></div>
+    </div>
+
+    <main class="main-content">
+        
+
+<!-- =======================================================
+     THE MAGIC FIX: HIDDEN PRELOADER FOR INSTANT FONTS
+     ======================================================= -->
+<div style="position: absolute; left: -9999px; top: -9999px; opacity: 0; pointer-events: none;">
+    <span style="font-family: 'Anton';">Preload</span>
+    <span style="font-family: 'Bebas Neue';">Preload</span>
+    <span style="font-family: 'Caveat';">Preload</span>
+    <span style="font-family: 'Cinzel';">Preload</span>
+    <span style="font-family: 'Comic Neue';">Preload</span>
+    <span style="font-family: 'Dancing Script';">Preload</span>
+    <span style="font-family: 'Impact';">Preload</span>
+    <span style="font-family: 'Montserrat';">Preload</span>
+    <span style="font-family: 'Oswald';">Preload</span>
+    <span style="font-family: 'Pacifico';">Preload</span>
+    <span style="font-family: 'Permanent Marker';">Preload</span>
+    <span style="font-family: 'Playfair Display';">Preload</span>
+    <span style="font-family: 'Poppins';">Preload</span>
+    <span style="font-family: 'Righteous';">Preload</span>
+    <span style="font-family: 'Roboto';">Preload</span>
+</div>
+
+<div class="tool-container">
+    <div class="tool-header">
+        <h1>Pro Image Editor</h1>
+        <p>Edit layers, add premium text, and automatically fit your images perfectly.</p>
+    </div>
+
+    <div class="workspace">
+        <!-- CANVAS SIDE -->
+        <div class="canvas-container-wrapper" id="wrapper">
+            <div id="placeholderText" class="placeholder-text">
+                <p style="font-size: 40px; margin-bottom: 10px;">🎨</p>
+                <div style="font-size: 20px; color: #ffffff; margin-bottom: 8px; font-weight: bold;">Upload Image to Start</div>
+                <div style="font-size: 13px; color: #8b949e; margin-bottom: 25px;">(Your canvas will automatically fit the image size)</div>
+                <button class="btn-red" style="max-width: 280px; margin: 0 auto;" onclick="document.getElementById('imgUpload').click()">📁 Choose Image</button>
+            </div>
+            
+            <div class="canvas-scale-wrapper" id="scaleWrapper">
+                <canvas id="mainCanvas"></canvas>
+            </div>
+        </div>
+
+        <!-- CONTROLS SIDE -->
+        <div class="control-panel">
+            <input type="file" id="imgUpload" accept="image/png, image/jpeg, image/webp">
+            <input type="file" id="overlayUpload" accept="image/png, image/jpeg, image/webp" multiple>
+            
+            <!-- HIDDEN INPUT FOR SHAPE MASKS -->
+            <input type="file" id="shapeFillUpload" accept="image/png, image/jpeg, image/webp">
+
+            <!-- HISTORY & RESET -->
+            <div class="control-group" id="fileActionGroup" style="display: none;">
+                <div class="btn-grid-3" style="margin-bottom: 10px;">
+                    <button class="btn-ghost" id="btnUndo" style="padding: 8px; font-size: 12px; margin-bottom: 0;" onclick="undoEdit()">↩️ Undo</button>
+                    <button class="btn-ghost" id="btnRedo" style="padding: 8px; font-size: 12px; margin-bottom: 0;" onclick="redoEdit()">↪️ Redo</button>
+                    <button class="btn-ghost" style="padding: 8px; font-size: 12px; margin-bottom: 0;" onclick="clearTool()">🔄 Reset</button>
+                </div>
+            </div>
+
+            <!-- DYNAMIC TEXT SETTINGS -->
+            <div class="control-group dynamic-menu" id="textControls" style="background: transparent; border: none; padding: 0; margin-bottom: 25px;">
+                <h3 style="color: #ffffff;">📝 Text Formatting</h3>
+                
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <div style="flex: 1;">
+                        <label style="font-size: 12px; color: #8b949e; margin-bottom: 5px; display: block; font-weight: bold;">Color</label>
+                        <input type="color" id="textColor" class="color-picker" oninput="updateObjectProperty('fill', this.value)">
+                    </div>
+                    <div style="flex: 2;">
+                        <label style="font-size: 12px; color: #8b949e; margin-bottom: 5px; display: block; font-weight: bold;">Premium Font</label>
+                        <select id="textFont" class="custom-select" onchange="updateFontFamily(this.value)">
+                            <option value="Arial">Arial</option>
+                            <option value="Anton">Anton</option>
+                            <option value="Bebas Neue">Bebas Neue</option>
+                            <option value="Caveat">Caveat (Handwriting)</option>
+                            <option value="Cinzel">Cinzel</option>
+                            <option value="Comic Neue">Comic Neue</option>
+                            <option value="Dancing Script">Dancing Script</option>
+                            <option value="Impact">Impact</option>
+                            <option value="Montserrat">Montserrat</option>
+                            <option value="Oswald">Oswald</option>
+                            <option value="Pacifico">Pacifico</option>
+                            <option value="Permanent Marker">Permanent Marker</option>
+                            <option value="Playfair Display">Playfair Display</option>
+                            <option value="Poppins">Poppins</option>
+                            <option value="Righteous">Righteous</option>
+                            <option value="Roboto">Roboto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="format-toolbar">
+                    <button class="format-btn" id="btnBold" onclick="toggleTextFormat('fontWeight', 'bold', 'normal')"><b>B</b></button>
+                    <button class="format-btn" id="btnItalic" onclick="toggleTextFormat('fontStyle', 'italic', 'normal')"><i>I</i></button>
+                    <button class="format-btn" id="btnUnderline" onclick="toggleTextBool('underline')"><u>U</u></button>
+                    <button class="format-btn" onclick="updateObjectProperty('textAlign', 'left')">⇤</button>
+                    <button class="format-btn" onclick="updateObjectProperty('textAlign', 'center')">⇥⇤</button>
+                    <button class="format-btn" onclick="updateObjectProperty('textAlign', 'right')">⇥</button>
+                </div>
+
+                <div class="slider-wrapper">
+                    <label><span>Font Size</span> <span id="valFontSize">60</span></label>
+                    <input type="range" id="textSize" min="10" max="300" value="60" oninput="updateObjectProperty('fontSize', parseInt(this.value)); document.getElementById('valFontSize').innerText = this.value;">
+                </div>
+            </div>
+
+            <!-- DYNAMIC SHAPE SETTINGS -->
+            <div class="control-group dynamic-menu" id="shapeControls" style="background: transparent; border: none; padding: 0; margin-bottom: 25px;">
+                <h3 style="color: #ffffff;">🎨 Shape Fill & Frames</h3>
+                <div style="display: flex; gap: 10px; margin-bottom: 15px; align-items: center;">
+                    <div style="flex: 1;">
+                        <label style="font-size: 12px; color: #8b949e; margin-bottom: 5px; display: block; font-weight: bold;">Solid Color</label>
+                        <input type="color" id="shapeColor" class="color-picker" oninput="updateObjectProperty('fill', this.value)">
+                    </div>
+                    <div style="flex: 2;">
+                        <label style="font-size: 12px; color: #8b949e; margin-bottom: 5px; display: block; font-weight: bold;">Image Mask (Canva Style)</label>
+                        <button class="btn-ghost" style="margin-bottom: 0; padding: 10px; font-size: 12px; border-color: var(--theme-red); color: var(--theme-red);" onclick="document.getElementById('shapeFillUpload').click()">🖼️ Insert Image</button>
+                    </div>
+                </div>
+
+                <!-- HIDDEN MENU: ONLY SHOWS IF AN IMAGE IS INSIDE THE SHAPE -->
+                <div id="patternPanControls" style="display: none; margin-top: 20px; padding-top: 15px; border-top: 1px dashed #333;">
+                    <h4 style="color: #ff3131; font-size: 12px; text-transform: uppercase; margin-top: 0; margin-bottom: 15px;">↔️ Adjust Image Inside Frame</h4>
+                    <div class="slider-wrapper">
+                        <label><span>Zoom Image</span> <span id="valPatternZoom">100%</span></label>
+                        <input type="range" id="patternZoom" min="50" max="300" value="100" oninput="updatePatternPan(); document.getElementById('valPatternZoom').innerText = this.value + '%';" onchange="saveHistory()">
+                    </div>
+                    <div class="slider-wrapper">
+                        <label><span>Move Horizontal (X)</span></label>
+                        <input type="range" id="panX" min="-1000" max="1000" value="0" oninput="updatePatternPan()" onchange="saveHistory()">
+                    </div>
+                    <div class="slider-wrapper">
+                        <label><span>Move Vertical (Y)</span></label>
+                        <input type="range" id="panY" min="-1000" max="1000" value="0" oninput="updatePatternPan()" onchange="saveHistory()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- DYNAMIC IMAGE FILTERS -->
+            <div class="control-group dynamic-menu" id="imageControls" style="background: transparent; border: none; padding: 0; margin-bottom: 25px;">
+                <h3 style="color: #ffffff;">🖼️ Adjust Image</h3>
+                <div class="slider-wrapper">
+                    <label><span>Brightness</span></label>
+                    <input type="range" id="imgBrightness" min="-1" max="1" step="0.05" value="0" oninput="applyImageFilter('brightness', this.value)">
+                </div>
+            </div>
+
+            <!-- DYNAMIC UNIVERSAL CONTROLS -->
+            <div class="control-group dynamic-menu" id="objectControls">
+                <h3 style="color: #ff3131;">⚙️ Object Settings</h3>
+                
+                <div class="slider-wrapper">
+                    <label><span>Opacity</span> <span id="valOpacity">100%</span></label>
+                    <input type="range" id="objOpacity" min="0" max="100" value="100" oninput="updateObjectProperty('opacity', this.value / 100); document.getElementById('valOpacity').innerText = this.value + '%';">
+                </div>
+
+                <div class="btn-grid-4" style="margin-bottom: 10px;">
+                    <button class="action-btn" onclick="moveLayer('up')"><span>🔼</span> Forward</button>
+                    <button class="action-btn" onclick="moveLayer('down')"><span>🔽</span> Back</button>
+                    <button class="action-btn" onclick="toggleFlip('flipX')"><span>↔️</span> Flip X</button>
+                    <button class="action-btn" onclick="toggleFlip('flipY')"><span>↕️</span> Flip Y</button>
+                </div>
+                
+                <div class="btn-grid" style="margin-bottom: 10px;">
+                    <button class="btn-ghost" id="btnLock" style="margin-bottom: 0;" onclick="toggleLock()">🔓 Lock Layer</button>
+                    <button class="btn-ghost" style="margin-bottom: 0;" onclick="duplicateElement()">🔂 Duplicate</button>
+                </div>
+                
+                <button class="btn-ghost" style="color: #ff3131; border-color: rgba(255,49,49,0.3); margin-bottom: 0;" onclick="deleteSelectedObject()">🗑️ Delete Selected</button>
+            </div>
+
+            <!-- ADD ELEMENTS -->
+            <div class="control-group">
+                <h3>➕ Add Elements</h3>
+                <div class="btn-grid-3" style="margin-bottom: 10px;">
+                    <button class="action-btn" onclick="document.getElementById('overlayUpload').click()"><span>🖼️</span> Image</button>
+                    <button class="action-btn" onclick="addText()"><span>📝</span> Text</button>
+                    <button class="action-btn" onclick="addShape('rect')"><span>⬛</span> Square</button>
+                    <button class="action-btn" onclick="addShape('circle')"><span>⏺</span> Circle</button>
+                    <button class="action-btn" onclick="addShape('triangle')"><span>🔼</span> Triangle</button>
+                    <button class="action-btn" onclick="applyTiledWatermark()"><span>🔣</span> Watermark</button>
+                </div>
+            </div>
+
+            <!-- ARTBOARD RESIZE -->
+            <div class="control-group" id="resizeGroup" style="display: none;">
+                <h3 style="color: #ffffff;">📐 Canvas Size (Pixels)</h3>
+                <p style="font-size: 11px; color: #8b949e; margin-top: -5px; margin-bottom: 10px;">Enter precise pixels. The image will perfectly stretch to fit the new size without cropping or leaving blank spaces.</p>
+                <div class="input-row">
+                    <input type="number" id="resizeW" placeholder="Width">
+                    <span>X</span>
+                    <input type="number" id="resizeH" placeholder="Height">
+                </div>
+                <button class="btn-ghost" style="padding: 10px; font-size: 13px;" onclick="applyResize()">✅ Apply Exact Size</button>
+            </div>
+
+            <!-- EXPORT SECTION -->
+            <div class="control-group" id="exportContainer" style="border: none; display: none;">
+                <label style="color: #8b949e; font-size: 12px; font-weight: bold; margin-bottom: 8px; display: block;">File Name (Optional)</label>
+                <input type="text" id="exportFileName" class="custom-select" placeholder="PrintsJob_Design" style="margin-bottom: 15px;">
+                
+                <button class="btn-red" id="triggerExportBtn" onclick="toggleExportOptions()">💾 Export Final Image</button>
+
+                <div id="exportFormatOptions" style="display: none; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 10px;">
+                    <button class="btn-red" style="padding: 12px 0; font-size: 13px;" onclick="executeDownload('jpeg')">JPG</button>
+                    <button class="btn-red" style="padding: 12px 0; font-size: 13px;" onclick="executeDownload('png')">PNG</button>
+                    <button class="btn-red" style="padding: 12px 0; font-size: 13px;" onclick="executeDownload('webp')">WebP</button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- MASSIVE SEO FRIENDLY ARTICLE (800-1000 WORDS) -->
+    <div class="seo-article">
+        <h2>The Ultimate Free Online Pro Image Editor: A True Canva Alternative</h2>
+        <p>In the modern digital landscape, visual content is king. Whether you are crafting an engaging post for social media, updating a graphic for your small business website, attempting to generate a viral meme, or simply cropping a personal photograph for a resume, having immediate access to a high-quality photo editor is completely non-negotiable. However, the internet is flooded with platforms that trap you in endless sign-up loops, demand expensive monthly subscriptions, or worse, ruin your final masterpiece by slapping a massive, unremovable watermark right across the center of your image.</p>
+        
+        <p>This widespread frustration is exactly the reason we engineered the PrintsJob Pro Image Editor. We recognized a massive gap in the market for a tool that genuinely respects the user's time and creativity. We set out to build a highly capable, Canva-alternative online editor that removes every single barrier to entry. There are absolutely no mandatory user accounts, no hidden premium paywalls, no aggressive advertising pop-ups, and under no circumstances will we ever add a watermark to your designs. What you create using our editor belongs to you, 100%, forever.</p>
+
+        <h2>Why Use This Image Editor Instead of Heavy Desktop Software?</h2>
+        <p>Professional desktop applications like Adobe Photoshop or Illustrator are undeniably powerful pieces of software. Yet, let's be entirely honest: they are also incredibly expensive, require massive amounts of computer memory to run smoothly, and come with a learning curve that can take months, if not years, to fully master. On the other hand, popular web-based editors like Canva are fantastic for template-based design, but they can often feel bloated. When you simply need to make a quick adjustment, add a layer of text, or resize an image to specific pixel dimensions, getting lost navigating through hundreds of locked "Pro" templates is an incredibly frustrating experience.</p>
+
+        <p>Our Pro Image Editor takes a different approach. We have extracted the most essential, powerful features found in those premium software programs—such as unlimited layer stacking, advanced typographic controls, geometric shape insertion, and high-fidelity exporting—and streamlined them into a lightning-fast, highly intuitive interface. Our system is designed for speed. The exact second you upload your photograph, our intelligent canvas engine automatically detects the dimensions and fits your workspace perfectly to your picture. You never have to deal with awkward blank white borders or accidentally stretch your image out of proportion again.</p>
+
+        <h2>Total Data Privacy Through Client-Side Processing</h2>
+        <p>In today's interconnected digital era, data privacy is not just a luxury; it is an absolute necessity. There are many instances where you might need to digitally alter a highly sensitive document—such as a driver's license, a confidential bank statement, or an intimate family photograph. The terrifying reality about the vast majority of "free" online photo editors is that they actually upload your private pictures to their remote servers to process the edits, before sending the final image back to you. You have no guarantee regarding who is looking at your data or if those files are being permanently stored and harvested on a server halfway across the world.</p>
+
+        <p>The PrintsJob editor operates on an entirely different, incredibly secure architectural paradigm known as "client-side processing." In plain English, this means that all of the complex editing mathematics, layer rendering, and final image generation happen exclusively right inside your web browser (like Google Chrome or Safari). Your photograph literally never leaves your personal computer, tablet, or smartphone. We never see your images, and they never ever touch our web servers. The very moment you close the browser tab, your work is permanently wiped from memory. You can edit your most confidential, private documents with total peace of mind.</p>
+
+        <h2>Professional Features Without the Paywall</h2>
+        <p>Just because our editor is entirely free does not mean it lacks professional firepower. We have meticulously packed this web utility with the precise tools you need to elevate your visual content:</p>
+        <ul>
+            <li><strong>Premium Typography Integration:</strong> Forget about being limited to standard, boring system fonts like Arial or Times New Roman. We have directly integrated our text tool with the Google Web Fonts library. This allows you to instantly apply gorgeous, professional-grade typography like "Montserrat," "Pacifico," "Oswald," and "Righteous" to make your promotional graphics and social media text truly pop.</li>
+            <li><strong>Infinite Layer Management:</strong> You are never restricted to editing just a single, flat background picture. Our engine supports infinite overlay layering. You can effortlessly upload PNG transparent logos, add digital stickers, or place multiple images on top of one another. Need a graphic to sit behind your text? Simply utilize our "Send Back" layer control to instantly push it down in the visual hierarchy.</li>
+            <li><strong>Advanced Resizing & Auto-Fitting:</strong> Social media platforms require highly specific image dimensions. If you need a square 1080x1080 post for Instagram, simply type those pixels into our Custom Resize tool. Our intelligent algorithm will instantly reshape your canvas and dynamically scale your background image to cover the entire area perfectly, ensuring zero blank spaces or transparent gaps are left behind.</li>
+            <li><strong>See-Through Custom Watermarks:</strong> If you are a digital artist or photographer who wants to protect your intellectual property before uploading it to the internet, our text tools double as a watermark generator. You can type your name or copyright information, drastically fade the text using our universal opacity slider, and turn it into a soft, professional, see-through watermark layer.</li>
+        </ul>
+
+        <h2>Choosing the Perfect Export Format: WebP, PNG, or JPG?</h2>
+        <p>When you have applied your final edits, added your text, and perfected your layers, it is time to save your creation. We provide you with three distinctly different professional file formats to download your work. If you are not a seasoned computer expert, choosing the correct file extension can be somewhat confusing. Here is an easy-to-understand breakdown of which format you should select for your specific needs:</p>
+        
+        <h3>1. WebP Format (The Ultimate Choice for Websites and Blogs)</h3>
+        <p>If you are a web developer, run an online e-commerce store, or manage a blog, you should almost always choose to export in WebP. Created by Google, WebP is a highly advanced, modern image format designed specifically for the internet. It utilizes incredibly complex compression algorithms to shrink the physical file size of your image down to be remarkably small, while somehow maintaining a crystal-clear, high-definition visual quality. Smaller file sizes mean that your website pages will load at lightning speed, which drastically improves user experience and provides a massive boost to your Google SEO rankings.</p>
+        
+        <h3>2. PNG Format (The Heavy-Duty Choice for Text and Logos)</h3>
+        <p>PNG stands as the undisputed king of "lossless" image formats. This means it does not compress or degrade your image quality in any way; every single pixel remains flawlessly sharp. If your design features a transparent background, a newly crafted logo, or an abundance of small, highly detailed text that needs to remain perfectly readable upon zooming in, PNG is your absolute best friend. While the file size will be noticeably larger than a JPG or WebP, it guarantees that no visual artifacts or blurring will occur.</p>
+        
+        <h3>3. JPG / JPEG Format (The Classic Standard for Everyday Photos)</h3>
+        <p>JPG is the traditional, universally accepted format utilized by virtually every digital camera and smartphone on the planet. It is ideally suited for standard, everyday photographs containing thousands of different colors—such as a landscape sunset, a selfie, or a photo of your pets. Our export system automatically applies a smart compression to JPG files so that they do not consume excessive amounts of storage space on your hard drive, all while looking absolutely spectacular to the human eye.</p>
+
+        <h2>Ready to Start Designing?</h2>
+        <p>There is absolutely no software to download, no installation wizards to click through, no passwords to memorize, and genuinely nothing to purchase. Simply scroll back up to the top of the page, click that prominent red "Choose Image" button, and begin exploring the tools. Welcome to the fastest, most secure, and easiest way to professionally edit your pictures online!</p>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // INITIALIZATION & FABRIC SETUP
+    // ==========================================
+    WebFont.load({
+        google: {
+            families: ['Anton', 'Bebas Neue', 'Caveat', 'Cinzel', 'Comic Neue', 'Dancing Script', 'Montserrat', 'Oswald', 'Pacifico', 'Permanent Marker', 'Playfair Display', 'Poppins', 'Righteous', 'Roboto']
+        },
+        active: function() {
+            if (typeof canvas !== 'undefined') {
+                canvas.renderAll(); 
+            }
+        }
+    });
+
+    const canvas = new fabric.Canvas('mainCanvas', { 
+        preserveObjectStacking: true,
+        backgroundColor: 'transparent' 
+    });
+    
+    const wrapper = document.getElementById('wrapper');
+    const scaleWrapper = document.getElementById('scaleWrapper');
+
+    // HISTORY & FOCUS TRACKER VARIABLES
+    let historyStack = [];
+    let historyIndex = -1;
+    let isHistoryProcessing = false;
+    let lastActiveText = null; 
+
+    // ==========================================
+    // 1. DYNAMIC VISUAL SCALING
+    // ==========================================
+    function fitCanvasToScreen() {
+        if (canvas.width === 0 || canvas.height === 0) return;
+        const padding = 40;
+        const outerWidth = wrapper.clientWidth - padding;
+        const outerHeight = wrapper.clientHeight - padding;
+        
+        const scaleX = outerWidth / canvas.width;
+        const scaleY = outerHeight / canvas.height;
+        const scale = Math.min(scaleX, scaleY, 1); 
+
+        scaleWrapper.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitCanvasToScreen);
+
+    // ==========================================
+    // 2. SMART UPLOAD
+    // ==========================================
+    document.getElementById('imgUpload').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(f) {
+            fabric.Image.fromURL(f.target.result, function(img) {
+                canvas.clear();
+                canvas.backgroundColor = 'transparent'; 
+                historyStack = []; historyIndex = -1;
+                hideDynamicMenus();
+
+                canvas.setWidth(img.width);
+                canvas.setHeight(img.height);
+
+                img.set({ 
+                    originX: 'center', originY: 'center', 
+                    left: canvas.width/2, top: canvas.height/2,
+                    selectable: true, evented: true, 
+                    cornerColor: '#ff3131', borderColor: '#ff3131', transparentCorners: false,
+                    isMainBackground: true 
+                });
+                
+                canvas.add(img);
+                canvas.setActiveObject(img);
+
+                document.getElementById('placeholderText').style.display = 'none';
+                document.getElementById('fileActionGroup').style.display = 'block';
+                document.getElementById('exportContainer').style.display = 'block';
+                document.getElementById('resizeGroup').style.display = 'block';
+                
+                document.getElementById('resizeW').value = Math.round(canvas.width);
+                document.getElementById('resizeH').value = Math.round(canvas.height);
+
+                fitCanvasToScreen();
+                saveHistory();
+            });
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // ==========================================
+    // 3. EXACT FIT RESIZE
+    // ==========================================
+    function applyResize() {
+        const w = parseInt(document.getElementById('resizeW').value);
+        const h = parseInt(document.getElementById('resizeH').value);
+        if(!w || !h) return;
+
+        const oldW = canvas.width;
+        const oldH = canvas.height;
+
+        canvas.setWidth(w);
+        canvas.setHeight(h);
+
+        const mainImg = canvas.getObjects().find(o => o.isMainBackground);
+
+        if (mainImg) {
+            const scaleX = w / mainImg.width;
+            const scaleY = h / mainImg.height;
+            
+            mainImg.set({
+                scaleX: scaleX,
+                scaleY: scaleY,
+                originX: 'center',
+                originY: 'center',
+                left: w / 2, 
+                top: h / 2
+            });
+            mainImg.setCoords();
+        }
+
+        const dx = (w - oldW) / 2;
+        const dy = (h - oldH) / 2;
+
+        canvas.getObjects().forEach(obj => {
+            if (!obj.isMainBackground) {
+                obj.set({
+                    left: obj.left + dx,
+                    top: obj.top + dy
+                });
+                obj.setCoords();
+            }
+        });
+
+        fitCanvasToScreen();
+        canvas.renderAll();
+        saveHistory();
+    }
+
+    // ==========================================
+    // 4. LIVE PREVIEW MENU ENGINE
+    // ==========================================
+    canvas.on('selection:created', handleSelection);
+    canvas.on('selection:updated', handleSelection);
+    canvas.on('selection:cleared', hideDynamicMenus);
+
+    function hideDynamicMenus() {
+        document.getElementById('objectControls').style.display = 'none';
+        document.getElementById('textControls').style.display = 'none';
+        document.getElementById('shapeControls').style.display = 'none';
+        document.getElementById('imageControls').style.display = 'none';
+        document.getElementById('patternPanControls').style.display = 'none';
+    }
+
+    function handleSelection(e) {
+        const obj = canvas.getActiveObject();
+        if (!obj) return hideDynamicMenus();
+
+        document.getElementById('objectControls').style.display = 'block';
+        document.getElementById('objOpacity').value = (obj.opacity || 1) * 100;
+        document.getElementById('valOpacity').innerText = Math.round((obj.opacity || 1) * 100) + '%';
+        document.getElementById('btnLock').innerHTML = obj.lockMovementX ? '<span>🔒</span> Unlock' : '<span>🔓</span> Lock';
+        document.getElementById('btnLock').classList.toggle('active', obj.lockMovementX);
+
+        if (obj.type === 'i-text' || obj.type === 'textbox') {
+            lastActiveText = obj;
+            
+            document.getElementById('textControls').style.display = 'block';
+            document.getElementById('shapeControls').style.display = 'none';
+            document.getElementById('imageControls').style.display = 'none';
+            document.getElementById('patternPanControls').style.display = 'none';
+            
+            const currentFont = (obj.fontFamily || 'Montserrat').replace(/['"]/g, '');
+            document.getElementById('textFont').value = currentFont;
+            
+            if (typeof obj.fill === 'string') document.getElementById('textColor').value = obj.fill;
+            
+            document.getElementById('textSize').value = obj.fontSize;
+            document.getElementById('valFontSize').innerText = Math.round(obj.fontSize);
+
+            document.getElementById('btnBold').classList.toggle('active', obj.fontWeight === 'bold');
+            document.getElementById('btnItalic').classList.toggle('active', obj.fontStyle === 'italic');
+            document.getElementById('btnUnderline').classList.toggle('active', obj.underline);
+
+        } else if (['rect', 'circle', 'triangle', 'path'].includes(obj.type)) {
+            document.getElementById('shapeControls').style.display = 'block';
+            document.getElementById('textControls').style.display = 'none';
+            document.getElementById('imageControls').style.display = 'none';
+            
+            if(typeof obj.fill === 'string') {
+                document.getElementById('shapeColor').value = obj.fill;
+                document.getElementById('patternPanControls').style.display = 'none';
+            } else if (obj.fill && obj.fill.source) {
+                // Display the new Pan/Zoom sliders when a pattern mask is detected
+                document.getElementById('patternPanControls').style.display = 'block';
+                document.getElementById('panX').value = obj.panX || 0;
+                document.getElementById('panY').value = obj.panY || 0;
+                document.getElementById('patternZoom').value = obj.patternZoom || 100;
+                document.getElementById('valPatternZoom').innerText = (obj.patternZoom || 100) + '%';
+            }
+            
+        } else if (obj.type === 'image') {
+            document.getElementById('imageControls').style.display = 'block';
+            document.getElementById('shapeControls').style.display = 'none';
+            document.getElementById('textControls').style.display = 'none';
+            document.getElementById('patternPanControls').style.display = 'none';
+        } else {
+            hideDynamicMenus();
+        }
+    }
+
+    // ==========================================
+    // FONT RENDERING
+    // ==========================================
+    function updateFontFamily(fontName) {
+        let activeObj = canvas.getActiveObject();
+        if (!activeObj && lastActiveText) activeObj = lastActiveText;
+        if (!activeObj || !activeObj.set) return;
+
+        const cleanFontName = fontName.replace(/['"]/g, '');
+
+        if (activeObj.isEditing && activeObj.selectionStart !== activeObj.selectionEnd) {
+            activeObj.setSelectionStyles({ fontFamily: cleanFontName });
+        } else {
+            activeObj.set('fontFamily', cleanFontName);
+        }
+        
+        activeObj.initDimensions();
+        activeObj.setCoords();
+        activeObj.dirty = true;
+        
+        canvas.renderAll();
+        saveHistory();
+    }
+
+    function updateObjectProperty(property, value) {
+        let activeObj = canvas.getActiveObject();
+        if (!activeObj && lastActiveText && ['fill', 'fontSize', 'textAlign'].includes(property)) {
+            activeObj = lastActiveText;
+        }
+        if (!activeObj) return;
+        
+        if (activeObj.type === 'activeSelection') {
+            activeObj.forEachObject(o => o.set(property, value));
+        } else {
+            activeObj.set(property, value);
+        }
+        
+        // Hide pattern adjusters if user changes shape back to a solid color
+        if (property === 'fill' && typeof value === 'string') {
+            document.getElementById('patternPanControls').style.display = 'none';
+        }
+
+        canvas.renderAll();
+        saveHistory();
+    }
+
+    function toggleTextFormat(prop, trueVal, falseVal) {
+        let obj = canvas.getActiveObject();
+        if (!obj && lastActiveText) obj = lastActiveText;
+        if (!obj) return;
+        
+        const current = obj.get(prop);
+        const newVal = current === trueVal ? falseVal : trueVal;
+        
+        if (obj.isEditing && obj.selectionStart !== obj.selectionEnd) {
+            const style = {};
+            style[prop] = newVal;
+            obj.setSelectionStyles(style);
+        } else {
+            obj.set(prop, newVal);
+        }
+        
+        obj.initDimensions();
+        canvas.renderAll();
+        handleSelection({selected: [obj]}); 
+        saveHistory();
+    }
+
+    function toggleTextBool(prop) {
+        let obj = canvas.getActiveObject();
+        if (!obj && lastActiveText) obj = lastActiveText;
+        if (!obj) return;
+        
+        const newVal = !obj.get(prop);
+        
+        if (obj.isEditing && obj.selectionStart !== obj.selectionEnd) {
+            const style = {};
+            style[prop] = newVal;
+            obj.setSelectionStyles(style);
+        } else {
+            obj.set(prop, newVal);
+        }
+        
+        obj.initDimensions();
+        canvas.renderAll();
+        handleSelection({selected: [obj]});
+        saveHistory();
+    }
+
+    // ==========================================
+    // ELEMENTS & ADVANCED FEATURES
+    // ==========================================
+    function addText() {
+        if(canvas.width === 0) { alert("Please upload a background image first."); return; }
+        
+        document.fonts.load(`16px "Montserrat"`).then(() => {
+            const text = new fabric.IText('Your Text Here', {
+                left: canvas.width / 2, top: canvas.height / 2, originX: 'center', originY: 'center',
+                fontFamily: 'Montserrat', fill: '#ffffff', fontSize: Math.max(canvas.width * 0.05, 40),
+                fontWeight: 'bold', cornerColor: '#ff3131', borderColor: '#ff3131', transparentCorners: false
+            });
+            
+            canvas.add(text);
+            canvas.setActiveObject(text);
+            saveHistory();
+        });
+    }
+
+    function addShape(type) {
+        if(canvas.width === 0) { alert("Please upload a background image first."); return; }
+        let shape;
+        const config = {
+            left: canvas.width/2, top: canvas.height/2, originX: 'center', originY: 'center',
+            fill: '#11131a', cornerColor: '#ff3131', borderColor: '#ff3131', transparentCorners: false
+        };
+        const size = Math.max(canvas.width * 0.2, 100);
+
+        if (type === 'rect') shape = new fabric.Rect({ ...config, width: size, height: size });
+        if (type === 'circle') shape = new fabric.Circle({ ...config, radius: size/2 });
+        if (type === 'triangle') shape = new fabric.Triangle({ ...config, width: size, height: size });
+        
+        if (shape) {
+            canvas.add(shape);
+            canvas.setActiveObject(shape);
+            saveHistory();
+        }
+    }
+
+    function toggleFlip(direction) {
+        const obj = canvas.getActiveObject();
+        if (!obj) return;
+        obj.set(direction, !obj[direction]);
+        canvas.renderAll();
+        saveHistory();
+    }
+
+    function applyImageFilter(filterType, value) {
+        const obj = canvas.getActiveObject();
+        if (!obj || obj.type !== 'image') return;
+
+        if (!obj.filters) obj.filters = [];
+
+        if (filterType === 'brightness') {
+            obj.filters = obj.filters.filter(f => f.type !== 'Brightness');
+            
+            const numVal = parseFloat(value);
+            if (numVal !== 0) {
+                const filter = new fabric.Image.filters.Brightness({ brightness: numVal });
+                obj.filters.push(filter);
+            }
+        }
+        
+        obj.applyFilters();
+        canvas.renderAll();
+    }
+
+    // ==========================================
+    // SHAPE FRAMES & PAN/ZOOM MASKS (CRITICAL FIX)
+    // ==========================================
+    document.getElementById('shapeFillUpload').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        
+        const activeObj = canvas.getActiveObject();
+        if (!activeObj || !['rect', 'circle', 'triangle'].includes(activeObj.type)) {
+            alert("Please select a shape first.");
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(f) {
+            const imgElement = new Image();
+            imgElement.onload = function() {
+                
+                const objW = activeObj.type === 'circle' ? activeObj.radius * 2 : activeObj.width;
+                const objH = activeObj.type === 'circle' ? activeObj.radius * 2 : activeObj.height;
+
+                const scaleX = objW / imgElement.width;
+                const scaleY = objH / imgElement.height;
+                const scale = Math.max(scaleX, scaleY);
+
+                const offsetX = (objW - imgElement.width * scale) / 2;
+                const offsetY = (objH - imgElement.height * scale) / 2;
+
+                const pattern = new fabric.Pattern({
+                    source: imgElement,
+                    repeat: 'no-repeat',
+                    patternTransform: [scale, 0, 0, scale, offsetX, offsetY]
+                });
+
+                // Store mathematical baselines for smooth zooming/panning
+                activeObj.set({
+                    baseScale: scale,
+                    panX: 0,
+                    panY: 0,
+                    patternZoom: 100,
+                    fill: pattern
+                });
+
+                document.getElementById('panX').value = 0;
+                document.getElementById('panY').value = 0;
+                document.getElementById('patternZoom').value = 100;
+                document.getElementById('valPatternZoom').innerText = '100%';
+                document.getElementById('patternPanControls').style.display = 'block';
+
+                activeObj.dirty = true;
+                canvas.renderAll();
+                saveHistory();
+            };
+            imgElement.src = f.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = ''; 
+    });
+
+    // THE CACHE FIX: Destroy and rebuild the pattern instantly when slider moves
+    function updatePatternPan() {
+        const obj = canvas.getActiveObject();
+        if (!obj || !obj.fill || !obj.fill.source) return;
+
+        const px = parseInt(document.getElementById('panX').value);
+        const py = parseInt(document.getElementById('panY').value);
+        const zoom = parseInt(document.getElementById('patternZoom').value) / 100;
+
+        const newScale = (obj.baseScale || 1) * zoom;
+
+        const objW = obj.type === 'circle' ? obj.radius * 2 : obj.width;
+        const objH = obj.type === 'circle' ? obj.radius * 2 : obj.height;
+
+        const imgSource = obj.fill.source;
+        const imgW = imgSource.naturalWidth || imgSource.width;
+        const imgH = imgSource.naturalHeight || imgSource.height;
+
+        const centeredOffsetX = (objW - imgW * newScale) / 2;
+        const centeredOffsetY = (objH - imgH * newScale) / 2;
+
+        // CRITICAL FIX: Creating a "new fabric.Pattern" forces the canvas engine 
+        // to bypass its cache and draw the image in real-time.
+        const newPattern = new fabric.Pattern({
+            source: imgSource,
+            repeat: 'no-repeat',
+            patternTransform: [
+                newScale, 0, 0, newScale,
+                centeredOffsetX + px,
+                centeredOffsetY + py
+            ]
+        });
+
+        obj.set('fill', newPattern);
+        
+        obj.set({
+            panX: px,
+            panY: py,
+            patternZoom: zoom * 100
+        });
+
+        obj.dirty = true;
+        canvas.renderAll();
+    }
+
+
+    // Overlays
+    document.getElementById('overlayUpload').addEventListener('change', function(e) {
+        const files = e.target.files;
+        if (!files.length || canvas.width === 0) return;
+
+        for(let i=0; i<files.length; i++) {
+            const reader = new FileReader();
+            reader.onload = function(f) {
+                fabric.Image.fromURL(f.target.result, function(img) {
+                    img.scaleToWidth(canvas.width * 0.3);
+                    img.set({
+                        left: canvas.width/2, top: canvas.height/2, originX: 'center', originY: 'center',
+                        cornerColor: '#ff3131', borderColor: '#ff3131', transparentCorners: false
+                    });
+                    canvas.add(img);
+                    canvas.setActiveObject(img);
+                    saveHistory();
+                });
+            };
+            reader.readAsDataURL(files[i]);
+        }
+        e.target.value = ''; 
+    });
+
+    // Layer Controls
+    function moveLayer(direction) {
+        const obj = canvas.getActiveObject();
+        if (!obj) return;
+        if (direction === 'up') canvas.bringForward(obj);
+        if (direction === 'down') canvas.sendBackwards(obj);
+        canvas.renderAll();
+        saveHistory();
+    }
+
+    function duplicateElement() {
+        const obj = canvas.getActiveObject();
+        if (!obj) return;
+        obj.clone(function(cloned) {
+            canvas.discardActiveObject();
+            cloned.set({ left: cloned.left + 20, top: cloned.top + 20, evented: true });
+            canvas.add(cloned);
+            canvas.setActiveObject(cloned);
+            canvas.renderAll();
+            saveHistory();
+        });
+    }
+
+    function deleteSelectedObject() {
+        const obj = canvas.getActiveObject();
+        if (obj && !obj.isEditing) {
+            canvas.remove(obj);
+            canvas.discardActiveObject();
+            hideDynamicMenus();
+            canvas.renderAll();
+            saveHistory();
+        }
+    }
+
+    function toggleLock() {
+        const obj = canvas.getActiveObject();
+        if (!obj) return;
+        const isLocked = !obj.lockMovementX;
+        obj.set({
+            lockMovementX: isLocked, lockMovementY: isLocked, lockRotation: isLocked,
+            lockScalingX: isLocked, lockScalingY: isLocked, hasControls: !isLocked,
+            borderColor: isLocked ? 'gray' : '#ff3131'
+        });
+        canvas.renderAll();
+        handleSelection({selected: [obj]});
+        saveHistory();
+    }
+
+    function applyTiledWatermark() {
+        if(canvas.width === 0) return;
+        const text = prompt("Enter watermark text:", "PrintsJob");
+        if(!text) return;
+
+        const patternSourceCanvas = new fabric.StaticCanvas();
+        const wt = new fabric.Text(text, { fontSize: 24, fontFamily: 'Arial', fill: '#ffffff', fontWeight: 'bold' });
+        patternSourceCanvas.add(wt);
+        patternSourceCanvas.setDimensions({ width: wt.width + 60, height: wt.height + 60 }); 
+
+        const pattern = new fabric.Pattern({ source: patternSourceCanvas.getElement(), repeat: 'repeat' });
+        const tileRect = new fabric.Rect({
+            width: canvas.width * 2, height: canvas.height * 2, 
+            left: canvas.width/2, top: canvas.height/2, originX: 'center', originY: 'center',
+            fill: pattern, opacity: 0.15, angle: -30, selectable: true, evented: true,
+            cornerColor: '#ff3131', borderColor: '#ff3131', transparentCorners: false
+        });
+
+        canvas.add(tileRect);
+        canvas.setActiveObject(tileRect);
+        saveHistory();
+    }
+
+    // ==========================================
+    // 6. HISTORY & EXPORT
+    // ==========================================
+    function saveHistory() {
+        if (isHistoryProcessing) return;
+        historyStack = historyStack.slice(0, historyIndex + 1);
+        
+        // Ensure new custom Pan/Zoom properties are pushed to history memory
+        const json = canvas.toJSON(['selectable', 'evented', 'cornerColor', 'borderColor', 'transparentCorners', 'lockMovementX', 'lockMovementY', 'lockRotation', 'lockScalingX', 'lockScalingY', 'hasControls', 'filters', 'isMainBackground', 'baseScale', 'panX', 'panY', 'patternZoom']);
+        
+        historyStack.push({ json: json, w: canvas.width, h: canvas.height });
+        historyIndex++;
+        
+        document.getElementById('btnUndo').style.opacity = historyIndex <= 0 ? 0.3 : 1;
+        document.getElementById('btnRedo').style.opacity = historyIndex >= historyStack.length - 1 ? 0.3 : 1;
+        
+        canvas.getObjects().forEach(obj => {
+           if(obj.type === 'image' && obj.filters && obj.filters.length > 0) {
+               obj.applyFilters();
+           }
+        });
+    }
+
+    function loadHistory(state) {
+        isHistoryProcessing = true;
+        canvas.setWidth(state.w);
+        canvas.setHeight(state.h);
+        canvas.loadFromJSON(state.json, function() {
+            document.getElementById('resizeW').value = Math.round(canvas.width);
+            document.getElementById('resizeH').value = Math.round(canvas.height);
+            
+            canvas.getObjects().forEach(obj => {
+                if (obj.type === 'image' && obj.filters && obj.filters.length > 0) {
+                    obj.applyFilters();
+                }
+            });
+            
+            canvas.renderAll();
+            fitCanvasToScreen();
+            isHistoryProcessing = false;
+            hideDynamicMenus();
+        });
+    }
+
+    function undoEdit() { if (historyIndex > 0) { historyIndex--; loadHistory(historyStack[historyIndex]); } }
+    function redoEdit() { if (historyIndex < historyStack.length - 1) { historyIndex++; loadHistory(historyStack[historyIndex]); } }
+
+    canvas.on('object:modified', saveHistory);
+
+    function clearTool() {
+        if(confirm("Start entirely over?")) location.reload();
+    }
+
+    function toggleExportOptions() {
+        document.getElementById('triggerExportBtn').style.display = 'none';
+        document.getElementById('exportFormatOptions').style.display = 'grid';
+    }
+
+    function executeDownload(format) {
+        canvas.discardActiveObject(); 
+        hideDynamicMenus();
+        
+        if (format === 'jpeg') {
+            canvas.backgroundColor = '#ffffff';
+        } else {
+            canvas.backgroundColor = 'transparent';
+        }
+        canvas.renderAll();
+
+        const dataURL = canvas.toDataURL({ format: format, quality: 0.9, multiplier: 1 });
+        let fileName = document.getElementById('exportFileName').value.trim() || 'PrintsJob_Design';
+
+        const link = document.createElement('a');
+        link.download = `${fileName}.${format}`;
+        link.href = dataURL;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        canvas.backgroundColor = 'transparent';
+        canvas.renderAll();
+        
+        document.getElementById('triggerExportBtn').style.display = 'block';
+        document.getElementById('exportFormatOptions').style.display = 'none';
+    }
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', function(e) {
+        if (e.key === 'Delete' || e.key === 'Backspace') {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable) return;
+            deleteSelectedObject();
+        }
+    });
+
+</script>
+
+    </main>
+
+    <footer>
+        <div class="footer-col">
+            <a href="/" class="logo" style="margin-bottom: 20px; display: block;">Prints<span>Job</span></a>
+            <p style="color: #666; font-size: 0.9rem; max-width: 250px;">Your trusted platform for career growth, premium courses, and fast, secure online utilities.</p>
+            <p style="color: #444; font-size: 0.8rem; margin-top: 30px;">&copy; 2026 PrintsJob. All Rights Reserved.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Menu</h3>
+            <a href="/academy">Academy</a>
+            <a href="/tools">Our Tools</a>
+            <a href="/resume-maker">Resume Maker</a>
+            <a href="/typing-hub">Typing Hub</a>
+            <a href="https://printsjob.com/blog">Blogs</a>
+        </div>
+        <div class="footer-col">
+            <h3>Support & Legal</h3>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact Us</a>            
+            <a href="/privacy-policy">Privacy Policy</a>            
+            <a href="/terms-of-use">Terms of Use</a>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // --- MOBILE UI LOGIC ---
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('mobileSidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            const searchWrapper = document.getElementById('mobileSearchWrapper');
+            const body = document.body;
+
+            sidebar.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+            searchWrapper.classList.remove('mobile-active');
+
+            // Toggle Body Scroll Lock
+            if (sidebar.classList.contains('active')) {
+                body.classList.add('no-scroll');
+            } else {
+                body.classList.remove('no-scroll');
+            }
+        }
+
+        function toggleMobileSearch() {
+            const searchWrapper = document.getElementById('mobileSearchWrapper');
+            const searchInput = document.getElementById('mobileSearchInput');
+            const sidebar = document.getElementById('mobileSidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            const body = document.body;
+
+            searchWrapper.classList.toggle('mobile-active');
+            
+            if (searchWrapper.classList.contains('mobile-active')) {
+                searchInput.focus();
+            }
+
+            // Ensure sidebar closes when search opens
+            sidebar.classList.remove('active');
+            menuToggle.classList.remove('active');
+            body.classList.remove('no-scroll');
+        }
+
+        function toggleMobileDropdown(event) {
+            event.preventDefault();
+            // Toggle the active class on the parent .mobile-dropdown container
+            event.currentTarget.parentElement.classList.toggle('active');
+        }
+
+        // Auto-close sidebar and unlock scroll when a mobile link is clicked
+        document.querySelectorAll('.mobile-sidebar a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileSidebar').classList.remove('active');
+                document.getElementById('menuToggle').classList.remove('active');
+                document.body.classList.remove('no-scroll');
+            });
+        });
+
+        // --- SMART SEARCH ENGINE LOGIC ---
+        const siteTools = [
+            { name: "PrintsJob Academy (All Courses)", url: "/academy" },
+            { name: "Course: Cyber Security & OSINT", url: "/academy" },
+            { name: "Course: Computer Network Fundamentals", url: "/academy" },
+            { name: "Course: Data Science Interviews", url: "/academy" },
+            { name: "Course: SEBI Grade A IT Mock Tests", url: "/academy" },
+            
+            // NEW VIDEO TOOLS ADDED HERE
+            { name: "Video Cropper & Trimmer", url: "/video-cropper-trimmer" },
+            { name: "Video Compressor", url: "/video-compressor" },
+            { name: "Audio & Video Mixer", url: "/audio-mixer" },
+            { name: "Video Sequence Merger", url: "/video-merger" },
+            { name: "Cinematic Enhancer & Branding Studio", url: "/cinematic-studio" },
+
+            { name: "Image Editor & Cropper", url: "/image-editor" },
+            { name: "Voice to Text", url: "/voice-to-text" },
+            { name: "Photo Enhancer", url: "/photo-enhancer" },
+            { name: "Meme Generator", url: "/meme-generator" },
+            { name: "Compress Image", url: "/compress-image" },
+            { name: "Resize Image", url: "/resize-image" },
+            { name: "JPG to PNG", url: "/jpg-to-png" },
+            { name: "Image to PDF", url: "/image-to-pdf" },
+            { name: "Split PDF", url: "/split-pdf" },
+            { name: "Merge PDF", url: "/merge-pdf" },
+            { name: "PDF to Text", url: "/pdf-to-text-extraction" },
+            { name: "Text Compare", url: "/text-compare" },
+            { name: "Word Counter", url: "/word-counter" },
+            { name: "Text to Speech", url: "/text-to-speech" },
+            { name: "PPT to Text", url: "/ppt-to-text-extraction" },
+            { name: "QR Code Generator", url: "/qr-code-generator" },
+            { name: "Unit Converter", url: "/unit-converter" },
+            { name: "URL Encode Decode", url: "/url-encode-decode" },
+            { name: "HTML Encode Decode", url: "/html-encode-decode" },
+            { name: "Resume Maker", url: "/resume-maker" },
+            { name: "Typing Hub Main Menu", url: "/typing-hub" },
+            { name: "Typing Test (Speed & Accuracy)", url: "/typing-hub/typing-test" },
+            { name: "Word Play Game", url: "/typing-hub/typing-word-game" }
+        ];
+
+        function attachSearchLogic(inputId, resultsId) {
+            const input = document.getElementById(inputId);
+            const results = document.getElementById(resultsId);
+
+            if(input && results) {
+                input.addEventListener('keyup', function() {
+                    const query = this.value.toLowerCase().trim();
+                    results.innerHTML = ''; 
+
+                    if (query.length > 0) {
+                        const matches = siteTools.filter(tool => tool.name.toLowerCase().includes(query));
+                        
+                        if (matches.length > 0) {
+                            matches.forEach(tool => {
+                                const link = document.createElement('a');
+                                link.href = tool.url;
+                                link.className = 'search-item';
+                                if (tool.name.startsWith("Course:")) {
+                                    link.innerHTML = `<span style="color: var(--theme-red);">🎓 ${tool.name}</span>`;
+                                } else {
+                                    link.textContent = tool.name;
+                                }
+                                results.appendChild(link);
+                            });
+                            results.classList.add('active');
+                        } else {
+                            const noResult = document.createElement('div');
+                            noResult.className = 'search-item';
+                            noResult.textContent = "No courses or tools found...";
+                            noResult.style.color = "var(--text-grey)";
+                            results.appendChild(noResult);
+                            results.classList.add('active');
+                        }
+                    } else {
+                        results.classList.remove('active');
+                    }
+                });
+
+                document.addEventListener('click', function(event) {
+                    if (!input.contains(event.target) && !results.contains(event.target)) {
+                        results.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        attachSearchLogic('desktopSearchInput', 'desktopSearchResults');
+        attachSearchLogic('mobileSearchInput', 'mobileSearchResults');
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2a68eb1a01ad4abcb02a60d63680d934","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

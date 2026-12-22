@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>    
+    <meta charset="UTF-8">    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
+    
+    <title>Merge PDF Files Online Free | Combine PDFs Securely | PrintsJob</title>        
+    
+    <meta name="description" content="Combine multiple PDF documents into one single file instantly. Drag and drop to reorder. 100% free, secure, and private client-side processing.">    
+    <meta name="keywords" content="merge pdf, combine pdf files, join pdf online, free pdf merger, merge pdf without uploading, PrintsJob">    
+    
+    <link rel="canonical" href="https://printsjob.com/merge-pdf">
+
+    <meta name="theme-color" content="#050505">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/web-app-manifest-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/web-app-manifest-512x512.png">
+
+    <meta property="og:title" content="Free Secure PDF Merger | PrintsJob">
+    <meta property="og:description" content="Combine multiple PDF documents into one single file instantly. Drag and drop to reorder.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://printsjob.com/merge-pdf">
+    <meta property="og:image" content="https://printsjob.com/mainlogo.png">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Secure PDF Merger | PrintsJob">
+    <meta name="twitter:description" content="Combine multiple PDF documents into one single file instantly. Drag and drop to reorder.">
+    <meta name="twitter:image" content="https://printsjob.com/mainlogo.png">
+
+    <script id="cookieyes" type="text/javascript" defer src="https://cdn-cookieyes.com/client_data/081a06f9e51cdfa1d8a344090c24f93e/script.js"></script> 
+    
+    <style>
+        /* GLOBAL FIX */
+        * { box-sizing: border-box; }
+        html, body { overflow-x: hidden; width: 100%; }
+
+        /* BODY SCROLL LOCK FOR MOBILE MENU */
+        body.no-scroll { overflow: hidden !important; touch-action: none; }
+
+        /* MASTER STYLES */
+        :root {
+            --dark-bg: #050505;
+            --box-grey: #121212;
+            --text-white: #ffffff;
+            --text-grey: #a0a0a0;
+            --theme-red: #ff3131;
+            --theme-red-gradient: linear-gradient(135deg, #ff3131 0%, #b21f1f 100%);
+        }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--dark-bg); color: var(--text-white); font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh;}
+
+        /* =========================================================
+           MODERN HEADER LAYOUT (3 Columns)
+           ========================================================= */        
+        header {            
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 9999;            
+            display: flex; justify-content: space-between; align-items: center;            
+            padding: 15px 4%;              
+            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);            
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }                
+        
+        .header-left { flex: 1; display: flex; justify-content: flex-start; }
+        .header-center { flex: 2; display: flex; justify-content: center; align-items: center; }
+        .header-right { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 15px; }
+
+        .logo { font-size: 1.8rem; font-weight: bold; text-decoration: none; color: #fff; letter-spacing: 1px; }        
+        .logo span { color: var(--theme-red); }
+
+        /* =========================================================
+           THE PREMIUM CAPSULE NAVIGATION (Desktop)
+           ========================================================= */ 
+        .nav-capsule-wrapper {
+            position: relative; display: flex; border-radius: 50px; padding: 1.5px; 
+            background: rgba(255, 255, 255, 0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 1;
+        }
+
+        .nav-capsule-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 50px; overflow: hidden; z-index: -1;
+        }
+
+        .nav-capsule-bg::before {
+            content: ''; position: absolute; top: 50%; left: 50%; width: 200%; height: 300%;
+            background: conic-gradient(from 0deg, transparent 60%, var(--theme-red) 100%);
+            animation: spin 3s linear infinite; transform-origin: center; transform: translate(-50%, -50%);
+        }
+
+        @keyframes spin { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        nav#navMenu {
+            position: relative; z-index: 10; background: #11131a; border-radius: 48px;
+            display: flex; align-items: center; gap: 5px; padding: 6px 10px;
+        }
+
+        nav#navMenu > a, .dropdown { 
+            color: #d1d5db; text-decoration: none; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.5px;
+            padding: 10px 20px; border-radius: 30px; transition: all 0.3s ease; display: flex; align-items: center; gap: 6px;
+        }
+        
+        .dropbtn { 
+            color: inherit; text-decoration: none; font-size: inherit; font-weight: inherit; letter-spacing: inherit; 
+            border: none; background: none; outline: none; font-family: inherit; display: flex; align-items: center; gap: 6px;
+            padding: 0; margin: 0; cursor: pointer;
+        }
+
+        nav#navMenu > a:hover, .dropdown:hover { background: var(--theme-red-gradient); color: #ffffff; box-shadow: 0 4px 15px rgba(255, 49, 49, 0.3); }
+
+        .dropbtn svg { width: 12px; height: 12px; transition: transform 0.3s ease; fill: currentColor; }
+        .dropdown:hover .dropbtn svg { transform: rotate(180deg); }
+
+        .dropdown { position: relative; }
+        .dropdown::after { content: ''; position: absolute; bottom: -20px; left: 0; width: 100%; height: 20px; }
+
+        .dropdown-content {
+            visibility: hidden; opacity: 0; pointer-events: none; position: absolute; background-color: #161824;
+            min-width: 220px; box-shadow: 0px 15px 35px rgba(0,0,0,0.8); z-index: 99; border-radius: 12px; border: 1px solid #1f2233; 
+            top: calc(100% + 15px); left: 50%; transform: translateX(-50%) translateY(10px);
+            padding: 10px 0; text-align: left; transition: all 0.3s ease;
+        }
+        
+        .dropdown:hover .dropdown-content { visibility: visible; opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+        .dropdown-content a {
+            color: #d1d5db; padding: 12px 20px; text-decoration: none; display: block; font-size: 0.95rem; font-weight: 600; transition: 0.2s;
+            border-radius: 0; background: transparent;
+        }
+        .dropdown-content a:hover { background-color: #1f2233; color: var(--theme-red); padding-left: 25px; box-shadow: none; }
+
+        /* =========================================================
+           HOVER-TO-EXPAND SEARCH BUTTON (Desktop)
+           ========================================================= */
+        .search-wrapper { position: relative; display: flex; align-items: center; justify-content: flex-end; }
+        .search-input {
+            width: 48px; height: 48px; padding: 10px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.1); 
+            background: #11131a; color: var(--text-white); font-size: 15px !important; outline: none; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            font-family: inherit; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .search-input::placeholder { color: transparent; transition: color 0.3s; font-weight: 600;}
+        .search-icon { position: absolute; right: 16px; color: #ffffff; pointer-events: none; transition: 0.3s; font-size: 16px; }
+        
+        .search-wrapper:hover .search-input, .search-input:focus { width: 250px; cursor: text; padding: 10px 45px 10px 20px; background: #11131a; border-color: var(--theme-red); }
+        .search-wrapper:hover .search-input::placeholder, .search-input:focus::placeholder { color: #8b949e; }
+        .search-wrapper:hover .search-icon, .search-input:focus + .search-icon { color: var(--theme-red); }
+        
+        .search-results {
+            display: none; position: absolute; top: calc(100% + 15px); right: 0; width: 280px;
+            background: #161824; border: 1px solid #1f2233; border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8); z-index: 1005; max-height: 300px; overflow-y: auto; text-align: left;
+        }
+        .search-results.active { display: block; animation: dropFadeSearch 0.2s ease; }
+        @keyframes dropFadeSearch { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .search-item { display: block; padding: 12px 20px; color: #d1d5db; text-decoration: none; border-bottom: 1px solid #1f2233; transition: 0.2s; font-size: 0.95rem; font-weight: 600;}
+        .search-item:last-child { border-bottom: none; }
+        .search-item:hover { background: #1f2233; color: var(--theme-red); padding-left: 25px; }
+
+        /* =========================================================
+           STRICT DESKTOP RULES
+           ========================================================= */
+        @media (min-width: 1025px) {
+            .mobile-sidebar, 
+            .mobile-controls, 
+            .mobile-search-wrapper { 
+                display: none !important; 
+            }
+        }
+
+        /* =========================================================
+           MOBILE ARCHITECTURE & LAYOUT
+           ========================================================= */        
+        @media (max-width: 1024px) {            
+            header { padding: 15px 5%; }
+            
+            .header-center { display: none !important; }
+            .header-right .search-wrapper { display: none !important; } 
+            
+            .mobile-controls { display: flex !important; align-items: center; gap: 20px; z-index: 10001; }
+            .mobile-search-btn { background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; padding: 0; outline: none; }
+
+            .menu-toggle { display: flex; flex-direction: column; cursor: pointer; gap: 6px; z-index: 10001; }
+            .menu-toggle span { width: 30px; height: 3px; background-color: #fff; transition: 0.3s; border-radius: 2px; }
+            .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+            
+            /* Mobile Search Overlay */
+            .mobile-search-wrapper { 
+                display: none; position: absolute; top: 65px; left: 0; width: 100%; margin: 0; 
+                padding: 15px 5%; background: #050505; border-bottom: 1px solid #1f2233; z-index: 999; 
+            }
+            .mobile-search-wrapper.mobile-active { display: flex; animation: slideDown 0.3s ease; }
+            .mobile-search-input { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #333; background: #121212; color: #fff; outline: none; font-size: 16px;}
+            
+            /* THE BULLETPROOF MOBILE SIDEBAR */
+            .mobile-sidebar {
+                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; height: 100dvh; 
+                background: #050505; z-index: 9998; display: flex; flex-direction: column;
+                padding: 80px 5% 50px; overflow-y: auto; transition: right 0.3s ease-in-out;
+            }
+
+            .mobile-sidebar.active { right: 0; }
+
+            /* Mobile Links & Accordions */
+            .mobile-link {
+                display: flex; width: 100%; padding: 20px 0; font-size: 1.3rem;
+                color: #d1d5db; text-decoration: none; border-bottom: 1px solid #1a1a1a;
+                font-weight: 600; justify-content: center; transition: 0.2s;
+            }
+            .mobile-dropdown { width: 100%; border-bottom: 1px solid #1a1a1a; display: flex; flex-direction: column; }
+            .mobile-dropdown-btn {
+                display: flex; align-items: center; justify-content: center; width: 100%;
+                padding: 20px 0; font-size: 1.3rem; color: #d1d5db; font-weight: 600;
+                background: transparent; border: none; cursor: pointer; font-family: inherit; transition: 0.2s;
+            }
+            .mobile-link:hover, .mobile-dropdown-btn:hover { color: var(--theme-red); }
+            .mobile-dropdown-btn svg { width: 14px; height: 14px; margin-left: 8px; fill: currentColor; transition: transform 0.3s;}
+            .mobile-dropdown.active .mobile-dropdown-btn svg { transform: rotate(180deg); color: var(--theme-red); }
+            
+            .mobile-dropdown-content { 
+                display: none; background: #0a0a0a; border-radius: 8px; border: 1px solid #1a1a1a; 
+                margin-bottom: 15px; width: 95%; margin-left: auto; margin-right: auto; overflow: hidden;
+            }
+            .mobile-dropdown.active .mobile-dropdown-content { display: block; animation: dropFade 0.3s ease; }
+            .mobile-dropdown-content a {
+                display: block; text-align: center; padding: 15px; font-size: 1.1rem;
+                color: #a0a0a0; text-decoration: none; border-bottom: 1px solid #151515; transition: 0.2s;
+            }
+            .mobile-dropdown-content a:last-child { border-bottom: none; }
+            .mobile-dropdown-content a:hover { color: #ffffff; background: #151515; }
+            
+            .main-content { padding-top: 80px; } 
+
+            /* 🚀 MOBILE HERO FIX: Forces homepage text/buttons up into visible space */
+            .hero {
+                min-height: auto !important; 
+                padding-top: 40px !important; 
+                padding-bottom: 80px !important; 
+                justify-content: flex-start !important; 
+            }
+            
+            footer { flex-direction: column; text-align: center; align-items: center; }    
+            .footer-col { width: 100%; display: flex; flex-direction: column; align-items: center; }
+            .footer-col p { margin-left: auto; margin-right: auto; text-align: center; }    
+        }
+        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes dropFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .main-content { padding-top: 100px; flex: 1; padding-bottom: 50px; }
+
+        /* FOOTER */
+        footer { background: #000; border-top: 1px solid #111; padding: 60px 8%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin-top: auto; }
+        .footer-col { min-width: 200px; display: flex; flex-direction: column; }
+        .footer-col h3 { color: var(--theme-red); margin-top: 0; margin-bottom: 25px; font-size: 1.2rem; }
+        .footer-col a { display: block; color: var(--text-grey); text-decoration: none; margin-bottom: 12px; font-size: 0.95rem; transition: 0.3s; }
+        .footer-col a:hover { color: var(--text-white); padding-left: 5px; }
+    </style>
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+
+    <style>
+        /* TOOL SPECIFIC VARIABLES */
+        :root {
+            --editor-bg: #0a0a0a;
+            --border-line: #333333;
+            --tool-bg: #1a1a1a;
+            --active-red: rgba(255, 49, 49, 0.1);
+        }
+
+        .tool-container, .tool-container * { box-sizing: border-box; }
+
+        /* MAIN TOOL CONTAINER - FIXED DOUBLE MARGIN */
+        .tool-container { 
+            max-width: 1200px; 
+            margin: 0 auto 40px auto; 
+            padding: 0 20px; 
+            width: 100%; 
+            flex: 1; 
+        }
+        
+        .tool-header { text-align: center; margin-bottom: 30px; }
+        .tool-header h1 { font-size: 38px; color: var(--text-white); margin-bottom: 10px; line-height: 1.2; }
+        .tool-header p { font-size: 16px; color: var(--text-grey); }
+
+        /* WORKSPACE GRID */
+        .workspace { display: flex; gap: 30px; align-items: flex-start; margin-bottom: 40px; width: 100%; }
+        
+        /* LEFT PANEL (Upload & List) */
+        .left-panel { flex: 1; display: flex; flex-direction: column; gap: 20px; width: 100%; }
+
+        /* DRAG & DROP UPLOAD ZONE */
+        .upload-zone {
+            background: var(--editor-bg); border: 2px dashed var(--border-line);
+            border-radius: 12px; padding: 50px 20px; text-align: center;
+            cursor: pointer; transition: 0.3s ease; 
+        }
+        .upload-zone:hover, .upload-zone.dragover { border-color: var(--theme-red); background: var(--tool-bg); }
+        .upload-zone h3 { margin: 0 0 10px 0; font-size: 24px; color: var(--text-white); }
+        .upload-zone p { color: var(--text-grey); margin: 0 0 20px 0; }
+        input[type="file"] { display: none; }
+
+        /* FILE LIST AREA */
+        .file-list-container {
+            background: var(--editor-bg); border: 1px solid var(--border-line);
+            border-radius: 8px; padding: 20px; min-height: 200px;
+            display: none; /* Hidden until files are uploaded */
+        }
+        .file-list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--border-line); }
+        .file-list-header h3 { margin: 0; color: var(--text-white); font-size: 16px; }
+        
+        #pdfList { display: flex; flex-direction: column; gap: 10px; }
+
+        /* DRAGGABLE PDF CARDS */
+        .pdf-card {
+            background: var(--box-grey); border: 1px solid var(--border-line);
+            border-radius: 6px; padding: 12px 15px; display: flex; align-items: center; justify-content: space-between;
+            cursor: grab; transition: transform 0.2s, border-color 0.2s;
+        }
+        .pdf-card:hover { border-color: var(--text-grey); }
+        .pdf-card.active-drag { cursor: grabbing; transform: scale(1.02); z-index: 10; box-shadow: 0 10px 20px rgba(0,0,0,0.5); border-color: var(--theme-red); background: var(--active-red); }
+        
+        .pdf-info { display: flex; align-items: center; gap: 15px; overflow: hidden; flex: 1; }
+        .drag-handle { color: var(--text-grey); cursor: grab; font-size: 18px; padding-right: 5px; }
+        .pdf-icon { font-size: 24px; color: var(--theme-red); }
+        .pdf-details { display: flex; flex-direction: column; overflow: hidden; }
+        .pdf-name { color: var(--text-white); font-weight: bold; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .pdf-size { color: var(--text-grey); font-size: 12px; }
+        
+        .remove-btn {
+            background: transparent; color: var(--text-grey); border: none; font-size: 18px;
+            cursor: pointer; transition: 0.2s; padding: 5px; border-radius: 4px;
+        }
+        .remove-btn:hover { color: var(--theme-red); background: rgba(255,49,49,0.1); }
+
+        /* CONTROL PANEL (Right Side) */
+        .control-panel {
+            width: 380px; background: var(--box-grey); border: 1px solid var(--border-line);
+            border-radius: 8px; padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); flex-shrink: 0;
+            position: sticky; top: 100px;
+        }
+
+        .control-group { margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid var(--border-line); }
+        .control-group:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+        .control-group label { display: block; color: var(--text-white); font-weight: bold; margin-bottom: 12px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* LIVE STATS */
+        .doc-stats { display: flex; justify-content: space-between; background: var(--editor-bg); border: 1px solid var(--border-line); padding: 12px 15px; border-radius: 6px; margin-bottom: 15px; align-items: center;}
+        .doc-stats span { font-size: 13px; color: var(--text-grey); font-weight: bold; }
+        .doc-stats strong { color: var(--theme-red); font-size: 16px; }
+
+        /* FILENAME INPUT */
+        .input-filename { width: 100%; padding: 12px; background: var(--editor-bg); color: var(--text-white); border: 1px solid var(--border-line); border-radius: 4px; font-size: 16px !important; margin-bottom: 15px; font-weight: bold;}
+        .input-filename:focus { outline: none; border-color: var(--theme-red); }
+
+        /* PRINTSJOB SIGNATURE GHOST BUTTON THEME */
+        .btn-ghost { 
+            background: transparent; color: var(--theme-red); border: 2px solid var(--theme-red); 
+            padding: 12px 20px; font-size: 14px; font-weight: bold; border-radius: 4px; 
+            cursor: pointer; transition: 0.3s ease; text-transform: uppercase; letter-spacing: 1px; 
+            width: 100%; text-align: center; display: block; margin-bottom: 10px; 
+        }
+        .btn-ghost:hover { background-color: var(--theme-red); color: white; box-shadow: 0 4px 15px rgba(255, 49, 49, 0.2); }
+
+        .btn-action { 
+            background: var(--theme-red); color: white; border: 2px solid var(--theme-red); 
+            padding: 16px 20px; font-size: 16px; font-weight: bold; border-radius: 4px; 
+            cursor: pointer; transition: 0.3s ease; text-transform: uppercase; letter-spacing: 1px; 
+            width: 100%; text-align: center; display: block; margin-top: 15px; 
+        }
+        .btn-action:hover { box-shadow: 0 0 15px rgba(255, 49, 49, 0.5); transform: translateY(-2px); }
+
+        .btn-clear { background: transparent; color: var(--text-grey); border: 2px solid var(--border-line); padding: 10px 20px; font-size: 12px; font-weight: bold; border-radius: 4px; cursor: pointer; transition: 0.3s ease; text-transform: uppercase; letter-spacing: 1px; width: 100%; margin-top: 10px; }
+        .btn-clear:hover { border-color: var(--text-white); color: var(--text-white); }
+
+        /* PROGRESS BAR */
+        #progressContainer { display: none; margin-top: 15px; background: var(--editor-bg); padding: 15px; border-radius: 6px; border: 1px solid var(--border-line); }
+        .progress-bar { width: 100%; height: 8px; background: var(--border-line); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+        .progress-fill { height: 100%; background: var(--theme-red); width: 0%; transition: width 0.3s ease; }
+        #progressText { font-size: 13px; color: var(--text-white); text-align: center; font-weight: bold;}
+
+        /* SEO CONTENT SECTION */
+        .seo-content { background: var(--box-grey); padding: 50px; border-radius: 12px; border: 1px solid var(--border-line); margin-bottom: 50px; line-height: 1.8; }
+        .seo-content h2 { color: var(--text-white); margin-top: 30px; font-size: 24px; }
+        .seo-content h3 { color: var(--theme-red); font-size: 20px; margin-top: 25px; }
+        .seo-content p, .seo-content ul { color: var(--text-grey); font-size: 16px; margin-bottom: 15px; }
+        .seo-content li { margin-bottom: 8px; }
+
+        /* MOBILE FIXES */
+        @media (max-width: 900px) {
+            .workspace { flex-direction: column; width: 100%; }
+            .control-panel { width: 100%; position: static; }
+        }
+        @media (max-width: 768px) {
+            .seo-content { padding: 30px 20px; }
+            .tool-header h1 { font-size: 28px; }
+        }
+    </style>
+
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8R7SHTW8JZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8R7SHTW8JZ');
+    </script>    
+</head>
+
+<body>
+    <header>        
+        <div class="header-left">
+            <a href="/" class="logo" style="margin-bottom: 0px;">Prints<span>Job</span></a>        
+        </div>
+        
+        <div class="header-center">
+            <div class="nav-capsule-wrapper" id="navWrapper">
+                <div class="nav-capsule-bg"></div>
+                <nav id="navMenu">            
+                    <div class="dropdown">
+                        <a href="/academy" class="dropbtn">Academy 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/tutorials">Tutorials</a>
+                            <a href="/courses">Courses</a>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <a href="/tools" class="dropbtn">Our Tools 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/tools#video-tools">Video Editing Tools</a>
+                            <a href="/tools#image-tools">Image & Design Tools</a>
+                            <a href="/tools#pdf-tools">PDF Utilities</a>
+                            <a href="/tools#text-tools">Text & Audio Tools</a>
+                            <a href="/tools#web-tools">Web & Utility Tools</a>
+                        </div>
+                    </div>            
+                    
+                    <a href="/resume-maker">Resume Maker</a>
+                    
+                    <div class="dropdown">
+                        <a href="/typing-hub" class="dropbtn">Typing Hub 
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </a>
+                        <div class="dropdown-content">
+                            <a href="/typing-hub/typing-test">Typing Test</a>
+                            <a href="/typing-hub/typing-word-game">Word Play Game</a>
+                        </div>
+                    </div>
+
+                    <a href="https://printsjob.com/blog">Blogs</a>            
+                </nav> 
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="search-wrapper">
+                <input type="text" class="search-input" id="desktopSearchInput" placeholder="Search..." autocomplete="off">
+                <span class="search-icon"><i class="fas fa-search"></i></span>
+                <div class="search-results" id="desktopSearchResults"></div>
+            </div>
+
+            <div class="mobile-controls">
+                <button class="mobile-search-btn" onclick="toggleMobileSearch()">
+                    <i class="fas fa-search"></i>
+                </button>
+                <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav id="mobileSidebar" class="mobile-sidebar">
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Academy <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/tutorials">Tutorials</a>
+                <a href="/courses">Courses</a>
+            </div>
+        </div>
+
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Our Tools <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/tools#video-tools">Video Editing Tools</a>
+                <a href="/tools#image-tools">Image & Design Tools</a>
+                <a href="/tools#pdf-tools">PDF Utilities</a>
+                <a href="/tools#text-tools">Text & Audio Tools</a>
+                <a href="/tools#web-tools">Web & Utility Tools</a>
+            </div>
+        </div>
+
+        <a href="/resume-maker" class="mobile-link">Resume Maker</a>
+
+        <div class="mobile-dropdown">
+            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
+                Typing Hub <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+            </button>
+            <div class="mobile-dropdown-content">
+                <a href="/typing-hub/typing-test">Typing Test</a>
+                <a href="/typing-hub/typing-word-game">Word Play Game</a>
+            </div>
+        </div>
+
+        <a href="https://printsjob.com/blog" class="mobile-link">Blogs</a>
+    </nav>
+
+    <div class="mobile-search-wrapper" id="mobileSearchWrapper">
+        <input type="text" class="mobile-search-input" id="mobileSearchInput" placeholder="Search courses, tools, resume..." autocomplete="off">
+        <div class="search-results" id="mobileSearchResults" style="top: 100%; right: 5%; width: 90%;"></div>
+    </div>
+
+    <main class="main-content">
+        
+<div class="tool-container">
+    <div class="tool-header">
+        <h1>Merge PDF Files Online</h1>
+        <p>Combine multiple PDF documents into one single file. Drag and drop to rearrange order.</p>
+    </div>
+
+    <div class="workspace">
+        <div class="left-panel">
+            
+            <div class="upload-zone" id="dropZone" onclick="document.getElementById('pdfUpload').click()">
+                <h3>📥 Drop your PDFs here</h3>
+                <p>or click to browse your files</p>
+                <div class="btn-ghost" style="max-width: 250px; margin: 0 auto;">Select PDF Files</div>
+                <input type="file" id="pdfUpload" accept=".pdf" multiple>
+            </div>
+
+            <div class="file-list-container" id="fileListContainer">
+                <div class="file-list-header">
+                    <h3>📄 Files to Merge</h3>
+                    <span style="font-size: 12px; color: var(--text-grey);">Drag items up or down to reorder</span>
+                </div>
+                <div id="pdfList">
+                    </div>
+                <button class="btn-clear" onclick="clearAll()" style="max-width: 200px; margin: 20px auto 0 auto;">🗑️ Clear All Files</button>
+            </div>
+
+        </div>
+
+        <div class="control-panel">
+            
+            <div class="control-group">
+                <label>1. Document Summary</label>
+                <div class="doc-stats">
+                    <span>Total Files:</span>
+                    <strong id="fileCountUI">0</strong>
+                </div>
+                <div class="doc-stats">
+                    <span>Estimated Size:</span>
+                    <strong id="totalSizeUI">0 KB</strong>
+                </div>
+            </div>
+
+            <div class="control-group" style="border: none;">
+                <label>2. Export Options</label>
+                <input type="text" id="pdfFileName" class="input-filename" placeholder="Document Name (Optional)" autocomplete="off">
+                
+                <button class="btn-action" id="mergeBtn" onclick="executeMerge()" style="display: none;">🔗 Merge PDFs Now</button>
+                <button class="btn-action" id="mergeBtnDisabled" disabled style="opacity: 0.5;">🔗 Merge PDFs Now</button>
+                
+                <div id="progressContainer">
+                    <div id="progressText" style="margin-bottom: 8px;">Stitching PDFs together...</div>
+                    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="seo-content">
+        <h2>Free PDF Merge Tool: Combine Files Instantly</h2>
+        <p>Have you ever needed to upload your ID proof and your address proof on a website, but the form only allows you to upload one single file? Our free PDF Merger solves this exact problem. It takes two, three, or even ten different PDF files and stitches them together into one neat, single document.</p>
+
+        <h3>How to Combine Your PDFs</h3>
+        <p>You do not need to be a computer expert or download heavy software to use this tool. Just follow these simple steps:</p>
+        <ul>
+            <li><strong>Select Your Files:</strong> Drag and drop your PDFs into the upload box above, or click to browse. You can add as many files as you need.</li>
+            <li><strong>Drag to Reorder:</strong> We built a visual list for your files. If a document is in the wrong spot, simply click the drag icon (≡) and move the file up or down the list. They will be merged in the exact order shown on your screen.</li>
+            <li><strong>Name and Merge:</strong> Type a custom name for your new document, then tap the red "Merge PDFs Now" button. Our system will instantly combine them and download the new, single file to your device.</li>
+        </ul>
+
+        <h3>Who Needs This Tool?</h3>
+        <ul>
+            <li><strong>Job Seekers & Students:</strong> Many online government job portals, banking exams, and university admission forms ask you to upload all your mark sheets as a single PDF. This tool does exactly that in seconds.</li>
+            <li><strong>Office Workers & Freelancers:</strong> Combine different reports, monthly invoices, or scanned contract pages into one professional document before sending it in an email.</li>
+        </ul>
+
+        <h3>Frequently Asked Questions (FAQs)</h3>
+        <p><strong>Are my private documents safe?</strong><br>
+        Yes, your privacy is strictly guaranteed. We recently upgraded this tool to use advanced Client-Side Processing. This means the heavy lifting of merging the files happens entirely inside the memory of your own computer or smartphone. We do not upload, read, or save your sensitive documents on our servers.</p>
+
+        <p><strong>Is there a limit to how many files I can merge?</strong><br>
+        You can easily select multiple files to combine them, completely for free. There are no hidden fees or daily limits for our everyday users.</p>
+    </div>
+</div>
+
+<script>
+    const dropZone = document.getElementById('dropZone');
+    const pdfUpload = document.getElementById('pdfUpload');
+    const fileListContainer = document.getElementById('fileListContainer');
+    const pdfList = document.getElementById('pdfList');
+    
+    // UI Elements
+    const fileCountUI = document.getElementById('fileCountUI');
+    const totalSizeUI = document.getElementById('totalSizeUI');
+    const mergeBtn = document.getElementById('mergeBtn');
+    const mergeBtnDisabled = document.getElementById('mergeBtnDisabled');
+    const pdfFileNameInput = document.getElementById('pdfFileName');
+    
+    // Progress UI
+    const progressContainer = document.getElementById('progressContainer');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+
+    // State Array to hold actual file objects mapped by unique ID
+    let uploadedFilesMap = [];
+
+    // 1. INITIALIZE PREMIUM DRAG AND DROP REORDERING
+    new Sortable(pdfList, {
+        animation: 200,
+        handle: '.drag-handle', // Only drag when clicking the icon
+        ghostClass: 'active-drag'
+    });
+
+    // --- DRAG AND DROP UPLOAD EVENTS ---
+    dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    });
+
+    pdfUpload.addEventListener('change', function(e) {
+        if (e.target.files.length) handleFiles(e.target.files);
+    });
+
+    // 2. HANDLE FILE UPLOADS
+    function handleFiles(files) {
+        Array.from(files).forEach(file => {
+            if (file.type !== 'application/pdf') {
+                alert(`Skipped ${file.name}: Only PDF files are allowed.`);
+                return;
+            }
+
+            // Generate unique ID to track file after DOM reordering
+            const fileId = 'pdf_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            
+            uploadedFilesMap.push({
+                id: fileId,
+                file: file,
+                size: file.size
+            });
+
+            createPdfCard(file.name, file.size, fileId);
+        });
+
+        pdfUpload.value = ''; // Reset input
+        updateUI();
+    }
+
+    function createPdfCard(filename, filesize, fileId) {
+        const div = document.createElement('div');
+        div.className = 'pdf-card';
+        div.dataset.id = fileId; 
+
+        div.innerHTML = `
+            <div class="pdf-info">
+                <div class="drag-handle" title="Drag to reorder">≡</div>
+                <div class="pdf-icon">📄</div>
+                <div class="pdf-details">
+                    <span class="pdf-name" title="${filename}">${filename}</span>
+                    <span class="pdf-size">${formatBytes(filesize)}</span>
+                </div>
+            </div>
+            <button class="remove-btn" onclick="removeFile('${fileId}', this)" title="Remove File">✖</button>
+        `;
+        
+        pdfList.appendChild(div);
+    }
+
+    function removeFile(fileId, btnElement) {
+        // Remove from DOM
+        btnElement.parentElement.remove();
+        
+        // Remove from Array
+        uploadedFilesMap = uploadedFilesMap.filter(item => item.id !== fileId);
+        
+        updateUI();
+    }
+
+    function clearAll() {
+        pdfList.innerHTML = '';
+        uploadedFilesMap = [];
+        updateUI();
+    }
+
+    function updateUI() {
+        // Update Stats
+        fileCountUI.innerText = uploadedFilesMap.length;
+        
+        const totalBytes = uploadedFilesMap.reduce((acc, curr) => acc + curr.size, 0);
+        totalSizeUI.innerText = formatBytes(totalBytes);
+
+        // Toggle UI Areas
+        if (uploadedFilesMap.length > 0) {
+            fileListContainer.style.display = 'block';
+        } else {
+            fileListContainer.style.display = 'none';
+        }
+
+        // Only allow merge if 2 or more files exist
+        if (uploadedFilesMap.length >= 2) {
+            mergeBtn.style.display = 'block';
+            mergeBtnDisabled.style.display = 'none';
+        } else {
+            mergeBtn.style.display = 'none';
+            mergeBtnDisabled.style.display = 'block';
+        }
+    }
+
+    function formatBytes(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // 3. CLIENT-SIDE MERGE ENGINE (Powered by PDF-Lib)
+    async function executeMerge() {
+        if (uploadedFilesMap.length < 2) {
+            alert("Please add at least two PDF files to merge.");
+            return;
+        }
+
+        mergeBtn.style.display = 'none';
+        progressContainer.style.display = 'block';
+        progressFill.style.width = '10%';
+        progressText.innerText = "Initializing Engine...";
+
+        // Get custom filename
+        let customName = pdfFileNameInput.value.trim();
+        if (customName === "") customName = "PrintsJob_Merged_Document";
+
+        try {
+            const { PDFDocument } = window.PDFLib;
+            const mergedPdf = await PDFDocument.create();
+
+            // Get current visual order from DOM (users might have dragged them)
+            const cardElements = document.querySelectorAll('.pdf-card');
+            
+            for (let i = 0; i < cardElements.length; i++) {
+                const percent = Math.round(((i + 1) / cardElements.length) * 80);
+                progressFill.style.width = percent + '%';
+                progressText.innerText = `Stitching File ${i + 1} of ${cardElements.length}...`;
+                await new Promise(r => setTimeout(r, 50)); // Allow UI to update
+
+                const fileId = cardElements[i].dataset.id;
+                const fileObj = uploadedFilesMap.find(f => f.id === fileId).file;
+
+                // Load individual PDF into memory
+                const arrayBuffer = await fileObj.arrayBuffer();
+                const sourcePdf = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
+                
+                // Copy all pages from source to merged document
+                const copiedPages = await mergedPdf.copyPages(sourcePdf, sourcePdf.getPageIndices());
+                copiedPages.forEach((page) => mergedPdf.addPage(page));
+            }
+
+            progressText.innerText = "Finalizing Document...";
+            progressFill.style.width = '95%';
+
+            // Save and generate Blob
+            const mergedPdfBytes = await mergedPdf.save();
+            
+            progressFill.style.width = '100%';
+            progressText.innerText = "Download Ready!";
+            
+            // Trigger Download
+            const blob = new Blob([mergedPdfBytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${customName}.pdf`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // Reset UI smoothly
+            setTimeout(() => {
+                progressContainer.style.display = 'none';
+                mergeBtn.style.display = 'block';
+                progressFill.style.width = '0%';
+            }, 1500);
+
+        } catch (error) {
+            alert("Error merging PDFs. One of the files might be heavily corrupted or encrypted.");
+            console.error(error);
+            progressContainer.style.display = 'none';
+            mergeBtn.style.display = 'block';
+        }
+    }
+</script>
+
+    </main>
+
+    <footer>
+        <div class="footer-col">
+            <a href="/" class="logo" style="margin-bottom: 20px; display: block;">Prints<span>Job</span></a>
+            <p style="color: #666; font-size: 0.9rem; max-width: 250px;">Your trusted platform for career growth, premium courses, and fast, secure online utilities.</p>
+            <p style="color: #444; font-size: 0.8rem; margin-top: 30px;">&copy; 2026 PrintsJob. All Rights Reserved.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Menu</h3>
+            <a href="/academy">Academy</a>
+            <a href="/tools">Our Tools</a>
+            <a href="/resume-maker">Resume Maker</a>
+            <a href="/typing-hub">Typing Hub</a>
+            <a href="https://printsjob.com/blog">Blogs</a>
+        </div>
+        <div class="footer-col">
+            <h3>Support & Legal</h3>
+            <a href="/about">About Us</a>
+            <a href="/contact">Contact Us</a>            
+            <a href="/privacy-policy">Privacy Policy</a>            
+            <a href="/terms-of-use">Terms of Use</a>
+        </div>
+    </footer>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        // --- MOBILE UI LOGIC ---
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('mobileSidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            const searchWrapper = document.getElementById('mobileSearchWrapper');
+            const body = document.body;
+
+            sidebar.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+            searchWrapper.classList.remove('mobile-active');
+
+            // Toggle Body Scroll Lock
+            if (sidebar.classList.contains('active')) {
+                body.classList.add('no-scroll');
+            } else {
+                body.classList.remove('no-scroll');
+            }
+        }
+
+        function toggleMobileSearch() {
+            const searchWrapper = document.getElementById('mobileSearchWrapper');
+            const searchInput = document.getElementById('mobileSearchInput');
+            const sidebar = document.getElementById('mobileSidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            const body = document.body;
+
+            searchWrapper.classList.toggle('mobile-active');
+            
+            if (searchWrapper.classList.contains('mobile-active')) {
+                searchInput.focus();
+            }
+
+            // Ensure sidebar closes when search opens
+            sidebar.classList.remove('active');
+            menuToggle.classList.remove('active');
+            body.classList.remove('no-scroll');
+        }
+
+        function toggleMobileDropdown(event) {
+            event.preventDefault();
+            // Toggle the active class on the parent .mobile-dropdown container
+            event.currentTarget.parentElement.classList.toggle('active');
+        }
+
+        // Auto-close sidebar and unlock scroll when a mobile link is clicked
+        document.querySelectorAll('.mobile-sidebar a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileSidebar').classList.remove('active');
+                document.getElementById('menuToggle').classList.remove('active');
+                document.body.classList.remove('no-scroll');
+            });
+        });
+
+        // --- SMART SEARCH ENGINE LOGIC ---
+        const siteTools = [
+            { name: "PrintsJob Academy (All Courses)", url: "/academy" },
+            { name: "Course: Cyber Security & OSINT", url: "/academy" },
+            { name: "Course: Computer Network Fundamentals", url: "/academy" },
+            { name: "Course: Data Science Interviews", url: "/academy" },
+            { name: "Course: SEBI Grade A IT Mock Tests", url: "/academy" },
+            
+            // NEW VIDEO TOOLS ADDED HERE
+            { name: "Video Cropper & Trimmer", url: "/video-cropper-trimmer" },
+            { name: "Video Compressor", url: "/video-compressor" },
+            { name: "Audio & Video Mixer", url: "/audio-mixer" },
+            { name: "Video Sequence Merger", url: "/video-merger" },
+            { name: "Cinematic Enhancer & Branding Studio", url: "/cinematic-studio" },
+
+            { name: "Image Editor & Cropper", url: "/image-editor" },
+            { name: "Voice to Text", url: "/voice-to-text" },
+            { name: "Photo Enhancer", url: "/photo-enhancer" },
+            { name: "Meme Generator", url: "/meme-generator" },
+            { name: "Compress Image", url: "/compress-image" },
+            { name: "Resize Image", url: "/resize-image" },
+            { name: "JPG to PNG", url: "/jpg-to-png" },
+            { name: "Image to PDF", url: "/image-to-pdf" },
+            { name: "Split PDF", url: "/split-pdf" },
+            { name: "Merge PDF", url: "/merge-pdf" },
+            { name: "PDF to Text", url: "/pdf-to-text-extraction" },
+            { name: "Text Compare", url: "/text-compare" },
+            { name: "Word Counter", url: "/word-counter" },
+            { name: "Text to Speech", url: "/text-to-speech" },
+            { name: "PPT to Text", url: "/ppt-to-text-extraction" },
+            { name: "QR Code Generator", url: "/qr-code-generator" },
+            { name: "Unit Converter", url: "/unit-converter" },
+            { name: "URL Encode Decode", url: "/url-encode-decode" },
+            { name: "HTML Encode Decode", url: "/html-encode-decode" },
+            { name: "Resume Maker", url: "/resume-maker" },
+            { name: "Typing Hub Main Menu", url: "/typing-hub" },
+            { name: "Typing Test (Speed & Accuracy)", url: "/typing-hub/typing-test" },
+            { name: "Word Play Game", url: "/typing-hub/typing-word-game" }
+        ];
+
+        function attachSearchLogic(inputId, resultsId) {
+            const input = document.getElementById(inputId);
+            const results = document.getElementById(resultsId);
+
+            if(input && results) {
+                input.addEventListener('keyup', function() {
+                    const query = this.value.toLowerCase().trim();
+                    results.innerHTML = ''; 
+
+                    if (query.length > 0) {
+                        const matches = siteTools.filter(tool => tool.name.toLowerCase().includes(query));
+                        
+                        if (matches.length > 0) {
+                            matches.forEach(tool => {
+                                const link = document.createElement('a');
+                                link.href = tool.url;
+                                link.className = 'search-item';
+                                if (tool.name.startsWith("Course:")) {
+                                    link.innerHTML = `<span style="color: var(--theme-red);">🎓 ${tool.name}</span>`;
+                                } else {
+                                    link.textContent = tool.name;
+                                }
+                                results.appendChild(link);
+                            });
+                            results.classList.add('active');
+                        } else {
+                            const noResult = document.createElement('div');
+                            noResult.className = 'search-item';
+                            noResult.textContent = "No courses or tools found...";
+                            noResult.style.color = "var(--text-grey)";
+                            results.appendChild(noResult);
+                            results.classList.add('active');
+                        }
+                    } else {
+                        results.classList.remove('active');
+                    }
+                });
+
+                document.addEventListener('click', function(event) {
+                    if (!input.contains(event.target) && !results.contains(event.target)) {
+                        results.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        attachSearchLogic('desktopSearchInput', 'desktopSearchResults');
+        attachSearchLogic('mobileSearchInput', 'mobileSearchResults');
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2a68eb1a01ad4abcb02a60d63680d934","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
