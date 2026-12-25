@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hot Tub &amp; Swim Spa Electricity Cost Calculator (2027 UK &amp; US Rates) | PrintsJob</title>
+  <meta name="description" content="Calculate daily, monthly, and yearly electricity costs for inflatable hot tubs, hard-shell spas, and swim spas using 2027 UK Ofgem (32.69p/kWh) and US EIA (18.64c/kWh) rates. Includes winter heat loss, spa heat pump savings, and refill reheat costs." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://printsjob.com/calculators/hot-tub-electricity-cost" />
+  <link rel="icon" href="/static/favicon.ico" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+
+  <style>
+    .calc-page { padding: 34px 0 56px; }
+    .calc-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 12px 0 10px; line-height: 1.16; }
+    .calc-lead { color: var(--muted); max-width: 780px; margin: 0 0 20px; }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .preset-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-dark {
+      background: radial-gradient(125% 100% at 100% 0%, #1d2e2c 0%, #111317 60%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-dark);
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 900px) { .panel-dark { position: static; } }
+
+    .region-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .group-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .group-title.first { margin-top: 0; padding-top: 0; border-top: none; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.87rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .field label strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .field input[type="number"], .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .mini-chip {
+      padding: 5px 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .mini-chip:hover, .mini-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .toggle-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .toggle-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .toggle-meta strong { display: block; font-size: 0.86rem; }
+    .toggle-meta span { font-size: 0.76rem; color: var(--muted); }
+    .toggle-card input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+
+    .hero-result {
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.34);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .res-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+    }
+    .res-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-sub { font-size: 0.85rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dark-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .dark-stat small { display: block; font-size: 0.74rem; color: var(--muted-dark); font-weight: 600; }
+    .dark-stat strong { display: block; font-size: 1.18rem; color: #ffffff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .dark-stat span { font-size: 0.75rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .dark-block {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .dark-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .bar-row { margin-bottom: 9px; font-size: 0.81rem; color: #d4d4d8; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.11); overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.22s ease; }
+    .bar-heat { background: var(--volt); }
+    .bar-filt { background: #38bdf8; }
+    .bar-jets { background: #f59e0b; }
+
+    .saving-box {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.81rem;
+      color: #d1fae5;
+      margin-bottom: 14px;
+    }
+    .saving-box strong { display: block; font-size: 0.84rem; margin-bottom: 3px; color: #ffffff; }
+
+    .related-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .related-strip { grid-template-columns: 1fr; } }
+    .rel-card {
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .rel-card strong { display: block; font-size: 0.94rem; margin-bottom: 2px; }
+    .rel-card span { font-size: 0.81rem; color: var(--muted); }
+
+    .content-card {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    .content-card h2 { font-size: 1.35rem; margin: 22px 0 10px; }
+    .content-card h2:first-child { margin-top: 0; }
+    .content-card h3 { font-size: 1.03rem; margin: 18px 0 6px; }
+    .content-card p { color: var(--muted); margin: 0 0 12px; }
+    .content-card ul { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
+    .content-card li { margin-bottom: 6px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    @media print {
+      #pjSiteHeader, .site-footer, .preset-bar, .region-tabs, .chip-row, .print-hide { display: none !important; }
+      .panel-dark { background: #ffffff !important; color: #111317 !important; border: 1px solid #cbd5e1 !important; position: static; }
+      .res-big, .dark-stat strong, .dark-stat span, .res-sub, .dark-block-head, .bar-row, .saving-box, .saving-box strong { color: #111317 !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Hot Tub & Swim Spa Electricity Cost Calculator (2027 UK & US)",
+        "url": "https://printsjob.com/calculators/hot-tub-electricity-cost",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does a hot tub cost to run per month in the UK in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under the Jan to Mar 2027 UK Ofgem cap of 32.69p per kWh, a well-insulated 4 to 6 person hard-shell hot tub kept at 38.5C and used three times a week uses about 7.3 kWh per day (£71.79 per month year-round average, rising to £83.27 per month in 2C winter weather). Adding an air source spa heat pump lowers that to about £41.68 per month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much electricity does a hot tub add to a US electric bill?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At the latest US EIA residential average of 18.64 cents per kWh, a full-foam 4 to 6 person hot tub (7.3 kWh/day) adds roughly $40.94 per month ($498.08 per year), climbing to $47.48 per month in cold winter weather. An older tub with a waterlogged cover can easily reach $60 to $75 per month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does an inflatable hot tub like a Lay-Z-Spa or SaluSpa cost to run?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A standard thin-wall 900L inflatable hot tub kept warm continuously uses around 7.4 kWh/day on average (£72.19/month in the UK at 32.69p/kWh, or $41.17/month in the US at 18.64c/kWh). Adding a thermal cover jacket and foam floor mat cuts daily energy to about 5.3 kWh/day, saving around £20/month in the UK or $11/month in the US."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does it cost to heat a hot tub from cold tap water after a water change?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Heating 1,350 litres (355 US gallons) from 10C (50F) tap water up to 38.5C (101F) requires about 47.1 kWh on a standard electric element. That costs £15.39 in the UK (32.69p/kWh) or $8.78 in the US (18.64c/kWh), and takes roughly 15.7 hours on a 3 kW heater or 11.8 hours on a 4 kW heater."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container calc-page">
+    <span class="pill"><span class="pill-dot"></span> Updated for Jan 2027 UK Ofgem (32.69p) &amp; US EIA (18.64c) Rates</span>
+    <h1>Hot Tub &amp; Swim Spa Electricity Cost Calculator</h1>
+    <p class="calc-lead">
+      Calculate realistic daily, monthly, and winter running costs for inflatable spas, hard-shell hot tubs, and swim spas. Splits your bill into water heating, filtration pumps, and jets, plus estimates spa heat pump savings and fresh-water refill costs.
+    </p>
+
+    <!-- One-Click Spa Type Presets -->
+    <div class="preset-bar">
+      <span class="preset-label">Quick Spa Presets:</span>
+      <button type="button" class="filter-btn" onclick="pickTub(this, 'inflatable')">Inflatable (Lay-Z-Spa / SaluSpa)</button>
+      <button type="button" class="filter-btn" onclick="pickTub(this, 'compact_hard')">Compact 2-3 Person</button>
+      <button type="button" class="filter-btn active" onclick="pickTub(this, 'std_hard')">Standard 4-6 Person</button>
+      <button type="button" class="filter-btn" onclick="pickTub(this, 'large_hard')">Large 6-8 Person</button>
+      <button type="button" class="filter-btn" onclick="pickTub(this, 'swim_spa')">Swim Spa (All-Season)</button>
+    </div>
+
+    <div class="calc-grid">
+      <!-- Left Inputs -->
+      <section class="panel" aria-label="Hot Tub Configuration">
+        <div class="region-tabs">
+          <button type="button" class="tab-btn active" id="btnUK" onclick="setRegion('UK')">UK (£, °C, Litres)</button>
+          <button type="button" class="tab-btn" id="btnUS" onclick="setRegion('US')">US ($, °F, Gallons)</button>
+        </div>
+
+        <div class="group-title first">1. Electricity Rate</div>
+        <div class="two-col">
+          <div class="field">
+            <label for="tariffPreset">Tariff Preset</label>
+            <select id="tariffPreset" onchange="applyTariff()"></select>
+          </div>
+          <div class="field">
+            <label for="elecRate"><span id="rateLabel">Rate (pence / kWh)</span></label>
+            <input type="number" id="elecRate" step="0.01" min="0.5" value="32.69" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="group-title">2. Spa Insulation &amp; Heater Type</div>
+        <div class="field">
+          <label for="insulationSelect">Insulation &amp; Cover Quality</label>
+          <select id="insulationSelect" onchange="calc()">
+            <option value="0.72" selected>Full-Foam Insulated + Thick Thermal Cover (Best)</option>
+            <option value="0.90">Inflatable With Thermal Cover Jacket &amp; Floor Mat</option>
+            <option value="1.00">Standard Perimeter Insulation &amp; Good Cover</option>
+            <option value="1.35">Older Hard-Shell / Heavy Waterlogged Cover</option>
+            <option value="1.40">Standard Inflatable PVC (No Thermal Jacket)</option>
+          </select>
+        </div>
+
+        <label class="toggle-card" id="hpCard">
+          <div class="toggle-meta">
+            <strong>Air Source Hot Tub Heat Pump Installed</strong>
+            <span id="hpToggleSub">Replaces electric element (est. COP 3.8 at 10°C air temp)</span>
+          </div>
+          <input type="checkbox" id="hpToggle" onchange="syncHpToggle()" />
+        </label>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="waterVol"><span id="volLabel">Water Volume (Litres)</span></label>
+            <input type="number" id="waterVol" min="400" max="10000" step="50" value="1350" oninput="calc()" />
+          </div>
+          <div class="field">
+            <label for="heaterKw">Electric Heater Size (kW)</label>
+            <select id="heaterKw" onchange="calc()">
+              <option value="1.5">1.5 kW (US 120V Plug &amp; Play)</option>
+              <option value="2.0">2.0 kW (Inflatable / UK 13A)</option>
+              <option value="3.0" selected>3.0 kW (UK 32A Hard-Wired)</option>
+              <option value="4.0">4.0 kW (US 240V Standard)</option>
+              <option value="5.5">5.5 kW (Large 240V / Swim Spa)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="group-title">3. Water Temp, Weather &amp; Soak Schedule</div>
+        <div class="two-col">
+          <div class="field">
+            <label for="waterTemp"><span>Water Temperature</span><strong id="waterTempVal">38.5°C</strong></label>
+            <input type="range" id="waterTemp" min="34" max="40" step="0.5" value="38.5" oninput="calc()" />
+          </div>
+          <div class="field">
+            <label for="airTemp"><span>Outside Air Temp</span><strong id="airTempVal">10°C (Year Avg)</strong></label>
+            <input type="range" id="airTemp" min="-10" max="25" step="1" value="10" oninput="clearWeatherChips(); calc();" />
+          </div>
+        </div>
+
+        <div class="chip-row" id="weatherChips" style="margin:-6px 0 14px;">
+          <button type="button" class="mini-chip" onclick="pickAir(this, 18)">Summer (18°C / 64°F)</button>
+          <button type="button" class="mini-chip active" onclick="pickAir(this, 10)">Year Avg (10°C / 50°F)</button>
+          <button type="button" class="mini-chip" onclick="pickAir(this, 2)">Cold Winter (2°C / 36°F)</button>
+          <button type="button" class="mini-chip" onclick="pickAir(this, -6)">Deep Freeze (-6°C / 21°F)</button>
+        </div>
+
+        <div class="two-col">
+          <div class="field" style="margin-bottom:0;">
+            <label for="sessionsWk"><span>Soaks Per Week</span><strong id="sessionsVal">3 / week</strong></label>
+            <input type="range" id="sessionsWk" min="0" max="14" step="1" value="3" oninput="calc()" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="sessionMins"><span>Minutes Per Soak</span><strong id="minsVal">30 mins</strong></label>
+            <input type="range" id="sessionMins" min="15" max="90" step="5" value="30" oninput="calc()" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Live Results -->
+      <section class="panel panel-dark" aria-label="Hot Tub Running Cost Results">
+        <div class="hero-result">
+          <div class="res-kicker" id="heroKicker">Estimated Monthly Running Cost (30 Days)</div>
+          <div class="res-big" id="monthlyCost">£71.79 / mo</div>
+          <div class="res-sub" id="dailySub">£2.39 / day (7.3 kWh/day) | £873.50 / year at this weather</div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Cold Winter Bill (2°C / 36°F)</small>
+            <strong id="winterMoOut">£83.27 / mo</strong>
+            <span id="winterKwhOut">8.5 kWh / day in winter</span>
+          </div>
+          <div class="dark-stat">
+            <small>Fresh Fill Reheat Cost</small>
+            <strong id="refillCostOut">£15.39</strong>
+            <span id="refillMetaOut">47.1 kWh | ~15.7 hrs from cold</span>
+          </div>
+        </div>
+
+        <!-- 3-Part Energy Split -->
+        <div class="dark-block">
+          <div class="dark-block-head">
+            <span>Where Your Electricity Goes</span>
+            <span id="totalKwhTag" style="color:var(--volt);">220 kWh / month</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Water Heating (Standby + Soak Recovery)</span><strong id="barHeatVal">4.2 kWh/day (£40.91/mo)</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-heat" id="barHeat" style="width:57%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Filtration &amp; Circulation Pump</span><strong id="barFiltVal">2.8 kWh/day (£27.46/mo)</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-filt" id="barFilt" style="width:38%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Massage Jets &amp; Air Blower</span><strong id="barJetsVal">0.4 kWh/day (£3.42/mo)</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-jets" id="barJets" style="width:5%;"></div></div>
+          </div>
+        </div>
+
+        <!-- Heat Pump & Temp Drop Savings Box -->
+        <div class="saving-box" id="savingBox">
+          <strong id="savingTitle">Spa Heat Pump Upgrade Could Save £366.38 / year</strong>
+          <div id="savingText">
+            Adding an air source spa heat pump (COP 3.80 at 10°C) drops this bill to £41.68/month. Also, lowering water temp by 2°C saves about £34.89/year right away.
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-volt print-hide" style="width:100%;" onclick="window.print()">
+          Print / Save PDF Hot Tub Cost Sheet
+        </button>
+      </section>
+    </div>
+
+    <!-- Plain HTML Internal Links -->
+    <div class="related-strip print-hide">
+      <a class="rel-card" href="/calculators/heat-pump-vs-gas-boiler-cost">
+        <div>
+          <strong>Heat Pump vs. Boiler</strong>
+          <span>Compare home heating bills for 2027</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/ev-home-charging-cost">
+        <div>
+          <strong>EV Home Charging Cost</strong>
+          <span>Check overnight EV tariffs vs. gas</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/space-heater-electricity-cost">
+        <div>
+          <strong>Space Heater Cost</strong>
+          <span>Hourly &amp; monthly winter heating bills</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+    </div>
+
+    <article class="content-card">
+      <h2>2027 Hot Tub Monthly Running Cost Table (UK &amp; US)</h2>
+      <p>
+        Every figure below models a hot tub held at <strong>38.5°C (101°F)</strong> with <strong>three 30-minute soaks per week</strong>, using the <strong>Jan to Mar 2027 UK Ofgem cap (32.69p/kWh)</strong> and the <strong>US EIA residential average (18.64c/kWh)</strong>. Average weather uses 10°C (50°F); winter uses 2°C (36°F).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hot Tub Type &amp; Setup</th>
+              <th>Avg kWh / Day</th>
+              <th>UK Avg / Month</th>
+              <th>UK Winter / Mo</th>
+              <th>US Avg / Month</th>
+              <th>US Winter / Mo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Inflatable Spa (Standard PVC, No Jacket)</td>
+              <td>7.4 kWh</td>
+              <td>£72.19</td>
+              <td>£88.80</td>
+              <td>$41.17</td>
+              <td>$50.63</td>
+            </tr>
+            <tr>
+              <td>Inflatable Spa (With Thermal Cover + Floor Mat)</td>
+              <td>5.3 kWh</td>
+              <td>£51.93</td>
+              <td>£62.85</td>
+              <td>$29.61</td>
+              <td>$35.84</td>
+            </tr>
+            <tr>
+              <td>4-6 Person Hard-Shell (Full-Foam Insulated)</td>
+              <td>7.3 kWh</td>
+              <td>£71.79</td>
+              <td>£83.27</td>
+              <td>$40.94</td>
+              <td>$47.48</td>
+            </tr>
+            <tr>
+              <td>4-6 Person Hard-Shell (Old / Waterlogged Cover)</td>
+              <td>10.6 kWh</td>
+              <td>£104.37</td>
+              <td>£124.99</td>
+              <td>$59.51</td>
+              <td>$71.27</td>
+            </tr>
+            <tr>
+              <td>4-6 Person Hard-Shell + Spa Heat Pump</td>
+              <td>4.3 kWh</td>
+              <td>£41.68</td>
+              <td>£47.49</td>
+              <td>$23.77</td>
+              <td>$27.08</td>
+            </tr>
+            <tr>
+              <td>6-8 Person Large Hard-Shell (Full-Foam)</td>
+              <td>9.0 kWh</td>
+              <td>£88.20</td>
+              <td>£102.27</td>
+              <td>$50.29</td>
+              <td>$58.32</td>
+            </tr>
+            <tr>
+              <td>Swim Spa 5,000L (Full-Foam, Electric)</td>
+              <td>15.8 kWh</td>
+              <td>£155.40</td>
+              <td>£184.04</td>
+              <td>$88.61</td>
+              <td>$104.94</td>
+            </tr>
+            <tr>
+              <td>Swim Spa 5,000L + Spa Heat Pump</td>
+              <td>8.2 kWh</td>
+              <td>£80.23</td>
+              <td>£94.73</td>
+              <td>$45.75</td>
+              <td>$54.01</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why Your Cover Matters More Than Your Jets</h2>
+      <p>
+        Heat rises straight up through the surface of hot water. A heavy, waterlogged hard-shell lid or an uncovered thin PVC inflatable tub can raise heating losses by 40% to 80% overnight. If your hard-shell cover feels unusually heavy to lift, its internal foam core has absorbed water and lost its insulating value. Replacing an old cover or adding an insulated thermal blanket and EVA foam floor mat on an inflatable spa is usually the fastest payback upgrade available.
+      </p>
+
+      <h2>5 Proven Ways to Cut Hot Tub Electric Bills</h2>
+      <ul>
+        <li><strong>Drop standby temperature by 2°C (3 to 4°F):</strong> Keeping water at 36.5°C instead of 38.5°C between weekend dips reduces standby heat loss every single hour without freezing pipes.</li>
+        <li><strong>Add a windbreak or sheltered cover:</strong> Cold wind blowing across the cabinet and lid pulls heat out 20% to 30% faster in winter.</li>
+        <li><strong>Turn off air blower valves when not soaking:</strong> Air jets pull freezing outdoor air directly into your warm water, cooling it rapidly.</li>
+        <li><strong>Schedule filtration during off-peak hours:</strong> If you are on a time-of-use or EV overnight tariff (like UK Economy 7 or US night rates), shift filter and heating cycles into your cheapest window.</li>
+        <li><strong>Fit a small air source spa heat pump for year-round tubs:</strong> On a hard-wired tub or swim spa used all year, a dedicated 5 kW to 7 kW spa heat pump typically pays for itself in 2 to 3 years by cutting water heating electricity by 65% to 75%.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Should I turn my hot tub off between uses to save electricity?</h3>
+      <p>
+        If you use your hot tub 2 or more times a week, leaving it at a steady temperature (or using sleep/eco mode 2°C to 3°C lower) is usually cheaper and keeps water filtered cleanly. Turning a tub completely off only saves money if you leave it unused for 4 to 5 days or longer, because reheating 1,350 litres from cold takes roughly 47 kWh. Never leave water unheated in freezing weather without fully draining and winterizing the pipes.
+      </p>
+
+      <h3>Does a 13A / 120V plug-and-play hot tub cost less to run than a 32A / 240V tub?</h3>
+      <p>
+        Not necessarily. Both use the exact same total kWh to replace lost heat, because energy depends on water volume, insulation, and outdoor air temperature rather than plug amps. A 32A / 240V tub simply reheats faster after you take the cover off and lets you run the heater and jets at the same time.
+      </p>
+
+      <h3>How does the fresh water refill cost formula work?</h3>
+      <p>
+        Water needs 4.186 kilojoules to raise 1 litre by 1°C. Dividing by 3,600 converts that directly into kWh: <strong>(Litres x 4.186 x Temperature Rise in °C) / 3,600</strong>, adjusted slightly (about 5%) for heat lost through the shell while the water warms up.
+      </p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+
+  <script>
+    var TUBS = {
+      inflatable: { litres: 900, heaterUk: "2.0", heaterUs: "1.5", filter: 1.2, jets: 0.8, baseLoss: 0.145, defIns: "1.40" },
+      compact_hard: { litres: 950, heaterUk: "2.0", heaterUs: "1.5", filter: 2.2, jets: 1.5, baseLoss: 0.145, defIns: "0.72" },
+      std_hard: { litres: 1350, heaterUk: "3.0", heaterUs: "4.0", filter: 2.8, jets: 2.2, baseLoss: 0.185, defIns: "0.72" },
+      large_hard: { litres: 1800, heaterUk: "3.0", heaterUs: "5.5", filter: 3.4, jets: 3.0, baseLoss: 0.225, defIns: "0.72" },
+      swim_spa: { litres: 5000, heaterUk: "5.5", heaterUs: "5.5", filter: 4.8, jets: 4.0, baseLoss: 0.440, defIns: "0.72" }
+    };
+
+    var TARIFFS = {
+      UK: [
+        { name: "UK Ofgem Cap (Jan to Mar 2027) - 32.69p/kWh", rate: 32.69 },
+        { name: "UK Typical Fixed Tariff - 28.00p/kWh", rate: 28.00 },
+        { name: "UK Ofgem Cap (Oct to Dec 2026) - 26.32p/kWh", rate: 26.32 },
+        { name: "UK Off-Peak Night Rate - 14.00p/kWh", rate: 14.00 }
+      ],
+      US: [
+        { name: "US National Average (EIA) - 18.64c/kWh", rate: 18.64 },
+        { name: "California Average - 30.86c/kWh", rate: 30.86 },
+        { name: "Massachusetts Average - 30.97c/kWh", rate: 30.97 },
+        { name: "New York Average - 28.42c/kWh", rate: 28.42 },
+        { name: "New Jersey Average - 24.64c/kWh", rate: 24.64 },
+        { name: "Illinois Average - 19.14c/kWh", rate: 19.14 },
+        { name: "Texas Average - 15.91c/kWh", rate: 15.91 },
+        { name: "Florida Average - 14.74c/kWh", rate: 14.74 }
+      ]
+    };
+
+    var GAL_TO_L = 3.78541;
+    var region = "UK";
+    var activeTubKey = "std_hard";
+
+    function cToF(c) { return (c * 9 / 5) + 32; }
+
+    function setRegion(r) {
+      var prevRegion = region;
+      region = r;
+      document.getElementById("btnUK").classList.toggle("active", r === "UK");
+      document.getElementById("btnUS").classList.toggle("active", r === "US");
+
+      var sel = document.getElementById("tariffPreset");
+      sel.innerHTML = "";
+      TARIFFS[r].forEach(function (t, i) {
+        var opt = document.createElement("option");
+        opt.value = t.rate;
+        opt.textContent = t.name;
+        if (i === 0) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      document.getElementById("elecRate").value = TARIFFS[r][0].rate;
+
+      var volEl = document.getElementById("waterVol");
+      var curVol = Number(volEl.value) || 1350;
+
+      if (r === "UK") {
+        document.getElementById("rateLabel").textContent = "Rate (pence / kWh)";
+        document.getElementById("volLabel").textContent = "Water Volume (Litres)";
+        if (prevRegion === "US") volEl.value = Math.round((curVol * GAL_TO_L) / 10) * 10;
+        document.getElementById("heaterKw").value = TUBS[activeTubKey].heaterUk;
+      } else {
+        document.getElementById("rateLabel").textContent = "Rate (cents / kWh)";
+        document.getElementById("volLabel").textContent = "Water Volume (US Gallons)";
+        if (prevRegion === "UK") volEl.value = Math.round((curVol / GAL_TO_L) / 5) * 5;
+        document.getElementById("heaterKw").value = TUBS[activeTubKey].heaterUs;
+      }
+      calc();
+    }
+
+    function applyTariff() {
+      document.getElementById("elecRate").value = document.getElementById("tariffPreset").value;
+      calc();
+    }
+
+    function pickTub(btn, key) {
+      activeTubKey = key;
+      document.querySelectorAll(".preset-bar .filter-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+
+      var t = TUBS[key];
+      document.getElementById("insulationSelect").value = t.defIns;
+      document.getElementById("waterVol").value = region === "UK" ? t.litres : Math.round((t.litres / GAL_TO_L) / 5) * 5;
+      document.getElementById("heaterKw").value = region === "UK" ? t.heaterUk : t.heaterUs;
+      calc();
+    }
+
+    function clearWeatherChips() {
+      document.querySelectorAll("#weatherChips .mini-chip").forEach(function (c) { c.classList.remove("active"); });
+    }
+
+    function pickAir(btn, c) {
+      clearWeatherChips();
+      btn.classList.add("active");
+      document.getElementById("airTemp").value = c;
+      calc();
+    }
+
+    function syncHpToggle() {
+      var on = document.getElementById("hpToggle").checked;
+      document.getElementById("hpCard").classList.toggle("active", on);
+      calc();
+    }
+
+    function fmtMoney(v) {
+      var sym = region === "UK" ? "£" : "$";
+      return sym + Math.abs(v).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtTemp(c) {
+      return region === "UK" ? c.toFixed(1).replace(".0", "") + "°C" : Math.round(cToF(c)) + "°F";
+    }
+
+    function computeDaily(tub, volLitres, insFactor, waterC, airC, sessionsWk, sessionMins, useHp) {
+      var scale = Math.pow(Math.max(300, volLitres) / tub.litres, 0.67);
+      var dt = Math.max(1, waterC - airC);
+      var standbyTh = tub.baseLoss * scale * insFactor * dt;
+      var soakThSession = (volLitres / 1000) * 0.045 * Math.max(5, dt) * (sessionMins / 60);
+      var dailySoakTh = (soakThSession * sessionsWk) / 7;
+      var totalTh = standbyTh + dailySoakTh;
+
+      var hpCop = Math.max(2.2, Math.min(4.8, 3.0 + 0.08 * airC));
+      var cop = useHp ? hpCop : 1.0;
+
+      var heatKwh = totalTh / cop;
+      var filtKwh = tub.filter;
+      var jetsKwh = (tub.jets * (sessionMins / 60) * 0.75 * sessionsWk) / 7;
+      return {
+        totalKwh: heatKwh + filtKwh + jetsKwh,
+        heatKwh: heatKwh,
+        filtKwh: filtKwh,
+        jetsKwh: jetsKwh,
+        totalTh: totalTh,
+        hpCop: hpCop,
+        cop: cop
+      };
+    }
+
+    function calc() {
+      var tub = TUBS[activeTubKey];
+      var rate = Math.max(0, Number(document.getElementById("elecRate").value) || 0) / 100;
+      var insFactor = Number(document.getElementById("insulationSelect").value) || 0.72;
+      var useHp = document.getElementById("hpToggle").checked;
+
+      var rawVol = Math.max(100, Number(document.getElementById("waterVol").value) || 1350);
+      var volLitres = region === "UK" ? rawVol : rawVol * GAL_TO_L;
+      var heaterKw = Number(document.getElementById("heaterKw").value) || 3.0;
+
+      var waterC = Number(document.getElementById("waterTemp").value) || 38.5;
+      var airC = Number(document.getElementById("airTemp").value);
+      if (isNaN(airC)) airC = 10;
+      var sessionsWk = Number(document.getElementById("sessionsWk").value);
+      if (isNaN(sessionsWk)) sessionsWk = 3;
+      var sessionMins = Number(document.getElementById("sessionMins").value) || 30;
+
+      document.getElementById("waterTempVal").textContent = fmtTemp(waterC);
+      document.getElementById("airTempVal").textContent = fmtTemp(airC);
+      document.getElementById("sessionsVal").textContent = sessionsWk + " / week";
+      document.getElementById("minsVal").textContent = sessionMins + " mins";
+
+      var cur = computeDaily(tub, volLitres, insFactor, waterC, airC, sessionsWk, sessionMins, useHp);
+      var win = computeDaily(tub, volLitres, insFactor, waterC, 2, sessionsWk, sessionMins, useHp);
+      var elecOnly = computeDaily(tub, volLitres, insFactor, waterC, airC, sessionsWk, sessionMins, false);
+      var hpOnly = computeDaily(tub, volLitres, insFactor, waterC, airC, sessionsWk, sessionMins, true);
+      var cooler2C = computeDaily(tub, volLitres, insFactor, Math.max(32, waterC - 2), airC, sessionsWk, sessionMins, useHp);
+
+      document.getElementById("hpToggleSub").textContent =
+        "Replaces electric element (est. COP " + cur.hpCop.toFixed(2) + " at " + fmtTemp(airC) + " air temp)";
+
+      var dayCost = cur.totalKwh * rate;
+      var moCost = dayCost * 30;
+      var yrCost = dayCost * 365;
+      var winMoCost = win.totalKwh * 30 * rate;
+
+      /* Fresh water refill from 10C (50F) tap water */
+      var refillTh = (volLitres * 4.186 * Math.max(0, waterC - 10)) / 3600;
+      var refillKwh = (refillTh / 0.95) / cur.cop;
+      var refillCost = refillKwh * rate;
+      var thermalKw = useHp ? 5.5 : heaterKw;
+      var refillHrs = (refillTh / 0.95) / thermalKw;
+
+      document.getElementById("monthlyCost").textContent = fmtMoney(moCost) + " / mo";
+      document.getElementById("dailySub").textContent =
+        fmtMoney(dayCost) + " / day (" + cur.totalKwh.toFixed(1) + " kWh/day) | " + fmtMoney(yrCost) + " / year at this weather";
+
+      document.getElementById("winterMoOut").textContent = fmtMoney(winMoCost) + " / mo";
+      document.getElementById("winterKwhOut").textContent = win.totalKwh.toFixed(1) + " kWh / day in winter";
+
+      document.getElementById("refillCostOut").textContent = fmtMoney(refillCost);
+      document.getElementById("refillMetaOut").textContent =
+        refillKwh.toFixed(1) + " kWh | ~" + refillHrs.toFixed(1) + " hrs from cold";
+
+      document.getElementById("totalKwhTag").textContent = Math.round(cur.totalKwh * 30).toLocaleString() + " kWh / month";
+
+      /* 3-Part Cost Split Bars */
+      var heatMo = cur.heatKwh * 30 * rate;
+      var filtMo = cur.filtKwh * 30 * rate;
+      var jetsMo = cur.jetsKwh * 30 * rate;
+      var totKwhSafe = Math.max(cur.totalKwh, 0.01);
+
+      document.getElementById("barHeatVal").textContent = cur.heatKwh.toFixed(1) + " kWh/day (" + fmtMoney(heatMo) + "/mo)";
+      document.getElementById("barFiltVal").textContent = cur.filtKwh.toFixed(1) + " kWh/day (" + fmtMoney(filtMo) + "/mo)";
+      document.getElementById("barJetsVal").textContent = cur.jetsKwh.toFixed(1) + " kWh/day (" + fmtMoney(jetsMo) + "/mo)";
+
+      document.getElementById("barHeat").style.width = Math.max(4, (cur.heatKwh / totKwhSafe) * 100) + "%";
+      document.getElementById("barFilt").style.width = Math.max(4, (cur.filtKwh / totKwhSafe) * 100) + "%";
+      document.getElementById("barJets").style.width = cur.jetsKwh > 0 ? Math.max(4, (cur.jetsKwh / totKwhSafe) * 100) + "%" : "0%";
+
+      /* Savings Advice Box */
+      var hpSaveYr = Math.max(0, (elecOnly.totalKwh - hpOnly.totalKwh) * 365 * rate);
+      var tempDropSaveYr = Math.max(0, (cur.totalKwh - cooler2C.totalKwh) * 365 * rate);
+      var dropLabel = region === "UK" ? "2°C" : "3.5°F";
+
+      if (useHp) {
+        document.getElementById("savingTitle").textContent = "Spa Heat Pump Saves About " + fmtMoney(hpSaveYr) + " / year";
+        document.getElementById("savingText").textContent =
+          "Compared to a standard electric heater (" + fmtMoney(elecOnly.totalKwh * 30 * rate) + "/month), your heat pump cuts water heating energy cleanly. Dropping water temp by " + dropLabel + " trims another " + fmtMoney(tempDropSaveYr) + "/year.";
+      } else {
+        document.getElementById("savingTitle").textContent = "Spa Heat Pump Upgrade Could Save " + fmtMoney(hpSaveYr) + " / year";
+        document.getElementById("savingText").textContent =
+          "Adding an air source spa heat pump (COP " + cur.hpCop.toFixed(2) + " at " + fmtTemp(airC) + ") drops this bill to " + fmtMoney(hpOnly.totalKwh * 30 * rate) + "/month. Lowering standby temp by " + dropLabel + " saves about " + fmtMoney(tempDropSaveYr) + "/year right away.";
+      }
+    }
+
+    setRegion("UK");
+  </script>
+</body>
+</html>
