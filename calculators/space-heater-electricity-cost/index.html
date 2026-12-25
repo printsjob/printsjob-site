@@ -4,464 +4,545 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Space Heater Electricity Cost Calculator (2027 US &amp; UK Rates) | PrintsJob</title>
-  <meta name="description" content="Calculate how much a 500W, 1500W, or 2000W space heater costs per hour, day, and month using official 2026–2027 US state EIA and UK Ofgem electricity rates—including thermostat cycling." />
-  <link rel="canonical" href="https://printsjob.com/calculators/space-heater-electricity-cost" />
+  <meta name="description" content="Calculate how much a 500W, 750W, 1500W, or 2000W space heater costs per hour, day, and month using 2027 US state EIA (18.64c/kWh) and UK Ofgem (32.69p/kWh) electricity rates with thermostat cycling." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://printsjob.com/calculators/space-heater-electricity-cost/" />
   <link rel="icon" href="/static/favicon.ico" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+
   <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --accent-bg: #eff6ff;
-      --green: #059669;
+    .calc-page { padding: 34px 0 56px; }
+    .calc-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 12px 0 10px; line-height: 1.16; }
+    .calc-lead { color: var(--muted); max-width: 780px; margin: 0 0 20px; }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+    .preset-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
     }
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+    @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
     }
-    .nav-wrap {
-      max-width: 1020px;
-      margin: 0 auto;
+    .panel-dark {
+      background: radial-gradient(125% 100% at 100% 0%, #1d2e2c 0%, #111317 60%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-dark);
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 900px) { .panel-dark { position: static; } }
+
+    .region-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .group-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .group-title.first { margin-top: 0; padding-top: 0; border-top: none; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .brand span { color: var(--primary); }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 16px;
-      font-size: 0.92rem;
-      font-weight: 500;
-    }
-    nav a:hover { color: var(--primary); }
-    main {
-      max-width: 1020px;
-      margin: 26px auto 50px;
-      padding: 0 18px;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--accent-bg);
-      color: var(--primary-dark);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    h1 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      line-height: 1.2;
-      margin: 0 0 10px;
-    }
-    .subtitle {
-      color: var(--muted);
-      margin: 0 0 24px;
-      max-width: 760px;
-    }
-    .calc-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 22px;
-      align-items: start;
-    }
-    @media (max-width: 820px) {
-      .calc-grid { grid-template-columns: 1fr; }
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    .region-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .tab-btn {
-      padding: 10px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      border-radius: 9px;
-      font-weight: 700;
-      cursor: pointer;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-    .field { margin-bottom: 16px; }
-    label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.9rem;
+      font-size: 0.87rem;
       font-weight: 600;
       margin-bottom: 6px;
+      gap: 8px;
     }
-    .hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 400;
-    }
-    input[type="number"], select {
+    .field label strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .field input[type="number"], .field select {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 1rem;
-      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
       color: var(--text);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
     }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .chip {
-      padding: 5px 10px;
-      font-size: 0.8rem;
+    .field input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .mini-chip {
+      padding: 5px 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
       border-radius: 7px;
       border: 1px solid var(--border);
-      background: #f1f5f9;
-      cursor: pointer;
+      background: var(--surface-soft);
       color: var(--text);
-      font-weight: 600;
+      cursor: pointer;
     }
-    .chip:hover { border-color: var(--primary); color: var(--primary); }
-    .result-hero {
-      background: var(--accent-bg);
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
+    .mini-chip:hover, .mini-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hero-result {
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.34);
+      border-radius: 14px;
       padding: 18px;
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .result-label {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .result-big {
-      font-size: 2.3rem;
+    .res-kicker {
+      font-size: 0.74rem;
       font-weight: 800;
-      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+    }
+    .res-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: #ffffff;
       margin: 4px 0;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
     }
-    .result-sub {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .stats-grid {
+    .res-sub { font-size: 0.85rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .stat-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
-    }
-    .stat-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      background: #f8fafc;
-    }
-    .stat-box small {
-      display: block;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .stat-box strong {
-      font-size: 1.2rem;
-      color: var(--text);
-    }
-    .tip-box {
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.88rem;
-      color: #065f46;
-      margin-bottom: 16px;
-    }
-    .print-btn {
-      width: 100%;
-      padding: 12px;
-      background: var(--text);
-      color: #ffffff;
-      border: none;
-      border-radius: 9px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .print-btn:hover { background: #1e293b; }
-    .content-section {
-      margin-top: 30px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 26px;
-    }
-    .content-section h2 {
-      font-size: 1.35rem;
-      margin-top: 0;
       margin-bottom: 12px;
     }
-    .content-section h3 {
-      font-size: 1.05rem;
-      margin: 20px 0 6px;
+    .dark-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 14px 0 20px;
-      font-size: 0.92rem;
+    .dark-stat small { display: block; font-size: 0.74rem; color: var(--muted-dark); font-weight: 600; }
+    .dark-stat strong { display: block; font-size: 1.2rem; color: #ffffff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .dark-stat span { font-size: 0.75rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .dark-block {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
+    .dark-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      margin-bottom: 10px;
+      gap: 8px;
     }
-    th { background: #f8fafc; font-weight: 700; }
+    .bar-row { margin-bottom: 9px; font-size: 0.81rem; color: #d4d4d8; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.11); overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.22s ease; }
+    .bar-cycle { background: var(--volt); }
+    .bar-max { background: #38bdf8; }
+
+    .tip-pill {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.81rem;
+      color: #d1fae5;
+      margin-bottom: 14px;
+    }
+    .tip-pill.warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fef3c7;
+    }
+    .tip-pill strong { color: #ffffff; }
+
+    .related-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .related-strip { grid-template-columns: 1fr; } }
+    .rel-card {
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .rel-card strong { display: block; font-size: 0.94rem; margin-bottom: 2px; }
+    .rel-card span { font-size: 0.81rem; color: var(--muted); }
+
+    .content-card {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    .content-card h2 { font-size: 1.35rem; margin: 22px 0 10px; }
+    .content-card h2:first-child { margin-top: 0; }
+    .content-card h3 { font-size: 1.03rem; margin: 18px 0 6px; }
+    .content-card p { color: var(--muted); margin: 0 0 12px; }
+    .content-card ul { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
+    .content-card li { margin-bottom: 6px; }
     .table-wrap { overflow-x: auto; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 24px 16px;
-      border-top: 1px solid var(--border);
-      background: #ffffff;
-    }
-    footer a { color: var(--muted); margin: 0 8px; text-decoration: none; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); font-weight: 700; }
+
     @media print {
-      header, nav, .region-tabs, .presets, .print-btn, footer { display: none !important; }
-      body { background: #ffffff; }
-      .card, .content-section { box-shadow: none; border: 1px solid #cbd5e1; }
+      #pjSiteHeader, .site-footer, .preset-bar, .region-tabs, .chip-row, .print-hide { display: none !important; }
+      .panel-dark { background: #ffffff !important; color: #111317 !important; border: 1px solid #cbd5e1 !important; position: static; }
+      .res-big, .dark-stat strong, .dark-stat span, .res-sub, .dark-block-head, .bar-row, .tip-pill, .tip-pill strong { color: #111317 !important; }
     }
   </style>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "How much does a 1500W space heater cost per hour in the US?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "At the US residential average of 18.17 cents per kWh, a 1500W space heater running continuously costs about $0.27 per hour, or $2.18 for 8 hours. With a thermostat cycling on 65% of the time, 8 hours costs roughly $1.42 per day ($42.52 per month)."
-        }
+        "@type": "WebApplication",
+        "name": "Space Heater Electricity Cost Calculator (2027 US & UK)",
+        "url": "https://printsjob.com/calculators/space-heater-electricity-cost/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       },
       {
-        "@type": "Question",
-        "name": "How much does a 1500W or 2000W electric heater cost per hour in the UK in January 2027?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Under the UK Ofgem price cap from 1 January to 31 March 2027 (32.69p per kWh), a 1500W heater costs £0.49 per hour continuously and a 2000W heater costs £0.65 per hour continuously."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does a space heater really draw 1500 watts the whole time?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Only when running non-stop without a thermostat. Most modern ceramic and oil-filled heaters cycle on and off once the room reaches your target temperature, typically drawing power 55% to 75% of the time."
-        }
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does a 1500W space heater cost per hour in the US?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At the US residential average of 18.64 cents per kWh, a 1500W space heater running continuously at 100% power costs $0.28 per hour ($67.10 per month at 8 hours a day). With a built-in thermostat cycling on 65% of the time, it averages $0.18 per hour, $1.45 per day, and $43.62 per month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does a 1500W or 2000W electric heater cost per hour in the UK in January 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under the UK Jan to Mar 2027 Ofgem price cap (32.69p per kWh), a 1500W heater costs £0.49 per hour continuously (£76.49/month at 8 hours/day and 65% thermostat duty) and a 2000W heater costs £0.65 per hour continuously (£101.99/month at 8 hours/day and 65% thermostat duty)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a space heater really draw 1500 watts the whole time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if it has no thermostat or sits in a very cold room that never reaches the set temperature. Most modern ceramic, mica, and oil-filled heaters cycle on and off once the room warms up, typically drawing power 55% to 75% of the time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is an oil-filled radiator cheaper to run than a ceramic fan heater?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At the same wattage (such as 1500W), both use the exact same electricity while switched on. Oil-filled radiators keep radiating warmth after clicking off, which works well for steady bedroom heating, while ceramic fan heaters warm a cold room faster for short 1-hour bursts."
+            }
+          }
+        ]
       }
     ]
   }
   </script>
 </head>
 <body>
-  <header>
-    <div class="nav-wrap">
-      <a class="brand" href="/">PrintsJob <span>Calculators</span></a>
-      <nav>
-        <a href="/">Home</a>
-        <a href="/tools">All Tools</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <div id="site-header-slot" style="min-height:64px"></div>
 
-  <main>
-    <span class="badge">Updated for Jan 2027 UK Ofgem &amp; US EIA Rates</span>
+  <main class="container calc-page">
+    <span class="pill"><span class="pill-dot"></span> Updated for Jan 2027 UK Ofgem (32.69p) &amp; US EIA (18.64c) Rates</span>
     <h1>Space Heater Electricity Cost Calculator (US &amp; UK)</h1>
-    <p class="subtitle">
-      Find the real hourly, daily, and monthly running cost of any electric space heater. Pre-loaded with official US state residential rates, the Jan–Mar 2027 UK Ofgem cap (32.69p/kWh), and realistic thermostat cycling.
+    <p class="calc-lead">
+      Find the real hourly, daily, monthly, and 3-month winter running cost of any electric space heater. Pre-loaded with 15 US state residential rates, the Jan to Mar 2027 UK Ofgem cap, and realistic thermostat cycling.
     </p>
 
+    <!-- One-Click Room Routine Presets -->
+    <div class="preset-bar">
+      <span class="preset-label">Quick Room Presets:</span>
+      <button type="button" class="filter-btn active" onclick="pickRoutine(this, 1500, 8, 65)">Home Office (8h, 65%)</button>
+      <button type="button" class="filter-btn" onclick="pickRoutine(this, 1500, 8, 60)">Bedroom Overnight (8h, 60%)</button>
+      <button type="button" class="filter-btn" onclick="pickRoutine(this, 1500, 4, 75)">Evening Living Room (4h, 75%)</button>
+      <button type="button" class="filter-btn" onclick="pickRoutine(this, 750, 8, 80)">Under-Desk Low (750W, 8h)</button>
+      <button type="button" class="filter-btn" onclick="pickRoutine(this, 1500, 24, 50)">Cold Garage / Pipes (24h, 50%)</button>
+    </div>
+
     <div class="calc-grid">
-      <section class="card" aria-label="Calculator Inputs">
+      <!-- Left Inputs -->
+      <section class="panel" aria-label="Space Heater Cost Inputs">
         <div class="region-tabs">
-          <button type="button" class="tab-btn active" id="btnUS" onclick="setRegion('US')">🇺🇸 United States ($)</button>
-          <button type="button" class="tab-btn" id="btnUK" onclick="setRegion('UK')">🇬🇧 United Kingdom (£)</button>
+          <button type="button" class="tab-btn active" id="btnUS" onclick="setRegion('US')">US ($ &amp; EIA States)</button>
+          <button type="button" class="tab-btn" id="btnUK" onclick="setRegion('UK')">UK (£ &amp; 2027 Cap)</button>
         </div>
 
-        <div class="field">
-          <label for="locationPreset">Location / Tariff Preset</label>
-          <select id="locationPreset" onchange="applyPresetRate()"></select>
+        <div class="group-title first">1. Electricity Rate</div>
+        <div class="two-col">
+          <div class="field">
+            <label for="locationPreset">State / Tariff Preset</label>
+            <select id="locationPreset" onchange="applyPresetRate()"></select>
+          </div>
+          <div class="field">
+            <label for="rateInput"><span id="rateLabel">Rate (cents / kWh)</span></label>
+            <input type="number" id="rateInput" step="0.01" min="0.5" value="18.64" oninput="calculate()" />
+          </div>
         </div>
 
-        <div class="field">
-          <label for="rateInput">
-            <span id="rateLabel">Electricity Rate (cents / kWh)</span>
-            <span class="hint">Editable</span>
-          </label>
-          <input type="number" id="rateInput" step="0.01" min="0.1" value="18.17" oninput="calculate()" />
-        </div>
-
+        <div class="group-title">2. Heater Power &amp; Usage</div>
         <div class="field">
           <label for="wattsInput">
             <span>Heater Power (Watts)</span>
-            <span class="hint">Check label on back of heater</span>
+            <strong id="fullHourTag">$0.28 / hr at 100%</strong>
           </label>
-          <input type="number" id="wattsInput" step="50" min="50" max="5000" value="1500" oninput="calculate()" />
-          <div class="presets">
-            <button type="button" class="chip" onclick="setWatts(500)">500W Desk</button>
-            <button type="button" class="chip" onclick="setWatts(750)">750W Low</button>
-            <button type="button" class="chip" onclick="setWatts(1000)">1000W Med</button>
-            <button type="button" class="chip" onclick="setWatts(1500)">1500W US Std</button>
-            <button type="button" class="chip" onclick="setWatts(2000)">2000W UK Std</button>
+          <input type="number" id="wattsInput" step="50" min="50" max="5000" value="1500" oninput="clearWattChips(); clearRoutines(); calculate();" />
+          <div class="chip-row" id="wattChips">
+            <button type="button" class="mini-chip" onclick="pickWatts(this, 500)">500W Desk</button>
+            <button type="button" class="mini-chip" onclick="pickWatts(this, 750)">750W Low</button>
+            <button type="button" class="mini-chip" onclick="pickWatts(this, 1000)">1,000W Med</button>
+            <button type="button" class="mini-chip active" onclick="pickWatts(this, 1500)">1,500W US Std</button>
+            <button type="button" class="mini-chip" onclick="pickWatts(this, 2000)">2,000W UK Std</button>
           </div>
         </div>
 
-        <div class="field">
-          <label for="hoursInput">
-            <span>Hours Used Per Day</span>
-            <strong id="hoursVal">8 hrs/day</strong>
-          </label>
-          <input type="range" id="hoursInput" min="1" max="24" step="0.5" value="8" oninput="calculate()" />
+        <div class="two-col">
+          <div class="field">
+            <label for="hoursInput">
+              <span>Hours Used Per Day</span>
+              <strong id="hoursVal">8 hrs / day</strong>
+            </label>
+            <input type="range" id="hoursInput" min="1" max="24" step="0.5" value="8" oninput="clearRoutines(); calculate();" />
+          </div>
+          <div class="field">
+            <label for="dutyInput">
+              <span>Thermostat Duty Cycle</span>
+              <strong id="dutyVal">65% (Typical)</strong>
+            </label>
+            <input type="range" id="dutyInput" min="30" max="100" step="5" value="65" oninput="clearRoutines(); calculate();" />
+          </div>
         </div>
 
-        <div class="field">
-          <label for="dutyInput">
-            <span>Thermostat Run Time (Duty Cycle)</span>
-            <strong id="dutyVal">65% (Typical)</strong>
-          </label>
-          <input type="range" id="dutyInput" min="30" max="100" step="5" value="65" oninput="calculate()" />
-          <span class="hint">Set to 100% if your heater has no thermostat or runs non-stop in a cold room.</span>
-        </div>
-
-        <div class="field">
-          <label for="qtyInput">Number of Heaters</label>
-          <input type="number" id="qtyInput" min="1" max="20" value="1" oninput="calculate()" />
+        <div class="two-col">
+          <div class="field" style="margin-bottom:0;">
+            <label for="daysInput">Days Per Month</label>
+            <input type="number" id="daysInput" min="1" max="31" value="30" oninput="calculate()" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="qtyInput">Number of Heaters</label>
+            <input type="number" id="qtyInput" min="1" max="10" value="1" oninput="calculate()" />
+          </div>
         </div>
       </section>
 
-      <section class="card" aria-label="Calculated Cost Results">
-        <div class="result-hero">
-          <div class="result-label">Estimated Monthly Cost (30 Days)</div>
-          <div class="result-big" id="monthlyCost">$42.52</div>
-          <div class="result-sub" id="monthlyKwh">234.0 kWh / month</div>
+      <!-- Right Live Results -->
+      <section class="panel panel-dark" aria-label="Space Heater Cost Results">
+        <div class="hero-result">
+          <div class="res-kicker" id="heroKicker">Estimated Monthly Cost (30 Days)</div>
+          <div class="res-big" id="monthlyCost">$43.62</div>
+          <div class="res-sub" id="monthlyKwh">234.0 kWh / month | $1.45 / day</div>
         </div>
 
-        <div class="stats-grid">
-          <div class="stat-box">
-            <small>Cost Per Hour (Active Avg)</small>
-            <strong id="hourlyCost">$0.18</strong>
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Cost Per Hour (Avg / Peak)</small>
+            <strong id="hourlyCost">$0.18 / hr</strong>
+            <span id="peakHourSub">100% continuous: $0.28 / hr</span>
           </div>
-          <div class="stat-box">
-            <small>Cost Per Day</small>
-            <strong id="dailyCost">$1.42</strong>
-          </div>
-          <div class="stat-box">
-            <small>3-Month Winter Cost</small>
-            <strong id="seasonCost">$127.55</strong>
-          </div>
-          <div class="stat-box">
-            <small>If Running 100% Non-Stop</small>
-            <strong id="maxMonthly">$65.41/mo</strong>
+          <div class="dark-stat">
+            <small>3-Month Winter Total</small>
+            <strong id="seasonCost" style="color:var(--volt);">$130.85</strong>
+            <span id="dailyKwhSub">7.8 kWh / day active use</span>
           </div>
         </div>
 
-        <div class="tip-box" id="savingsTip">
-          Using a thermostat (65% cycle) instead of running continuously saves you about <strong>$22.90/month</strong>.
+        <!-- Thermostat vs Non-Stop Comparison -->
+        <div class="dark-block">
+          <div class="dark-block-head">
+            <span>Thermostat Cycling vs. Non-Stop 100%</span>
+            <span id="saveBadge" style="color:var(--volt);">Saves $23.49 / mo</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>With Thermostat (<span id="barDutyLbl">65</span>% cycle)</span><strong id="barCycleVal">$43.62 / mo</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-cycle" id="barCycle" style="width:65%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Non-Stop 100% Power</span><strong id="barMaxVal">$67.10 / mo</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-max" id="barMax" style="width:100%;"></div></div>
+          </div>
         </div>
 
-        <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF Cost Breakdown</button>
+        <!-- Safety & Circuit Tip -->
+        <div class="tip-pill" id="savingsTip">
+          <strong>Electrical Safety Check:</strong> A 1,500W heater draws <strong>12.5A</strong> on a 120V US outlet. Plug it straight into a wall socket and never share the same circuit with another heater.
+        </div>
+
+        <button type="button" class="btn btn-volt print-hide" style="width:100%;" onclick="window.print()">
+          Print / Save PDF Cost Breakdown
+        </button>
       </section>
     </div>
 
-    <article class="content-section">
-      <h2>Quick Cost Reference Table (8 Hours/Day Usage)</h2>
+    <!-- Plain HTML Internal Links -->
+    <div class="related-strip print-hide">
+      <a class="rel-card" href="/calculators/electric-blanket-vs-space-heater-cost/">
+        <div>
+          <strong>Electric Blanket vs. Heater</strong>
+          <span>Save 95% on overnight bedroom heat</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/heat-pump-vs-gas-boiler-cost/">
+        <div>
+          <strong>Heat Pump vs. Gas Boiler</strong>
+          <span>Compare whole-home 2027 heating bills</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/dehumidifier-vs-tumble-dryer-cost/">
+        <div>
+          <strong>Dehumidifier vs. Dryer</strong>
+          <span>Cut 2027 winter laundry electric bills</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+    </div>
+
+    <article class="content-card">
+      <h2>2027 Space Heater Cost Reference Table (8 Hours/Day Usage)</h2>
       <p>
-        Most online calculators assume a heater blasts at 100% power every single minute. In real homes, a built-in thermostat cycles the heating element off once your room warms up—typically running around <strong>65% of the time</strong>. Both numbers are shown below using official late-2026 US EIA and Jan–Mar 2027 UK Ofgem electricity rates.
+        Most online calculators assume a heater blasts at 100% power every single minute. In real rooms, a built-in thermostat cycles the heating element off once your room warms up, typically running around <strong>65% of the time</strong>. Both figures are listed below using the <strong>latest US EIA rates (18.64c/kWh avg)</strong> and the <strong>Jan to Mar 2027 UK Ofgem cap (32.69p/kWh)</strong>.
       </p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Region &amp; Rate</th>
+              <th>Region &amp; Electricity Rate</th>
               <th>Heater Size</th>
               <th>Cost / Hour (100%)</th>
-              <th>Monthly (100% Continuous)</th>
+              <th>Monthly (100% Non-Stop)</th>
               <th>Monthly (65% Thermostat)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>US Average (18.17¢/kWh)</td>
-              <td>1500W</td>
-              <td>$0.27</td>
-              <td>$65.41</td>
-              <td>$42.52</td>
+              <td>US Average (18.64c/kWh)</td>
+              <td>500W</td>
+              <td>$0.09</td>
+              <td>$22.37</td>
+              <td>$14.54</td>
             </tr>
             <tr>
-              <td>California (30.86¢/kWh)</td>
-              <td>1500W</td>
+              <td>US Average (18.64c/kWh)</td>
+              <td>750W</td>
+              <td>$0.14</td>
+              <td>$33.55</td>
+              <td>$21.81</td>
+            </tr>
+            <tr>
+              <td>US Average (18.64c/kWh)</td>
+              <td>1,500W</td>
+              <td>$0.28</td>
+              <td>$67.10</td>
+              <td>$43.62</td>
+            </tr>
+            <tr>
+              <td>California (30.86c/kWh)</td>
+              <td>1,500W</td>
               <td>$0.46</td>
               <td>$111.10</td>
               <td>$72.21</td>
             </tr>
             <tr>
-              <td>UK Jan–Mar 2027 Cap (32.69p/kWh)</td>
-              <td>1500W</td>
+              <td>New York (28.42c/kWh)</td>
+              <td>1,500W</td>
+              <td>$0.43</td>
+              <td>$102.31</td>
+              <td>$66.50</td>
+            </tr>
+            <tr>
+              <td>Texas (15.91c/kWh)</td>
+              <td>1,500W</td>
+              <td>$0.24</td>
+              <td>$57.28</td>
+              <td>$37.23</td>
+            </tr>
+            <tr>
+              <td>UK Jan to Mar 2027 Cap (32.69p/kWh)</td>
+              <td>1,500W</td>
               <td>£0.49</td>
               <td>£117.68</td>
               <td>£76.49</td>
             </tr>
             <tr>
-              <td>UK Jan–Mar 2027 Cap (32.69p/kWh)</td>
-              <td>2000W</td>
+              <td>UK Jan to Mar 2027 Cap (32.69p/kWh)</td>
+              <td>2,000W</td>
               <td>£0.65</td>
               <td>£156.91</td>
               <td>£101.99</td>
@@ -472,25 +553,29 @@
 
       <h2>How the Space Heater Cost Formula Works</h2>
       <p>
-        Electricity companies bill you by the <strong>kilowatt-hour (kWh)</strong>. To calculate your exact bill impact by hand:
+        Electricity providers bill you by the <strong>kilowatt-hour (kWh)</strong>. To calculate your exact bill impact by hand:
       </p>
+      <ul>
+        <li><strong>Convert Watts to kW:</strong> Divide heater watts by 1,000 (a 1,500W heater equals 1.5 kW).</li>
+        <li><strong>Daily kWh:</strong> kW x Hours per Day x Thermostat Duty Cycle %.</li>
+        <li><strong>Daily Cost:</strong> Daily kWh x Electricity Rate per kWh. For example, 1.5 kW x 8 hours x 0.65 = <strong>7.8 kWh/day</strong> (234 kWh per 30-day month).</li>
+      </ul>
+
+      <h2>Space Heater vs. Central Heating: When Does It Save Money?</h2>
       <p>
-        <strong>Daily Cost = (Watts ÷ 1,000) × Hours per Day × Duty Cycle % × Rate per kWh</strong>
-      </p>
-      <p>
-        For example, a 1500W heater equals <strong>1.5 kW</strong>. Running it 8 hours a day at 65% duty cycle uses <strong>7.8 kWh per day</strong> (234 kWh per 30-day month).
+        Space heaters make financial sense for <strong>zone heating</strong>: turning your main central thermostat down by 3°C to 5°C (5°F to 8°F) while you work in one closed home office for 6 to 8 hours. Running two or three 1,500W space heaters at once to heat multiple rooms almost always costs far more than running a natural gas furnace, gas boiler, or heat pump.
       </p>
 
       <h2>Frequently Asked Questions</h2>
 
       <h3>Is an oil-filled radiator cheaper to run than a ceramic fan heater?</h3>
       <p>
-        At the same wattage (for example, 1500W), both use the exact same electricity per hour while switched on. However, oil-filled radiators hold heat longer after clicking off, which often lowers the thermostat duty cycle slightly in well-insulated bedrooms—while fan heaters warm a cold room faster for short 1-hour bursts.
+        At the same wattage (for example, 1,500W), both use the exact same electricity per hour while switched on. Oil-filled radiators hold heat longer after clicking off, which feels steadier in bedrooms, while ceramic fan heaters warm a cold room faster for short 1-hour bursts.
       </p>
 
       <h3>Does running a heater on "Low" (750W) actually save half the money?</h3>
       <p>
-        It cuts your hourly electricity draw in half, which is great if you only want gentle heat right next to your desk. To keep an entire cold room at 70°F (21°C), however, a 750W setting simply has to stay on twice as long as a 1500W setting, so total energy used is nearly identical.
+        It cuts your hourly electricity draw in half, which works well if you only want gentle heat right next to your desk. To keep an entire cold room at 70°F (21°C), however, a 750W setting simply has to stay on twice as long as a 1,500W setting, so total energy used is nearly the same.
       </p>
 
       <h3>What is the easiest way to measure my heater's real wattage?</h3>
@@ -500,54 +585,49 @@
     </article>
   </main>
 
-  <footer>
-    <p>&copy; 2026 PrintsJob Tools &amp; Calculators &middot;
-      <a href="/privacy-policy">Privacy Policy</a>
-      <a href="/terms-of-use">Terms</a>
-      <a href="/contact">Contact</a>
-    </p>
-  </footer>
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
 
   <script>
-    const PRESETS = {
+    var PRESETS = {
       US: [
-        { name: "US National Average — 18.17¢/kWh (EIA)", rate: 18.17 },
-        { name: "California — 30.86¢/kWh", rate: 30.86 },
-        { name: "Massachusetts — 30.97¢/kWh", rate: 30.97 },
-        { name: "New York — 28.42¢/kWh", rate: 28.42 },
-        { name: "Connecticut — 27.09¢/kWh", rate: 27.09 },
-        { name: "New Jersey — 24.64¢/kWh", rate: 24.64 },
-        { name: "Michigan — 23.17¢/kWh", rate: 23.17 },
-        { name: "Pennsylvania — 22.20¢/kWh", rate: 22.20 },
-        { name: "Illinois — 19.14¢/kWh", rate: 19.14 },
-        { name: "Ohio — 19.09¢/kWh", rate: 19.09 },
-        { name: "Texas — 15.91¢/kWh", rate: 15.91 },
-        { name: "Washington — 15.00¢/kWh", rate: 15.00 },
-        { name: "Florida — 14.74¢/kWh", rate: 14.74 },
-        { name: "Nevada (Lowest US) — 13.25¢/kWh", rate: 13.25 },
-        { name: "Hawaii (Highest US) — 48.31¢/kWh", rate: 48.31 }
+        { name: "US National Average (EIA) - 18.64c/kWh", rate: 18.64 },
+        { name: "California - 30.86c/kWh", rate: 30.86 },
+        { name: "Massachusetts - 30.97c/kWh", rate: 30.97 },
+        { name: "New York - 28.42c/kWh", rate: 28.42 },
+        { name: "Connecticut - 27.09c/kWh", rate: 27.09 },
+        { name: "New Jersey - 24.64c/kWh", rate: 24.64 },
+        { name: "Michigan - 23.17c/kWh", rate: 23.17 },
+        { name: "Pennsylvania - 22.20c/kWh", rate: 22.20 },
+        { name: "Illinois - 19.14c/kWh", rate: 19.14 },
+        { name: "Ohio - 19.09c/kWh", rate: 19.09 },
+        { name: "Texas - 15.91c/kWh", rate: 15.91 },
+        { name: "Washington - 15.00c/kWh", rate: 15.00 },
+        { name: "Florida - 14.74c/kWh", rate: 14.74 },
+        { name: "Nevada (Lowest US) - 13.25c/kWh", rate: 13.25 },
+        { name: "Hawaii (Highest US) - 48.31c/kWh", rate: 48.31 }
       ],
       UK: [
-        { name: "UK Ofgem Cap (Jan–Mar 2027) — 32.69p/kWh", rate: 32.69 },
-        { name: "UK Ofgem Cap (Oct–Dec 2026) — 26.32p/kWh", rate: 26.32 },
-        { name: "UK Fixed Tariff Typical — 28.00p/kWh", rate: 28.00 },
-        { name: "UK Economy 7 Off-Peak — 14.00p/kWh", rate: 14.00 }
+        { name: "UK Ofgem Cap (Jan to Mar 2027) - 32.69p/kWh", rate: 32.69 },
+        { name: "UK Typical Fixed Tariff - 28.00p/kWh", rate: 28.00 },
+        { name: "UK Ofgem Cap (Oct to Dec 2026) - 26.32p/kWh", rate: 26.32 },
+        { name: "UK Economy 7 Off-Peak - 14.00p/kWh", rate: 14.00 }
       ]
     };
 
-    let currentRegion = "US";
+    var currentRegion = "US";
 
     function setRegion(region) {
       currentRegion = region;
       document.getElementById("btnUS").classList.toggle("active", region === "US");
       document.getElementById("btnUK").classList.toggle("active", region === "UK");
       document.getElementById("rateLabel").textContent =
-        region === "US" ? "Electricity Rate (cents / kWh)" : "Electricity Rate (pence / kWh)";
+        region === "US" ? "Rate (cents / kWh)" : "Rate (pence / kWh)";
 
-      const sel = document.getElementById("locationPreset");
+      var sel = document.getElementById("locationPreset");
       sel.innerHTML = "";
-      PRESETS[region].forEach((item, idx) => {
-        const opt = document.createElement("option");
+      PRESETS[region].forEach(function (item, idx) {
+        var opt = document.createElement("option");
         opt.value = item.rate;
         opt.textContent = item.name;
         if (idx === 0) opt.selected = true;
@@ -564,61 +644,103 @@
     }
 
     function applyPresetRate() {
-      const val = document.getElementById("locationPreset").value;
-      document.getElementById("rateInput").value = val;
+      document.getElementById("rateInput").value = document.getElementById("locationPreset").value;
       calculate();
     }
 
-    function setWatts(w) {
+    function clearRoutines() {
+      document.querySelectorAll(".preset-bar .filter-btn").forEach(function (b) { b.classList.remove("active"); });
+    }
+
+    function clearWattChips() {
+      document.querySelectorAll("#wattChips .mini-chip").forEach(function (c) { c.classList.remove("active"); });
+    }
+
+    function pickRoutine(btn, w, hrs, duty) {
+      clearRoutines();
+      clearWattChips();
+      btn.classList.add("active");
+      document.getElementById("wattsInput").value = (currentRegion === "UK" && w === 1500) ? 2000 : w;
+      document.getElementById("hoursInput").value = hrs;
+      document.getElementById("dutyInput").value = duty;
+      calculate();
+    }
+
+    function pickWatts(btn, w) {
+      clearWattChips();
+      clearRoutines();
+      btn.classList.add("active");
       document.getElementById("wattsInput").value = w;
       calculate();
     }
 
     function formatMoney(amount) {
-      const sym = currentRegion === "US" ? "$" : "£";
-      return sym + amount.toFixed(2);
+      var sym = currentRegion === "US" ? "$" : "£";
+      return sym + Math.abs(amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function calculate() {
-      const watts = Math.max(0, Number(document.getElementById("wattsInput").value) || 0);
-      const rateMinor = Math.max(0, Number(document.getElementById("rateInput").value) || 0);
-      const hours = Number(document.getElementById("hoursInput").value) || 0;
-      const duty = Number(document.getElementById("dutyInput").value) || 100;
-      const qty = Math.max(1, Number(document.getElementById("qtyInput").value) || 1);
+      var watts = Math.max(0, Number(document.getElementById("wattsInput").value) || 0);
+      var rateMinor = Math.max(0, Number(document.getElementById("rateInput").value) || 0);
+      var hours = Number(document.getElementById("hoursInput").value) || 0;
+      var duty = Number(document.getElementById("dutyInput").value) || 100;
+      var days = Math.max(1, Math.min(31, Number(document.getElementById("daysInput").value) || 30));
+      var qty = Math.max(1, Number(document.getElementById("qtyInput").value) || 1);
 
-      document.getElementById("hoursVal").textContent = hours + (hours === 1 ? " hr/day" : " hrs/day");
-      let dutyNote = duty === 100 ? " (Non-stop)" : duty >= 60 && duty <= 70 ? " (Typical)" : "";
+      document.getElementById("hoursVal").textContent = hours + (hours === 1 ? " hr / day" : " hrs / day");
+      var dutyNote = duty === 100 ? " (Non-stop)" : (duty >= 60 && duty <= 70 ? " (Typical)" : "");
       document.getElementById("dutyVal").textContent = duty + "%" + dutyNote;
+      document.getElementById("heroKicker").textContent = "Estimated Monthly Cost (" + days + " Days)";
 
-      const rateMajor = rateMinor / 100;
-      const kw = (watts * qty) / 1000;
-      const effectiveKw = kw * (duty / 100);
+      var rateMajor = rateMinor / 100;
+      var kw = (watts * qty) / 1000;
+      var effectiveKw = kw * (duty / 100);
 
-      const hourlyCost = effectiveKw * rateMajor;
-      const dailyKwh = effectiveKw * hours;
-      const dailyCost = dailyKwh * rateMajor;
-      const monthlyKwh = dailyKwh * 30;
-      const monthlyCost = dailyCost * 30;
-      const seasonCost = dailyCost * 90;
+      var peakHourly = kw * rateMajor;
+      var avgHourly = effectiveKw * rateMajor;
+      var dailyKwh = effectiveKw * hours;
+      var dailyCost = dailyKwh * rateMajor;
+      var monthlyKwh = dailyKwh * days;
+      var monthlyCost = dailyCost * days;
+      var seasonCost = dailyCost * 90;
 
-      const maxMonthlyCost = kw * hours * 30 * rateMajor;
-      const savedMonthly = Math.max(0, maxMonthlyCost - monthlyCost);
+      var maxMonthlyCost = kw * hours * days * rateMajor;
+      var savedMonthly = Math.max(0, maxMonthlyCost - monthlyCost);
 
+      document.getElementById("fullHourTag").textContent = formatMoney(peakHourly) + " / hr at 100%";
       document.getElementById("monthlyCost").textContent = formatMoney(monthlyCost);
-      document.getElementById("monthlyKwh").textContent = monthlyKwh.toFixed(1) + " kWh / month";
-      document.getElementById("hourlyCost").textContent = formatMoney(hourlyCost);
-      document.getElementById("dailyCost").textContent = formatMoney(dailyCost);
-      document.getElementById("seasonCost").textContent = formatMoney(seasonCost);
-      document.getElementById("maxMonthly").textContent = formatMoney(maxMonthlyCost) + "/mo";
+      document.getElementById("monthlyKwh").textContent =
+        monthlyKwh.toFixed(1) + " kWh / month | " + formatMoney(dailyCost) + " / day";
 
-      const tipEl = document.getElementById("savingsTip");
-      if (duty < 100) {
+      document.getElementById("hourlyCost").textContent = formatMoney(avgHourly) + " / hr";
+      document.getElementById("peakHourSub").textContent = "100% continuous: " + formatMoney(peakHourly) + " / hr";
+      document.getElementById("seasonCost").textContent = formatMoney(seasonCost);
+      document.getElementById("dailyKwhSub").textContent = dailyKwh.toFixed(1) + " kWh / day active use";
+
+      document.getElementById("barDutyLbl").textContent = duty;
+      document.getElementById("barCycleVal").textContent = formatMoney(monthlyCost) + " / mo";
+      document.getElementById("barMaxVal").textContent = formatMoney(maxMonthlyCost) + " / mo";
+      document.getElementById("barCycle").style.width = Math.max(8, duty) + "%";
+      document.getElementById("saveBadge").textContent =
+        duty < 100 ? "Saves " + formatMoney(savedMonthly) + " / mo" : "No thermostat savings";
+
+      /* Electrical Circuit Safety Check */
+      var volts = currentRegion === "US" ? 120 : 230;
+      var ampsPerUnit = watts / volts;
+      var totalAmps = (watts * qty) / volts;
+      var tipEl = document.getElementById("savingsTip");
+      tipEl.classList.remove("warn");
+
+      if (qty > 1) {
+        tipEl.classList.add("warn");
         tipEl.innerHTML =
-          "Thermostat cycling (" + duty + "%) instead of running non-stop saves you about <strong>" +
-          formatMoney(savedMonthly) + "/month</strong>.";
+          "<strong>Circuit Warning:</strong> " + qty + " heaters draw <strong>" + totalAmps.toFixed(1) + "A</strong> total (" +
+          ampsPerUnit.toFixed(1) + "A each at " + volts + "V). Always plug each heater into a separate wall circuit and never use extension cords.";
       } else {
         tipEl.innerHTML =
-          "Running at 100% continuously uses peak power. Using a thermostat-controlled mode (around 65% duty cycle) typically cuts this bill by <strong>35%</strong>.";
+          "<strong>Electrical Safety Check:</strong> A " + watts.toLocaleString() + "W heater draws <strong>" +
+          ampsPerUnit.toFixed(1) + "A</strong> on a " + volts + "V " + currentRegion +
+          " outlet. Plug it straight into a wall socket, never into a power strip or extension cord.";
       }
     }
 
