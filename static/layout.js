@@ -1,10 +1,18 @@
 /* PrintsJob Shared Layout: Auto Tab Logo, Fixed Sticky Header, Footer, Ctrl+K Search, Theme Toggle & Cursor Glow */
 (function () {
   var SEARCH_ITEMS = [
-    { title: "Space Heater Electricity Cost Calculator (US & UK)", url: "/calculators/space-heater-electricity-cost", tag: "Energy Calculator" },
-    { title: "Dehumidifier vs. Tumble Dryer Running Cost", url: "/calculators/dehumidifier-vs-tumble-dryer-cost", tag: "Energy Calculator" },
+    { title: "Space Heater Electricity Cost Calculator (US & UK)", url: "/calculators/space-heater-electricity-cost", tag: "Heating" },
+    { title: "Solar Panel & Battery Payback Calculator (2027)", url: "/calculators/solar-panel-payback-calculator", tag: "EV & Solar" },
     { title: "Portable Power Station Size & Runtime Calculator", url: "/calculators/portable-power-station-calculator", tag: "Backup Power" },
-    { title: "EV Home Charging Cost Calculator (US & UK)", url: "/calculators/ev-home-charging-cost", tag: "EV & Auto" },
+    { title: "EV Home Charging Cost Calculator (US & UK)", url: "/calculators/ev-home-charging-cost", tag: "EV & Solar" },
+    { title: "Heat Pump vs. Gas Boiler & Furnace Cost Calculator", url: "/calculators/heat-pump-vs-gas-boiler-cost", tag: "Heating" },
+    { title: "Dehumidifier vs. Tumble Dryer Running Cost", url: "/calculators/dehumidifier-vs-tumble-dryer-cost", tag: "Appliances" },
+    { title: "CPAP Battery Backup Runtime Calculator", url: "/calculators/cpap-battery-backup-calculator", tag: "Backup Power" },
+    { title: "Starlink Mini Battery & Power Bank Calculator", url: "/calculators/starlink-mini-battery-calculator", tag: "Backup Power" },
+    { title: "Air Fryer vs. Electric Oven Cost Calculator", url: "/calculators/air-fryer-vs-oven-cost", tag: "Appliances" },
+    { title: "Electric Blanket vs. Space Heater Overnight Cost", url: "/calculators/electric-blanket-vs-space-heater-cost", tag: "Heating" },
+    { title: "Hot Tub & Swim Spa Electricity Cost Calculator", url: "/calculators/hot-tub-electricity-cost", tag: "Heating" },
+    { title: "Refrigerator & Freezer Cost + Blackout Calculator", url: "/calculators/refrigerator-electricity-cost", tag: "Appliances" },
     { title: "URL Encoder & Decoder", url: "/url-encode-decode", tag: "Web Tool" },
     { title: "Resume Maker", url: "/resume-maker", tag: "PDF & Docs" },
     { title: "Merge PDF", url: "/merge-pdf", tag: "PDF & Docs" },
@@ -30,27 +38,30 @@
     '<rect x="19" y="19" width="9" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.28"/>' +
     '</svg>';
 
-  /* 0. Inject Brand Logo into Browser Tabs */
-  var FAVICON_SVG =
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">' +
-    '<rect width="36" height="36" rx="10" fill="#111317"/>' +
-    '<rect x="8" y="8" width="9" height="9" rx="2.5" fill="#A3E635"/>' +
-    '<rect x="19" y="8" width="9" height="9" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/>' +
-    '<rect x="8" y="19" width="9" height="9" rx="2.5" fill="#10B981"/>' +
-    '<rect x="19" y="19" width="9" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.28"/>' +
-    '</svg>';
+  /* 0. Inject Brand Logo into Browser Tabs (unless page declares data-custom-favicon="true") */
+  if (!document.querySelector('link[data-custom-favicon="true"]')) {
+    var FAVICON_SVG =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">' +
+      '<rect width="36" height="36" rx="10" fill="#111317"/>' +
+      '<rect x="8" y="8" width="9" height="9" rx="2.5" fill="#A3E635"/>' +
+      '<rect x="19" y="8" width="9" height="9" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/>' +
+      '<rect x="8" y="19" width="9" height="9" rx="2.5" fill="#10B981"/>' +
+      '<rect x="19" y="19" width="9" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.28"/>' +
+      '</svg>';
 
-  document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach(function (el) {
-    if (el.parentNode) el.parentNode.removeChild(el);
-  });
-  var favLink = document.createElement("link");
-  favLink.rel = "icon";
-  favLink.type = "image/svg+xml";
-  favLink.href = "data:image/svg+xml," + encodeURIComponent(FAVICON_SVG);
-  document.head.appendChild(favLink);
+    document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach(function (el) {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    });
+    var favLink = document.createElement("link");
+    favLink.rel = "icon";
+    favLink.type = "image/svg+xml";
+    favLink.href = "data:image/svg+xml," + encodeURIComponent(FAVICON_SVG);
+    document.head.appendChild(favLink);
+  }
 
   var path = window.location.pathname || "/";
-  var isCalc = path.indexOf("/calculators") === 0;
+  var isHome = path === "/" || path === "/index.html";
+  var isCalc = isHome || path.indexOf("/calculators") === 0;
   var isTools = path.indexOf("/tools") === 0 || path.indexOf("/url-encode-decode") === 0;
   var isAbout = path.indexOf("/about") === 0;
 
@@ -94,7 +105,7 @@
           '</div>' +
         '</div>' +
         '<div class="mobile-drawer" id="pjMobileDrawer">' +
-          '<a href="/#calculators">Energy Calculators</a>' +
+          '<a href="/#calculators">All 12 Energy Calculators</a>' +
           '<a href="/#tools">Utility Tools</a>' +
           '<a href="/tools">All Tools Directory</a>' +
           '<a href="/url-encode-decode">URL Encoder / Decoder</a>' +
@@ -119,12 +130,14 @@
               '<p class="footer-desc">Independent US &amp; UK home energy calculators and fast, privacy-first browser utilities. Built to work instantly with zero logins.</p>' +
             '</div>' +
             '<div class="footer-col">' +
-              '<h4>Energy Calculators</h4>' +
+              '<h4>Top Energy Calculators</h4>' +
               '<ul>' +
                 '<li><a href="/calculators/space-heater-electricity-cost">Space Heater Cost (US &amp; UK)</a></li>' +
-                '<li><a href="/calculators/dehumidifier-vs-tumble-dryer-cost">Dehumidifier vs. Tumble Dryer</a></li>' +
                 '<li><a href="/calculators/portable-power-station-calculator">Portable Power Station Sizer</a></li>' +
                 '<li><a href="/calculators/ev-home-charging-cost">EV Home Charging Cost</a></li>' +
+                '<li><a href="/calculators/heat-pump-vs-gas-boiler-cost">Heat Pump vs. Gas Boiler</a></li>' +
+                '<li><a href="/calculators/solar-panel-payback-calculator">Solar Panel &amp; Battery Payback</a></li>' +
+                '<li><a href="/#calculators">View All 12 Calculators &rarr;</a></li>' +
               '</ul>' +
             '</div>' +
             '<div class="footer-col">' +
@@ -135,6 +148,7 @@
                 '<li><a href="/resume-maker">Resume Maker</a></li>' +
                 '<li><a href="/merge-pdf">Merge PDF</a></li>' +
                 '<li><a href="/resize-image">Resize Image</a></li>' +
+                '<li><a href="/compress-image">Compress Image</a></li>' +
               '</ul>' +
             '</div>' +
             '<div class="footer-col">' +
@@ -166,7 +180,7 @@
     '<div class="cmd-box">' +
       '<div class="cmd-input-wrap">' +
         '<span aria-hidden="true">&#128269;</span>' +
-        '<input type="text" class="cmd-input" id="pjCmdInput" placeholder="Search calculators or tools (e.g., EV, heater, power station, PDF)..." autocomplete="off" />' +
+        '<input type="text" class="cmd-input" id="pjCmdInput" placeholder="Search 12 calculators or 13 utility tools (e.g., solar, EV, CPAP, PDF)..." autocomplete="off" />' +
         '<button type="button" class="kbd" id="pjCloseSearch" style="cursor:pointer;">ESC</button>' +
       '</div>' +
       '<div class="cmd-list" id="pjCmdList"></div>' +
