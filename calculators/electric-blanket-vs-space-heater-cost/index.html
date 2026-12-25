@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electric Blanket vs. Space Heater Overnight Cost Calculator (2027 UK &amp; US) | PrintsJob</title>
+  <meta name="description" content="Compare the real overnight, monthly, and winter cost of an electric blanket vs. a space heater using Jan 2027 UK Ofgem (32.69p/kWh) and US EIA (18.64c/kWh) electricity rates. Includes preheat mode, thermostat cycling, payback nights, and blackout battery runtime." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://printsjob.com/calculators/electric-blanket-vs-space-heater-cost" />
+  <link rel="icon" href="/static/favicon.ico" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+
+  <style>
+    .calc-page { padding: 34px 0 56px; }
+    .calc-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 12px 0 10px; line-height: 1.16; }
+    .calc-lead { color: var(--muted); max-width: 770px; margin: 0 0 20px; }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .preset-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-dark {
+      background: radial-gradient(125% 100% at 100% 0%, #1d2e2c 0%, #111317 60%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-dark);
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 900px) { .panel-dark { position: static; } }
+
+    .region-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .group-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .group-title.first { margin-top: 0; padding-top: 0; border-top: none; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.87rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .field label strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .field input[type="number"], .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .mini-chip {
+      padding: 5px 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .mini-chip:hover, .mini-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hero-result {
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.34);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .res-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+    }
+    .res-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-sub { font-size: 0.85rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dark-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .dark-stat small { display: block; font-size: 0.74rem; color: var(--muted-dark); font-weight: 600; }
+    .dark-stat strong { display: block; font-size: 1.2rem; color: #ffffff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .dark-stat span { font-size: 0.76rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .dark-block {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .dark-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .bar-row { margin-bottom: 10px; font-size: 0.81rem; color: #d4d4d8; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.11); overflow: hidden; margin-top: 5px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.22s ease; }
+    .bar-bl { background: var(--volt); }
+    .bar-ht { background: #38bdf8; }
+
+    .outage-box {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.81rem;
+      color: #d1fae5;
+      margin-bottom: 14px;
+    }
+    .outage-box strong { display: block; font-size: 0.84rem; margin-bottom: 3px; color: #ffffff; }
+    .outage-box a { color: var(--volt); font-weight: 700; text-decoration: underline; }
+
+    .related-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .related-strip { grid-template-columns: 1fr; } }
+    .rel-card {
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .rel-card strong { display: block; font-size: 0.94rem; margin-bottom: 2px; }
+    .rel-card span { font-size: 0.81rem; color: var(--muted); }
+
+    .content-card {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    .content-card h2 { font-size: 1.35rem; margin: 22px 0 10px; }
+    .content-card h2:first-child { margin-top: 0; }
+    .content-card h3 { font-size: 1.03rem; margin: 18px 0 6px; }
+    .content-card p { color: var(--muted); margin: 0 0 12px; }
+    .content-card ul { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
+    .content-card li { margin-bottom: 6px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    @media print {
+      #pjSiteHeader, .site-footer, .preset-bar, .region-tabs, .chip-row, .print-hide { display: none !important; }
+      .panel-dark { background: #ffffff !important; color: #111317 !important; border: 1px solid #cbd5e1 !important; position: static; }
+      .res-big, .dark-stat strong, .dark-stat span, .res-sub, .dark-block-head, .bar-row, .outage-box, .outage-box strong { color: #111317 !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Electric Blanket vs. Space Heater Overnight Cost Calculator (2027 UK & US)",
+        "url": "https://printsjob.com/calculators/electric-blanket-vs-space-heater-cost",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does it cost to run an electric blanket all night in the UK in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under the Jan to Mar 2027 UK Ofgem cap of 32.69p per kWh, a 100W double electric blanket running 30 minutes on high to preheat plus 7.5 hours overnight on low (40% power) uses 0.35 kWh and costs £0.11 per night (£3.43 per month). Even running nonstop at 100% full power for 8 hours costs only £0.26 per night (£7.85 per month)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does an electric blanket save vs. a space heater over a winter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Compared to a 1,500W bedroom space heater cycling at 60% thermostat duty for 8 hours a night (7.20 kWh), a 100W electric blanket uses about 95% less electricity. Over a 4-month winter (120 nights), switching saves roughly £268.71 in the UK (32.69p/kWh) or $153.22 in the US (18.64 cents/kWh)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does it cost to just preheat a bed with an electric blanket?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Running a 100W electric blanket on full heat for 30 minutes before getting into bed uses just 0.05 kWh. That costs about 1.6p in the UK (32.69p/kWh) or under 1 cent in the US (18.64 cents/kWh)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a portable power station run an electric blanket during a winter blackout?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. An electric blanket has no motor surge and averages roughly 40W to 50W overnight on low. On a 1,024Wh portable power station, a 100W blanket set to low runs for about 14.8 hours, whereas a 1,500W space heater drains the same battery in around 34 to 60 minutes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container calc-page">
+    <span class="pill"><span class="pill-dot"></span> Updated for Jan 2027 UK Ofgem (32.69p) &amp; US EIA (18.64c) Rates</span>
+    <h1>Electric Blanket vs. Space Heater Overnight Cost Calculator</h1>
+    <p class="calc-lead">
+      Compare the real overnight, monthly, and winter electricity cost of warming your bed with an electric blanket instead of heating the whole bedroom with a space heater. Includes preheat-only mode, thermostat cycling, payback nights, and blackout battery runtime.
+    </p>
+
+    <!-- One-Click Sleep Mode Presets -->
+    <div class="preset-bar">
+      <span class="preset-label">Bedtime Routine Presets:</span>
+      <button type="button" class="filter-btn" onclick="pickRoutine(this, 30, 0, 0)">Preheat 30m Only (Off Overnight)</button>
+      <button type="button" class="filter-btn active" onclick="pickRoutine(this, 30, 7.5, 40)">Preheat + Low Overnight (Typical)</button>
+      <button type="button" class="filter-btn" onclick="pickRoutine(this, 30, 7.5, 65)">Cold Room Medium All Night</button>
+      <button type="button" class="filter-btn" onclick="pickRoutine(this, 0, 8, 100)">Full High 100% (Worst Case)</button>
+    </div>
+
+    <div class="calc-grid">
+      <!-- Left Inputs -->
+      <section class="panel" aria-label="Electric Blanket and Space Heater Settings">
+        <div class="region-tabs">
+          <button type="button" class="tab-btn active" id="btnUK" onclick="setRegion('UK')">UK (£ &amp; 2027 Cap)</button>
+          <button type="button" class="tab-btn" id="btnUS" onclick="setRegion('US')">US ($ &amp; EIA States)</button>
+        </div>
+
+        <div class="group-title first">1. Electricity Rate &amp; Winter Length</div>
+        <div class="two-col">
+          <div class="field">
+            <label for="tariffPreset">Tariff Preset</label>
+            <select id="tariffPreset" onchange="applyTariff()"></select>
+          </div>
+          <div class="field">
+            <label for="elecRate"><span id="rateLabel">Rate (pence / kWh)</span></label>
+            <input type="number" id="elecRate" step="0.01" min="0.5" value="32.69" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="winterMonths"><span>Cold Months / Year</span><strong id="winterMonthsVal">4 months</strong></label>
+            <input type="range" id="winterMonths" min="1" max="7" step="1" value="4" oninput="calc()" />
+          </div>
+          <div class="field">
+            <label for="blanketPrice"><span id="priceLabel">Electric Blanket Price (£)</span></label>
+            <input type="number" id="blanketPrice" min="0" max="400" step="5" value="55" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="group-title">2. Electric Blanket Settings</div>
+        <div class="field">
+          <label for="blanketWatts">Blanket Rated Power (Watts)</label>
+          <input type="number" id="blanketWatts" min="25" max="350" step="5" value="100" oninput="clearChips('blChips'); calc();" />
+          <div class="chip-row" id="blChips">
+            <button type="button" class="mini-chip" onclick="pickBlanketW(this, 60)">Single / Twin (60W)</button>
+            <button type="button" class="mini-chip active" onclick="pickBlanketW(this, 100)">Double / Queen / Throw (100W)</button>
+            <button type="button" class="mini-chip" onclick="pickBlanketW(this, 160)">King Dual-Control (160W)</button>
+            <button type="button" class="mini-chip" onclick="pickBlanketW(this, 200)">Super King Both Sides (200W)</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="preheatMins"><span>Bed Preheat (High 100%)</span><strong id="preheatVal">30 mins</strong></label>
+            <input type="range" id="preheatMins" min="0" max="90" step="10" value="30" oninput="clearRoutines(); calc();" />
+          </div>
+          <div class="field">
+            <label for="sleepHrs"><span>Overnight Run Time</span><strong id="sleepHrsVal">7.5 hrs</strong></label>
+            <input type="range" id="sleepHrs" min="0" max="12" step="0.5" value="7.5" oninput="clearRoutines(); calc();" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="blanketLevel"><span>Overnight Heat Level (% of Rated Watts)</span><strong id="blanketLevelVal">40% (Low)</strong></label>
+          <input type="range" id="blanketLevel" min="0" max="100" step="5" value="40" oninput="clearRoutines(); calc();" />
+        </div>
+
+        <div class="group-title">3. Bedroom Space Heater Settings</div>
+        <div class="field">
+          <label for="heaterWatts">Space Heater Power (Watts)</label>
+          <input type="number" id="heaterWatts" min="400" max="3000" step="50" value="1500" oninput="clearChips('htChips'); calc();" />
+          <div class="chip-row" id="htChips">
+            <button type="button" class="mini-chip" onclick="pickHeaterW(this, 750)">Low Mode (750W)</button>
+            <button type="button" class="mini-chip" onclick="pickHeaterW(this, 1000)">Small Oil Rad (1,000W)</button>
+            <button type="button" class="mini-chip active" onclick="pickHeaterW(this, 1500)">Standard Heater (1,500W)</button>
+            <button type="button" class="mini-chip" onclick="pickHeaterW(this, 2000)">UK Room Heater (2,000W)</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field" style="margin-bottom:0;">
+            <label for="heaterHrs"><span>Heater Hours / Night</span><strong id="heaterHrsVal">8 hrs</strong></label>
+            <input type="range" id="heaterHrs" min="1" max="14" step="0.5" value="8" oninput="calc()" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="heaterDuty"><span>Heater Thermostat Duty</span><strong id="heaterDutyVal">60% (Typical)</strong></label>
+            <input type="range" id="heaterDuty" min="30" max="100" step="5" value="60" oninput="calc()" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Live Results -->
+      <section class="panel panel-dark" aria-label="Overnight Savings Breakdown">
+        <div class="hero-result">
+          <div class="res-kicker" id="winnerKicker">Electric Blanket Uses 95% Less Power</div>
+          <div class="res-big" id="winterSavings">£268.71 / winter</div>
+          <div class="res-sub" id="nightSavingsSub">Saves £2.24 per night (£67.18 / month)</div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Electric Blanket Cost</small>
+            <strong id="blNightCost">£0.11 / night</strong>
+            <span id="blMeta">0.35 kWh | £3.43 / month</span>
+          </div>
+          <div class="dark-stat">
+            <small>Space Heater Cost</small>
+            <strong id="htNightCost">£2.35 / night</strong>
+            <span id="htMeta">7.20 kWh | £70.61 / month</span>
+          </div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Full Winter Bill Split</small>
+            <strong id="winterSplitOut" style="color:var(--volt);">£13.73 vs £282.44</strong>
+            <span id="winterNightsNote">Over 120 cold nights (4 mo)</span>
+          </div>
+          <div class="dark-stat">
+            <small>Blanket Payback Time</small>
+            <strong id="paybackOut">25 nights</strong>
+            <span id="paybackNote">Pays for a £55 blanket fast</span>
+          </div>
+        </div>
+
+        <div class="dark-block">
+          <div class="dark-block-head">
+            <span>Monthly Cost Visual (30 Nights)</span>
+            <span id="kwhRatioTag" style="color:var(--volt);">20.6x less energy</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Electric Blanket</span><strong id="barBlVal">£3.43 / mo</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-bl" id="barBl" style="width:6%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Bedroom Space Heater</span><strong id="barHtVal">£70.61 / mo</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-ht" id="barHt" style="width:100%;"></div></div>
+          </div>
+        </div>
+
+        <!-- Winter Power Outage Battery Bonus Check -->
+        <div class="outage-box">
+          <strong>Winter Blackout Check (On a 1,024Wh Battery)</strong>
+          <div id="outageText">
+            Your electric blanket runs for about <strong>14.8 hours</strong> on a 1,024Wh power station (no motor surge). Your space heater drains the exact same battery in just <strong>1.0 hour</strong>.
+            <a href="/calculators/portable-power-station-calculator">Plan a full outage setup &rarr;</a>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-volt print-hide" style="width:100%;" onclick="window.print()">
+          Print / Save PDF Winter Cost Sheet
+        </button>
+      </section>
+    </div>
+
+    <!-- Plain HTML Internal Links -->
+    <div class="related-strip print-hide">
+      <a class="rel-card" href="/calculators/space-heater-electricity-cost">
+        <div>
+          <strong>Space Heater Calculator</strong>
+          <span>Full US state &amp; UK hourly breakdown</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/portable-power-station-calculator">
+        <div>
+          <strong>Power Station Sizer</strong>
+          <span>Run blankets, fridge &amp; Wi-Fi in blackouts</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/dehumidifier-vs-tumble-dryer-cost">
+        <div>
+          <strong>Dehumidifier vs. Dryer</strong>
+          <span>Cut 2027 winter laundry bills</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+    </div>
+
+    <article class="content-card">
+      <h2>2027 Overnight Heating Cost Table (UK &amp; US)</h2>
+      <p>
+        Costs below compare common electric blanket routines against bedroom space heaters over an 8-hour night using the <strong>Jan to Mar 2027 UK Ofgem cap (32.69p/kWh)</strong> and the <strong>latest US EIA residential average (18.64c/kWh)</strong>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Overnight Heating Setup</th>
+              <th>Energy / Night</th>
+              <th>UK / Night</th>
+              <th>UK / Month</th>
+              <th>US / Night</th>
+              <th>US / Month</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>100W Blanket (30m Preheat Only, Off All Night)</td>
+              <td>0.05 kWh</td>
+              <td>£0.02</td>
+              <td>£0.49</td>
+              <td>$0.01</td>
+              <td>$0.28</td>
+            </tr>
+            <tr>
+              <td>60W Single Blanket (30m Preheat + 7.5h Low 40%)</td>
+              <td>0.21 kWh</td>
+              <td>£0.07</td>
+              <td>£2.06</td>
+              <td>$0.04</td>
+              <td>$1.17</td>
+            </tr>
+            <tr>
+              <td>100W Double / Queen Blanket (30m Preheat + 7.5h Low 40%)</td>
+              <td>0.35 kWh</td>
+              <td>£0.11</td>
+              <td>£3.43</td>
+              <td>$0.07</td>
+              <td>$1.96</td>
+            </tr>
+            <tr>
+              <td>160W King Dual-Control (30m Preheat + 7.5h Med 55%)</td>
+              <td>0.74 kWh</td>
+              <td>£0.24</td>
+              <td>£7.26</td>
+              <td>$0.14</td>
+              <td>$4.14</td>
+            </tr>
+            <tr>
+              <td>1,500W Space Heater (8h at 60% Thermostat)</td>
+              <td>7.20 kWh</td>
+              <td>£2.35</td>
+              <td>£70.61</td>
+              <td>$1.34</td>
+              <td>$40.26</td>
+            </tr>
+            <tr>
+              <td>1,500W Space Heater (8h Non-Stop 100%)</td>
+              <td>12.00 kWh</td>
+              <td>£3.92</td>
+              <td>£117.68</td>
+              <td>$2.24</td>
+              <td>$67.10</td>
+            </tr>
+            <tr>
+              <td>2,000W UK Electric Heater (8h at 60% Thermostat)</td>
+              <td>9.60 kWh</td>
+              <td>£3.14</td>
+              <td>£94.15</td>
+              <td>$1.79</td>
+              <td>$53.68</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why an Electric Blanket Beats a Space Heater by Over 90%</h2>
+      <p>
+        Both an electric blanket and a space heater convert electricity to heat at 100% resistance efficiency. The huge difference on your electric bill comes down to what they heat. A space heater spends thousands of watts warming up the cold air, walls, windows, and ceiling of an entire bedroom. An electric blanket warms only the small cocoon under your duvet, where trapped bedding holds that heat right against your body at 30W to 60W overnight.
+      </p>
+
+      <h2>How to Use Both Safely Without Wasting Money</h2>
+      <ul>
+        <li><strong>Use the blanket for sleep, not a fan heater:</strong> Fire safety agencies advise against leaving portable space heaters running unattended while you sleep. A modern electric blanket with overheat protection and an auto shut-off timer is designed specifically for beds.</li>
+        <li><strong>Keep the bedroom mildly cool, not freezing:</strong> If your bedroom drops below 14°C (57°F), damp and condensation can form on cold walls and windows. Use a heated blanket for sleeping warmth while keeping background home heating at a safe low baseline (or run a low-watt dehumidifier if windows drip).</li>
+        <li><strong>Never fold or bunch up an electric blanket while on:</strong> Folding traps heat inside the thin wires. Lay underblankets flat under a fitted sheet and unplug blankets older than 10 years or with frayed cords.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Is a heated throw blanket cheaper to run at a desk than a space heater?</h3>
+      <p>
+        Yes. A 100W heated throw draped over your shoulders or lap during an 8-hour work-from-home day on medium (about 50W average, 0.40 kWh) costs roughly 13p in the UK or 7 cents in the US. Heating the whole home office with a 1,500W space heater costs 15 to 20 times more for the same workday.
+      </p>
+
+      <h3>Does a dual-control king electric blanket use double the electricity?</h3>
+      <p>
+        Only when both sides are switched on at the same time. Dual-control blankets have two independent heating zones (usually 70W to 100W per side). If only one person is in bed and one controller stays off, it draws roughly the same 60W to 100W as a single or double blanket.
+      </p>
+
+      <h3>Do lower heat settings on an electric blanket really save power?</h3>
+      <p>
+        Yes. The wattage printed on the blanket tag (such as 100W or 150W) is its peak draw on the highest heat setting. On low overnight settings (Level 1 to 3), the controller cycles power gently so average draw typically drops to 25% to 45% of the label rating.
+      </p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+
+  <script>
+    var TARIFFS = {
+      UK: [
+        { name: "UK Ofgem Cap (Jan to Mar 2027) - 32.69p/kWh", rate: 32.69 },
+        { name: "UK Ofgem Cap (Oct to Dec 2026) - 26.32p/kWh", rate: 26.32 },
+        { name: "UK Typical Fixed Tariff - 28.00p/kWh", rate: 28.00 },
+        { name: "UK Economy 7 Night Rate - 14.00p/kWh", rate: 14.00 }
+      ],
+      US: [
+        { name: "US National Average (EIA) - 18.64c/kWh", rate: 18.64 },
+        { name: "California Average - 30.86c/kWh", rate: 30.86 },
+        { name: "Massachusetts Average - 30.97c/kWh", rate: 30.97 },
+        { name: "New York Average - 28.42c/kWh", rate: 28.42 },
+        { name: "New Jersey Average - 24.64c/kWh", rate: 24.64 },
+        { name: "Illinois Average - 19.14c/kWh", rate: 19.14 },
+        { name: "Texas Average - 15.91c/kWh", rate: 15.91 },
+        { name: "Florida Average - 14.74c/kWh", rate: 14.74 }
+      ]
+    };
+
+    var region = "UK";
+
+    function setRegion(r) {
+      region = r;
+      document.getElementById("btnUK").classList.toggle("active", r === "UK");
+      document.getElementById("btnUS").classList.toggle("active", r === "US");
+
+      var sel = document.getElementById("tariffPreset");
+      sel.innerHTML = "";
+      TARIFFS[r].forEach(function (t, i) {
+        var opt = document.createElement("option");
+        opt.value = t.rate;
+        opt.textContent = t.name;
+        if (i === 0) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      document.getElementById("elecRate").value = TARIFFS[r][0].rate;
+
+      if (r === "UK") {
+        document.getElementById("rateLabel").textContent = "Rate (pence / kWh)";
+        document.getElementById("priceLabel").textContent = "Electric Blanket Price (£)";
+        if (Number(document.getElementById("blanketPrice").value) === 65) document.getElementById("blanketPrice").value = 55;
+      } else {
+        document.getElementById("rateLabel").textContent = "Rate (cents / kWh)";
+        document.getElementById("priceLabel").textContent = "Electric Blanket Price ($)";
+        if (Number(document.getElementById("blanketPrice").value) === 55) document.getElementById("blanketPrice").value = 65;
+      }
+      calc();
+    }
+
+    function applyTariff() {
+      document.getElementById("elecRate").value = document.getElementById("tariffPreset").value;
+      calc();
+    }
+
+    function clearRoutines() {
+      document.querySelectorAll(".preset-bar .filter-btn").forEach(function (b) { b.classList.remove("active"); });
+    }
+
+    function pickRoutine(btn, preM, sleepH, lvlPct) {
+      clearRoutines();
+      btn.classList.add("active");
+      document.getElementById("preheatMins").value = preM;
+      document.getElementById("sleepHrs").value = sleepH;
+      document.getElementById("blanketLevel").value = lvlPct;
+      calc();
+    }
+
+    function clearChips(id) {
+      document.querySelectorAll("#" + id + " .mini-chip").forEach(function (c) { c.classList.remove("active"); });
+    }
+
+    function pickBlanketW(btn, w) {
+      clearChips("blChips");
+      btn.classList.add("active");
+      document.getElementById("blanketWatts").value = w;
+      calc();
+    }
+
+    function pickHeaterW(btn, w) {
+      clearChips("htChips");
+      btn.classList.add("active");
+      document.getElementById("heaterWatts").value = w;
+      calc();
+    }
+
+    function fmtMoney(v) {
+      var sym = region === "UK" ? "£" : "$";
+      return sym + Math.abs(v).toFixed(2);
+    }
+
+    function fmtOutageTime(hrs) {
+      if (hrs < 1) return Math.round(hrs * 60) + " mins";
+      return hrs.toFixed(1) + (hrs.toFixed(1) === "1.0" ? " hour" : " hours");
+    }
+
+    function levelTag(p) {
+      if (p === 0) return " (Off)";
+      if (p <= 45) return " (Low)";
+      if (p <= 70) return " (Medium)";
+      if (p < 100) return " (High)";
+      return " (Max 100%)";
+    }
+
+    function calc() {
+      var rate = Math.max(0, Number(document.getElementById("elecRate").value) || 0) / 100;
+      var winMo = Number(document.getElementById("winterMonths").value) || 4;
+      var winNights = winMo * 30;
+      var blPrice = Math.max(0, Number(document.getElementById("blanketPrice").value) || 0);
+
+      var bW = Math.max(10, Number(document.getElementById("blanketWatts").value) || 100);
+      var preM = Number(document.getElementById("preheatMins").value) || 0;
+      var sleepH = Number(document.getElementById("sleepHrs").value) || 0;
+      var bLvl = Number(document.getElementById("blanketLevel").value) || 0;
+
+      var hW = Math.max(100, Number(document.getElementById("heaterWatts").value) || 1500);
+      var hHrs = Number(document.getElementById("heaterHrs").value) || 8;
+      var hDuty = Number(document.getElementById("heaterDuty").value) || 60;
+
+      document.getElementById("winterMonthsVal").textContent = winMo + (winMo === 1 ? " month" : " months");
+      document.getElementById("preheatVal").textContent = preM + " mins";
+      document.getElementById("sleepHrsVal").textContent = sleepH + " hrs";
+      document.getElementById("blanketLevelVal").textContent = bLvl + "%" + levelTag(bLvl);
+      document.getElementById("heaterHrsVal").textContent = hHrs + " hrs";
+      document.getElementById("heaterDutyVal").textContent = hDuty + (hDuty === 100 ? "% (Non-stop)" : hDuty >= 55 && hDuty <= 65 ? "% (Typical)" : "%");
+
+      var bKwh = (bW / 1000) * (preM / 60) + (bW / 1000) * sleepH * (bLvl / 100);
+      var hKwh = (hW / 1000) * hHrs * (hDuty / 100);
+
+      var bNight = bKwh * rate;
+      var hNight = hKwh * rate;
+      var bMo = bNight * 30;
+      var hMo = hNight * 30;
+      var bWin = bMo * winMo;
+      var hWin = hMo * winMo;
+
+      var saveNight = Math.max(0, hNight - bNight);
+      var saveMo = Math.max(0, hMo - bMo);
+      var saveWin = Math.max(0, hWin - bWin);
+      var pctLess = hKwh > 0 ? Math.max(0, (1 - bKwh / hKwh) * 100) : 0;
+      var ratio = bKwh > 0 ? hKwh / bKwh : 0;
+
+      document.getElementById("winnerKicker").textContent = "Electric Blanket Uses " + pctLess.toFixed(1) + "% Less Power";
+      document.getElementById("winterSavings").textContent = fmtMoney(saveWin) + " / winter";
+      document.getElementById("nightSavingsSub").textContent =
+        "Saves " + fmtMoney(saveNight) + " per night (" + fmtMoney(saveMo) + " / month)";
+
+      document.getElementById("blNightCost").textContent = fmtMoney(bNight) + " / night";
+      document.getElementById("blMeta").textContent = bKwh.toFixed(2) + " kWh | " + fmtMoney(bMo) + " / month";
+      document.getElementById("htNightCost").textContent = fmtMoney(hNight) + " / night";
+      document.getElementById("htMeta").textContent = hKwh.toFixed(2) + " kWh | " + fmtMoney(hMo) + " / month";
+
+      document.getElementById("winterSplitOut").textContent = fmtMoney(bWin) + " vs " + fmtMoney(hWin);
+      document.getElementById("winterNightsNote").textContent = "Over " + winNights + " cold nights (" + winMo + " mo)";
+
+      if (blPrice > 0 && saveNight > 0.001) {
+        var nightsPay = Math.ceil(blPrice / saveNight);
+        document.getElementById("paybackOut").textContent = nightsPay + (nightsPay === 1 ? " night" : " nights");
+        document.getElementById("paybackNote").textContent = "Pays back a " + fmtMoney(blPrice) + " blanket fast";
+      } else {
+        document.getElementById("paybackOut").textContent = "Already Paid";
+        document.getElementById("paybackNote").textContent = "Enter blanket cost to check payback";
+      }
+
+      document.getElementById("kwhRatioTag").textContent = ratio > 0 ? ratio.toFixed(1) + "x less energy" : "Zero blanket load";
+      document.getElementById("barBlVal").textContent = fmtMoney(bMo) + " / mo";
+      document.getElementById("barHtVal").textContent = fmtMoney(hMo) + " / mo";
+      var maxMo = Math.max(bMo, hMo, 0.01);
+      document.getElementById("barBl").style.width = Math.max(4, (bMo / maxMo) * 100) + "%";
+      document.getElementById("barHt").style.width = Math.max(4, (hMo / maxMo) * 100) + "%";
+
+      /* Blackout Battery Bonus Check (1,024Wh station at 85% AC eff = 870.4Wh usable + 15W AC idle) */
+      var usable1024 = 1024 * 0.85;
+      var hAvgW = hW * (hDuty / 100);
+      var hOutageHrs = usable1024 / (hAvgW + 15);
+      var outageEl = document.getElementById("outageText");
+
+      if (sleepH === 0 || bLvl === 0) {
+        var preWh = preM > 0 ? (bW + 15) * (preM / 60) : 0;
+        var preCount = preWh > 0 ? Math.floor(usable1024 / preWh) : 0;
+        outageEl.innerHTML =
+          "In preheat-only mode (" + preM + " mins), a 1,024Wh power station warms your bed for about <strong>" +
+          preCount + " nights</strong>. Your space heater drains the exact same battery in just <strong>" +
+          fmtOutageTime(hOutageHrs) + "</strong>. <a href=\"/calculators/portable-power-station-calculator\">Plan a full outage setup &rarr;</a>";
+      } else {
+        var totBHrs = (preM / 60) + sleepH;
+        var bAvgW = (bKwh * 1000) / totBHrs;
+        var bOutageHrs = usable1024 / (bAvgW + 15);
+        outageEl.innerHTML =
+          "Your electric blanket runs for about <strong>" + fmtOutageTime(bOutageHrs) +
+          "</strong> on a 1,024Wh power station (no motor surge). Your space heater drains the exact same battery in just <strong>" +
+          fmtOutageTime(hOutageHrs) + "</strong>. <a href=\"/calculators/portable-power-station-calculator\">Plan a full outage setup &rarr;</a>";
+      }
+    }
+
+    setRegion("UK");
+  </script>
+</body>
+</html>
