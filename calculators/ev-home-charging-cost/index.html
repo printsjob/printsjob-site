@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EV Home Charging Cost Calculator (2027 US &amp; UK Rates + Gas Savings) | PrintsJob</title>
+  <meta name="description" content="Calculate how much it costs to charge an electric car at home in the US or UK using 2027 electricity tariffs. Includes real charging losses, charge time, cost per mile, and EV vs. petrol or gas savings." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://printsjob.com/calculators/ev-home-charging-cost" />
+  <link rel="icon" href="/static/favicon.ico" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+
+  <style>
+    .calc-page { padding: 34px 0 56px; }
+    .calc-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 12px 0 10px; line-height: 1.16; }
+    .calc-lead { color: var(--muted); max-width: 760px; margin: 0 0 22px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-dark {
+      background: radial-gradient(125% 100% at 100% 0%, #1d2e2c 0%, #111317 60%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-dark);
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 900px) { .panel-dark { position: static; } }
+
+    .region-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .group-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .group-title.first { margin-top: 0; padding-top: 0; border-top: none; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.87rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .field label strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .field input[type="number"], .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .mini-chip {
+      padding: 5px 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .mini-chip:hover, .mini-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hero-result {
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.34);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .res-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+    }
+    .res-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-sub { font-size: 0.85rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dark-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .dark-stat small { display: block; font-size: 0.74rem; color: var(--muted-dark); font-weight: 600; }
+    .dark-stat strong { display: block; font-size: 1.2rem; color: #ffffff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .dark-stat span { font-size: 0.76rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .dark-block {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .dark-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .bar-row { margin-bottom: 10px; font-size: 0.81rem; color: #d4d4d8; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.11); overflow: hidden; margin-top: 5px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.22s ease; }
+    .bar-ev { background: var(--volt); }
+    .bar-gas { background: #38bdf8; }
+    .bar-pub { background: #f59e0b; }
+
+    .tip-pill {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.83rem;
+      color: #d1fae5;
+      margin-bottom: 14px;
+    }
+
+    .related-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .related-strip { grid-template-columns: 1fr; } }
+    .rel-card {
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .rel-card strong { display: block; font-size: 0.94rem; margin-bottom: 2px; }
+    .rel-card span { font-size: 0.81rem; color: var(--muted); }
+
+    .content-card {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    .content-card h2 { font-size: 1.35rem; margin: 22px 0 10px; }
+    .content-card h2:first-child { margin-top: 0; }
+    .content-card h3 { font-size: 1.03rem; margin: 18px 0 6px; }
+    .content-card p { color: var(--muted); margin: 0 0 12px; }
+    .content-card ul { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
+    .content-card li { margin-bottom: 6px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    @media print {
+      #pjSiteHeader, .site-footer, .region-tabs, .chip-row, .print-hide { display: none !important; }
+      .panel-dark { background: #ffffff !important; color: #111317 !important; border: 1px solid #cbd5e1 !important; position: static; }
+      .res-big, .dark-stat strong, .dark-stat span, .res-sub, .dark-block-head, .bar-row, .tip-pill { color: #111317 !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "EV Home Charging Cost Calculator (US & UK 2027 Rates)",
+        "url": "https://printsjob.com/calculators/ev-home-charging-cost",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does it cost to charge an EV at home in the US?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At the US residential average of 18.17 cents per kWh and 10% Level 2 charging loss, charging a 75 kWh EV from 20% to 80% pulls 50 kWh from the wall and costs about $9.09. A full 0% to 100% charge costs about $15.14."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does home EV charging cost in the UK in January 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under the UK Jan to Mar 2027 Ofgem standard cap of 32.69p per kWh, charging a 64 kWh EV from 20% to 80% (42.7 kWh from the wall with 10% loss) costs £13.95. On a 6.5p per kWh overnight smart EV tariff, the same charge drops to £2.77."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my electric bill show more kWh than my car battery size?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Some electricity turns into heat inside the onboard charger, cables, and battery cooling system. Expect around 8% to 10% charging loss on a 7 kW to 11 kW Level 2 home wallbox, and 12% to 16% loss on a slow standard household wall outlet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is an EV cheaper than a petrol or gas car if I only use public chargers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Often no. In both the US (around 48 cents per kWh public DC fast) and the UK (around 54p per kWh average public charging), relying only on public chargers can cost more per mile than a fuel-efficient petrol or gas car. The biggest EV savings come from charging at home."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container calc-page">
+    <span class="pill"><span class="pill-dot"></span> Updated with 2026-2027 US EIA, UK Ofgem &amp; Smart EV Tariffs</span>
+    <h1>EV Home Charging Cost Calculator (US &amp; UK)</h1>
+    <p class="calc-lead">
+      Find your real cost per charge, overnight charge time, cost per mile, and yearly savings against a gas or petrol car. Includes real AC wallbox charging losses so the math matches your actual electric meter.
+    </p>
+
+    <div class="calc-grid">
+      <!-- Left Inputs -->
+      <section class="panel" aria-label="EV Charging Inputs">
+        <div class="region-tabs">
+          <button type="button" class="tab-btn active" id="btnUS" onclick="setRegion('US')">US ($ &amp; US MPG)</button>
+          <button type="button" class="tab-btn" id="btnUK" onclick="setRegion('UK')">UK (£ &amp; UK MPG)</button>
+        </div>
+
+        <div class="group-title first">1. Electricity Tariff</div>
+        <div class="field">
+          <label for="tariffSelect">Location or EV Tariff Preset</label>
+          <select id="tariffSelect" onchange="applyTariff()"></select>
+        </div>
+
+        <div class="field">
+          <label for="elecRate">
+            <span id="elecRateLabel">Home Electricity Rate (cents / kWh)</span>
+            <span style="font-size:0.78rem;color:var(--muted);font-weight:500;">Editable</span>
+          </label>
+          <input type="number" id="elecRate" step="0.01" min="0.5" value="18.17" oninput="calc()" />
+        </div>
+
+        <div class="group-title">2. Your EV &amp; Charge Session</div>
+        <div class="field">
+          <label>Quick Vehicle Presets</label>
+          <div class="chip-row" id="evChips">
+            <button type="button" class="mini-chip active" onclick="pickEV(this, 75, 3.6)">Model Y / Midsize (75 kWh)</button>
+            <button type="button" class="mini-chip" onclick="pickEV(this, 60, 4.1)">Model 3 / Sedan (60 kWh)</button>
+            <button type="button" class="mini-chip" onclick="pickEV(this, 64, 3.6)">MG4 / Niro / Kona (64 kWh)</button>
+            <button type="button" class="mini-chip" onclick="pickEV(this, 77.4, 3.3)">Ioniq 5 / EV6 (77.4 kWh)</button>
+            <button type="button" class="mini-chip" onclick="pickEV(this, 98, 2.3)">Electric Truck / Large SUV (98 kWh)</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="batKwh">Usable Battery Size (kWh)</label>
+            <input type="number" id="batKwh" min="15" max="220" step="0.5" value="75" oninput="clearEvChips(); calc();" />
+          </div>
+          <div class="field">
+            <label for="evEff">Real Efficiency (miles / kWh)</label>
+            <input type="number" id="evEff" min="1.2" max="6.5" step="0.1" value="3.6" oninput="clearEvChips(); calc();" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="startPct"><span>Start Battery</span><strong id="startPctVal">20%</strong></label>
+            <input type="range" id="startPct" min="0" max="90" step="5" value="20" oninput="syncBatteryRange('start')" />
+          </div>
+          <div class="field">
+            <label for="endPct"><span>Target Battery</span><strong id="endPctVal">80%</strong></label>
+            <input type="range" id="endPct" min="10" max="100" step="5" value="80" oninput="syncBatteryRange('end')" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="chargerKw">Charger Speed (kW)</label>
+            <select id="chargerKw" onchange="applyChargerLoss()">
+              <option value="1.4" data-loss="15">US Standard 120V Outlet (1.4 kW)</option>
+              <option value="2.3" data-loss="14">UK 3-Pin Wall Plug (2.3 kW)</option>
+              <option value="7.2" data-loss="10" selected>Home Level 2 Wallbox (7.2 kW)</option>
+              <option value="7.4" data-loss="10">UK 7.4 kW Home Wallbox (7.4 kW)</option>
+              <option value="11.5" data-loss="8">Fast 48A Home Wallbox (11.5 kW)</option>
+              <option value="50" data-loss="7">Public DC Fast Charger (50 kW)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lossPct">Charging Energy Loss (%)</label>
+            <input type="number" id="lossPct" min="0" max="25" step="1" value="10" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="group-title">3. Annual Driving &amp; Fuel Comparison</div>
+        <div class="field">
+          <label for="annualMiles"><span>Miles Driven Per Year</span><strong id="annualMilesVal">12,000 mi / yr</strong></label>
+          <input type="range" id="annualMiles" min="2000" max="30000" step="500" value="12000" oninput="calc()" />
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="fuelPrice" id="fuelPriceLabel">Gas Price ($ / US gallon)</label>
+            <input type="number" id="fuelPrice" min="0.5" step="0.01" value="3.35" oninput="calc()" />
+          </div>
+          <div class="field">
+            <label for="carMpg" id="carMpgLabel">Gas Car Economy (US MPG)</label>
+            <input type="number" id="carMpg" min="8" max="80" step="1" value="28" oninput="calc()" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Live Results -->
+      <section class="panel panel-dark" aria-label="EV Cost Breakdown">
+        <div class="hero-result">
+          <div class="res-kicker" id="sessionKicker">Cost For This Charge (20% to 80%)</div>
+          <div class="res-big" id="sessionCost">$9.09</div>
+          <div class="res-sub" id="sessionSub">50.0 kWh from meter (45.0 kWh stored) | +162 miles</div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Est. Charge Time</small>
+            <strong id="chargeTime">6.9 hrs</strong>
+            <span id="lossKwhNote">Includes 5.0 kWh heat loss</span>
+          </div>
+          <div class="dark-stat">
+            <small>Real Cost Per Mile</small>
+            <strong id="costPerMile">5.6c / mi</strong>
+            <span id="fuelPerMile">Gas car: 12.0c / mi</span>
+          </div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Monthly Home EV Bill</small>
+            <strong id="monthlyEv">$56.08</strong>
+            <span id="annualEvKwh">3,704 kWh / year</span>
+          </div>
+          <div class="dark-stat">
+            <small id="savingsLabel">Yearly Fuel Savings</small>
+            <strong id="yearlySavings" style="color:var(--volt);">$762.75</strong>
+            <span id="monthlySavings">Saves $63.56 / month</span>
+          </div>
+        </div>
+
+        <div class="dark-block">
+          <div class="dark-block-head">
+            <span>Annual Fuel Cost Comparison</span>
+            <span id="compareMilesTag" style="color:var(--volt);">12,000 mi / yr</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>EV Home Charging</span><strong id="barEvVal">$672.96 / yr</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-ev" id="barEv" style="width:47%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span id="barFuelName">Gasoline Car (28 MPG)</span><strong id="barGasVal">$1,435.71 / yr</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-gas" id="barGas" style="width:81%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span id="barPubName">Public Fast Charging (48c/kWh)</span><strong id="barPubVal">$1,777.78 / yr</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-pub" id="barPub" style="width:100%;"></div></div>
+          </div>
+        </div>
+
+        <div class="tip-pill" id="smartTip">
+          Switching to an off-peak EV home plan (around 11c/kWh) could cut your yearly charging bill to about $407.41.
+        </div>
+
+        <button type="button" class="btn btn-volt print-hide" style="width:100%;" onclick="window.print()">
+          Print / Save PDF Charging Report
+        </button>
+      </section>
+    </div>
+
+    <!-- Plain HTML Internal Links for SEO -->
+    <div class="related-strip print-hide">
+      <a class="rel-card" href="/calculators/space-heater-electricity-cost">
+        <div>
+          <strong>Space Heater Cost</strong>
+          <span>Check winter room heating bills</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/dehumidifier-vs-tumble-dryer-cost">
+        <div>
+          <strong>Dehumidifier vs. Dryer</strong>
+          <span>Compare 2027 laundry drying costs</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/portable-power-station-calculator">
+        <div>
+          <strong>Power Station Sizer</strong>
+          <span>Size backup batteries for outages</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+    </div>
+
+    <article class="content-card">
+      <h2>US EV Charging Cost Table (2026-2027 Rates)</h2>
+      <p>
+        Numbers below use a midsize EV with a <strong>75 kWh battery</strong>, <strong>3.6 miles/kWh</strong> efficiency, <strong>10% home charging loss</strong>, and <strong>12,000 miles per year</strong> compared against a 28 MPG gas car paying <strong>$3.35 per gallon</strong> ($1,435.71/year).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>US Rate Scenario</th>
+              <th>20% to 80% Charge</th>
+              <th>Cost / Mile</th>
+              <th>Yearly EV Cost</th>
+              <th>Savings vs. Gas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>US Off-Peak EV Plan (11.00c/kWh)</td>
+              <td>$5.50</td>
+              <td>3.4c</td>
+              <td>$407.41</td>
+              <td>+$1,028.31 / yr</td>
+            </tr>
+            <tr>
+              <td>Texas Average (15.91c/kWh)</td>
+              <td>$7.95</td>
+              <td>4.9c</td>
+              <td>$589.26</td>
+              <td>+$846.46 / yr</td>
+            </tr>
+            <tr>
+              <td>US National Average (18.17c/kWh)</td>
+              <td>$9.09</td>
+              <td>5.6c</td>
+              <td>$672.96</td>
+              <td>+$762.75 / yr</td>
+            </tr>
+            <tr>
+              <td>California Average (30.86c/kWh)</td>
+              <td>$15.43</td>
+              <td>9.5c</td>
+              <td>$1,142.96</td>
+              <td>+$292.75 / yr</td>
+            </tr>
+            <tr>
+              <td>Public DC Fast Charger (48.00c/kWh)</td>
+              <td>$24.00</td>
+              <td>14.8c</td>
+              <td>$1,777.78</td>
+              <td>-$342.06 / yr</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>UK EV Charging Cost Table (Jan-Mar 2027 Rates)</h2>
+      <p>
+        Numbers below use a <strong>64 kWh family EV</strong>, <strong>3.6 miles/kWh</strong> efficiency, <strong>10% wallbox charging loss</strong>, and <strong>8,000 miles per year</strong> compared against a 42 UK MPG petrol car paying <strong>147.2p per litre</strong> (£1,274.64/year).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>UK Tariff Scenario</th>
+              <th>20% to 80% Charge</th>
+              <th>Cost / Mile</th>
+              <th>Yearly EV Cost</th>
+              <th>Savings vs. Petrol</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Smart EV Off-Peak (6.5p/kWh)</td>
+              <td>£2.77</td>
+              <td>2.0p</td>
+              <td>£160.49</td>
+              <td>+£1,114.14 / yr</td>
+            </tr>
+            <tr>
+              <td>Standard EV Night Tariff (9.5p/kWh)</td>
+              <td>£4.05</td>
+              <td>2.9p</td>
+              <td>£234.57</td>
+              <td>+£1,040.07 / yr</td>
+            </tr>
+            <tr>
+              <td>UK Jan-Mar 2027 Ofgem Cap (32.69p/kWh)</td>
+              <td>£13.95</td>
+              <td>10.1p</td>
+              <td>£807.16</td>
+              <td>+£467.48 / yr</td>
+            </tr>
+            <tr>
+              <td>UK Public Charging Average (54.0p/kWh)</td>
+              <td>£23.04</td>
+              <td>16.7p</td>
+              <td>£1,333.33</td>
+              <td>-£58.70 / yr</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How EV Home Charging Math Works</h2>
+      <ul>
+        <li><strong>Energy Added to Battery:</strong> Battery Size (kWh) x (Target % - Start %) / 100.</li>
+        <li><strong>Meter Energy (Including Loss):</strong> Battery Energy Added / (1 - Loss %). A 10% loss means you buy 50 kWh from your utility to store 45 kWh in the car.</li>
+        <li><strong>Session Cost:</strong> Meter Energy (kWh) x Electricity Rate per kWh.</li>
+        <li><strong>Estimated Charge Time:</strong> Meter Energy (kWh) / Charger Speed (kW). Note that charging from 80% to 100% tapers slower to protect battery health.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Is a Level 2 home wallbox more efficient than a standard wall outlet?</h3>
+      <p>
+        Yes. While your car is plugged in, its onboard computer and battery cooling pumps stay awake and draw roughly 200W to 300W continuously. On a slow 1.4 kW or 2.3 kW wall plug, the car stays awake for 20 to 35 hours, wasting 14% to 16% of your electricity. A 7.2 kW or 7.4 kW home charger finishes in 6 to 7 hours and typically cuts charging losses down to 8% to 10%.
+      </p>
+
+      <h3>Why is a UK smart EV tariff so much cheaper than the Ofgem cap?</h3>
+      <p>
+        Grid electricity is far cheaper overnight between 11:30 PM and 5:30 AM when wind power is high and homes are asleep. Smart EV plans drop overnight rates to around 6.5p to 9.5p per kWh, saving a typical 8,000-mile driver more than £600 a year compared to paying the 32.69p standard cap rate.
+      </p>
+
+      <h3>Does cold winter weather increase EV charging bills?</h3>
+      <p>
+        Yes. In freezing weather, cabin heating and cold battery resistance usually lower driving efficiency by 15% to 25%. If your car gets 3.8 miles/kWh in summer, try lowering the efficiency box to 3.0 miles/kWh to see your realistic winter monthly bill.
+      </p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+
+  <script>
+    var TARIFFS = {
+      US: [
+        { name: "US National Average (EIA) - 18.17c/kWh", rate: 18.17 },
+        { name: "US Utility Off-Peak EV Plan - 11.00c/kWh", rate: 11.00 },
+        { name: "California Average - 30.86c/kWh", rate: 30.86 },
+        { name: "California EV Off-Peak (PG&E/SCE) - 26.00c/kWh", rate: 26.00 },
+        { name: "New York Average - 28.42c/kWh", rate: 28.42 },
+        { name: "Massachusetts Average - 30.97c/kWh", rate: 30.97 },
+        { name: "New Jersey Average - 24.64c/kWh", rate: 24.64 },
+        { name: "Illinois Average - 19.14c/kWh", rate: 19.14 },
+        { name: "Texas Average - 15.91c/kWh", rate: 15.91 },
+        { name: "Florida Average - 14.74c/kWh", rate: 14.74 },
+        { name: "Washington Average - 15.00c/kWh", rate: 15.00 },
+        { name: "Public DC Fast Charging Avg - 48.00c/kWh", rate: 48.00 }
+      ],
+      UK: [
+        { name: "UK Smart EV Off-Peak (Intelligent Go) - 6.50p/kWh", rate: 6.50 },
+        { name: "UK Night EV Tariff (Octopus Go / Similar) - 9.50p/kWh", rate: 9.50 },
+        { name: "UK Jan-Mar 2027 Ofgem Cap - 32.69p/kWh", rate: 32.69 },
+        { name: "UK Fixed Home Tariff Typical - 28.00p/kWh", rate: 28.00 },
+        { name: "UK Public Charging Avg (<50kW) - 54.00p/kWh", rate: 54.00 },
+        { name: "UK Motorway Rapid Charger - 75.00p/kWh", rate: 75.00 }
+      ]
+    };
+
+    var IMP_GAL_LITRES = 4.54609;
+    var region = "US";
+
+    function setRegion(r) {
+      region = r;
+      document.getElementById("btnUS").classList.toggle("active", r === "US");
+      document.getElementById("btnUK").classList.toggle("active", r === "UK");
+
+      var sel = document.getElementById("tariffSelect");
+      sel.innerHTML = "";
+      TARIFFS[r].forEach(function (item, idx) {
+        var opt = document.createElement("option");
+        opt.value = item.rate;
+        opt.textContent = item.name;
+        if (idx === 0) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      document.getElementById("elecRate").value = TARIFFS[r][0].rate;
+
+      if (r === "US") {
+        document.getElementById("elecRateLabel").textContent = "Home Electricity Rate (cents / kWh)";
+        document.getElementById("fuelPriceLabel").textContent = "Gas Price ($ / US gallon)";
+        document.getElementById("carMpgLabel").textContent = "Gas Car Economy (US MPG)";
+        document.getElementById("fuelPrice").value = "3.35";
+        document.getElementById("fuelPrice").step = "0.01";
+        document.getElementById("carMpg").value = "28";
+        document.getElementById("annualMiles").value = "12000";
+        document.getElementById("chargerKw").value = "7.2";
+        document.getElementById("lossPct").value = "10";
+        document.getElementById("batKwh").value = "75";
+        document.getElementById("evEff").value = "3.6";
+      } else {
+        document.getElementById("elecRateLabel").textContent = "Home Electricity Rate (pence / kWh)";
+        document.getElementById("fuelPriceLabel").textContent = "Petrol Price (pence / litre)";
+        document.getElementById("carMpgLabel").textContent = "Petrol Car Economy (UK MPG)";
+        document.getElementById("fuelPrice").value = "147.2";
+        document.getElementById("fuelPrice").step = "0.1";
+        document.getElementById("carMpg").value = "42";
+        document.getElementById("annualMiles").value = "8000";
+        document.getElementById("chargerKw").value = "7.4";
+        document.getElementById("lossPct").value = "10";
+        document.getElementById("batKwh").value = "64";
+        document.getElementById("evEff").value = "3.6";
+      }
+      calc();
+    }
+
+    function applyTariff() {
+      document.getElementById("elecRate").value = document.getElementById("tariffSelect").value;
+      calc();
+    }
+
+    function pickEV(btn, kwh, eff) {
+      document.querySelectorAll("#evChips .mini-chip").forEach(function (c) { c.classList.remove("active"); });
+      btn.classList.add("active");
+      document.getElementById("batKwh").value = kwh;
+      document.getElementById("evEff").value = eff;
+      calc();
+    }
+
+    function clearEvChips() {
+      document.querySelectorAll("#evChips .mini-chip").forEach(function (c) { c.classList.remove("active"); });
+    }
+
+    function syncBatteryRange(changed) {
+      var sEl = document.getElementById("startPct");
+      var eEl = document.getElementById("endPct");
+      var s = Number(sEl.value);
+      var e = Number(eEl.value);
+      if (s >= e) {
+        if (changed === "start") {
+          e = Math.min(100, s + 10);
+          if (s >= e) s = e - 10;
+          sEl.value = s;
+          eEl.value = e;
+        } else {
+          s = Math.max(0, e - 10);
+          sEl.value = s;
+        }
+      }
+      calc();
+    }
+
+    function applyChargerLoss() {
+      var sel = document.getElementById("chargerKw");
+      var loss = sel.options[sel.selectedIndex].getAttribute("data-loss");
+      if (loss) document.getElementById("lossPct").value = loss;
+      calc();
+    }
+
+    function fmtMoney(v) {
+      var sym = region === "US" ? "$" : "£";
+      var sign = v < 0 ? "-" : "";
+      return sign + sym + Math.abs(v).toFixed(2);
+    }
+
+    function fmtMinor(majorPerMile) {
+      var unit = region === "US" ? "c / mi" : "p / mi";
+      return (majorPerMile * 100).toFixed(1) + unit;
+    }
+
+    function calc() {
+      var rateMajor = Math.max(0, Number(document.getElementById("elecRate").value) || 0) / 100;
+      var batKwh = Math.max(5, Number(document.getElementById("batKwh").value) || 75);
+      var evEff = Math.max(0.5, Number(document.getElementById("evEff").value) || 3.6);
+      var startPct = Number(document.getElementById("startPct").value) || 0;
+      var endPct = Number(document.getElementById("endPct").value) || 80;
+      var chargerKw = Math.max(1, Number(document.getElementById("chargerKw").value) || 7.2);
+      var lossPct = Math.min(35, Math.max(0, Number(document.getElementById("lossPct").value) || 0));
+      var milesYr = Math.max(500, Number(document.getElementById("annualMiles").value) || 10000);
+      var fuelPrice = Math.max(0.1, Number(document.getElementById("fuelPrice").value) || 3.35);
+      var carMpg = Math.max(5, Number(document.getElementById("carMpg").value) || 28);
+
+      document.getElementById("startPctVal").textContent = startPct + "%";
+      document.getElementById("endPctVal").textContent = endPct + "%";
+      document.getElementById("annualMilesVal").textContent = milesYr.toLocaleString() + " mi / yr";
+      document.getElementById("compareMilesTag").textContent = milesYr.toLocaleString() + " mi / yr";
+
+      var effFactor = 1 - (lossPct / 100);
+      var pctAdded = Math.max(0, endPct - startPct);
+      var kwhAdded = batKwh * (pctAdded / 100);
+      var wallKwh = kwhAdded / effFactor;
+      var lossKwh = Math.max(0, wallKwh - kwhAdded);
+      var sessionCost = wallKwh * rateMajor;
+      var hours = wallKwh / chargerKw;
+      var rangeAdded = kwhAdded * evEff;
+
+      var evPerMile = (rateMajor / effFactor) / evEff;
+      var annualWallKwh = (milesYr / evEff) / effFactor;
+      var annualEvCost = annualWallKwh * rateMajor;
+      var monthlyEvCost = annualEvCost / 12;
+
+      var annualFuelCost = 0;
+      var fuelPerMile = 0;
+      if (region === "US") {
+        annualFuelCost = (milesYr / carMpg) * fuelPrice;
+        fuelPerMile = fuelPrice / carMpg;
+      } else {
+        var litresYr = (milesYr / carMpg) * IMP_GAL_LITRES;
+        annualFuelCost = litresYr * (fuelPrice / 100);
+        fuelPerMile = annualFuelCost / milesYr;
+      }
+
+      var pubRateMajor = region === "US" ? 0.48 : 0.54;
+      var annualPubCost = annualWallKwh * pubRateMajor;
+
+      var savingsYr = annualFuelCost - annualEvCost;
+      var savingsMo = savingsYr / 12;
+
+      document.getElementById("sessionKicker").textContent = "Cost For This Charge (" + startPct + "% to " + endPct + "%)";
+      document.getElementById("sessionCost").textContent = fmtMoney(sessionCost);
+      document.getElementById("sessionSub").textContent =
+        wallKwh.toFixed(1) + " kWh from meter (" + kwhAdded.toFixed(1) + " kWh stored) | +" + Math.round(rangeAdded) + " miles";
+
+      document.getElementById("chargeTime").textContent = hours >= 1 ? hours.toFixed(1) + " hrs" : Math.round(hours * 60) + " mins";
+      document.getElementById("lossKwhNote").textContent = "Includes " + lossKwh.toFixed(1) + " kWh heat loss (" + lossPct + "%)";
+
+      document.getElementById("costPerMile").textContent = fmtMinor(evPerMile);
+      document.getElementById("fuelPerMile").textContent = (region === "US" ? "Gas car: " : "Petrol car: ") + fmtMinor(fuelPerMile);
+
+      document.getElementById("monthlyEv").textContent = fmtMoney(monthlyEvCost);
+      document.getElementById("annualEvKwh").textContent = Math.round(annualWallKwh).toLocaleString() + " kWh / year";
+
+      var saveEl = document.getElementById("yearlySavings");
+      if (savingsYr >= 0) {
+        document.getElementById("savingsLabel").textContent = "Yearly Fuel Savings";
+        saveEl.textContent = fmtMoney(savingsYr);
+        saveEl.style.color = "var(--volt)";
+        document.getElementById("monthlySavings").textContent = "Saves " + fmtMoney(savingsMo) + " / month";
+      } else {
+        document.getElementById("savingsLabel").textContent = "Costs More Than Fuel";
+        saveEl.textContent = fmtMoney(Math.abs(savingsYr));
+        saveEl.style.color = "#f59e0b";
+        document.getElementById("monthlySavings").textContent = "+" + fmtMoney(Math.abs(savingsMo)) + " extra / month";
+      }
+
+      document.getElementById("barFuelName").textContent = (region === "US" ? "Gasoline Car (" : "Petrol Car (") + carMpg + " MPG)";
+      document.getElementById("barPubName").textContent = region === "US" ? "Public Fast Charging (48c/kWh)" : "UK Public Charging Avg (54p/kWh)";
+      document.getElementById("barEvVal").textContent = fmtMoney(annualEvCost) + " / yr";
+      document.getElementById("barGasVal").textContent = fmtMoney(annualFuelCost) + " / yr";
+      document.getElementById("barPubVal").textContent = fmtMoney(annualPubCost) + " / yr";
+
+      var maxBar = Math.max(annualEvCost, annualFuelCost, annualPubCost, 1);
+      document.getElementById("barEv").style.width = Math.max(6, (annualEvCost / maxBar) * 100) + "%";
+      document.getElementById("barGas").style.width = Math.max(6, (annualFuelCost / maxBar) * 100) + "%";
+      document.getElementById("barPub").style.width = Math.max(6, (annualPubCost / maxBar) * 100) + "%";
+
+      var tip = document.getElementById("smartTip");
+      if (region === "UK") {
+        var offPeakYr = annualWallKwh * 0.065;
+        if (rateMajor > 0.12) {
+          tip.textContent = "Switching from your current rate to a 6.5p/kWh overnight EV tariff drops your yearly bill to about " + fmtMoney(offPeakYr) + " (saving " + fmtMoney(annualEvCost - offPeakYr) + "/year).";
+        } else {
+          tip.textContent = "Great rate! Charging overnight at " + (rateMajor * 100).toFixed(1) + "p/kWh saves you " + fmtMoney(annualPubCost - annualEvCost) + "/year compared to UK public chargers.";
+        }
+      } else {
+        var usOffPeakYr = annualWallKwh * 0.11;
+        if (rateMajor > 0.14) {
+          tip.textContent = "Using an off-peak EV utility rate (around 11c/kWh) drops your yearly charging bill to about " + fmtMoney(usOffPeakYr) + " (saving " + fmtMoney(annualEvCost - usOffPeakYr) + "/year).";
+        } else {
+          tip.textContent = "Great rate! Charging at home at " + (rateMajor * 100).toFixed(1) + "c/kWh saves you " + fmtMoney(annualPubCost - annualEvCost) + "/year compared to public DC fast chargers.";
+        }
+      }
+    }
+
+    setRegion("US");
+  </script>
+</body>
+</html>
