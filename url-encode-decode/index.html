@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free URL Encoder &amp; Decoder Online — Instant Browser Tool | PrintsJob</title>
+  <meta name="description" content="Encode or decode URLs, query parameters, and special characters instantly in your browser. 100% private, zero server uploads, with full URL and component modes." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://printsjob.com/url-encode-decode" />
+  <link rel="icon" href="/static/favicon.ico" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+  <style>
+    .tool-wrap { padding: 34px 0 52px; }
+    .tool-header { margin-bottom: 22px; }
+    .tool-header h1 { font-size: clamp(1.7rem, 3.2vw, 2.35rem); margin: 12px 0 8px; line-height: 1.15; }
+    .tool-header p { margin: 0; color: var(--muted); max-width: 700px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mode-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .io-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 780px) { .io-grid { grid-template-columns: 1fr; } }
+    .box-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .char-count { font-weight: 500; color: var(--muted); font-size: 0.8rem; }
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-height: 22px;
+    }
+    .status-msg.err { color: #dc2626; }
+    .info-card {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .info-card h2 { font-size: 1.25rem; margin: 0 0 10px; }
+    .info-card p { color: var(--muted); margin: 0 0 12px; font-size: 0.94rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-link" href="/">
+        <svg class="brand-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#111317"/>
+          <rect x="8" y="8" width="9" height="9" rx="2.5" fill="#A3E635"/>
+          <rect x="19" y="8" width="9" height="9" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/>
+          <rect x="8" y="19" width="9" height="9" rx="2.5" fill="#10B981"/>
+          <rect x="19" y="19" width="9" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.28"/>
+        </svg>
+        <span class="brand-text">PrintsJob</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="/#calculators">Calculators</a>
+        <a href="/tools" class="active">All Tools</a>
+        <a href="/about">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container tool-wrap">
+    <div class="tool-header">
+      <span class="pill"><span class="pill-dot"></span> 100% Browser-Side &middot; Private</span>
+      <h1>URL Encoder &amp; Decoder</h1>
+      <p>Convert messy links, query strings, UTM parameters, or percent-encoded text cleanly in one click. Nothing is sent to a server.</p>
+    </div>
+
+    <section class="panel">
+      <div class="mode-row">
+        <div class="filter-bar" role="group" aria-label="Encoding mode">
+          <button type="button" class="filter-btn active" id="modeComp" onclick="setMode('component')">Component Mode (Parameters / Values)</button>
+          <button type="button" class="filter-btn" id="modeFull" onclick="setMode('full')">Full URL Mode (Keep https:// &amp; /)</button>
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;color:var(--muted);cursor:pointer;">
+          <input type="checkbox" id="plusSpaces" /> Treat <code>+</code> as space when decoding
+        </label>
+      </div>
+
+      <div class="io-grid">
+        <div>
+          <div class="box-label">
+            <label for="inputText">Input Text / URL</label>
+            <span class="char-count" id="inCount">0 chars</span>
+          </div>
+          <textarea id="inputText" placeholder="Paste your URL or encoded string here..." oninput="updateCounts()"></textarea>
+        </div>
+        <div>
+          <div class="box-label">
+            <label for="outputText">Output Result</label>
+            <span class="char-count" id="outCount">0 chars</span>
+          </div>
+          <textarea id="outputText" placeholder="Encoded or decoded output appears here..." readonly></textarea>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn-primary" onclick="runEncode()">Encode URL →</button>
+        <button type="button" class="btn btn-volt" onclick="runDecode()">Decode URL ←</button>
+        <button type="button" class="btn btn-outline" onclick="copyOutput()">Copy Output</button>
+        <button type="button" class="btn btn-outline" onclick="swapBoxes()">Swap</button>
+        <button type="button" class="btn btn-outline" onclick="clearAll()">Clear</button>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+    </section>
+
+    <section class="info-card">
+      <h2>Component Mode vs. Full URL Mode</h2>
+      <p><strong>Component Mode (encodeURIComponent):</strong> Best for encoding a query value, UTM text, or a redirect URL passed inside another link. It encodes reserved characters like <code>:</code>, <code>/</code>, <code>?</code>, <code>&amp;</code>, and <code>=</code>.</p>
+      <p><strong>Full URL Mode (encodeURI):</strong> Best when you paste a complete web address (like <code>https://example.com/my page name</code>) and want to fix spaces or non-ASCII characters without breaking <code>https://</code> or slashes.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; 2026 PrintsJob. All rights reserved.</span>
+        <span>
+          <a href="/" style="margin-right:14px;">Home</a>
+          <a href="/tools" style="margin-right:14px;">All Tools</a>
+          <a href="/privacy-policy" style="margin-right:14px;">Privacy</a>
+          <a href="/contact">Contact</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let mode = "component";
+    const inEl = document.getElementById("inputText");
+    const outEl = document.getElementById("outputText");
+    const msgEl = document.getElementById("statusMsg");
+
+    function setMode(m) {
+      mode = m;
+      document.getElementById("modeComp").classList.toggle("active", m === "component");
+      document.getElementById("modeFull").classList.toggle("active", m === "full");
+    }
+
+    function updateCounts() {
+      document.getElementById("inCount").textContent = inEl.value.length + " chars";
+      document.getElementById("outCount").textContent = outEl.value.length + " chars";
+    }
+
+    function setStatus(text, isErr) {
+      msgEl.textContent = text;
+      msgEl.className = "status-msg" + (isErr ? " err" : "");
+    }
+
+    function runEncode() {
+      try {
+        outEl.value = mode === "component" ? encodeURIComponent(inEl.value) : encodeURI(inEl.value);
+        updateCounts();
+        setStatus("Encoded cleanly.", false);
+      } catch (e) {
+        setStatus("Error encoding input: " + e.message, true);
+      }
+    }
+
+    function runDecode() {
+      try {
+        let raw = inEl.value;
+        if (document.getElementById("plusSpaces").checked) raw = raw.replace(/\+/g, " ");
+        outEl.value = mode === "component" ? decodeURIComponent(raw) : decodeURI(raw);
+        updateCounts();
+        setStatus("Decoded cleanly.", false);
+      } catch (e) {
+        setStatus("Invalid percent-encoding in input (check incomplete % signs).", true);
+      }
+    }
+
+    function copyOutput() {
+      if (!outEl.value) { setStatus("Nothing to copy yet.", true); return; }
+      navigator.clipboard.writeText(outEl.value).then(() => setStatus("Copied to clipboard!", false));
+    }
+
+    function swapBoxes() {
+      const tmp = inEl.value;
+      inEl.value = outEl.value;
+      outEl.value = tmp;
+      updateCounts();
+    }
+
+    function clearAll() {
+      inEl.value = "";
+      outEl.value = "";
+      updateCounts();
+      setStatus("", false);
+    }
+
+    /* Circular Theme Toggle */
+    const themeBtn = document.getElementById("themeToggle");
+    function applyTheme(next) {
+      if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      else document.documentElement.removeAttribute("data-theme");
+      try { localStorage.setItem("pj_theme", next); } catch (e) {}
+    }
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      if (!document.startViewTransition) { applyTheme(next); return; }
+      const r = themeBtn.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const maxR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const t = document.startViewTransition(() => applyTheme(next));
+      t.ready.then(() => {
+        document.documentElement.animate(
+          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
+          { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      });
+    });
+  </script>
+</body>
+</html>
