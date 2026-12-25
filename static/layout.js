@@ -1,5 +1,18 @@
 /* PrintsJob Shared Layout: Auto Tab Logo, Fixed Sticky Header, Footer, Ctrl+K Search, Theme Toggle & Cursor Glow */
 (function () {
+  /* -1. Google Analytics 4 (Safe Single-Load Guard) */
+  var GA4_ID = "G-8R7SHTW8JZ";
+  if (GA4_ID !== "G-8R7SHTW8JZ" && !window.gtag && !document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+    var gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
+    document.head.appendChild(gaScript);
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", GA4_ID);
+  }
   var SEARCH_ITEMS = [
     { title: "Space Heater Electricity Cost Calculator (US & UK)", url: "/calculators/space-heater-electricity-cost", tag: "Heating" },
     { title: "Solar Panel & Battery Payback Calculator (2027)", url: "/calculators/solar-panel-payback-calculator", tag: "EV & Solar" },
