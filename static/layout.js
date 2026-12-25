@@ -1,8 +1,10 @@
-/* PrintsJob Shared Layout: Header, Footer, Ctrl+K Search, Telegram Theme Toggle & Cursor Glow */
+/* PrintsJob Shared Layout: Fixed Sticky Header, Footer, Ctrl+K Search, Theme Toggle & Cursor Glow */
 (function () {
-  const SEARCH_ITEMS = [
+  var SEARCH_ITEMS = [
     { title: "Space Heater Electricity Cost Calculator (US & UK)", url: "/calculators/space-heater-electricity-cost", tag: "Energy Calculator" },
     { title: "Dehumidifier vs. Tumble Dryer Running Cost", url: "/calculators/dehumidifier-vs-tumble-dryer-cost", tag: "Energy Calculator" },
+    { title: "Portable Power Station Size & Runtime Calculator", url: "/calculators/portable-power-station-calculator", tag: "Backup Power" },
+    { title: "EV Home Charging Cost Calculator (US & UK)", url: "/calculators/ev-home-charging-cost", tag: "EV & Auto" },
     { title: "URL Encoder & Decoder", url: "/url-encode-decode", tag: "Web Tool" },
     { title: "Resume Maker", url: "/resume-maker", tag: "PDF & Docs" },
     { title: "Merge PDF", url: "/merge-pdf", tag: "PDF & Docs" },
@@ -19,7 +21,7 @@
     { title: "All Utility Tools Directory", url: "/tools", tag: "Directory" }
   ];
 
-  const LOGO_SVG =
+  var LOGO_SVG =
     '<svg class="brand-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
     '<rect width="36" height="36" rx="10" fill="#111317"/>' +
     '<rect x="8" y="8" width="9" height="9" rx="2.5" fill="#A3E635"/>' +
@@ -28,27 +30,27 @@
     '<rect x="19" y="19" width="9" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.28"/>' +
     '</svg>';
 
-  const path = window.location.pathname || "/";
-  const isCalc = path.indexOf("/calculators") === 0;
-  const isTools = path.indexOf("/tools") === 0 || path.indexOf("/url-encode-decode") === 0;
-  const isAbout = path.indexOf("/about") === 0;
+  var path = window.location.pathname || "/";
+  var isCalc = path.indexOf("/calculators") === 0;
+  var isTools = path.indexOf("/tools") === 0 || path.indexOf("/url-encode-decode") === 0;
+  var isAbout = path.indexOf("/about") === 0;
 
-  /* 1. Inject Scroll Progress Bar & Cursor Aura */
-  const progressBar = document.createElement("div");
+  /* 1. Scroll Progress Bar & Cursor Aura */
+  var progressBar = document.createElement("div");
   progressBar.className = "scroll-progress";
   progressBar.setAttribute("aria-hidden", "true");
   document.body.prepend(progressBar);
 
-  const aura = document.createElement("div");
+  var aura = document.createElement("div");
   aura.className = "cursor-aura";
   aura.setAttribute("aria-hidden", "true");
   document.body.prepend(aura);
 
-  /* 2. Inject Shared Header */
-  const headerSlot = document.getElementById("site-header-slot");
+  /* 2. Replace Header Slot with Direct <header> so Sticky Works on Scroll */
+  var headerSlot = document.getElementById("site-header-slot");
   if (headerSlot) {
-    headerSlot.innerHTML =
-      '<header class="site-header">' +
+    headerSlot.outerHTML =
+      '<header class="site-header" id="pjSiteHeader" style="position:sticky;top:0;z-index:50;">' +
         '<div class="nav-inner">' +
           '<a class="brand-link" href="/" aria-label="PrintsJob Home">' +
             LOGO_SVG +
@@ -83,10 +85,10 @@
       '</header>';
   }
 
-  /* 3. Inject Shared Footer */
-  const footerSlot = document.getElementById("site-footer-slot");
+  /* 3. Replace Footer Slot with Direct <footer> */
+  var footerSlot = document.getElementById("site-footer-slot");
   if (footerSlot) {
-    footerSlot.innerHTML =
+    footerSlot.outerHTML =
       '<footer class="site-footer">' +
         '<div class="container">' +
           '<div class="footer-grid">' +
@@ -102,7 +104,8 @@
               '<ul>' +
                 '<li><a href="/calculators/space-heater-electricity-cost">Space Heater Cost (US &amp; UK)</a></li>' +
                 '<li><a href="/calculators/dehumidifier-vs-tumble-dryer-cost">Dehumidifier vs. Tumble Dryer</a></li>' +
-                '<li><a href="/#calculators">More Power Tools</a></li>' +
+                '<li><a href="/calculators/portable-power-station-calculator">Portable Power Station Sizer</a></li>' +
+                '<li><a href="/calculators/ev-home-charging-cost">EV Home Charging Cost</a></li>' +
               '</ul>' +
             '</div>' +
             '<div class="footer-col">' +
@@ -126,15 +129,15 @@
             '</div>' +
           '</div>' +
           '<div class="footer-bottom">' +
-            '<span>&copy; 2026–2027 PrintsJob. All rights reserved.</span>' +
+            '<span>&copy; 2026-2027 PrintsJob. All rights reserved.</span>' +
             '<span>Fast, free &amp; browser-native tools.</span>' +
           '</div>' +
         '</div>' +
       '</footer>';
   }
 
-  /* 4. Inject Command Search Modal (Ctrl + K) */
-  const modalWrap = document.createElement("div");
+  /* 4. Command Search Modal (Ctrl + K) */
+  var modalWrap = document.createElement("div");
   modalWrap.className = "cmd-backdrop";
   modalWrap.id = "pjCmdBackdrop";
   modalWrap.setAttribute("role", "dialog");
@@ -144,7 +147,7 @@
     '<div class="cmd-box">' +
       '<div class="cmd-input-wrap">' +
         '<span aria-hidden="true">&#128269;</span>' +
-        '<input type="text" class="cmd-input" id="pjCmdInput" placeholder="Search calculators or tools (e.g., heater, dryer, PDF, URL)..." autocomplete="off" />' +
+        '<input type="text" class="cmd-input" id="pjCmdInput" placeholder="Search calculators or tools (e.g., EV, heater, power station, PDF)..." autocomplete="off" />' +
         '<button type="button" class="kbd" id="pjCloseSearch" style="cursor:pointer;">ESC</button>' +
       '</div>' +
       '<div class="cmd-list" id="pjCmdList"></div>' +
@@ -152,11 +155,11 @@
   document.body.appendChild(modalWrap);
 
   /* 5. Wire Up Search */
-  const cmdInput = document.getElementById("pjCmdInput");
-  const cmdList = document.getElementById("pjCmdList");
+  var cmdInput = document.getElementById("pjCmdInput");
+  var cmdList = document.getElementById("pjCmdList");
   function renderSearch(q) {
-    const query = q.trim().toLowerCase();
-    const hits = SEARCH_ITEMS.filter(function (i) {
+    var query = q.trim().toLowerCase();
+    var hits = SEARCH_ITEMS.filter(function (i) {
       return i.title.toLowerCase().indexOf(query) !== -1 || i.tag.toLowerCase().indexOf(query) !== -1;
     });
     if (!hits.length) {
@@ -175,7 +178,7 @@
   }
   function closeSearch() { modalWrap.classList.remove("open"); }
 
-  const openBtn = document.getElementById("pjOpenSearch");
+  var openBtn = document.getElementById("pjOpenSearch");
   if (openBtn) openBtn.addEventListener("click", openSearch);
   document.getElementById("pjCloseSearch").addEventListener("click", closeSearch);
   modalWrap.addEventListener("click", function (e) { if (e.target === modalWrap) closeSearch(); });
@@ -190,11 +193,11 @@
   });
 
   /* 6. Wire Up Mobile Menu */
-  const menuBtn = document.getElementById("pjMenuToggle");
-  const drawer = document.getElementById("pjMobileDrawer");
+  var menuBtn = document.getElementById("pjMenuToggle");
+  var drawer = document.getElementById("pjMobileDrawer");
   if (menuBtn && drawer) {
     menuBtn.addEventListener("click", function () {
-      const isOpen = drawer.classList.toggle("open");
+      var isOpen = drawer.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", String(isOpen));
     });
     drawer.querySelectorAll("a").forEach(function (a) {
@@ -205,8 +208,8 @@
     });
   }
 
-  /* 7. Wire Up Telegram Circular Light / Dark Toggle */
-  const themeBtn = document.getElementById("pjThemeToggle");
+  /* 7. Telegram-Style Circular Light / Dark Toggle */
+  var themeBtn = document.getElementById("pjThemeToggle");
   function applyTheme(next) {
     if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
     else document.documentElement.removeAttribute("data-theme");
@@ -214,14 +217,14 @@
   }
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      const next = isDark ? "light" : "dark";
-      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      var next = isDark ? "light" : "dark";
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (!document.startViewTransition || reduced) { applyTheme(next); return; }
-      const r = themeBtn.getBoundingClientRect();
-      const x = r.left + r.width / 2, y = r.top + r.height / 2;
-      const maxR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      const t = document.startViewTransition(function () { applyTheme(next); });
+      var r = themeBtn.getBoundingClientRect();
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var maxR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      var t = document.startViewTransition(function () { applyTheme(next); });
       t.ready.then(function () {
         document.documentElement.animate(
           { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
@@ -233,14 +236,14 @@
 
   /* 8. Scroll Progress Bar */
   window.addEventListener("scroll", function () {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
     progressBar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + "%" : "0%";
   }, { passive: true });
 
   /* 9. Desktop Smooth Circular Cursor Glow */
   if (window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let tx = -500, ty = -500, cx = -500, cy = -500, active = false;
+    var tx = -500, ty = -500, cx = -500, cy = -500, active = false;
     function loop() {
       cx += (tx - cx) * 0.16;
       cy += (ty - cy) * 0.16;
