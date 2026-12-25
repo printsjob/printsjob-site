@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPAP Battery Backup Runtime Calculator (AirSense 10, 11, AirMini &amp; FAA Rules) | PrintsJob</title>
+  <meta name="description" content="Calculate how long a CPAP battery or power station will run your ResMed AirSense 11, AirSense 10, AirMini, or DreamStation. Compare DC vs. AC runtime, humidifier drain, and FAA flight Wh limits." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://printsjob.com/calculators/cpap-battery-backup-calculator" />
+  <link rel="icon" href="/static/favicon.ico" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+
+  <style>
+    .calc-page { padding: 34px 0 56px; }
+    .calc-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 12px 0 10px; line-height: 1.16; }
+    .calc-lead { color: var(--muted); max-width: 760px; margin: 0 0 22px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-dark {
+      background: radial-gradient(125% 100% at 100% 0%, #1d2e2c 0%, #111317 60%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-dark);
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 900px) { .panel-dark { position: static; } }
+
+    .group-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .group-title.first { margin-top: 0; padding-top: 0; border-top: none; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.87rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .field label strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .field input[type="number"], .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 560px) { .toggle-grid { grid-template-columns: 1fr; } }
+
+    .toggle-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .toggle-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .toggle-card.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .toggle-meta strong { display: block; font-size: 0.88rem; }
+    .toggle-meta span { font-size: 0.76rem; color: var(--muted); }
+    .toggle-card input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+
+    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .mini-chip {
+      padding: 5px 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .mini-chip:hover, .mini-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .helper-box {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .helper-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .helper-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }
+    @media (max-width: 560px) { .helper-row { grid-template-columns: 1fr; } }
+
+    .hero-result {
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.34);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .res-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+    }
+    .res-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-sub { font-size: 0.85rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dark-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .dark-stat small { display: block; font-size: 0.74rem; color: var(--muted-dark); font-weight: 600; }
+    .dark-stat strong { display: block; font-size: 1.18rem; color: #ffffff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .dark-stat span { font-size: 0.76rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .dark-block {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .dark-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .bar-row { margin-bottom: 10px; font-size: 0.81rem; color: #d4d4d8; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.11); overflow: hidden; margin-top: 5px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.22s ease; }
+    .bar-dc { background: var(--volt); }
+    .bar-ac { background: #38bdf8; }
+
+    .faa-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.14);
+      color: #d1fae5;
+    }
+    .faa-box.warn {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fef3c7;
+    }
+    .faa-box.no {
+      border-color: rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fee2e2;
+    }
+    .faa-box strong { display: block; margin-bottom: 2px; font-size: 0.85rem; }
+
+    .related-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .related-strip { grid-template-columns: 1fr; } }
+    .rel-card {
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .rel-card strong { display: block; font-size: 0.94rem; margin-bottom: 2px; }
+    .rel-card span { font-size: 0.81rem; color: var(--muted); }
+
+    .content-card {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    .content-card h2 { font-size: 1.35rem; margin: 22px 0 10px; }
+    .content-card h2:first-child { margin-top: 0; }
+    .content-card h3 { font-size: 1.03rem; margin: 18px 0 6px; }
+    .content-card p { color: var(--muted); margin: 0 0 12px; }
+    .content-card ul { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
+    .content-card li { margin-bottom: 6px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    @media print {
+      #pjSiteHeader, .site-footer, .chip-row, .helper-box, .print-hide { display: none !important; }
+      .panel-dark { background: #ffffff !important; color: #111317 !important; border: 1px solid #cbd5e1 !important; position: static; }
+      .res-big, .dark-stat strong, .dark-stat span, .res-sub, .dark-block-head, .bar-row, .faa-box { color: #111317 !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "CPAP Battery Backup Runtime Calculator",
+        "url": "https://printsjob.com/calculators/cpap-battery-backup-calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long will a 99Wh FAA travel CPAP battery run a ResMed AirSense 11?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With the heated humidifier and heated tube switched off on a DC cable (about 10W draw at 10 cmH2O), a 99Wh battery gives roughly 8.7 hours of sleep. On a ResMed AirMini (6.5W), the same 99Wh battery lasts about 13.4 hours. Turning on both the humidifier and heated tube cuts runtime down to roughly 2.1 hours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much longer does a CPAP battery last on DC compared to AC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A 12V/24V DC cable or USB-C PD adapter skips the power station AC inverter and avoids its 15W standby draw. On a 512Wh power station running an AirSense 11 dry at 10W, DC power lasts about 45.1 hours (5.6 nights) while plugging into the AC wall outlet only gives about 16.8 hours (2.1 nights)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What size CPAP battery is allowed on an airplane under FAA rules?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under FAA PackSafe rules, spare lithium-ion batteries up to 100Wh are allowed in carry-on bags with no airline approval. Batteries from 101Wh to 160Wh require airline approval (limit of two spares in carry-on). Batteries over 160Wh, including most camping power stations, are not allowed on passenger planes. Never pack spare lithium batteries in checked luggage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What size battery do I need to run a CPAP with humidifier and heated tube all night?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Running an AirSense 11 with both humidifier and heated tube draws around 42W. For two 8-hour nights on DC power with a 15% safety margin, plan for a 900Wh to 1,024Wh power station. A 1,024Wh battery delivers about 21.5 hours (2.7 nights) on DC or 14.7 hours (1.8 nights) on AC."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container calc-page">
+    <span class="pill"><span class="pill-dot"></span> ResMed AirSense 10 &amp; 11, AirMini, DreamStation + FAA Check</span>
+    <h1>CPAP Battery Backup Runtime Calculator</h1>
+    <p class="calc-lead">
+      Check how many hours and nights a travel CPAP battery or portable power station will run your exact machine. Compare DC cables against AC wall plugs, test humidifier drain, and check FAA airline carry-on limits in seconds.
+    </p>
+
+    <div class="calc-grid">
+      <!-- Left Inputs -->
+      <section class="panel" aria-label="CPAP Machine and Battery Settings">
+        <div class="group-title first">1. Your CPAP Machine &amp; Pressure</div>
+
+        <div class="field">
+          <label for="machineSelect">Select CPAP / BiPAP Model</label>
+          <select id="machineSelect" onchange="applyMachine()">
+            <option value="as11" selected>ResMed AirSense 11 AutoSet (24V)</option>
+            <option value="as10">ResMed AirSense 10 AutoSet (24V)</option>
+            <option value="airmini">ResMed AirMini Travel CPAP (24V)</option>
+            <option value="ds2">Philips DreamStation 2 (12V)</option>
+            <option value="bipap">ResMed AirCurve 10 / 11 BiPAP (24V)</option>
+            <option value="custom">Custom CPAP Machine (Enter Watts Below)</option>
+          </select>
+        </div>
+
+        <div class="field" id="pressureWrap">
+          <label for="pressureInput"><span>Average Therapy Pressure</span><strong id="pressureVal">10 cmH2O</strong></label>
+          <input type="range" id="pressureInput" min="4" max="20" step="1" value="10" oninput="calc()" />
+        </div>
+
+        <div class="field" id="customWattsWrap" style="display:none;">
+          <label for="customWatts">Custom Machine Draw (Watts)</label>
+          <input type="number" id="customWatts" min="4" max="90" step="0.5" value="12" oninput="calc()" />
+        </div>
+
+        <div class="toggle-grid" id="comfortToggles">
+          <label class="toggle-card" id="humCard">
+            <div class="toggle-meta">
+              <strong>Heated Humidifier</strong>
+              <span id="humSub">+18W average draw</span>
+            </div>
+            <input type="checkbox" id="humToggle" onchange="syncToggles()" />
+          </label>
+          <label class="toggle-card" id="tubeCard">
+            <div class="toggle-meta">
+              <strong>Heated Tube</strong>
+              <span id="tubeSub">+14W average draw</span>
+            </div>
+            <input type="checkbox" id="tubeToggle" onchange="syncToggles()" />
+          </label>
+        </div>
+        <div id="airminiNote" style="display:none;font-size:0.8rem;color:var(--accent);margin:-6px 0 14px;font-weight:600;">
+          ResMed AirMini uses waterless HumidX filters instead of a heated chamber or heated hose, keeping power draw very low.
+        </div>
+
+        <div class="group-title">2. Connection Type (Big Impact on Runtime)</div>
+        <div class="mode-tabs" role="group" aria-label="Power connection type">
+          <button type="button" class="tab-btn active" id="btnDC" onclick="setMode('DC')">12V / 24V DC Cable (Best)</button>
+          <button type="button" class="tab-btn" id="btnAC" onclick="setMode('AC')">AC Wall Outlet (Inverter)</button>
+        </div>
+
+        <div class="group-title">3. Battery Capacity &amp; Trip Length</div>
+        <div class="field">
+          <label for="batteryWh">
+            <span>Battery Size to Test (Watt-hours / Wh)</span>
+            <strong id="batteryWhBadge">288 Wh</strong>
+          </label>
+          <input type="number" id="batteryWh" min="20" max="5000" step="1" value="288" oninput="clearBatChips(); calc();" />
+          <div class="chip-row" id="batChips">
+            <button type="button" class="mini-chip" onclick="pickBat(this, 95)">95Wh Pilot-24</button>
+            <button type="button" class="mini-chip" onclick="pickBat(this, 99)">99Wh FAA Max</button>
+            <button type="button" class="mini-chip" onclick="pickBat(this, 148)">148Wh Airline</button>
+            <button type="button" class="mini-chip active" onclick="pickBat(this, 288)">288Wh Compact</button>
+            <button type="button" class="mini-chip" onclick="pickBat(this, 512)">512Wh Camping</button>
+            <button type="button" class="mini-chip" onclick="pickBat(this, 1024)">1,024Wh Home</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="hoursNight"><span>Sleep Per Night</span><strong id="hoursNightVal">8 hrs</strong></label>
+            <input type="range" id="hoursNight" min="4" max="12" step="0.5" value="8" oninput="calc()" />
+          </div>
+          <div class="field">
+            <label for="nightsNeeded"><span>Nights Needed</span><strong id="nightsNeededVal">2 nights</strong></label>
+            <input type="range" id="nightsNeeded" min="1" max="7" step="1" value="2" oninput="calc()" />
+          </div>
+        </div>
+
+        <!-- Mini mAh to Wh Helper -->
+        <div class="helper-box">
+          <div class="helper-title">
+            <span>Only see mAh on your power bank? Convert to Wh</span>
+            <span id="mahResult" style="color:var(--accent);">99.9 Wh</span>
+          </div>
+          <div class="helper-row">
+            <div class="field" style="margin-bottom:0;">
+              <label for="mahInput" style="font-size:0.76rem;">Capacity (mAh)</label>
+              <input type="number" id="mahInput" value="27000" min="1000" step="500" oninput="updateMahPreview()" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="voltInput" style="font-size:0.76rem;">Cell Voltage (V)</label>
+              <input type="number" id="voltInput" value="3.7" min="3.2" max="24" step="0.1" oninput="updateMahPreview()" />
+            </div>
+            <button type="button" class="btn btn-outline" style="padding:10px 12px;font-size:0.8rem;" onclick="applyMahToCalc()">
+              Use Wh
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Live Results -->
+      <section class="panel panel-dark" aria-label="CPAP Runtime Results">
+        <div class="hero-result">
+          <div class="res-kicker" id="runtimeKicker">Estimated Runtime on 288Wh (DC Cable)</div>
+          <div class="res-big" id="runtimeBig">25.3 hrs</div>
+          <div class="res-sub" id="runtimeNights">Covers 3.2 nights (at 8 hrs/night) | CPAP draw: 10.0 W</div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Trip Goal Check</small>
+            <strong id="tripCheck" style="color:var(--volt);">Enough Power</strong>
+            <span id="tripDetail">Goal: 16 hrs (2 nights)</span>
+          </div>
+          <div class="dark-stat">
+            <small>Min Battery For Goal</small>
+            <strong id="minBatRec">214 Wh</strong>
+            <span id="minBatNote">Includes 15% safety margin</span>
+          </div>
+        </div>
+
+        <!-- Side by Side DC vs AC -->
+        <div class="dark-block">
+          <div class="dark-block-head">
+            <span>DC Cable vs. AC Wall Outlet Runtime</span>
+            <span id="dcGainTag" style="color:var(--volt);">+15.9 hrs on DC</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>12V / 24V DC Cable (88% eff.)</span><strong id="dcBarVal">25.3 hrs (3.2 nights)</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-dc" id="dcBar" style="width:100%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>AC Plug (82% eff. + 15W idle)</span><strong id="acBarVal">9.4 hrs (1.2 nights)</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-ac" id="acBar" style="width:37%;"></div></div>
+          </div>
+        </div>
+
+        <!-- FAA Flight Limit Checker -->
+        <div class="faa-box no" id="faaBox">
+          <strong id="faaTitle">FAA Flight Rule: Road &amp; Home Only (Over 160Wh)</strong>
+          <span id="faaText">Batteries over 160Wh cannot fly on passenger planes. Keep this size for camping or home blackouts, or drop to 99Wh for flights.</span>
+        </div>
+
+        <div class="dark-block" style="margin-bottom:14px;">
+          <div class="dark-block-head" style="margin-bottom:4px;">
+            <span>Energy Needed Per Night</span>
+            <span id="perNightWh" style="color:var(--volt);">91 Wh / night</span>
+          </div>
+          <div style="font-size:0.79rem;color:#d4d4d8;" id="adapterTip">
+            Tip: ResMed AirSense 10 &amp; 11 run on 24V DC. Pair a 12V power station with a 12V-to-24V CPAP DC converter cable or 65W USB-C PD CPAP cable.
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-volt print-hide" style="width:100%;" onclick="window.print()">
+          Print / Save PDF CPAP Power Plan
+        </button>
+      </section>
+    </div>
+
+    <!-- Plain HTML Internal Links -->
+    <div class="related-strip print-hide">
+      <a class="rel-card" href="/calculators/portable-power-station-calculator">
+        <div>
+          <strong>Power Station Sizer</strong>
+          <span>Add fridge, router &amp; CPAP together</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/space-heater-electricity-cost">
+        <div>
+          <strong>Space Heater Cost</strong>
+          <span>Check US &amp; UK 2027 heating bills</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/ev-home-charging-cost">
+        <div>
+          <strong>EV Charging Cost</strong>
+          <span>Home tariff vs. gas/petrol savings</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+    </div>
+
+    <article class="content-card">
+      <h2>CPAP Battery Runtime Reference Table (8-Hour Nights)</h2>
+      <p>
+        Every runtime below assumes realistic conversion efficiency: <strong>88% on DC</strong> (0W standby loss) and <strong>82% on AC</strong> plus <strong>15W inverter standby draw</strong> at an average pressure of 10 cmH2O.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>CPAP Machine &amp; Setting</th>
+              <th>99 Wh (FAA)</th>
+              <th>288 Wh Compact</th>
+              <th>512 Wh Mid-Size</th>
+              <th>1,024 Wh Home</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ResMed AirMini (6.5W, DC)</td>
+              <td>13.4 hrs (1.7 nights)</td>
+              <td>39.0 hrs (4.9 nights)</td>
+              <td>69.3 hrs (8.7 nights)</td>
+              <td>138.6 hrs (17.3 nights)</td>
+            </tr>
+            <tr>
+              <td>AirSense 10 / 11 Dry (10W, DC)</td>
+              <td>8.7 hrs (1.1 nights)</td>
+              <td>25.3 hrs (3.2 nights)</td>
+              <td>45.1 hrs (5.6 nights)</td>
+              <td>90.1 hrs (11.3 nights)</td>
+            </tr>
+            <tr>
+              <td>AirSense 10 / 11 Dry (10W, AC Plug)</td>
+              <td>3.2 hrs (0.4 nights)</td>
+              <td>9.4 hrs (1.2 nights)</td>
+              <td>16.8 hrs (2.1 nights)</td>
+              <td>33.6 hrs (4.2 nights)</td>
+            </tr>
+            <tr>
+              <td>AirSense 11 + Humidifier (28W, DC)</td>
+              <td>3.1 hrs (0.4 nights)</td>
+              <td>9.1 hrs (1.1 nights)</td>
+              <td>16.1 hrs (2.0 nights)</td>
+              <td>32.2 hrs (4.0 nights)</td>
+            </tr>
+            <tr>
+              <td>AirSense 11 + Humidifier + Tube (42W, DC)</td>
+              <td>2.1 hrs (0.3 nights)</td>
+              <td>6.0 hrs (0.8 nights)</td>
+              <td>10.7 hrs (1.3 nights)</td>
+              <td>21.5 hrs (2.7 nights)</td>
+            </tr>
+            <tr>
+              <td>AirSense 11 + Humidifier + Tube (42W, AC)</td>
+              <td>1.4 hrs (0.2 nights)</td>
+              <td>4.1 hrs (0.5 nights)</td>
+              <td>7.4 hrs (0.9 nights)</td>
+              <td>14.7 hrs (1.8 nights)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>FAA &amp; TSA Rules for Flying With a CPAP Battery</h2>
+      <p>
+        Airlines follow strict lithium-ion watt-hour limits for safety. Always pack spare CPAP batteries in your <strong>carry-on bag</strong> (never in checked luggage) and check the printed Wh label before arriving at the airport:
+      </p>
+      <ul>
+        <li><strong>Up to 100 Wh:</strong> Allowed in carry-on bags with no advance airline approval needed. Dedicated CPAP batteries like the Medistrom Pilot-24 Lite (95 Wh) or 99.9 Wh travel packs fit here.</li>
+        <li><strong>101 Wh to 160 Wh:</strong> Allowed in carry-on bags only with airline approval in advance, up to a maximum of two spare batteries.</li>
+        <li><strong>Over 160 Wh:</strong> Not permitted on passenger flights. Keep 256 Wh to 1,024 Wh portable power stations for road trips, camping, and home blackouts.</li>
+      </ul>
+
+      <h2>3 Simple Ways to Double Your CPAP Battery Life</h2>
+      <ul>
+        <li><strong>Switch off the heated humidifier and heated tube:</strong> Heating water and air uses 2 to 4 times more electricity than the CPAP blower itself. You can still leave water in the chamber for passive humidification with zero power drain.</li>
+        <li><strong>Use a DC converter cable instead of the AC plug:</strong> Plugging your CPAP brick into a power station AC outlet converts battery DC to 120V/230V AC and then right back to 24V/12V DC. Skipping that round trip often more than doubles your nights off-grid.</li>
+        <li><strong>Turn on Airplane Mode:</strong> Disabling cellular and Bluetooth sync on ResMed and Philips machines trims small background drain during multi-day camping trips.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Why does a ResMed AirSense 11 need a 24V converter cable?</h3>
+      <p>
+        Standard car sockets and most power station DC ports output 12V, while ResMed AirSense 10, AirSense 11, and AirMini machines require 24V DC. A dedicated 12V-to-24V CPAP DC converter cable (or a 20V/24V USB-C PD CPAP cable rated at 65W+) steps the voltage safely without waking up the power station's AC inverter.
+      </p>
+
+      <h3>Can I use a standard modified sine wave inverter with my CPAP?</h3>
+      <p>
+        ResMed and Philips strongly advise using a DC-to-DC converter or a <strong>pure sine wave</strong> inverter for modern machines, especially if a heated humidifier is attached. Nearly all modern LiFePO4 portable power stations include pure sine wave AC outlets, though DC still gives much longer runtime.
+      </p>
+
+      <h3>Does higher CPAP pressure drain the battery faster?</h3>
+      <p>
+        Yes. A blower pushing 16 cmH2O works harder than one set to 7 cmH2O, and mask leaks make the motor spin even faster to hold pressure. Test your exact setup at home for one full night on battery before heading out on a flight or backcountry trip.
+      </p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+
+  <script>
+    var MACHINES = {
+      as11: { name: "ResMed AirSense 11", base: 10, hum: 18, tube: 14, voltage: "24V DC", hasComfort: true },
+      as10: { name: "ResMed AirSense 10", base: 10, hum: 16, tube: 12, voltage: "24V DC", hasComfort: true },
+      airmini: { name: "ResMed AirMini", base: 6.5, hum: 0, tube: 0, voltage: "24V DC", hasComfort: false },
+      ds2: { name: "Philips DreamStation 2", base: 11, hum: 17, tube: 13, voltage: "12V DC", hasComfort: true },
+      bipap: { name: "ResMed AirCurve BiPAP", base: 13, hum: 17, tube: 14, voltage: "24V DC", hasComfort: true },
+      custom: { name: "Custom CPAP", base: 12, hum: 16, tube: 12, voltage: "12V or 24V DC", hasComfort: true }
+    };
+
+    var DC_EFF = 0.88;
+    var AC_EFF = 0.82;
+    var AC_IDLE_W = 15;
+    var RESERVE_MARGIN = 0.15;
+    var connMode = "DC";
+
+    function applyMachine() {
+      var key = document.getElementById("machineSelect").value;
+      var m = MACHINES[key];
+      var isCustom = key === "custom";
+
+      document.getElementById("pressureWrap").style.display = isCustom ? "none" : "block";
+      document.getElementById("customWattsWrap").style.display = isCustom ? "block" : "none";
+      document.getElementById("airminiNote").style.display = m.hasComfort ? "none" : "block";
+
+      var humEl = document.getElementById("humToggle");
+      var tubeEl = document.getElementById("tubeToggle");
+      var humCard = document.getElementById("humCard");
+      var tubeCard = document.getElementById("tubeCard");
+
+      if (!m.hasComfort) {
+        humEl.checked = false;
+        tubeEl.checked = false;
+        humEl.disabled = true;
+        tubeEl.disabled = true;
+        humCard.classList.add("disabled");
+        tubeCard.classList.add("disabled");
+        document.getElementById("humSub").textContent = "Uses waterless HumidX";
+        document.getElementById("tubeSub").textContent = "Not used on AirMini";
+      } else {
+        humEl.disabled = false;
+        tubeEl.disabled = false;
+        humCard.classList.remove("disabled");
+        tubeCard.classList.remove("disabled");
+        document.getElementById("humSub").textContent = "+" + m.hum + "W average draw";
+        document.getElementById("tubeSub").textContent = "+" + m.tube + "W average draw";
+      }
+
+      syncToggles();
+    }
+
+    function syncToggles() {
+      var humOn = document.getElementById("humToggle").checked;
+      var tubeOn = document.getElementById("tubeToggle").checked;
+      document.getElementById("humCard").classList.toggle("active", humOn);
+      document.getElementById("tubeCard").classList.toggle("active", tubeOn);
+      calc();
+    }
+
+    function setMode(m) {
+      connMode = m;
+      document.getElementById("btnDC").classList.toggle("active", m === "DC");
+      document.getElementById("btnAC").classList.toggle("active", m === "AC");
+      calc();
+    }
+
+    function pickBat(btn, wh) {
+      document.querySelectorAll("#batChips .mini-chip").forEach(function (c) { c.classList.remove("active"); });
+      btn.classList.add("active");
+      document.getElementById("batteryWh").value = wh;
+      calc();
+    }
+
+    function clearBatChips() {
+      document.querySelectorAll("#batChips .mini-chip").forEach(function (c) { c.classList.remove("active"); });
+    }
+
+    function updateMahPreview() {
+      var mah = Math.max(0, Number(document.getElementById("mahInput").value) || 0);
+      var v = Math.max(1, Number(document.getElementById("voltInput").value) || 3.7);
+      var wh = (mah * v) / 1000;
+      document.getElementById("mahResult").textContent = wh.toFixed(1) + " Wh";
+      return wh;
+    }
+
+    function applyMahToCalc() {
+      var wh = Math.max(20, Math.round(updateMahPreview()));
+      clearBatChips();
+      document.getElementById("batteryWh").value = wh;
+      calc();
+    }
+
+    function calc() {
+      var key = document.getElementById("machineSelect").value;
+      var m = MACHINES[key];
+      var pressure = Number(document.getElementById("pressureInput").value) || 10;
+      var humOn = document.getElementById("humToggle").checked && m.hasComfort;
+      var tubeOn = document.getElementById("tubeToggle").checked && m.hasComfort;
+      var batWh = Math.max(20, Number(document.getElementById("batteryWh").value) || 288);
+      var hrsNight = Number(document.getElementById("hoursNight").value) || 8;
+      var nightsGoal = Number(document.getElementById("nightsNeeded").value) || 2;
+
+      document.getElementById("pressureVal").textContent = pressure + " cmH2O";
+      document.getElementById("batteryWhBadge").textContent = Math.round(batWh).toLocaleString() + " Wh";
+      document.getElementById("hoursNightVal").textContent = hrsNight + " hrs";
+      document.getElementById("nightsNeededVal").textContent = nightsGoal + (nightsGoal === 1 ? " night" : " nights");
+
+      var blowerW;
+      if (key === "custom") {
+        blowerW = Math.max(4, Number(document.getElementById("customWatts").value) || 12);
+      } else {
+        blowerW = Math.max(5, m.base + (pressure - 10) * 0.5);
+      }
+
+      var totalWatts = blowerW + (humOn ? m.hum : 0) + (tubeOn ? m.tube : 0);
+
+      var dcHours = (batWh * DC_EFF) / totalWatts;
+      var acHours = (batWh * AC_EFF) / (totalWatts + AC_IDLE_W);
+      var activeHours = connMode === "DC" ? dcHours : acHours;
+      var activeNights = activeHours / hrsNight;
+
+      var perNightWh = connMode === "DC"
+        ? (totalWatts * hrsNight) / DC_EFF
+        : ((totalWatts + AC_IDLE_W) * hrsNight) / AC_EFF;
+
+      var goalHours = hrsNight * nightsGoal;
+      var minRecWh = Math.ceil((perNightWh * nightsGoal) / (1 - RESERVE_MARGIN));
+
+      document.getElementById("runtimeKicker").textContent =
+        "Estimated Runtime on " + Math.round(batWh).toLocaleString() + "Wh (" + (connMode === "DC" ? "DC Cable" : "AC Outlet") + ")";
+      document.getElementById("runtimeBig").textContent = activeHours.toFixed(1) + " hrs";
+      document.getElementById("runtimeNights").textContent =
+        "Covers " + activeNights.toFixed(1) + " nights (at " + hrsNight + " hrs/night) | CPAP draw: " + totalWatts.toFixed(1) + " W";
+
+      var tripEl = document.getElementById("tripCheck");
+      if (activeHours >= goalHours * 1.1) {
+        tripEl.textContent = "Enough Power";
+        tripEl.style.color = "var(--volt)";
+      } else if (activeHours >= goalHours) {
+        tripEl.textContent = "Tight Margin";
+        tripEl.style.color = "#f59e0b";
+      } else {
+        tripEl.textContent = "Too Small";
+        tripEl.style.color = "#f87171";
+      }
+      document.getElementById("tripDetail").textContent = "Goal: " + goalHours + " hrs (" + nightsGoal + (nightsGoal === 1 ? " night)" : " nights)");
+      document.getElementById("minBatRec").textContent = minRecWh.toLocaleString() + " Wh";
+      document.getElementById("perNightWh").textContent = Math.round(perNightWh) + " Wh / night";
+
+      /* DC vs AC Bars */
+      var dcGain = Math.max(0, dcHours - acHours);
+      document.getElementById("dcGainTag").textContent = "+" + dcGain.toFixed(1) + " hrs on DC";
+      document.getElementById("dcBarVal").textContent = dcHours.toFixed(1) + " hrs (" + (dcHours / hrsNight).toFixed(1) + " nights)";
+      document.getElementById("acBarVal").textContent = acHours.toFixed(1) + " hrs (" + (acHours / hrsNight).toFixed(1) + " nights)";
+      var maxH = Math.max(dcHours, acHours, 1);
+      document.getElementById("dcBar").style.width = Math.max(6, (dcHours / maxH) * 100) + "%";
+      document.getElementById("acBar").style.width = Math.max(6, (acHours / maxH) * 100) + "%";
+
+      /* FAA Airline Limit Status */
+      var faaBox = document.getElementById("faaBox");
+      var faaTitle = document.getElementById("faaTitle");
+      var faaText = document.getElementById("faaText");
+      faaBox.classList.remove("warn", "no");
+
+      if (batWh <= 100) {
+        faaTitle.textContent = "FAA Flight Rule: Carry-On OK (No Approval Needed)";
+        faaText.textContent = "At " + Math.round(batWh) + "Wh, this battery is at or under the 100Wh FAA limit. Pack it in your carry-on bag only (never checked luggage).";
+      } else if (batWh <= 160) {
+        faaBox.classList.add("warn");
+        faaTitle.textContent = "FAA Flight Rule: Airline Approval Needed (101 to 160Wh)";
+        faaText.textContent = "At " + Math.round(batWh) + "Wh, ask your airline for written approval when booking (max 2 spare batteries, carry-on bag only).";
+      } else {
+        faaBox.classList.add("no");
+        faaTitle.textContent = "FAA Flight Rule: Road & Home Only (Over 160Wh)";
+        faaText.textContent = "Batteries over 160Wh cannot fly on passenger planes. Great for car camping and blackouts, or choose 99Wh for flights.";
+      }
+
+      /* Adapter Tip */
+      var tipEl = document.getElementById("adapterTip");
+      if (key === "ds2") {
+        tipEl.textContent = "Tip: Philips DreamStation 2 runs natively on 12V DC, so a simple shielded 12V CPAP cable plugs straight into most power stations.";
+      } else {
+        tipEl.textContent = "Tip: " + m.name + " runs on " + m.voltage + ". Pair a 12V power station with a 12V-to-24V CPAP converter cable or a 65W+ USB-C PD CPAP cable.";
+      }
+    }
+
+    applyMachine();
+    updateMahPreview();
+  </script>
+</body>
+</html>
