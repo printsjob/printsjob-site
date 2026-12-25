@@ -3,35 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dehumidifier vs. Tumble Dryer Running Cost Calculator (2027 UK &amp; US Rates) | PrintsJob</title>
-  <meta name="description" content="Compare the exact electricity cost of drying clothes with a dehumidifier vs. a heat pump, condenser, or vented tumble dryer using Jan 2027 UK Ofgem (32.69p/kWh) and US EIA rates." />
+  <title>Dehumidifier vs. Tumble Dryer Running Cost Calculator (2027 UK &amp; US) | PrintsJob</title>
+  <meta name="description" content="Compare the exact electricity cost of drying clothes with a dehumidifier vs. a heat pump, condenser, or vented tumble dryer and heated airer using Jan 2027 UK Ofgem (32.69p/kWh) and US EIA (18.64c/kWh) rates." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://printsjob.com/calculators/dehumidifier-vs-tumble-dryer-cost" />
   <link rel="icon" href="/static/favicon.ico" />
+
   <script>
     (function () {
       try {
         var saved = localStorage.getItem("pj_theme");
         var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if ((saved || (prefersDark ? "dark" : "light")) === "dark") document.documentElement.setAttribute("data-theme", "dark");
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
       } catch (e) {}
     })();
   </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/site.css" />
+
   <style>
-    .calc-page { padding: 34px 0 54px; }
-    .calc-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 12px 0 10px; line-height: 1.15; }
-    .calc-lead { color: var(--muted); max-width: 760px; margin: 0 0 24px; }
+    .calc-page { padding: 34px 0 56px; }
+    .calc-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 12px 0 10px; line-height: 1.16; }
+    .calc-lead { color: var(--muted); max-width: 780px; margin: 0 0 20px; }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .preset-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+
     .calc-grid {
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1.08fr 0.92fr;
       gap: 20px;
       align-items: start;
     }
-    @media (max-width: 860px) { .calc-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -44,7 +60,11 @@
       color: #ffffff;
       border-color: rgba(255, 255, 255, 0.12);
       box-shadow: var(--shadow-dark);
+      position: sticky;
+      top: 84px;
     }
+    @media (max-width: 900px) { .panel-dark { position: static; } }
+
     .region-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
     .tab-btn {
       padding: 10px;
@@ -57,8 +77,9 @@
       cursor: pointer;
     }
     .tab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
     .group-title {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -67,14 +88,19 @@
       padding-top: 14px;
       border-top: 1px solid var(--border);
     }
+    .group-title.first { margin-top: 0; padding-top: 0; border-top: none; }
+
     .field { margin-bottom: 14px; }
     .field label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.88rem;
+      align-items: center;
+      font-size: 0.87rem;
       font-weight: 600;
       margin-bottom: 6px;
+      gap: 8px;
     }
+    .field label strong { color: var(--accent); font-variant-numeric: tabular-nums; }
     .field input[type="number"], .field select {
       width: 100%;
       padding: 10px 12px;
@@ -82,13 +108,18 @@
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
     }
     .field input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
     .mini-chip {
       padding: 5px 9px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 600;
       border-radius: 7px;
       border: 1px solid var(--border);
@@ -96,390 +127,583 @@
       color: var(--text);
       cursor: pointer;
     }
-    .mini-chip:hover { border-color: var(--accent); color: var(--accent); }
-    .winner-box {
+    .mini-chip:hover, .mini-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hero-result {
       background: rgba(163, 230, 53, 0.12);
-      border: 1px solid rgba(163, 230, 53, 0.35);
+      border: 1px solid rgba(163, 230, 53, 0.34);
       border-radius: 14px;
       padding: 18px;
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .winner-label {
-      font-size: 0.76rem;
+    .hero-result.dryer-win {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+    .res-kicker {
+      font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--volt);
     }
-    .winner-big {
+    .hero-result.dryer-win .res-kicker { color: #38bdf8; }
+    .res-big {
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 2.25rem;
+      font-size: 2.3rem;
       font-weight: 800;
       color: #ffffff;
       margin: 4px 0;
+      line-height: 1.1;
       font-variant-numeric: tabular-nums;
     }
-    .winner-sub { font-size: 0.88rem; color: #d4d4d8; }
-    .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-    .vs-box {
+    .res-sub { font-size: 0.85rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dark-stat {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px;
     }
-    .vs-box small { display: block; color: var(--muted-dark); font-size: 0.76rem; font-weight: 600; }
-    .vs-box strong { display: block; font-size: 1.35rem; color: #ffffff; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
-    .vs-box span { font-size: 0.8rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
-    .bar-wrap { margin-bottom: 16px; }
-    .bar-row { margin-bottom: 10px; font-size: 0.82rem; color: #d4d4d8; }
-    .bar-track { height: 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin-top: 5px; }
-    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .dark-stat small { display: block; font-size: 0.74rem; color: var(--muted-dark); font-weight: 600; }
+    .dark-stat strong { display: block; font-size: 1.2rem; color: #ffffff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .dark-stat span { font-size: 0.76rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .dark-block {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .dark-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .bar-row { margin-bottom: 9px; font-size: 0.81rem; color: #d4d4d8; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.11); overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.22s ease; }
     .bar-dehum { background: var(--volt); }
+    .bar-airer { background: #f59e0b; }
     .bar-dryer { background: #38bdf8; }
+
+    .tip-pill {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.81rem;
+      color: #d1fae5;
+      margin-bottom: 14px;
+    }
+    .tip-pill strong { color: #ffffff; }
+
+    .related-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .related-strip { grid-template-columns: 1fr; } }
+    .rel-card {
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .rel-card strong { display: block; font-size: 0.94rem; margin-bottom: 2px; }
+    .rel-card span { font-size: 0.81rem; color: var(--muted); }
+
     .content-card {
-      margin-top: 28px;
+      margin-top: 26px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 26px;
     }
-    .content-card h2 { font-size: 1.35rem; margin: 0 0 12px; }
-    .content-card h3 { font-size: 1.05rem; margin: 20px 0 6px; }
-    .content-card p { color: var(--muted); }
+    .content-card h2 { font-size: 1.35rem; margin: 22px 0 10px; }
+    .content-card h2:first-child { margin-top: 0; }
+    .content-card h3 { font-size: 1.03rem; margin: 18px 0 6px; }
+    .content-card p { color: var(--muted); margin: 0 0 12px; }
+    .content-card ul { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
+    .content-card li { margin-bottom: 6px; }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; margin: 14px 0 22px; font-size: 0.92rem; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.9rem; }
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
     th { background: var(--surface-soft); font-weight: 700; }
-    .related-bar {
-      margin-top: 22px;
-      padding: 16px 20px;
-      border-radius: 14px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+
     @media print {
-      header, footer, .region-tabs, .chip-row, .print-hide { display: none !important; }
-      .panel-dark { background: #ffffff !important; color: #111317 !important; border: 1px solid #cbd5e1 !important; }
-      .winner-big, .vs-box strong, .vs-box span, .winner-sub { color: #111317 !important; }
+      #pjSiteHeader, .site-footer, .preset-bar, .region-tabs, .chip-row, .print-hide { display: none !important; }
+      .panel-dark { background: #ffffff !important; color: #111317 !important; border: 1px solid #cbd5e1 !important; position: static; }
+      .res-big, .dark-stat strong, .dark-stat span, .res-sub, .dark-block-head, .bar-row, .tip-pill, .tip-pill strong { color: #111317 !important; }
     }
   </style>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "Is a dehumidifier cheaper to run than a tumble dryer in 2027?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, in almost all cases against vented and condenser tumble dryers. Under the UK Jan–Mar 2027 Ofgem rate (32.69p/kWh), a 20L compressor dehumidifier (280W) running for 6 hours costs £0.55 per load, while a 4.5 kWh condenser dryer costs £1.47 per load—saving £191.75 per year at 4 loads per week."
-        }
+        "@type": "WebApplication",
+        "name": "Dehumidifier vs. Tumble Dryer Running Cost Calculator (2027 UK & US)",
+        "url": "https://printsjob.com/calculators/dehumidifier-vs-tumble-dryer-cost",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
       },
       {
-        "@type": "Question",
-        "name": "How does a dehumidifier compare to a heat pump tumble dryer?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Heat pump dryers are much more efficient than older vented or condenser models, using roughly 2.2 kWh per load (£0.72 at 32.69p/kWh). A 280W dehumidifier running for 6 hours still edges it out at £0.55 per load, though a heat pump dryer dries clothes faster."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How much does a dehumidifier save vs. an electric dryer in the US?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "At the US residential average of 18.17 cents per kWh, a 280W dehumidifier running 6 hours costs $0.31 per load versus $0.91 for a typical 5 kWh vented electric dryer—saving $0.60 per load or $125.47 per year at 4 loads per week."
-        }
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is a dehumidifier cheaper to run than a tumble dryer in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, compared to vented and condenser dryers. Under the UK Jan to Mar 2027 Ofgem cap (32.69p/kWh), a 20L compressor dehumidifier (280W) running 6 hours uses 1.68 kWh (£0.55 per load), whereas a 4.5 kWh condenser tumble dryer costs £1.47 per load. At 4 loads per week, switching saves £191.75 per year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does a dehumidifier cost per hour to run in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At the Jan to Mar 2027 UK Ofgem rate of 32.69p/kWh, a 12L low-energy compressor dehumidifier (200W) costs 6.5p per hour, a 20L model (280W) costs 9.2p per hour, and a 650W desiccant model costs 21.2p per hour. In the US (18.64 cents/kWh), those same units cost 3.7c, 5.2c, and 12.1c per hour."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does a dehumidifier compare to a heat pump tumble dryer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A modern A++ or A+++ heat pump tumble dryer uses roughly 2.2 kWh per full load (£0.72 in the UK at 32.69p/kWh, or $0.41 in the US at 18.64c/kWh). A 280W dehumidifier running for 6 hours still costs about £0.17 less per load (£35.36 per year at 4 loads/week), though a heat pump dryer finishes thick towels and bedding much faster."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a heated clothes airer or a dehumidifier cheaper for drying laundry indoors?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A 300W heated airer running for 8 hours uses 2.40 kWh (£0.78 in the UK) and releases all that water vapor back into your room, which can trigger window condensation and damp. A 280W dehumidifier running for 6 hours uses less electricity (1.68 kWh, £0.55) while pulling moisture out of the room."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use a heated airer and a dehumidifier together?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Running a 300W heated airer and a 280W dehumidifier together in a closed room often cuts drying time down to about 4 hours (2.32 kWh total, costing £0.76 in the UK or $0.43 in the US). That is still roughly half the cost of a condenser or vented tumble dryer while keeping your room dry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does a dehumidifier save vs. an electric dryer in the US?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At the US residential average of 18.64 cents per kWh, a 280W dehumidifier running for 6 hours costs $0.31 per load versus $0.93 for a typical 5.0 kWh vented electric dryer. At 4 loads per week, that saves $0.62 per load or $128.72 per year."
+            }
+          }
+        ]
       }
     ]
   }
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="nav-inner">
-      <a class="brand-link" href="/">
-        <svg class="brand-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="36" height="36" rx="10" fill="#111317"/>
-          <rect x="8" y="8" width="9" height="9" rx="2.5" fill="#A3E635"/>
-          <rect x="19" y="8" width="9" height="9" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/>
-          <rect x="8" y="19" width="9" height="9" rx="2.5" fill="#10B981"/>
-          <rect x="19" y="19" width="9" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.28"/>
-        </svg>
-        <span class="brand-text">PrintsJob</span>
-      </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="/#calculators" class="active">Calculators</a>
-        <a href="/tools">All Tools</a>
-        <a href="/about">About</a>
-      </nav>
-      <div class="nav-actions">
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
+  <div id="site-header-slot" style="min-height:64px"></div>
 
   <main class="container calc-page">
-    <span class="pill"><span class="pill-dot"></span> Updated for Jan–Mar 2027 UK Ofgem &amp; US EIA Rates</span>
+    <span class="pill"><span class="pill-dot"></span> Updated for Jan to Mar 2027 UK Ofgem (32.69p) &amp; US EIA (18.64c) Rates</span>
     <h1>Dehumidifier vs. Tumble Dryer Running Cost Calculator</h1>
     <p class="calc-lead">
-      Find out how much you actually save drying laundry indoors with a dehumidifier compared to a heat pump, condenser, or vented tumble dryer—per load, per month, and per year.
+      Compare the real electricity cost of drying clothes indoors with a dehumidifier against a heat pump, condenser, or vented tumble dryer and a heated clothes airer. Includes hourly cost, multi-load drying, and payback time.
     </p>
+
+    <!-- One-Click Laundry Presets -->
+    <div class="preset-bar">
+      <span class="preset-label">Quick Laundry Setups:</span>
+      <button type="button" class="filter-btn" onclick="pickSetup(this, 200, 6, 1, 4.5)">12L Flat Setup (200W)</button>
+      <button type="button" class="filter-btn active" onclick="pickSetup(this, 280, 6, 1, 4.5)">20L Family Laundry (280W)</button>
+      <button type="button" class="filter-btn" onclick="pickSetup(this, 280, 7, 2, 4.5)">2 Loads Dried Together (280W)</button>
+      <button type="button" class="filter-btn" onclick="pickSetup(this, 280, 6, 1, 2.2)">vs. Heat Pump Dryer</button>
+      <button type="button" class="filter-btn" onclick="pickSetup(this, 650, 5, 1, 4.5)">Cold Room Desiccant (650W)</button>
+    </div>
 
     <div class="calc-grid">
       <!-- Left Inputs -->
-      <section class="panel" aria-label="Comparison Inputs">
+      <section class="panel" aria-label="Laundry Drying Cost Inputs">
         <div class="region-tabs">
-          <button type="button" class="tab-btn active" id="btnUK" onclick="setRegion('UK')">🇬🇧 United Kingdom (£)</button>
-          <button type="button" class="tab-btn" id="btnUS" onclick="setRegion('US')">🇺🇸 United States ($)</button>
+          <button type="button" class="tab-btn active" id="btnUK" onclick="setRegion('UK')">UK (£ &amp; 2027 Cap)</button>
+          <button type="button" class="tab-btn" id="btnUS" onclick="setRegion('US')">US ($ &amp; EIA States)</button>
         </div>
 
-        <div class="field">
-          <label for="tariffPreset">Electricity Tariff Preset</label>
-          <select id="tariffPreset" onchange="applyPreset()"></select>
-        </div>
-
-        <div class="field">
-          <label for="rateInput">
-            <span id="rateLabel">Electricity Rate (pence / kWh)</span>
-          </label>
-          <input type="number" id="rateInput" step="0.01" min="0.1" value="32.69" oninput="calc()" />
-        </div>
-
-        <div class="field">
-          <label for="loadsInput">
-            <span>Laundry Loads Per Week</span>
-            <strong id="loadsVal">4 loads / week</strong>
-          </label>
-          <input type="range" id="loadsInput" min="1" max="14" step="1" value="4" oninput="calc()" />
-        </div>
-
-        <div class="group-title">1. Dehumidifier Settings</div>
-        <div class="field">
-          <label for="dehumWatts"><span>Dehumidifier Power (Watts)</span></label>
-          <input type="number" id="dehumWatts" step="10" min="50" max="1500" value="280" oninput="calc()" />
-          <div class="chip-row">
-            <button type="button" class="mini-chip" onclick="setDehum(200)">12L Low-Energy (200W)</button>
-            <button type="button" class="mini-chip" onclick="setDehum(280)">20L Compressor (280W)</button>
-            <button type="button" class="mini-chip" onclick="setDehum(430)">30L Large (430W)</button>
-            <button type="button" class="mini-chip" onclick="setDehum(650)">Desiccant (650W)</button>
+        <div class="group-title first">1. Electricity Rate &amp; Weekly Laundry</div>
+        <div class="two-col">
+          <div class="field">
+            <label for="tariffPreset">Electricity Tariff Preset</label>
+            <select id="tariffPreset" onchange="applyPreset()"></select>
+          </div>
+          <div class="field">
+            <label for="rateInput"><span id="rateLabel">Rate (pence / kWh)</span></label>
+            <input type="number" id="rateInput" step="0.01" min="0.5" value="32.69" oninput="calc()" />
           </div>
         </div>
 
-        <div class="field">
-          <label for="dehumHours">
-            <span>Hours to Dry One Load</span>
-            <strong id="dehumHoursVal">6 hrs</strong>
-          </label>
-          <input type="range" id="dehumHours" min="2" max="14" step="0.5" value="6" oninput="calc()" />
+        <div class="two-col">
+          <div class="field">
+            <label for="loadsInput">
+              <span>Laundry Loads / Week</span>
+              <strong id="loadsVal">4 loads / wk</strong>
+            </label>
+            <input type="range" id="loadsInput" min="1" max="14" step="1" value="4" oninput="calc()" />
+          </div>
+          <div class="field">
+            <label for="dehumPrice"><span id="priceLabel">Dehumidifier Price (£)</span></label>
+            <input type="number" id="dehumPrice" min="0" max="800" step="10" value="180" oninput="calc()" />
+          </div>
         </div>
 
-        <div class="group-title">2. Tumble Dryer Settings</div>
+        <div class="group-title">2. Dehumidifier Settings (Laundry Mode)</div>
         <div class="field">
-          <label for="dryerKwh"><span>Tumble Dryer Energy Per Load (kWh)</span></label>
-          <input type="number" id="dryerKwh" step="0.1" min="0.5" max="10" value="4.5" oninput="calc()" />
-          <div class="chip-row">
-            <button type="button" class="mini-chip" onclick="setDryer(2.2)">Heat Pump (2.2 kWh)</button>
-            <button type="button" class="mini-chip" onclick="setDryer(4.5)">Condenser (4.5 kWh)</button>
-            <button type="button" class="mini-chip" onclick="setDryer(5.0)">Vented (5.0 kWh)</button>
+          <label for="dehumWatts">
+            <span>Dehumidifier Power (Watts)</span>
+            <strong id="hourlyRateTag">9.2p / hr</strong>
+          </label>
+          <input type="number" id="dehumWatts" step="10" min="50" max="1500" value="280" oninput="clearChips('dehumChips'); clearSetups(); calc();" />
+          <div class="chip-row" id="dehumChips">
+            <button type="button" class="mini-chip" onclick="pickDehum(this, 200)">12L Compressor (200W)</button>
+            <button type="button" class="mini-chip active" onclick="pickDehum(this, 280)">20L Compressor (280W)</button>
+            <button type="button" class="mini-chip" onclick="pickDehum(this, 430)">25L-30L Large (430W)</button>
+            <button type="button" class="mini-chip" onclick="pickDehum(this, 650)">Desiccant (650W)</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="dehumHours">
+              <span>Run Time Per Session</span>
+              <strong id="dehumHoursVal">6 hrs</strong>
+            </label>
+            <input type="range" id="dehumHours" min="2" max="14" step="0.5" value="6" oninput="clearSetups(); calc();" />
+          </div>
+          <div class="field">
+            <label for="loadsPerSession">Loads Dried in Room at Once</label>
+            <select id="loadsPerSession" onchange="clearSetups(); calc();">
+              <option value="1" selected>1 wash load per session</option>
+              <option value="2">2 wash loads together (2 airers)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="group-title">3. Tumble Dryer Settings</div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="dryerKwh"><span>Tumble Dryer Energy Per Cycle (kWh)</span></label>
+          <input type="number" id="dryerKwh" step="0.1" min="0.8" max="9" value="4.5" oninput="clearChips('dryerChips'); clearSetups(); calc();" />
+          <div class="chip-row" id="dryerChips">
+            <button type="button" class="mini-chip" onclick="pickDryer(this, 2.2)">Heat Pump A+++ (2.2 kWh)</button>
+            <button type="button" class="mini-chip active" onclick="pickDryer(this, 4.5)">Condenser B/C (4.5 kWh)</button>
+            <button type="button" class="mini-chip" onclick="pickDryer(this, 5.0)">Vented Electric (5.0 kWh)</button>
+            <button type="button" class="mini-chip" onclick="pickDryer(this, 5.8)">Older / Heavy Towels (5.8 kWh)</button>
           </div>
         </div>
       </section>
 
       <!-- Right Live Results -->
-      <section class="panel panel-dark" aria-label="Comparison Results">
-        <div class="winner-box">
-          <div class="winner-label" id="winnerBadge">Dehumidifier Wins — Yearly Savings</div>
-          <div class="winner-big" id="yearlySavings">£191.75 / yr</div>
-          <div class="winner-sub" id="savingsDetail">Saves £0.92 per load (£15.98 / month)</div>
+      <section class="panel panel-dark" aria-label="Dehumidifier vs Tumble Dryer Results">
+        <div class="hero-result" id="heroBox">
+          <div class="res-kicker" id="winnerBadge">Dehumidifier Wins (63% Less Electricity)</div>
+          <div class="res-big" id="yearlySavings">£191.75 / yr</div>
+          <div class="res-sub" id="savingsDetail">Saves £0.92 per load (£15.98 / month at 4 loads/wk)</div>
         </div>
 
-        <div class="vs-grid">
-          <div class="vs-box">
-            <small>Dehumidifier (Per Load)</small>
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Dehumidifier Cost / Load</small>
             <strong id="dehumLoadCost">£0.55</strong>
-            <span id="dehumMeta">1.68 kWh &middot; £114.23/yr</span>
+            <span id="dehumMeta">1.68 kWh | £114.23 / yr</span>
           </div>
-          <div class="vs-box">
-            <small>Tumble Dryer (Per Load)</small>
+          <div class="dark-stat">
+            <small>Tumble Dryer Cost / Load</small>
             <strong id="dryerLoadCost">£1.47</strong>
-            <span id="dryerMeta">4.50 kWh &middot; £305.98/yr</span>
+            <span id="dryerMeta">4.50 kWh | £305.98 / yr</span>
           </div>
         </div>
 
-        <div class="bar-wrap">
-          <div class="bar-row">
-            <span>Dehumidifier Cost Share</span>
-            <div class="bar-track"><div class="bar-fill bar-dehum" id="barDehum" style="width: 37%;"></div></div>
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Dehumidifier Payback</small>
+            <strong id="paybackOut" style="color:var(--volt);">11.3 months</strong>
+            <span id="paybackSub">Pays back a £180 unit fast</span>
+          </div>
+          <div class="dark-stat">
+            <small>300W Heated Airer (8h)</small>
+            <strong id="airerLoadOut">£0.78 / load</strong>
+            <span id="airerYrOut">2.40 kWh | £163.19 / yr</span>
+          </div>
+        </div>
+
+        <!-- 3-Way Annual Cost Bars -->
+        <div class="dark-block">
+          <div class="dark-block-head">
+            <span>3-Way Annual Drying Cost Comparison</span>
+            <span id="annualLoadsTag" style="color:var(--volt);">208 loads / yr</span>
           </div>
           <div class="bar-row">
-            <span>Tumble Dryer Cost Share</span>
-            <div class="bar-track"><div class="bar-fill bar-dryer" id="barDryer" style="width: 100%;"></div></div>
+            <div class="bar-label"><span>Dehumidifier (Removes Damp)</span><strong id="barDehumVal">£114.23 / yr</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-dehum" id="barDehum" style="width:37%;"></div></div>
           </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>3-Tier Heated Airer (300W, 8h)</span><strong id="barAirerVal">£163.19 / yr</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-airer" id="barAirer" style="width:53%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Tumble Dryer (<span id="barDryerKwh">4.5</span> kWh)</span><strong id="barDryerVal">£305.98 / yr</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-dryer" id="barDryer" style="width:100%;"></div></div>
+          </div>
+        </div>
+
+        <div class="tip-pill" id="smartTip">
+          <strong>Room Drying Advantage:</strong> Drying 2 washing loads together on two airers in one closed room cuts your dehumidifier cost per load nearly in half, while protecting walls from winter condensation.
         </div>
 
         <button type="button" class="btn btn-volt print-hide" style="width:100%;" onclick="window.print()">
-          Print / Save PDF Comparison
+          Print / Save PDF Laundry Comparison
         </button>
       </section>
     </div>
 
-    <div class="related-bar print-hide">
-      <div>
-        <strong>Also checking winter heating bills?</strong>
-        <div style="font-size:0.88rem;color:var(--muted);">Calculate hourly and monthly room heater bills using exact 2027 US &amp; UK rates.</div>
-      </div>
-      <a class="btn btn-primary" href="/calculators/space-heater-electricity-cost">Space Heater Calculator →</a>
+    <!-- Plain HTML Internal Links -->
+    <div class="related-strip print-hide">
+      <a class="rel-card" href="/calculators/space-heater-electricity-cost">
+        <div>
+          <strong>Space Heater Cost</strong>
+          <span>Check hourly &amp; monthly 2027 heating bills</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/electric-blanket-vs-space-heater-cost">
+        <div>
+          <strong>Electric Blanket vs. Heater</strong>
+          <span>Save 95% on winter bedroom warmth</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/air-fryer-vs-oven-cost">
+        <div>
+          <strong>Air Fryer vs. Oven Cost</strong>
+          <span>Compare everyday kitchen electric bills</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
     </div>
 
     <article class="content-card">
-      <h2>2027 Running Cost Comparison Table (4 Loads Per Week)</h2>
+      <h2>2027 Indoor Laundry Drying Cost Table (UK &amp; US)</h2>
       <p>
-        Electricity costs below are calculated for <strong>208 loads per year</strong> (4 loads/week) using the official <strong>UK Jan–Mar 2027 Ofgem cap (32.69p/kWh)</strong> and the <strong>US residential average (18.17¢/kWh)</strong>.
+        Every figure below models <strong>4 loads per week (208 loads per year)</strong> using the official <strong>UK Jan to Mar 2027 Ofgem electricity cap (32.69p/kWh)</strong> and the <strong>latest US EIA residential average (18.64c/kWh)</strong>.
       </p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Drying Method</th>
+              <th>Indoor Drying Method</th>
               <th>Energy / Load</th>
-              <th>UK Cost / Load</th>
-              <th>UK Cost / Year</th>
-              <th>US Cost / Load</th>
-              <th>US Cost / Year</th>
+              <th>UK / Load</th>
+              <th>UK / Year</th>
+              <th>US / Load</th>
+              <th>US / Year</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>12L Dehumidifier (200W, 6 hrs)</td>
+              <td>20L Dehumidifier Drying 2 Loads Together (7 hrs)</td>
+              <td>0.98 kWh</td>
+              <td>£0.32</td>
+              <td>£66.64</td>
+              <td>$0.18</td>
+              <td>$38.00</td>
+            </tr>
+            <tr>
+              <td>12L Compressor Dehumidifier (200W, 6 hrs)</td>
               <td>1.20 kWh</td>
               <td>£0.39</td>
               <td>£81.59</td>
               <td>$0.22</td>
-              <td>$45.35</td>
+              <td>$46.53</td>
             </tr>
             <tr>
-              <td>20L Dehumidifier (280W, 6 hrs)</td>
+              <td>20L Compressor Dehumidifier (280W, 6 hrs)</td>
               <td>1.68 kWh</td>
               <td>£0.55</td>
               <td>£114.23</td>
               <td>$0.31</td>
-              <td>$63.49</td>
+              <td>$65.14</td>
             </tr>
             <tr>
-              <td>Heat Pump Tumble Dryer</td>
+              <td>Heat Pump Tumble Dryer (A++ / A+++)</td>
               <td>2.20 kWh</td>
               <td>£0.72</td>
               <td>£149.59</td>
-              <td>$0.40</td>
-              <td>$83.15</td>
+              <td>$0.41</td>
+              <td>$85.30</td>
             </tr>
             <tr>
-              <td>Condenser Tumble Dryer</td>
+              <td>3-Tier Heated Clothes Airer (300W, 8 hrs)</td>
+              <td>2.40 kWh</td>
+              <td>£0.78</td>
+              <td>£163.19</td>
+              <td>$0.45</td>
+              <td>$93.05</td>
+            </tr>
+            <tr>
+              <td>Desiccant Dehumidifier (650W, 5 hrs)</td>
+              <td>3.25 kWh</td>
+              <td>£1.06</td>
+              <td>£220.98</td>
+              <td>$0.61</td>
+              <td>$126.01</td>
+            </tr>
+            <tr>
+              <td>Condenser Tumble Dryer (Standard B/C)</td>
               <td>4.50 kWh</td>
               <td>£1.47</td>
               <td>£305.98</td>
-              <td>$0.82</td>
-              <td>$170.07</td>
+              <td>$0.84</td>
+              <td>$174.47</td>
             </tr>
             <tr>
-              <td>Vented Electric Dryer</td>
+              <td>Vented Electric Tumble Dryer</td>
               <td>5.00 kWh</td>
               <td>£1.63</td>
               <td>£339.98</td>
-              <td>$0.91</td>
-              <td>$188.97</td>
+              <td>$0.93</td>
+              <td>$193.86</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>When Does a Tumble Dryer Beat a Dehumidifier?</h2>
+      <h2>Dehumidifier vs. Heat Pump Dryer vs. Heated Airer: Which Wins?</h2>
       <p>
-        A dehumidifier almost always wins against older vented or condenser dryers—and it also protects your walls and windows from winter condensation and damp. However, if you already own a modern <strong>A+++ Heat Pump Tumble Dryer</strong> (around 1.8–2.2 kWh per cycle) and need heavy towels or jeans dried in under 2 hours, the cost gap narrows to about 15p–20p per load.
+        Electricity cost per load is only half the decision. Room moisture, load size, and drying speed matter just as much in winter:
       </p>
+      <ul>
+        <li><strong>Best for flats, damp homes, and lowest bills (Compressor Dehumidifier):</strong> A 12L to 20L refrigerant dehumidifier costs £0.39 to £0.55 per load in the UK ($0.22 to $0.31 in the US), gently warms the room by 1°C to 2°C, and stops black mould and dripping windows by pulling 2 to 3 litres of water out of the air.</li>
+        <li><strong>Best for large families doing daily towels and bedding (Heat Pump Tumble Dryer):</strong> Uses about 2.2 kWh per load (£0.72 UK / $0.41 US), which is less than half the cost of a condenser or vented dryer and much faster than hanging laundry on racks. Upfront cost is higher (£450 to £700), so it pays back best if you run 5+ loads every week.</li>
+        <li><strong>Heated clothes airer caution:</strong> A 300W airer feels cheap per hour (9.8p/hr in the UK), but taking 7 to 8 hours per rack adds up to 2.40 kWh (£0.78/load) and dumps all the evaporated water straight into your room air unless you open a window or run a dehumidifier alongside it.</li>
+      </ul>
+
+      <h2>How to Calculate Your Exact Drying Cost</h2>
+      <ul>
+        <li><strong>Dehumidifier Cost Per Load:</strong> ((Watts / 1,000) x Run Hours / Loads in Room) x Electricity Rate per kWh.</li>
+        <li><strong>Tumble Dryer Cost Per Load:</strong> Cycle kWh (printed on your machine's energy label) x Electricity Rate per kWh.</li>
+        <li><strong>Hourly Dehumidifier Cost:</strong> (Watts / 1,000) x Electricity Rate. At 32.69p/kWh, a 200W unit costs 6.5p/hour and a 280W unit costs 9.2p/hour.</li>
+      </ul>
+
+      <h2>5 Easy Ways to Dry Clothes Faster With a Dehumidifier</h2>
+      <ul>
+        <li><strong>Run an extra high-speed spin cycle:</strong> A 10-minute 1,400 RPM spin in your washing machine uses tiny electricity (around 0.08 kWh) and removes hundreds of millilitres of water before clothes even hit the rack.</li>
+        <li><strong>Close the door to a small room:</strong> Put your airer and dehumidifier in a spare bedroom, utility room, or bathroom with the door and window shut so the unit dries one small pocket of air instead of the whole house.</li>
+        <li><strong>Space clothes out for airflow:</strong> Overloaded airers trap damp pockets inside folded towels and jeans. Leave 2 to 3 cm between garments and aim the dehumidifier's air vent straight toward the drying rack.</li>
+        <li><strong>Keep the room above 15°C for compressor models:</strong> Compressor dehumidifiers lose extraction speed in freezing rooms. In an unheated garage or conservatory below 12°C, a desiccant model works faster.</li>
+        <li><strong>Clean the dust filter every 2 to 3 weeks:</strong> Lint from laundry clogs dehumidifier intake filters quickly, forcing the fan and compressor to run longer per load.</li>
+      </ul>
 
       <h2>Frequently Asked Questions</h2>
 
-      <h3>How long does a dehumidifier take to dry a full wash load?</h3>
+      <h3>Is a compressor or desiccant dehumidifier cheaper for laundry?</h3>
       <p>
-        In a closed small room or spare bedroom around 18–20°C (65–68°F), a 12L–20L compressor dehumidifier in laundry mode typically dries clothes on an airer in <strong>5 to 7 hours</strong>. Giving washing an extra high-speed spin in the washing machine first cuts drying time noticeably.
+        Inside normal heated rooms (15°C to 22°C / 60°F to 72°F), a <strong>compressor dehumidifier</strong> (200W to 280W) uses less than half the electricity of a <strong>desiccant dehumidifier</strong> (500W to 650W). Only choose a desiccant model if you regularly dry clothes in a very cold room, unheated garage, or boat below 12°C.
       </p>
 
-      <h3>Should I buy a compressor or desiccant dehumidifier for laundry?</h3>
+      <h3>Can I combine a heated clothes airer and a dehumidifier?</h3>
       <p>
-        For heated indoor rooms above 15°C, a <strong>compressor dehumidifier</strong> (200W–300W) is much cheaper to run. A <strong>desiccant dehumidifier</strong> (500W–650W) costs more per hour, but works better in very cold spaces like unheated garages or conservatories.
+        Yes. Pairing a 300W heated airer with a 280W dehumidifier in a closed room often dries heavy winter loads in roughly 4 hours (2.32 kWh combined, costing £0.76 in the UK or $0.43 in the US). That stays well below a condenser or vented dryer while preventing window condensation.
+      </p>
+
+      <h3>How long does a 20L dehumidifier take to pay for itself?</h3>
+      <p>
+        If you replace a 4.5 kWh condenser tumble dryer with a £180 20L compressor dehumidifier for 4 loads a week at 32.69p/kWh, you save about £191.75 per year. The dehumidifier pays back its full purchase price in roughly 11.3 months.
       </p>
     </article>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom" style="padding-top:0;">
-        <span>&copy; 2026 PrintsJob. All rights reserved.</span>
-        <span>
-          <a href="/" style="margin-right:14px;">Home</a>
-          <a href="/calculators/space-heater-electricity-cost" style="margin-right:14px;">Space Heater Calc</a>
-          <a href="/tools" style="margin-right:14px;">All Tools</a>
-          <a href="/privacy-policy">Privacy</a>
-        </span>
-      </div>
-    </div>
-  </footer>
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
 
   <script>
-    const PRESETS = {
+    var PRESETS = {
       UK: [
-        { name: "UK Ofgem Cap (Jan–Mar 2027) — 32.69p/kWh", rate: 32.69 },
-        { name: "UK Ofgem Cap (Oct–Dec 2026) — 26.32p/kWh", rate: 26.32 },
-        { name: "UK Typical Fixed Tariff — 28.00p/kWh", rate: 28.00 },
-        { name: "UK Economy 7 Off-Peak — 14.00p/kWh", rate: 14.00 }
+        { name: "UK Ofgem Cap (Jan to Mar 2027) - 32.69p/kWh", rate: 32.69 },
+        { name: "UK Typical Fixed Tariff - 28.00p/kWh", rate: 28.00 },
+        { name: "UK Ofgem Cap (Oct to Dec 2026) - 26.32p/kWh", rate: 26.32 },
+        { name: "UK Economy 7 Off-Peak - 14.00p/kWh", rate: 14.00 }
       ],
       US: [
-        { name: "US National Average — 18.17¢/kWh (EIA)", rate: 18.17 },
-        { name: "California — 30.86¢/kWh", rate: 30.86 },
-        { name: "New York — 28.42¢/kWh", rate: 28.42 },
-        { name: "New Jersey — 24.64¢/kWh", rate: 24.64 },
-        { name: "Texas — 15.91¢/kWh", rate: 15.91 },
-        { name: "Florida — 14.74¢/kWh", rate: 14.74 }
+        { name: "US National Average (EIA) - 18.64c/kWh", rate: 18.64 },
+        { name: "California Average - 30.86c/kWh", rate: 30.86 },
+        { name: "Massachusetts Average - 30.97c/kWh", rate: 30.97 },
+        { name: "New York Average - 28.42c/kWh", rate: 28.42 },
+        { name: "New Jersey Average - 24.64c/kWh", rate: 24.64 },
+        { name: "Illinois Average - 19.14c/kWh", rate: 19.14 },
+        { name: "Texas Average - 15.91c/kWh", rate: 15.91 },
+        { name: "Florida Average - 14.74c/kWh", rate: 14.74 }
       ]
     };
 
-    let region = "UK";
+    var AIRER_KWH = 2.40; /* 300W 3-tier heated airer for 8 hours */
+    var region = "UK";
 
     function setRegion(r) {
       region = r;
       document.getElementById("btnUK").classList.toggle("active", r === "UK");
       document.getElementById("btnUS").classList.toggle("active", r === "US");
-      document.getElementById("rateLabel").textContent =
-        r === "UK" ? "Electricity Rate (pence / kWh)" : "Electricity Rate (cents / kWh)";
 
-      const sel = document.getElementById("tariffPreset");
+      var sel = document.getElementById("tariffPreset");
       sel.innerHTML = "";
-      PRESETS[r].forEach((p, idx) => {
-        const opt = document.createElement("option");
+      PRESETS[r].forEach(function (p, idx) {
+        var opt = document.createElement("option");
         opt.value = p.rate;
         opt.textContent = p.name;
         if (idx === 0) opt.selected = true;
         sel.appendChild(opt);
       });
       document.getElementById("rateInput").value = PRESETS[r][0].rate;
-      if (r === "US" && Number(document.getElementById("dryerKwh").value) === 4.5) {
-        document.getElementById("dryerKwh").value = 5.0;
-      } else if (r === "UK" && Number(document.getElementById("dryerKwh").value) === 5.0) {
-        document.getElementById("dryerKwh").value = 4.5;
+
+      if (r === "UK") {
+        document.getElementById("rateLabel").textContent = "Rate (pence / kWh)";
+        document.getElementById("priceLabel").textContent = "Dehumidifier Price (£)";
+        if (Number(document.getElementById("dryerKwh").value) === 5.0) document.getElementById("dryerKwh").value = 4.5;
+        if (Number(document.getElementById("dehumPrice").value) === 200) document.getElementById("dehumPrice").value = 180;
+      } else {
+        document.getElementById("rateLabel").textContent = "Rate (cents / kWh)";
+        document.getElementById("priceLabel").textContent = "Dehumidifier Price ($)";
+        if (Number(document.getElementById("dryerKwh").value) === 4.5) document.getElementById("dryerKwh").value = 5.0;
+        if (Number(document.getElementById("dehumPrice").value) === 180) document.getElementById("dehumPrice").value = 200;
       }
       calc();
     }
@@ -488,81 +712,148 @@
       document.getElementById("rateInput").value = document.getElementById("tariffPreset").value;
       calc();
     }
-    function setDehum(w) { document.getElementById("dehumWatts").value = w; calc(); }
-    function setDryer(k) { document.getElementById("dryerKwh").value = k; calc(); }
-    function money(v) { return (region === "UK" ? "£" : "$") + v.toFixed(2); }
+
+    function clearSetups() {
+      document.querySelectorAll(".preset-bar .filter-btn").forEach(function (b) { b.classList.remove("active"); });
+    }
+
+    function clearChips(id) {
+      document.querySelectorAll("#" + id + " .mini-chip").forEach(function (c) { c.classList.remove("active"); });
+    }
+
+    function pickSetup(btn, dW, dHrs, loadsSess, dryKwh) {
+      clearSetups();
+      btn.classList.add("active");
+      document.getElementById("dehumWatts").value = dW;
+      document.getElementById("dehumHours").value = dHrs;
+      document.getElementById("loadsPerSession").value = String(loadsSess);
+      document.getElementById("dryerKwh").value = dryKwh;
+      clearChips("dehumChips");
+      clearChips("dryerChips");
+      calc();
+    }
+
+    function pickDehum(btn, w) {
+      clearChips("dehumChips");
+      clearSetups();
+      btn.classList.add("active");
+      document.getElementById("dehumWatts").value = w;
+      calc();
+    }
+
+    function pickDryer(btn, k) {
+      clearChips("dryerChips");
+      clearSetups();
+      btn.classList.add("active");
+      document.getElementById("dryerKwh").value = k;
+      calc();
+    }
+
+    function money(v) {
+      return (region === "UK" ? "£" : "$") + Math.abs(v).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtHourly(w, rateMajor) {
+      var hrMinor = (w / 1000) * rateMajor * 100;
+      return hrMinor.toFixed(1) + (region === "UK" ? "p / hr" : "c / hr");
+    }
 
     function calc() {
-      const rate = Math.max(0, Number(document.getElementById("rateInput").value) || 0) / 100;
-      const loadsWk = Number(document.getElementById("loadsInput").value) || 1;
-      const loadsYr = loadsWk * 52;
-      const dehumW = Math.max(0, Number(document.getElementById("dehumWatts").value) || 0);
-      const dehumHrs = Number(document.getElementById("dehumHours").value) || 1;
-      const dryerKwh = Math.max(0, Number(document.getElementById("dryerKwh").value) || 0);
+      var rate = Math.max(0, Number(document.getElementById("rateInput").value) || 0) / 100;
+      var loadsWk = Number(document.getElementById("loadsInput").value) || 1;
+      var loadsYr = loadsWk * 52;
+      var dehumW = Math.max(20, Number(document.getElementById("dehumWatts").value) || 280);
+      var dehumHrs = Number(document.getElementById("dehumHours").value) || 6;
+      var loadsPerSess = Number(document.getElementById("loadsPerSession").value) || 1;
+      var dryerKwh = Math.max(0.5, Number(document.getElementById("dryerKwh").value) || 4.5);
+      var dehumPrice = Math.max(0, Number(document.getElementById("dehumPrice").value) || 0);
 
-      document.getElementById("loadsVal").textContent = loadsWk + (loadsWk === 1 ? " load / week" : " loads / week");
+      document.getElementById("loadsVal").textContent = loadsWk + (loadsWk === 1 ? " load / wk" : " loads / wk");
       document.getElementById("dehumHoursVal").textContent = dehumHrs + " hrs";
+      document.getElementById("hourlyRateTag").textContent = fmtHourly(dehumW, rate);
+      document.getElementById("annualLoadsTag").textContent = loadsYr + " loads / yr";
+      document.getElementById("barDryerKwh").textContent = dryerKwh.toFixed(1);
 
-      const dehumKwh = (dehumW / 1000) * dehumHrs;
-      const dehumLoad = dehumKwh * rate;
-      const dryerLoad = dryerKwh * rate;
-      const dehumYr = dehumLoad * loadsYr;
-      const dryerYr = dryerLoad * loadsYr;
+      var dehumKwhLoad = ((dehumW / 1000) * dehumHrs) / loadsPerSess;
+      var dehumLoad = dehumKwhLoad * rate;
+      var dryerLoad = dryerKwh * rate;
+      var airerLoad = AIRER_KWH * rate;
+
+      var dehumYr = dehumLoad * loadsYr;
+      var dryerYr = dryerLoad * loadsYr;
+      var airerYr = airerLoad * loadsYr;
 
       document.getElementById("dehumLoadCost").textContent = money(dehumLoad);
-      document.getElementById("dehumMeta").textContent = dehumKwh.toFixed(2) + " kWh · " + money(dehumYr) + "/yr";
+      document.getElementById("dehumMeta").textContent = dehumKwhLoad.toFixed(2) + " kWh | " + money(dehumYr) + " / yr";
       document.getElementById("dryerLoadCost").textContent = money(dryerLoad);
-      document.getElementById("dryerMeta").textContent = dryerKwh.toFixed(2) + " kWh · " + money(dryerYr) + "/yr";
+      document.getElementById("dryerMeta").textContent = dryerKwh.toFixed(2) + " kWh | " + money(dryerYr) + " / yr";
 
-      const diffLoad = Math.abs(dryerLoad - dehumLoad);
-      const diffYr = Math.abs(dryerYr - dehumYr);
-      const diffMo = diffYr / 12;
+      document.getElementById("airerLoadOut").textContent = money(airerLoad) + " / load";
+      document.getElementById("airerYrOut").textContent = AIRER_KWH.toFixed(2) + " kWh | " + money(airerYr) + " / yr";
 
-      const badge = document.getElementById("winnerBadge");
-      if (dehumLoad < dryerLoad) {
-        badge.textContent = "Dehumidifier Wins — Yearly Savings";
+      var diffLoad = dryerLoad - dehumLoad;
+      var diffYr = dryerYr - dehumYr;
+      var diffMo = diffYr / 12;
+
+      var heroBox = document.getElementById("heroBox");
+      var badge = document.getElementById("winnerBadge");
+      heroBox.classList.remove("dryer-win");
+
+      if (diffLoad > 0.001) {
+        var pctLess = Math.round((1 - (dehumKwhLoad / dryerKwh)) * 100);
+        badge.textContent = "Dehumidifier Wins (" + pctLess + "% Less Electricity)";
         document.getElementById("yearlySavings").textContent = money(diffYr) + " / yr";
         document.getElementById("savingsDetail").textContent =
-          "Saves " + money(diffLoad) + " per load (" + money(diffMo) + " / month)";
-      } else if (dryerLoad < dehumLoad) {
-        badge.textContent = "Tumble Dryer Wins — Yearly Savings";
-        document.getElementById("yearlySavings").textContent = money(diffYr) + " / yr";
+          "Saves " + money(diffLoad) + " per load (" + money(diffMo) + " / month at " + loadsWk + " loads/wk)";
+
+        if (dehumPrice > 0) {
+          var months = (dehumPrice / diffYr) * 12;
+          document.getElementById("paybackOut").textContent =
+            months >= 24 ? (months / 12).toFixed(1) + " years" : months.toFixed(1) + " months";
+          document.getElementById("paybackSub").textContent = "Pays back a " + money(dehumPrice) + " unit";
+        } else {
+          document.getElementById("paybackOut").textContent = "Already Paid";
+          document.getElementById("paybackSub").textContent = "Enter unit price to check payback";
+        }
+      } else if (diffLoad < -0.001) {
+        heroBox.classList.add("dryer-win");
+        var dryerPct = Math.round((1 - (dryerKwh / dehumKwhLoad)) * 100);
+        badge.textContent = "Tumble Dryer Wins (" + dryerPct + "% Less Electricity)";
+        document.getElementById("yearlySavings").textContent = money(Math.abs(diffYr)) + " / yr";
         document.getElementById("savingsDetail").textContent =
-          "Saves " + money(diffLoad) + " per load (" + money(diffMo) + " / month)";
+          "Dryer is " + money(Math.abs(diffLoad)) + " cheaper per load (" + money(Math.abs(diffMo)) + " / month)";
+        document.getElementById("paybackOut").textContent = "No Payback";
+        document.getElementById("paybackSub").textContent = "Tumble dryer costs less here";
       } else {
         badge.textContent = "Exact Tie";
         document.getElementById("yearlySavings").textContent = money(0) + " / yr";
-        document.getElementById("savingsDetail").textContent = "Both methods cost the exact same per load.";
+        document.getElementById("savingsDetail").textContent = "Both drying methods cost the exact same per load.";
+        document.getElementById("paybackOut").textContent = "Tie";
+        document.getElementById("paybackSub").textContent = "Same running cost per load";
       }
 
-      const maxCost = Math.max(dehumLoad, dryerLoad, 0.01);
-      document.getElementById("barDehum").style.width = Math.max(8, (dehumLoad / maxCost) * 100) + "%";
-      document.getElementById("barDryer").style.width = Math.max(8, (dryerLoad / maxCost) * 100) + "%";
+      /* 3-Way Comparison Bars */
+      document.getElementById("barDehumVal").textContent = money(dehumYr) + " / yr";
+      document.getElementById("barAirerVal").textContent = money(airerYr) + " / yr";
+      document.getElementById("barDryerVal").textContent = money(dryerYr) + " / yr";
+
+      var maxYr = Math.max(dehumYr, airerYr, dryerYr, 1);
+      document.getElementById("barDehum").style.width = Math.max(6, (dehumYr / maxYr) * 100) + "%";
+      document.getElementById("barAirer").style.width = Math.max(6, (airerYr / maxYr) * 100) + "%";
+      document.getElementById("barDryer").style.width = Math.max(6, (dryerYr / maxYr) * 100) + "%";
+
+      /* Context-Aware Tip */
+      var tipEl = document.getElementById("smartTip");
+      if (loadsPerSess === 2) {
+        tipEl.innerHTML = "<strong>Double-Load Boost Active:</strong> Drying 2 washing loads together in one closed room splits your dehumidifier energy to just " + dehumKwhLoad.toFixed(2) + " kWh (" + money(dehumLoad) + ") per load.";
+      } else if (dryerKwh <= 2.4) {
+        tipEl.innerHTML = "<strong>Close Race vs. Heat Pump Dryer:</strong> A modern heat pump dryer uses far less power than old vented/condenser machines. A 12L-20L dehumidifier still edges it out on electricity while preventing damp, though the dryer finishes thick towels faster.";
+      } else {
+        tipEl.innerHTML = "<strong>Room Drying Advantage:</strong> Drying 2 washing loads together on two airers in one closed room cuts your dehumidifier cost per load nearly in half, while protecting walls from winter condensation.";
+      }
     }
 
     setRegion("UK");
-
-    /* Circular Theme Toggle */
-    const themeBtn = document.getElementById("themeToggle");
-    function applyTheme(next) {
-      if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
-      else document.documentElement.removeAttribute("data-theme");
-      try { localStorage.setItem("pj_theme", next); } catch (e) {}
-    }
-    themeBtn.addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      if (!document.startViewTransition) { applyTheme(next); return; }
-      const r = themeBtn.getBoundingClientRect();
-      const x = r.left + r.width / 2, y = r.top + r.height / 2;
-      const maxR = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      const t = document.startViewTransition(() => applyTheme(next));
-      t.ready.then(() => {
-        document.documentElement.animate(
-          { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + maxR + "px at " + x + "px " + y + "px)"] },
-          { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
-        );
-      });
-    });
   </script>
 </body>
 </html>
