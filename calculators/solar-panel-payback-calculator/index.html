@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Panel &amp; Battery Payback Calculator (2027 UK &amp; US Rules) | PrintsJob</title>
+  <meta name="description" content="Calculate real home solar panel and battery payback time, yearly savings, and 25-year profit for 2027 UK (0% VAT deadline &amp; 32.69p cap) and US (post-25D cash rules, NEM 3.0 &amp; net metering) homes." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://printsjob.com/calculators/solar-panel-payback-calculator" />
+  <link rel="icon" href="/static/favicon.ico" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+
+  <style>
+    .calc-page { padding: 34px 0 56px; }
+    .calc-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 12px 0 10px; line-height: 1.16; }
+    .calc-lead { color: var(--muted); max-width: 780px; margin: 0 0 20px; }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .preset-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-dark {
+      background: radial-gradient(125% 100% at 100% 0%, #1d2e2c 0%, #111317 60%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-dark);
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 900px) { .panel-dark { position: static; } }
+
+    .region-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .group-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .group-title.first { margin-top: 0; padding-top: 0; border-top: none; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.87rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .field label strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .field input[type="number"], .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+    .toggle-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .toggle-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .toggle-meta strong { display: block; font-size: 0.86rem; }
+    .toggle-meta span { font-size: 0.76rem; color: var(--muted); }
+    .toggle-card input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+
+    .hero-result {
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.34);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .res-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+    }
+    .res-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-sub { font-size: 0.85rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dark-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .dark-stat small { display: block; font-size: 0.74rem; color: var(--muted-dark); font-weight: 600; }
+    .dark-stat strong { display: block; font-size: 1.18rem; color: #ffffff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .dark-stat span { font-size: 0.75rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .dark-block {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .dark-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .bar-row { margin-bottom: 9px; font-size: 0.81rem; color: #d4d4d8; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.11); overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.22s ease; }
+    .bar-self { background: var(--volt); }
+    .bar-exp { background: #38bdf8; }
+
+    .policy-box {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.81rem;
+      color: #fef3c7;
+      margin-bottom: 14px;
+    }
+    .policy-box strong { display: block; font-size: 0.84rem; margin-bottom: 3px; color: #ffffff; }
+
+    .related-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .related-strip { grid-template-columns: 1fr; } }
+    .rel-card {
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .rel-card strong { display: block; font-size: 0.94rem; margin-bottom: 2px; }
+    .rel-card span { font-size: 0.81rem; color: var(--muted); }
+
+    .content-card {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    .content-card h2 { font-size: 1.35rem; margin: 22px 0 10px; }
+    .content-card h2:first-child { margin-top: 0; }
+    .content-card h3 { font-size: 1.03rem; margin: 18px 0 6px; }
+    .content-card p { color: var(--muted); margin: 0 0 12px; }
+    .content-card ul { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
+    .content-card li { margin-bottom: 6px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    @media print {
+      #pjSiteHeader, .site-footer, .preset-bar, .region-tabs, .print-hide { display: none !important; }
+      .panel-dark { background: #ffffff !important; color: #111317 !important; border: 1px solid #cbd5e1 !important; position: static; }
+      .res-big, .dark-stat strong, .dark-stat span, .res-sub, .dark-block-head, .bar-row, .policy-box, .policy-box strong { color: #111317 !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Solar Panel & Battery Payback Calculator (2027 UK & US)",
+        "url": "https://printsjob.com/calculators/solar-panel-payback-calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long do solar panels take to pay back in the UK in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under the Jan to Mar 2027 UK Ofgem cap (32.69p/kWh import, 15p/kWh SEG export, 3% annual electricity inflation), a 4 kW solar-only system costing £7,000 pays back in about 8.5 years (saving £750.58 in Year 1). Adding a 5 kWh battery (£10,500 total) boosts Year 1 savings to £961.10 with a 9.8-year payback and £22,265 in 25-year net profit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the 30% US federal residential solar tax credit still apply in 2026 or 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No for cash or loan homeowner purchases. Under H.R. 1 enacted in July 2025, the Section 25D residential clean energy tax credit expired on December 31, 2025. State and local utility rebates still apply where offered, and the commercial Section 48E credit used by solar leases and PPAs remains active through December 31, 2027."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does 0% VAT on UK solar panels and batteries end?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Home solar panels and battery storage are zero-rated for VAT in the UK until 31 March 2027, after which VAT is scheduled to return to 5%. On a £10,500 solar-plus-battery quote, waiting past March 2027 adds £525 in VAT."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a home battery worth adding to solar panels?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A battery pays off fastest wherever export rates are much lower than your import rate, such as UK SEG tariffs (15p export vs. 32.69p import) or California NEM 3.0 (around 8c export vs. 30.86c import). Where your utility still offers full 1:1 retail net metering, solar-only generally pays back faster unless you also want blackout backup."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container calc-page">
+    <span class="pill"><span class="pill-dot"></span> Updated for 2027 UK 0% VAT Deadline &amp; Post-25D US Solar Rules</span>
+    <h1>Solar Panel &amp; Battery Payback Calculator (UK &amp; US)</h1>
+    <p class="calc-lead">
+      Estimate real yearly bill savings, break-even payback years, and 25-year net profit for home solar with or without battery storage. Accounts for self-consumption vs. export rates, panel degradation (0.5%/yr), and electricity inflation.
+    </p>
+
+    <!-- One-Click Region Scenarios -->
+    <div class="preset-bar">
+      <span class="preset-label">Popular 2027 Setups:</span>
+      <button type="button" class="filter-btn" onclick="loadQuick('uk_solar', this)">UK 4kW Solar Only (£7k)</button>
+      <button type="button" class="filter-btn active" onclick="loadQuick('uk_bat', this)">UK 4kW + 5kWh Battery (£10.5k)</button>
+      <button type="button" class="filter-btn" onclick="loadQuick('us_avg', this)">US Avg 7kW Solar ($22k)</button>
+      <button type="button" class="filter-btn" onclick="loadQuick('us_ca', this)">California 7kW + Battery (NEM 3.0)</button>
+    </div>
+
+    <div class="calc-grid">
+      <!-- Left Inputs -->
+      <section class="panel" aria-label="Solar System Inputs">
+        <div class="region-tabs">
+          <button type="button" class="tab-btn active" id="btnUK" onclick="setRegion('UK')">UK (£, 0% VAT, SEG)</button>
+          <button type="button" class="tab-btn" id="btnUS" onclick="setRegion('US')">US ($, Net Metering / NEM)</button>
+        </div>
+
+        <div class="group-title first">1. System Size, Sun &amp; Battery</div>
+        <div class="two-col">
+          <div class="field">
+            <label for="sysKw"><span>Solar Array Size</span><strong id="sysKwVal">4.0 kW (~9 panels)</strong></label>
+            <input type="range" id="sysKw" min="2" max="15" step="0.5" value="4" oninput="syncCostFromSize(); calc();" />
+          </div>
+          <div class="field">
+            <label for="sunYield">Sun Region (kWh / kW / yr)</label>
+            <select id="sunYield" onchange="calc()"></select>
+          </div>
+        </div>
+
+        <label class="toggle-card active" id="batCard">
+          <div class="toggle-meta">
+            <strong>Include Home Solar Battery Storage</strong>
+            <span id="batToggleSub">Boosts self-consumption from ~40% up to ~75% (adds battery cost below)</span>
+          </div>
+          <input type="checkbox" id="batToggle" checked onchange="syncBatteryToggle()" />
+        </label>
+
+        <div class="field">
+          <label for="selfPct"><span>Solar Power Used Inside Your Home</span><strong id="selfPctVal">75% self-used</strong></label>
+          <input type="range" id="selfPct" min="15" max="95" step="5" value="75" oninput="calc()" />
+          <div style="font-size:0.77rem;color:var(--muted);margin-top:4px;">
+            Typical homes use 35% to 45% without a battery, or 70% to 85% with a 5 to 13.5 kWh battery.
+          </div>
+        </div>
+
+        <div class="group-title">2. Import &amp; Export Electricity Rates</div>
+        <div class="two-col">
+          <div class="field">
+            <label for="importRate"><span id="impLabel">Import Rate (pence / kWh)</span></label>
+            <input type="number" id="importRate" step="0.01" min="1" value="32.69" oninput="calc()" />
+          </div>
+          <div class="field">
+            <label for="exportRate"><span id="expLabel">SEG Export Rate (pence / kWh)</span></label>
+            <input type="number" id="exportRate" step="0.01" min="0" value="15.00" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="group-title">3. Installed Cost, Rebates &amp; Inflation</div>
+        <div class="two-col">
+          <div class="field">
+            <label for="grossCost"><span id="costLabel">Total Installed Quote (£)</span></label>
+            <input type="number" id="grossCost" min="1000" max="90000" step="250" value="10500" oninput="calc()" />
+          </div>
+          <div class="field">
+            <label for="rebateAmt"><span id="rebateLabel">Local / Utility Rebate (£)</span></label>
+            <input type="number" id="rebateAmt" min="0" max="25000" step="100" value="0" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0;">
+          <label for="escRate"><span>Annual Electricity Price Inflation</span><strong id="escRateVal">3.0% / yr</strong></label>
+          <input type="range" id="escRate" min="0" max="7" step="0.5" value="3" oninput="calc()" />
+        </div>
+      </section>
+
+      <!-- Right Live Results -->
+      <section class="panel panel-dark" aria-label="Solar Payback and Savings Results">
+        <div class="hero-result">
+          <div class="res-kicker">Estimated Break-Even Payback</div>
+          <div class="res-big" id="paybackBig">9.8 years</div>
+          <div class="res-sub" id="paybackSub">Year 1 savings: £961.10 (£80.09/mo) | Simple payback: 10.9 yrs</div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>25-Year Net Profit</small>
+            <strong id="net25Out" style="color:var(--volt);">£22,265</strong>
+            <span id="tot25Out">£32,765 total 25-yr savings</span>
+          </div>
+          <div class="dark-stat">
+            <small>Year 1 Solar Generation</small>
+            <strong id="prod1Out">3,400 kWh</strong>
+            <span id="roiOut">9.2% Year 1 return (net £10,500)</span>
+          </div>
+        </div>
+
+        <!-- Self-Use vs Export Split -->
+        <div class="dark-block">
+          <div class="dark-block-head">
+            <span>Year 1 Value Breakdown</span>
+            <span id="selfExpTag" style="color:var(--volt);">75% Used / 25% Export</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Bill Savings (Self-Used Solar)</span><strong id="barSelfVal">2,550 kWh (£833.60)</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-self" id="barSelf" style="width:87%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Export Credits (Sold to Grid)</span><strong id="barExpVal">850 kWh (£127.50)</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-exp" id="barExp" style="width:13%;"></div></div>
+          </div>
+        </div>
+
+        <!-- 2027 Policy Alert (UK 0% VAT Deadline vs US Post-25D Cash Rules) -->
+        <div class="policy-box" id="policyBox">
+          <strong id="policyTitle">UK 0% VAT Deadline: Save £525 Before 31 March 2027</strong>
+          <div id="policyText">
+            UK residential solar panels and batteries stay 0% VAT until 31 March 2027, then rise to 5% VAT (adding £525 to a £10,500 quote).
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-volt print-hide" style="width:100%;" onclick="window.print()">
+          Print / Save PDF Solar Estimate
+        </button>
+      </section>
+    </div>
+
+    <!-- Plain HTML Internal Links -->
+    <div class="related-strip print-hide">
+      <a class="rel-card" href="/calculators/ev-home-charging-cost">
+        <div>
+          <strong>EV Charging Cost</strong>
+          <span>Pair solar with cheap home EV charging</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/heat-pump-vs-gas-boiler-cost">
+        <div>
+          <strong>Heat Pump vs. Boiler</strong>
+          <span>Compare 2027 home heating costs</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/portable-power-station-calculator">
+        <div>
+          <strong>Power Station Sizer</strong>
+          <span>Portable battery backup for blackouts</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+    </div>
+
+    <article class="content-card">
+      <h2>UK 2027 Solar &amp; Battery Payback Benchmarks</h2>
+      <p>
+        Numbers below use <strong>850 kWh/kW</strong> annual UK output, <strong>32.69p/kWh</strong> Jan to Mar 2027 Ofgem import rate, <strong>15p/kWh</strong> flat SEG export, 0.5%/year panel degradation, and 3%/year electricity price inflation at 0% VAT:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>UK System Setup (0% VAT)</th>
+              <th>Est. Output</th>
+              <th>Year 1 Savings</th>
+              <th>Payback Time</th>
+              <th>25-Year Net Profit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>4 kW Solar Only (40% Self-Use, £7,000)</td>
+              <td>3,400 kWh</td>
+              <td>£750.58</td>
+              <td>8.5 years</td>
+              <td>£18,589</td>
+            </tr>
+            <tr>
+              <td>4 kW + 5 kWh Battery (75% Self-Use, £10,500)</td>
+              <td>3,400 kWh</td>
+              <td>£961.10</td>
+              <td>9.8 years</td>
+              <td>£22,265</td>
+            </tr>
+            <tr>
+              <td>4 kW + 10 kWh Battery (85% Self-Use, £12,000)</td>
+              <td>3,400 kWh</td>
+              <td>£1,021.24</td>
+              <td>10.4 years</td>
+              <td>£22,816</td>
+            </tr>
+            <tr>
+              <td>6 kW + 10 kWh Battery (80% Self-Use, £14,500)</td>
+              <td>5,100 kWh</td>
+              <td>£1,486.75</td>
+              <td>8.8 years</td>
+              <td>£36,186</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>US 2027 Solar Payback Benchmarks (After Federal 25D Expiration)</h2>
+      <p>
+        Every US cash purchase below assumes <strong>$0 federal residential tax credit</strong> (Section 25D ended Dec 31, 2025 for homeowner-owned systems), 0.5%/year panel degradation, and 3%/year rate inflation:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>US Scenario (Cash Purchase, $0 Fed Credit)</th>
+              <th>Est. Output</th>
+              <th>Year 1 Savings</th>
+              <th>Payback Time</th>
+              <th>25-Year Net Profit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>US Avg 7 kW (1:1 Net Metering, 18.64c, $22,000)</td>
+              <td>9,100 kWh</td>
+              <td>$1,696.24</td>
+              <td>11.4 years</td>
+              <td>$35,827</td>
+            </tr>
+            <tr>
+              <td>US Avg 7 kW (Low 7c Export, 45% Self-Use, $22,000)</td>
+              <td>9,100 kWh</td>
+              <td>$1,113.66</td>
+              <td>16.3 years</td>
+              <td>$15,966</td>
+            </tr>
+            <tr>
+              <td>California 7 kW + Battery (NEM 3.0 8c Exp, 80% Self, $32,000)</td>
+              <td>10,500 kWh</td>
+              <td>$2,760.24</td>
+              <td>10.3 years</td>
+              <td>$62,101</td>
+            </tr>
+            <tr>
+              <td>Texas 8 kW (15.91c Imp, 10c Buyback, 45% Self, $23,000)</td>
+              <td>11,600 kWh</td>
+              <td>$1,468.50</td>
+              <td>13.4 years</td>
+              <td>$27,063</td>
+            </tr>
+            <tr>
+              <td>Northeast 7 kW (28.42c Imp, 1:1 Net Metering, $23,000)</td>
+              <td>8,050 kWh</td>
+              <td>$2,287.81</td>
+              <td>9.1 years</td>
+              <td>$54,995</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How This Solar Payback Math Works</h2>
+      <ul>
+        <li><strong>Annual Generation:</strong> System Size (kW) x Regional Sun Yield (kWh per kW). Output declines gently by 0.5% per year as panels age.</li>
+        <li><strong>Year 1 Savings:</strong> (Self-Used kWh x Import Rate) + (Exported kWh x Export Rate). Using your own solar saves you full retail price; exporting earns your utility's SEG or net-billing credit.</li>
+        <li><strong>Break-Even Year:</strong> Tracks cumulative year-by-year bill savings (adjusted for your inflation slider) until they pass your net upfront cost after rebates.</li>
+      </ul>
+
+      <h2>Key Things to Check Before Signing a 2027 Solar Quote</h2>
+      <ul>
+        <li><strong>In the US, verify any tax-credit claim in writing:</strong> Cash and loan purchases installed in 2026 or 2027 do not get the old 30% Section 25D federal credit. Only third-party leases or PPAs can capture the Section 48E commercial credit through 2027, so compare cash quotes vs. lease total cost carefully.</li>
+        <li><strong>In the UK, check inverter replacement costs:</strong> Solar panels usually last 25 to 30 years, while a string or hybrid inverter typically needs replacing once around year 10 to 15 (roughly £800 to £1,500).</li>
+        <li><strong>Do not oversize panels where exports pay poorly:</strong> Under UK SEG or US net-billing (like California NEM 3.0), sizing your array to match your real daylight + battery use delivers a faster return than selling cheap midday surplus.</li>
+      </ul>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+
+  <script>
+    var YIELDS = {
+      UK: [
+        { name: "UK Average Roof (850 kWh / kW)", val: 850 },
+        { name: "South England South-Facing (950 kWh / kW)", val: 950 },
+        { name: "Midlands / East-West Split (800 kWh / kW)", val: 800 },
+        { name: "Scotland / Northern UK (750 kWh / kW)", val: 750 }
+      ],
+      US: [
+        { name: "Moderate Sun US Avg (1,300 kWh / kW)", val: 1300 },
+        { name: "High Sun Southwest / CA / AZ (1,500 kWh / kW)", val: 1500 },
+        { name: "Sunny South / TX / FL (1,450 kWh / kW)", val: 1450 },
+        { name: "Northeast / Midwest (1,150 kWh / kW)", val: 1150 },
+        { name: "Cloudy Pacific NW (1,050 kWh / kW)", val: 1050 }
+      ]
+    };
+
+    var region = "UK";
+
+    function populateYields(r, selectedVal) {
+      var sel = document.getElementById("sunYield");
+      sel.innerHTML = "";
+      YIELDS[r].forEach(function (y, i) {
+        var opt = document.createElement("option");
+        opt.value = y.val;
+        opt.textContent = y.name;
+        if ((selectedVal && y.val === selectedVal) || (!selectedVal && i === 0)) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function setRegion(r, skipDefaults) {
+      region = r;
+      document.getElementById("btnUK").classList.toggle("active", r === "UK");
+      document.getElementById("btnUS").classList.toggle("active", r === "US");
+
+      if (r === "UK") {
+        document.getElementById("impLabel").textContent = "Import Rate (pence / kWh)";
+        document.getElementById("expLabel").textContent = "SEG Export Rate (pence / kWh)";
+        document.getElementById("costLabel").textContent = "Total Installed Quote (£)";
+        document.getElementById("rebateLabel").textContent = "Local / Grant Rebate (£)";
+        populateYields("UK");
+        if (!skipDefaults) {
+          document.getElementById("sysKw").value = 4;
+          document.getElementById("batToggle").checked = true;
+          document.getElementById("batCard").classList.add("active");
+          document.getElementById("selfPct").value = 75;
+          document.getElementById("importRate").value = 32.69;
+          document.getElementById("exportRate").value = 15.00;
+          document.getElementById("grossCost").value = 10500;
+          document.getElementById("rebateAmt").value = 0;
+        }
+      } else {
+        document.getElementById("impLabel").textContent = "Import Rate (cents / kWh)";
+        document.getElementById("expLabel").textContent = "Export / Net Metering (cents / kWh)";
+        document.getElementById("costLabel").textContent = "Total Installed Quote ($)";
+        document.getElementById("rebateLabel").textContent = "State / Utility Rebate ($)";
+        populateYields("US");
+        if (!skipDefaults) {
+          document.getElementById("sysKw").value = 7;
+          document.getElementById("batToggle").checked = false;
+          document.getElementById("batCard").classList.remove("active");
+          document.getElementById("selfPct").value = 45;
+          document.getElementById("importRate").value = 18.64;
+          document.getElementById("exportRate").value = 18.64;
+          document.getElementById("grossCost").value = 22000;
+          document.getElementById("rebateAmt").value = 0;
+        }
+      }
+      calc();
+    }
+
+    function loadQuick(key, btn) {
+      document.querySelectorAll(".preset-bar .filter-btn").forEach(function (b) { b.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+
+      if (key === "uk_solar") {
+        setRegion("UK", true);
+        populateYields("UK", 850);
+        document.getElementById("sysKw").value = 4;
+        document.getElementById("batToggle").checked = false;
+        document.getElementById("batCard").classList.remove("active");
+        document.getElementById("selfPct").value = 40;
+        document.getElementById("importRate").value = 32.69;
+        document.getElementById("exportRate").value = 15.00;
+        document.getElementById("grossCost").value = 7000;
+        document.getElementById("rebateAmt").value = 0;
+      } else if (key === "uk_bat") {
+        setRegion("UK", true);
+        populateYields("UK", 850);
+        document.getElementById("sysKw").value = 4;
+        document.getElementById("batToggle").checked = true;
+        document.getElementById("batCard").classList.add("active");
+        document.getElementById("selfPct").value = 75;
+        document.getElementById("importRate").value = 32.69;
+        document.getElementById("exportRate").value = 15.00;
+        document.getElementById("grossCost").value = 10500;
+        document.getElementById("rebateAmt").value = 0;
+      } else if (key === "us_avg") {
+        setRegion("US", true);
+        populateYields("US", 1300);
+        document.getElementById("sysKw").value = 7;
+        document.getElementById("batToggle").checked = false;
+        document.getElementById("batCard").classList.remove("active");
+        document.getElementById("selfPct").value = 45;
+        document.getElementById("importRate").value = 18.64;
+        document.getElementById("exportRate").value = 18.64;
+        document.getElementById("grossCost").value = 22000;
+        document.getElementById("rebateAmt").value = 0;
+      } else if (key === "us_ca") {
+        setRegion("US", true);
+        populateYields("US", 1500);
+        document.getElementById("sysKw").value = 7;
+        document.getElementById("batToggle").checked = true;
+        document.getElementById("batCard").classList.add("active");
+        document.getElementById("selfPct").value = 80;
+        document.getElementById("importRate").value = 30.86;
+        document.getElementById("exportRate").value = 8.00;
+        document.getElementById("grossCost").value = 32000;
+        document.getElementById("rebateAmt").value = 0;
+      }
+      calc();
+    }
+
+    function syncCostFromSize() {
+      var kw = Number(document.getElementById("sysKw").value) || 4;
+      var hasBat = document.getElementById("batToggle").checked;
+      if (region === "UK") {
+        var baseUk = Math.round((2200 + kw * 1200) / 250) * 250;
+        document.getElementById("grossCost").value = baseUk + (hasBat ? 3500 : 0);
+      } else {
+        var baseUs = Math.round((kw * 3150) / 500) * 500;
+        document.getElementById("grossCost").value = baseUs + (hasBat ? 10000 : 0);
+      }
+    }
+
+    function syncBatteryToggle() {
+      var on = document.getElementById("batToggle").checked;
+      document.getElementById("batCard").classList.toggle("active", on);
+      document.getElementById("selfPct").value = on ? (region === "UK" ? 75 : 80) : (region === "UK" ? 40 : 45);
+      syncCostFromSize();
+      calc();
+    }
+
+    function fmtMoney(v, decimals) {
+      var sym = region === "UK" ? "£" : "$";
+      var d = typeof decimals === "number" ? decimals : 2;
+      var sign = v < 0 ? "-" : "";
+      return sign + sym + Math.abs(v).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+
+    function calc() {
+      var kw = Number(document.getElementById("sysKw").value) || 4;
+      var yieldKw = Number(document.getElementById("sunYield").value) || 850;
+      var selfPct = Number(document.getElementById("selfPct").value) || 40;
+      var impRate = Math.max(0, Number(document.getElementById("importRate").value) || 0) / 100;
+      var expRate = Math.max(0, Number(document.getElementById("exportRate").value) || 0) / 100;
+      var grossCost = Math.max(0, Number(document.getElementById("grossCost").value) || 0);
+      var rebate = Math.max(0, Number(document.getElementById("rebateAmt").value) || 0);
+      var esc = (Number(document.getElementById("escRate").value) || 0) / 100;
+      var deg = 0.005;
+
+      var panels = Math.max(4, Math.round((kw * 1000) / 440));
+      document.getElementById("sysKwVal").textContent = kw.toFixed(1) + " kW (~" + panels + " panels)";
+      document.getElementById("selfPctVal").textContent = selfPct + "% self-used";
+      document.getElementById("escRateVal").textContent = (esc * 100).toFixed(1) + "% / yr";
+
+      var prod1 = kw * yieldKw;
+      var sc1 = prod1 * (selfPct / 100);
+      var ex1 = prod1 - sc1;
+      var selfVal1 = sc1 * impRate;
+      var expVal1 = ex1 * expRate;
+      var yr1Sav = selfVal1 + expVal1;
+
+      var netCost = Math.max(0, grossCost - rebate);
+      var simplePb = yr1Sav > 0 ? netCost / yr1Sav : 99;
+
+      /* 25-Year Cashflow Loop */
+      var cum = 0;
+      var realPb = null;
+      for (var y = 1; y <= 25; y++) {
+        var py = prod1 * Math.pow(1 - deg, y - 1);
+        var fEsc = Math.pow(1 + esc, y - 1);
+        var sy = py * ((selfPct / 100) * impRate + (1 - selfPct / 100) * expRate) * fEsc;
+        var prev = cum;
+        cum += sy;
+        if (realPb === null && cum >= netCost && netCost > 0) {
+          realPb = (y - 1) + ((netCost - prev) / sy);
+        }
+      }
+      if (netCost === 0) realPb = 0;
+      var net25 = cum - netCost;
+      var yr1Roi = netCost > 0 ? (yr1Sav / netCost) * 100 : 0;
+
+      document.getElementById("paybackBig").textContent =
+        realPb !== null ? realPb.toFixed(1) + " years" : "Over 25 years";
+      document.getElementById("paybackSub").textContent =
+        "Year 1 savings: " + fmtMoney(yr1Sav, 2) + " (" + fmtMoney(yr1Sav / 12, 2) + "/mo) | Simple payback: " +
+        (simplePb < 50 ? simplePb.toFixed(1) + " yrs" : "N/A");
+
+      var netEl = document.getElementById("net25Out");
+      netEl.textContent = fmtMoney(net25, 0);
+      netEl.style.color = net25 >= 0 ? "var(--volt)" : "#f87171";
+      document.getElementById("tot25Out").textContent = fmtMoney(cum, 0) + " total 25-yr savings";
+
+      document.getElementById("prod1Out").textContent = Math.round(prod1).toLocaleString() + " kWh";
+      document.getElementById("roiOut").textContent = yr1Roi.toFixed(1) + "% Year 1 return (net " + fmtMoney(netCost, 0) + ")";
+
+      /* Breakdown Bars */
+      document.getElementById("selfExpTag").textContent = selfPct + "% Used / " + (100 - selfPct) + "% Export";
+      document.getElementById("barSelfVal").textContent = Math.round(sc1).toLocaleString() + " kWh (" + fmtMoney(selfVal1, 2) + ")";
+      document.getElementById("barExpVal").textContent = Math.round(ex1).toLocaleString() + " kWh (" + fmtMoney(expVal1, 2) + ")";
+
+      var safeYr1 = Math.max(yr1Sav, 0.01);
+      document.getElementById("barSelf").style.width = Math.max(4, (selfVal1 / safeYr1) * 100) + "%";
+      document.getElementById("barExp").style.width = expVal1 > 0 ? Math.max(4, (expVal1 / safeYr1) * 100) + "%" : "0%";
+
+      /* Region-Specific 2027 Policy Notice */
+      if (region === "UK") {
+        var vatHit = Math.round(grossCost * 0.05);
+        document.getElementById("policyTitle").textContent =
+          "UK 0% VAT Deadline: Save " + fmtMoney(vatHit, 0) + " Before 31 March 2027";
+        document.getElementById("policyText").textContent =
+          "Home solar panels and batteries stay 0% VAT in the UK until 31 March 2027, then rise to 5% VAT (adding " + fmtMoney(vatHit, 0) + " to your " + fmtMoney(grossCost, 0) + " quote).";
+      } else {
+        document.getElementById("policyTitle").textContent =
+          "2026-2027 US Tax Rule: $0 Federal Cash Credit (Section 25D Ended)";
+        document.getElementById("policyText").textContent =
+          "Homeowner cash/loan purchases no longer receive the old 30% federal tax credit. Enter any state or utility rebate above, or compare against a lease/PPA (which can still use Section 48E through 2027).";
+      }
+    }
+
+    setRegion("UK");
+  </script>
+</body>
+</html>
