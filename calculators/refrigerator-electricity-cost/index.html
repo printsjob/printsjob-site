@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refrigerator &amp; Freezer Electricity Cost + Blackout Backup Calculator (2027 US &amp; UK) | PrintsJob</title>
+  <meta name="description" content="Calculate how much your refrigerator, garage fridge, or chest freezer costs per month and year using 2027 US EIA and UK Ofgem rates. Includes old-vs-new upgrade savings and portable power station blackout runtime." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://printsjob.com/calculators/refrigerator-electricity-cost" />
+  <link rel="icon" href="/static/favicon.ico" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+
+  <style>
+    .calc-page { padding: 34px 0 56px; }
+    .calc-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 12px 0 10px; line-height: 1.16; }
+    .calc-lead { color: var(--muted); max-width: 780px; margin: 0 0 20px; }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .preset-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-dark {
+      background: radial-gradient(125% 100% at 100% 0%, #1d2e2c 0%, #111317 60%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-dark);
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 900px) { .panel-dark { position: static; } }
+
+    .region-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .group-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .group-title.first { margin-top: 0; padding-top: 0; border-top: none; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.87rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .field label strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .field input[type="number"], .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .mini-chip {
+      padding: 5px 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .mini-chip:hover, .mini-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hero-result {
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.34);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .res-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+    }
+    .res-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-sub { font-size: 0.85rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dark-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .dark-stat small { display: block; font-size: 0.74rem; color: var(--muted-dark); font-weight: 600; }
+    .dark-stat strong { display: block; font-size: 1.18rem; color: #ffffff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .dark-stat span { font-size: 0.75rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .dark-block {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .dark-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .bar-row { margin-bottom: 9px; font-size: 0.81rem; color: #d4d4d8; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.11); overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.22s ease; }
+    .bar-old { background: #38bdf8; }
+    .bar-new { background: var(--volt); }
+
+    .outage-box {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.81rem;
+      color: #d1fae5;
+      margin-bottom: 14px;
+    }
+    .outage-box strong { display: block; font-size: 0.84rem; margin-bottom: 4px; color: #ffffff; }
+    .outage-box a { color: var(--volt); font-weight: 700; text-decoration: underline; }
+
+    .st-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .st-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e4e4e7;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .st-chip.active, .st-chip:hover {
+      background: rgba(163, 230, 53, 0.18);
+      border-color: var(--volt);
+      color: var(--volt);
+    }
+
+    .related-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .related-strip { grid-template-columns: 1fr; } }
+    .rel-card {
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .rel-card strong { display: block; font-size: 0.94rem; margin-bottom: 2px; }
+    .rel-card span { font-size: 0.81rem; color: var(--muted); }
+
+    .content-card {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    .content-card h2 { font-size: 1.35rem; margin: 22px 0 10px; }
+    .content-card h2:first-child { margin-top: 0; }
+    .content-card h3 { font-size: 1.03rem; margin: 18px 0 6px; }
+    .content-card p { color: var(--muted); margin: 0 0 12px; }
+    .content-card ul { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
+    .content-card li { margin-bottom: 6px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    @media print {
+      #pjSiteHeader, .site-footer, .preset-bar, .region-tabs, .chip-row, .st-chips, .print-hide { display: none !important; }
+      .panel-dark { background: #ffffff !important; color: #111317 !important; border: 1px solid #cbd5e1 !important; position: static; }
+      .res-big, .dark-stat strong, .dark-stat span, .res-sub, .dark-block-head, .bar-row, .outage-box, .outage-box strong { color: #111317 !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Refrigerator & Freezer Electricity Cost + Blackout Backup Calculator",
+        "url": "https://printsjob.com/calculators/refrigerator-electricity-cost",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much electricity does a refrigerator cost per month in the US and UK?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A modern US bottom-freezer or French door fridge (468 kWh/year) costs about $87.24 per year ($7.27/month) at 18.64 cents/kWh, while a 10-year-old side-by-side (714 kWh/year) costs $133.09 per year ($11.09/month). In the UK at 32.69p/kWh, a freestanding fridge-freezer (300 kWh/year) costs £98.07 per year (£8.17/month) and an American-style model (444 kWh/year) costs £145.14 per year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does an old garage fridge cost to run?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An older 15+ year fridge rated around 950 kWh/year sitting in a warm garage (20% extra workload = 1,140 kWh/year) costs about $212.50 per year in the US (18.64c/kWh) or £372.67 per year in the UK (32.69p/kWh). Replacing or unplugging a spare garage fridge often pays back faster than any kitchen upgrade."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long will a 1,024Wh portable power station run a refrigerator during a power outage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Using 85% AC inverter efficiency (870.4Wh usable) plus 15W inverter standby draw, a 1,024Wh station runs a modern 468 kWh/yr fridge (53.4W average) for about 12.7 hours, a 300 kWh/yr UK fridge-freezer (34.2W average) for about 17.7 hours, or a 10-year-old 714 kWh/yr side-by-side (81.5W average) for about 9.0 hours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the annual kWh label more accurate than compressor watts for a fridge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A fridge compressor cycles on and off throughout the day and modern inverter compressors vary their speed. Multiplying label watts by 24 hours overstates your real bill by 2x to 4x. Using the yellow US EnergyGuide or UK energy label annual kWh number gives a far more accurate bill and average hourly watt figure."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container calc-page">
+    <span class="pill"><span class="pill-dot"></span> 2027 US EIA &amp; UK Ofgem Rates + Blackout Battery Runtime</span>
+    <h1>Refrigerator &amp; Freezer Electricity Cost Calculator</h1>
+    <p class="calc-lead">
+      Find the real monthly and yearly electricity cost of any kitchen fridge, spare garage fridge, or chest freezer. Compare old models against a modern replacement and check exact blackout runtime on a portable power station.
+    </p>
+
+    <!-- One-Click Fridge Presets -->
+    <div class="preset-bar">
+      <span class="preset-label">Quick Fridge Presets:</span>
+      <button type="button" class="filter-btn" onclick="pickFridge(this, 300, 600, 1.0)">UK Fridge-Freezer (300 kWh)</button>
+      <button type="button" class="filter-btn" onclick="pickFridge(this, 468, 700, 1.0)">Modern French Door (468 kWh)</button>
+      <button type="button" class="filter-btn active" onclick="pickFridge(this, 714, 1200, 1.0)">10-Yr Side-by-Side (714 kWh)</button>
+      <button type="button" class="filter-btn" onclick="pickFridge(this, 950, 1500, 1.2)">Old Garage Fridge (950 kWh)</button>
+      <button type="button" class="filter-btn" onclick="pickFridge(this, 240, 500, 1.0)">Chest Freezer (240 kWh)</button>
+    </div>
+
+    <div class="calc-grid">
+      <!-- Left Inputs -->
+      <section class="panel" aria-label="Refrigerator Energy Settings">
+        <div class="region-tabs">
+          <button type="button" class="tab-btn active" id="btnUS" onclick="setRegion('US')">US ($ &amp; EIA Rates)</button>
+          <button type="button" class="tab-btn" id="btnUK" onclick="setRegion('UK')">UK (£ &amp; 2027 Cap)</button>
+        </div>
+
+        <div class="group-title first">1. Electricity Rate</div>
+        <div class="two-col">
+          <div class="field">
+            <label for="tariffPreset">Tariff Preset</label>
+            <select id="tariffPreset" onchange="applyTariff()"></select>
+          </div>
+          <div class="field">
+            <label for="elecRate"><span id="rateLabel">Rate (cents / kWh)</span></label>
+            <input type="number" id="elecRate" step="0.01" min="0.5" value="18.64" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="group-title">2. Your Current Fridge / Freezer</div>
+        <div class="field">
+          <label for="annualKwh">
+            <span>Annual Energy Use on Label (kWh / year)</span>
+            <strong id="avgWattsBadge">81.5 W avg</strong>
+          </label>
+          <input type="number" id="annualKwh" min="80" max="2000" step="10" value="714" oninput="clearPresets(); calc();" />
+          <div style="font-size:0.77rem;color:var(--muted);margin-top:4px;">
+            Check the yellow US EnergyGuide sticker or UK energy label. If unknown, click a preset above.
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="ambientFactor">Room / Placement Conditions</label>
+            <select id="ambientFactor" onchange="calc()">
+              <option value="0.90">Cool Basement / Utility Room (-10%)</option>
+              <option value="1.00" selected>Normal Kitchen 20°C / 68°F (Normal)</option>
+              <option value="1.12">Busy Family / Dusty Coils (+12%)</option>
+              <option value="1.20">Warm Uninsulated Garage (+20%)</option>
+              <option value="1.30">Hot Summer Garage / Tight Alcove (+30%)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="surgeWatts">Compressor Startup Surge (W)</label>
+            <input type="number" id="surgeWatts" min="200" max="2400" step="50" value="1200" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="group-title">3. Old vs. New Replacement Check</div>
+        <div class="two-col">
+          <div class="field">
+            <label for="newKwh">New Efficient Model (kWh / yr)</label>
+            <input type="number" id="newKwh" min="100" max="900" step="10" value="468" oninput="calc()" />
+          </div>
+          <div class="field">
+            <label for="newPrice"><span id="priceLabel">New Fridge Price ($)</span></label>
+            <input type="number" id="newPrice" min="0" max="5000" step="50" value="1200" oninput="calc()" />
+          </div>
+        </div>
+        <div class="chip-row" style="margin-top:-6px;">
+          <button type="button" class="mini-chip" onclick="setNewTarget(300)">New UK Fridge-Freezer (300 kWh)</button>
+          <button type="button" class="mini-chip" onclick="setNewTarget(344)">New US Top-Freezer (344 kWh)</button>
+          <button type="button" class="mini-chip" onclick="setNewTarget(468)">New French Door (468 kWh)</button>
+        </div>
+      </section>
+
+      <!-- Right Live Results -->
+      <section class="panel panel-dark" aria-label="Refrigerator Cost and Outage Results">
+        <div class="hero-result">
+          <div class="res-kicker">Current Annual Electricity Cost</div>
+          <div class="res-big" id="yearlyCost">$133.09 / yr</div>
+          <div class="res-sub" id="monthlySub">$11.09 / month | $0.36 / day | 714 kWh / year</div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>True Average Power Draw</small>
+            <strong id="avgDrawOut">81.5 W</strong>
+            <span id="dailyKwhOut">1.96 kWh / day</span>
+          </div>
+          <div class="dark-stat">
+            <small>10-Year Operating Bill</small>
+            <strong id="tenYrBill">$1,330.90</strong>
+            <span id="upgradeSaveMeta">Upgrade saves $458.54 / 10 yrs</span>
+          </div>
+        </div>
+
+        <!-- Old vs New Upgrade Bar -->
+        <div class="dark-block">
+          <div class="dark-block-head">
+            <span>Current vs. New Efficient Fridge</span>
+            <span id="upgradeTag" style="color:var(--volt);">Saves $45.85 / yr</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Your Current Model (<span id="curKwhLbl">714</span> kWh/yr)</span><strong id="barCurVal">$133.09 / yr</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-old" id="barCur" style="width:100%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>New Replacement (<span id="newKwhLbl">468</span> kWh/yr)</span><strong id="barNewVal">$87.24 / yr</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-new" id="barNew" style="width:66%;"></div></div>
+          </div>
+          <div style="font-size:0.78rem;color:#d4d4d8;margin-top:8px;" id="upgradeVerdict">
+            Electricity savings alone take 26.2 years to pay for a $1,200 fridge. Keep a working kitchen fridge unless it is broken or an old garage unit.
+          </div>
+        </div>
+
+        <!-- Blackout Power Station Runtime Checker -->
+        <div class="outage-box">
+          <strong>Power Outage Backup Check (Real AC Loss + 15W Standby)</strong>
+          <div class="st-chips" id="stChips">
+            <button type="button" class="st-chip" onclick="pickStation(this, 512)">512Wh</button>
+            <button type="button" class="st-chip active" onclick="pickStation(this, 1024)">1,024Wh</button>
+            <button type="button" class="st-chip" onclick="pickStation(this, 2048)">2,048Wh</button>
+            <button type="button" class="st-chip" onclick="pickStation(this, 3072)">3,072Wh</button>
+          </div>
+          <div id="outageSummary">
+            A <strong>1,024Wh</strong> portable power station runs this fridge for about <strong>9.0 hours</strong> (needs an inverter rated for <strong>1,200W+</strong> startup surge).
+            <a href="/calculators/portable-power-station-calculator">Add Wi-Fi &amp; lights to your blackout plan &rarr;</a>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-volt print-hide" style="width:100%;" onclick="window.print()">
+          Print / Save PDF Fridge Report
+        </button>
+      </section>
+    </div>
+
+    <!-- Plain HTML Internal Links -->
+    <div class="related-strip print-hide">
+      <a class="rel-card" href="/calculators/portable-power-station-calculator">
+        <div>
+          <strong>Power Station Sizer</strong>
+          <span>Size full home outage backup batteries</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/air-fryer-vs-oven-cost">
+        <div>
+          <strong>Air Fryer vs. Oven Cost</strong>
+          <span>Cut everyday kitchen electric bills</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/solar-panel-payback-calculator">
+        <div>
+          <strong>Solar Panel Payback</strong>
+          <span>2027 US &amp; UK solar + battery math</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+    </div>
+
+    <article class="content-card">
+      <h2>2027 Refrigerator &amp; Freezer Cost Reference Table (US &amp; UK)</h2>
+      <p>
+        Yearly running costs below use the <strong>US EIA average (18.64c/kWh)</strong> and <strong>Jan to Mar 2027 UK Ofgem cap (32.69p/kWh)</strong> in a normal kitchen. Outage runtime uses a <strong>1,024Wh portable power station</strong> at 85% AC inverter efficiency plus 15W standby draw.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fridge / Freezer Type</th>
+              <th>Avg Draw (W)</th>
+              <th>US Cost / Year</th>
+              <th>UK Cost / Year</th>
+              <th>1,024Wh Outage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Chest Freezer 200L-300L (240 kWh/yr)</td>
+              <td>27.4 W</td>
+              <td>$44.74</td>
+              <td>£78.46</td>
+              <td>20.5 hrs</td>
+            </tr>
+            <tr>
+              <td>Compact / Mini Fridge (256 kWh/yr)</td>
+              <td>29.2 W</td>
+              <td>$47.72</td>
+              <td>£83.69</td>
+              <td>19.7 hrs</td>
+            </tr>
+            <tr>
+              <td>Modern UK Fridge-Freezer (300 kWh/yr)</td>
+              <td>34.2 W</td>
+              <td>$55.92</td>
+              <td>£98.07</td>
+              <td>17.7 hrs</td>
+            </tr>
+            <tr>
+              <td>Modern US Top-Freezer (344 kWh/yr)</td>
+              <td>39.3 W</td>
+              <td>$64.12</td>
+              <td>£112.45</td>
+              <td>16.0 hrs</td>
+            </tr>
+            <tr>
+              <td>Modern Bottom-Freezer / French Door (468 kWh/yr)</td>
+              <td>53.4 W</td>
+              <td>$87.24</td>
+              <td>£152.99</td>
+              <td>12.7 hrs</td>
+            </tr>
+            <tr>
+              <td>Modern American / Side-by-Side (507 kWh/yr)</td>
+              <td>57.9 W</td>
+              <td>$94.50</td>
+              <td>£165.74</td>
+              <td>11.9 hrs</td>
+            </tr>
+            <tr>
+              <td>10-Year-Old Side-by-Side (714 kWh/yr)</td>
+              <td>81.5 W</td>
+              <td>$133.09</td>
+              <td>£233.41</td>
+              <td>9.0 hrs</td>
+            </tr>
+            <tr>
+              <td>15+ Year Old Garage Fridge (950 kWh/yr)</td>
+              <td>108.4 W</td>
+              <td>$177.08</td>
+              <td>£310.56</td>
+              <td>7.1 hrs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>When Should You Replace an Old Refrigerator?</h2>
+      <p>
+        Replacing a 7-year-old kitchen fridge purely to lower electric bills rarely pays back on energy alone, because savings are usually $15 to $45 per year. The real money leak is an <strong>older second fridge running in a warm garage</strong> (950 to 1,200 kWh/year). Unplugging an unnecessary beer fridge saves $175 to $220 per year in the US or £310 to £370 per year in the UK immediately with zero upfront cost.
+      </p>
+
+      <h2>5 Easy Ways to Cut Fridge Electricity Use Today</h2>
+      <ul>
+        <li><strong>Check temperature settings:</strong> Keep the fridge at 3°C to 4°C (37°F to 40°F) and the freezer at -18°C (0°F). Going colder wastes electricity without keeping food fresher.</li>
+        <li><strong>Vacuum dusty condenser coils once a year:</strong> Dust blankets on back or bottom coils trap heat and force the compressor to run 10% to 15% longer.</li>
+        <li><strong>Test door seals with a sheet of paper:</strong> Close the door on a piece of paper; if it slides out easily, worn gaskets are leaking cold air nonstop.</li>
+        <li><strong>Leave airflow space behind the unit:</strong> Pushing a fridge flush against a kitchen wall prevents warm exhaust air from escaping.</li>
+        <li><strong>Keep doors closed during blackouts:</strong> An unopened refrigerator keeps food safe for about 4 hours, and a full unopened freezer holds safe temperatures for 24 to 48 hours before you even plug in your backup battery.</li>
+      </ul>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+
+  <script>
+    var TARIFFS = {
+      US: [
+        { name: "US National Average (EIA) - 18.64c/kWh", rate: 18.64 },
+        { name: "California Average - 30.86c/kWh", rate: 30.86 },
+        { name: "Massachusetts Average - 30.97c/kWh", rate: 30.97 },
+        { name: "New York Average - 28.42c/kWh", rate: 28.42 },
+        { name: "New Jersey Average - 24.64c/kWh", rate: 24.64 },
+        { name: "Illinois Average - 19.14c/kWh", rate: 19.14 },
+        { name: "Texas Average - 15.91c/kWh", rate: 15.91 },
+        { name: "Florida Average - 14.74c/kWh", rate: 14.74 }
+      ],
+      UK: [
+        { name: "UK Ofgem Cap (Jan to Mar 2027) - 32.69p/kWh", rate: 32.69 },
+        { name: "UK Typical Fixed Tariff - 28.00p/kWh", rate: 28.00 },
+        { name: "UK Ofgem Cap (Oct to Dec 2026) - 26.32p/kWh", rate: 26.32 },
+        { name: "UK Off-Peak Rate - 14.00p/kWh", rate: 14.00 }
+      ]
+    };
+
+    var region = "US";
+    var stationWh = 1024;
+
+    function setRegion(r) {
+      region = r;
+      document.getElementById("btnUS").classList.toggle("active", r === "US");
+      document.getElementById("btnUK").classList.toggle("active", r === "UK");
+
+      var sel = document.getElementById("tariffPreset");
+      sel.innerHTML = "";
+      TARIFFS[r].forEach(function (t, i) {
+        var opt = document.createElement("option");
+        opt.value = t.rate;
+        opt.textContent = t.name;
+        if (i === 0) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      document.getElementById("elecRate").value = TARIFFS[r][0].rate;
+
+      if (r === "US") {
+        document.getElementById("rateLabel").textContent = "Rate (cents / kWh)";
+        document.getElementById("priceLabel").textContent = "New Fridge Price ($)";
+        if (Number(document.getElementById("newPrice").value) === 600) document.getElementById("newPrice").value = 1200;
+        if (Number(document.getElementById("newKwh").value) === 300) document.getElementById("newKwh").value = 468;
+      } else {
+        document.getElementById("rateLabel").textContent = "Rate (pence / kWh)";
+        document.getElementById("priceLabel").textContent = "New Fridge Price (£)";
+        if (Number(document.getElementById("newPrice").value) === 1200) document.getElementById("newPrice").value = 600;
+        if (Number(document.getElementById("newKwh").value) === 468) document.getElementById("newKwh").value = 300;
+      }
+      calc();
+    }
+
+    function applyTariff() {
+      document.getElementById("elecRate").value = document.getElementById("tariffPreset").value;
+      calc();
+    }
+
+    function clearPresets() {
+      document.querySelectorAll(".preset-bar .filter-btn").forEach(function (b) { b.classList.remove("active"); });
+    }
+
+    function pickFridge(btn, kwh, surge, amb) {
+      clearPresets();
+      btn.classList.add("active");
+      document.getElementById("annualKwh").value = kwh;
+      document.getElementById("surgeWatts").value = surge;
+      document.getElementById("ambientFactor").value = amb.toFixed(2);
+      calc();
+    }
+
+    function setNewTarget(kwh) {
+      document.getElementById("newKwh").value = kwh;
+      calc();
+    }
+
+    function pickStation(btn, wh) {
+      stationWh = wh;
+      document.querySelectorAll("#stChips .st-chip").forEach(function (c) { c.classList.remove("active"); });
+      btn.classList.add("active");
+      calc();
+    }
+
+    function fmtMoney(v) {
+      var sym = region === "US" ? "$" : "£";
+      return sym + Math.abs(v).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function calc() {
+      var rate = Math.max(0, Number(document.getElementById("elecRate").value) || 0) / 100;
+      var baseKwh = Math.max(40, Number(document.getElementById("annualKwh").value) || 500);
+      var amb = Number(document.getElementById("ambientFactor").value) || 1.0;
+      var surgeW = Math.max(150, Number(document.getElementById("surgeWatts").value) || 1000);
+      var newKwh = Math.max(40, Number(document.getElementById("newKwh").value) || 350);
+      var newPrice = Math.max(0, Number(document.getElementById("newPrice").value) || 0);
+
+      var adjKwh = baseKwh * amb;
+      var dailyKwh = adjKwh / 365;
+      var avgW = (adjKwh * 1000) / 8760;
+
+      var yrCost = adjKwh * rate;
+      var moCost = yrCost / 12;
+      var dayCost = yrCost / 365;
+      var tenYrCost = yrCost * 10;
+
+      var newYrCost = newKwh * rate;
+      var yrSave = yrCost - newYrCost;
+      var tenYrSave = yrSave * 10;
+
+      document.getElementById("avgWattsBadge").textContent = avgW.toFixed(1) + " W avg";
+      document.getElementById("yearlyCost").textContent = fmtMoney(yrCost) + " / yr";
+      document.getElementById("monthlySub").textContent =
+        fmtMoney(moCost) + " / month | " + fmtMoney(dayCost) + " / day | " + Math.round(adjKwh).toLocaleString() + " kWh / year";
+
+      document.getElementById("avgDrawOut").textContent = avgW.toFixed(1) + " W";
+      document.getElementById("dailyKwhOut").textContent = dailyKwh.toFixed(2) + " kWh / day";
+      document.getElementById("tenYrBill").textContent = fmtMoney(tenYrCost);
+
+      document.getElementById("curKwhLbl").textContent = Math.round(adjKwh).toLocaleString();
+      document.getElementById("newKwhLbl").textContent = Math.round(newKwh).toLocaleString();
+      document.getElementById("barCurVal").textContent = fmtMoney(yrCost) + " / yr";
+      document.getElementById("barNewVal").textContent = fmtMoney(newYrCost) + " / yr";
+
+      var maxYr = Math.max(yrCost, newYrCost, 1);
+      document.getElementById("barCur").style.width = Math.max(6, (yrCost / maxYr) * 100) + "%";
+      document.getElementById("barNew").style.width = Math.max(6, (newYrCost / maxYr) * 100) + "%";
+
+      if (yrSave > 0.5) {
+        document.getElementById("upgradeTag").textContent = "Saves " + fmtMoney(yrSave) + " / yr";
+        document.getElementById("upgradeSaveMeta").textContent = "Upgrade saves " + fmtMoney(tenYrSave) + " / 10 yrs";
+        if (newPrice > 0) {
+          var pb = newPrice / yrSave;
+          if (pb <= 6) {
+            document.getElementById("upgradeVerdict").textContent =
+              "Strong upgrade case: energy savings pay back a " + fmtMoney(newPrice) + " replacement in about " + pb.toFixed(1) + " years (or unplugging an extra garage unit saves " + fmtMoney(yrCost) + "/yr immediately).";
+          } else {
+            document.getElementById("upgradeVerdict").textContent =
+              "Electricity savings alone take " + pb.toFixed(1) + " years to pay for a " + fmtMoney(newPrice) + " fridge. Keep a working kitchen fridge unless it needs repair, or unplug it if it is a spare garage unit.";
+          }
+        } else {
+          document.getElementById("upgradeVerdict").textContent =
+            "A newer " + Math.round(newKwh) + " kWh/yr unit cuts your bill by " + fmtMoney(yrSave) + "/year (" + fmtMoney(tenYrSave) + " over 10 years).";
+        }
+      } else {
+        document.getElementById("upgradeTag").textContent = "Already Efficient";
+        document.getElementById("upgradeSaveMeta").textContent = "Current model is already low-energy";
+        document.getElementById("upgradeVerdict").textContent =
+          "Your current fridge uses as little or less power than the comparison target. No upgrade needed for energy savings.";
+      }
+
+      /* Blackout Portable Power Station Runtime (85% AC inverter eff + 15W AC standby) */
+      var usableWh = stationWh * 0.85;
+      var runtimeHrs = usableWh / (avgW + 15);
+      var rtText = runtimeHrs >= 48 ? (runtimeHrs / 24).toFixed(1) + " days (" + Math.round(runtimeHrs) + " hrs)" : runtimeHrs.toFixed(1) + " hours";
+
+      document.getElementById("outageSummary").innerHTML =
+        "A <strong>" + stationWh.toLocaleString() + "Wh</strong> portable power station runs this fridge for about <strong>" + rtText +
+        "</strong> (pick an inverter rated for <strong>" + Math.round(surgeW).toLocaleString() + "W+</strong> startup surge). " +
+        "<a href=\"/calculators/portable-power-station-calculator\">Add Wi-Fi &amp; lights to your blackout plan &rarr;</a>";
+    }
+
+    setRegion("US");
+  </script>
+</body>
+</html>
