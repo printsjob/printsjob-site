@@ -1,4 +1,4 @@
-/* PrintsJob Shared Layout: Fixed Sticky Header, Footer, Ctrl+K Search, Theme Toggle & Cursor Glow */
+/* PrintsJob Shared Layout: Auto Tab Logo, Fixed Sticky Header, Footer, Ctrl+K Search, Theme Toggle & Cursor Glow */
 (function () {
   var SEARCH_ITEMS = [
     { title: "Space Heater Electricity Cost Calculator (US & UK)", url: "/calculators/space-heater-electricity-cost", tag: "Energy Calculator" },
@@ -29,6 +29,25 @@
     '<rect x="8" y="19" width="9" height="9" rx="2.5" fill="#10B981"/>' +
     '<rect x="19" y="19" width="9" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.28"/>' +
     '</svg>';
+
+  /* 0. Inject Brand Logo into Browser Tabs */
+  var FAVICON_SVG =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">' +
+    '<rect width="36" height="36" rx="10" fill="#111317"/>' +
+    '<rect x="8" y="8" width="9" height="9" rx="2.5" fill="#A3E635"/>' +
+    '<rect x="19" y="8" width="9" height="9" rx="2.5" fill="#FFFFFF" fill-opacity="0.92"/>' +
+    '<rect x="8" y="19" width="9" height="9" rx="2.5" fill="#10B981"/>' +
+    '<rect x="19" y="19" width="9" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.28"/>' +
+    '</svg>';
+
+  document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach(function (el) {
+    if (el.parentNode) el.parentNode.removeChild(el);
+  });
+  var favLink = document.createElement("link");
+  favLink.rel = "icon";
+  favLink.type = "image/svg+xml";
+  favLink.href = "data:image/svg+xml," + encodeURIComponent(FAVICON_SVG);
+  document.head.appendChild(favLink);
 
   var path = window.location.pathname || "/";
   var isCalc = path.indexOf("/calculators") === 0;
