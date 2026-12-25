@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starlink Mini Battery &amp; Power Bank Runtime Calculator (USB-C, 12V &amp; Solar) | PrintsJob</title>
+  <meta name="description" content="Calculate how long any USB-C power bank, portable power station, 12V RV battery, or power tool battery will run Starlink Mini. Includes 100W PD checks, snow melt drain, AC vs. DC loss, and solar panel sizing." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://printsjob.com/calculators/starlink-mini-battery-calculator" />
+  <link rel="icon" href="/static/favicon.ico" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+
+  <style>
+    .calc-page { padding: 34px 0 56px; }
+    .calc-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 12px 0 10px; line-height: 1.16; }
+    .calc-lead { color: var(--muted); max-width: 770px; margin: 0 0 22px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-dark {
+      background: radial-gradient(125% 100% at 100% 0%, #1d2e2c 0%, #111317 60%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-dark);
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 900px) { .panel-dark { position: static; } }
+
+    .group-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .group-title.first { margin-top: 0; padding-top: 0; border-top: none; }
+
+    .source-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) { .source-tabs { grid-template-columns: 1fr 1fr; } }
+
+    .tab-btn {
+      padding: 9px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .delivery-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 560px) { .delivery-tabs { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.87rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .field label strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .field input[type="number"], .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .mini-chip {
+      padding: 5px 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .mini-chip:hover, .mini-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .toggle-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .toggle-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .toggle-meta strong { display: block; font-size: 0.88rem; }
+    .toggle-meta span { font-size: 0.77rem; color: var(--muted); }
+    .toggle-card input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+
+    .source-box { display: none; }
+    .source-box.active { display: block; }
+
+    .hero-result {
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.34);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .res-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+    }
+    .res-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-sub { font-size: 0.84rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dark-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .dark-stat small { display: block; font-size: 0.74rem; color: var(--muted-dark); font-weight: 600; }
+    .dark-stat strong { display: block; font-size: 1.18rem; color: #ffffff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .dark-stat span { font-size: 0.76rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .dark-block {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .dark-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .bar-row { margin-bottom: 9px; font-size: 0.81rem; color: #d4d4d8; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.11); overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.22s ease; }
+    .bar-usbc { background: var(--volt); }
+    .bar-dc { background: #10b981; }
+    .bar-ac { background: #38bdf8; }
+
+    .alert-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.81rem;
+      margin-bottom: 12px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.14);
+      color: #d1fae5;
+    }
+    .alert-box.warn {
+      border-color: rgba(245, 158, 11, 0.42);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fef3c7;
+    }
+    .alert-box.bad {
+      border-color: rgba(239, 68, 68, 0.42);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fee2e2;
+    }
+    .alert-box strong { display: block; margin-bottom: 2px; font-size: 0.84rem; }
+
+    .related-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .related-strip { grid-template-columns: 1fr; } }
+    .rel-card {
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .rel-card strong { display: block; font-size: 0.94rem; margin-bottom: 2px; }
+    .rel-card span { font-size: 0.81rem; color: var(--muted); }
+
+    .content-card {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    .content-card h2 { font-size: 1.35rem; margin: 22px 0 10px; }
+    .content-card h2:first-child { margin-top: 0; }
+    .content-card h3 { font-size: 1.03rem; margin: 18px 0 6px; }
+    .content-card p { color: var(--muted); margin: 0 0 12px; }
+    .content-card ul { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
+    .content-card li { margin-bottom: 6px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    @media print {
+      #pjSiteHeader, .site-footer, .chip-row, .print-hide { display: none !important; }
+      .panel-dark { background: #ffffff !important; color: #111317 !important; border: 1px solid #cbd5e1 !important; position: static; }
+      .res-big, .dark-stat strong, .dark-stat span, .res-sub, .dark-block-head, .bar-row, .alert-box { color: #111317 !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Starlink Mini Battery & Power Bank Runtime Calculator",
+        "url": "https://printsjob.com/calculators/starlink-mini-battery-calculator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long will a 99Wh power bank run Starlink Mini?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Using a 100W USB-C PD port (90% conversion efficiency), a 99Wh FAA-compliant power bank runs Starlink Mini for about 4.1 hours during light browsing (22W), 3.2 hours on a mixed workday (28W), or 2.5 hours during constant video calls (35W)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will a 65W USB-C power bank run Starlink Mini?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Starlink officially requires a 100W (20V / 5A) USB-C Power Delivery source on a single port when using the official USB-C to barrel cable. While some users see short bootups on certain 65W packs in warm weather, anything below 100W frequently triggers random reboots during startup bursts or heavy uploads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does a 512Wh power station or 100Ah 12V LiFePO4 battery run Starlink Mini?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At a mixed 28W load, a 512Wh power station delivers about 16.5 hours over 100W USB-C PD compared to only 9.8 hours on the AC wall outlet. A 100Ah 12.8V LiFePO4 RV battery (1,280Wh at 85% usable depth and 88% DC efficiency) runs Starlink Mini for roughly 34.2 hours (1.4 days)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What size solar panel keeps Starlink Mini running off-grid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For 8 hours of mixed daytime use at 28W (about 249Wh from the battery), a 100W solar panel easily keeps up in 4.5 peak sun hours. For 24/7 continuous off-grid operation (about 747Wh per day), plan on at least 200W to 250W of solar panels paired with a 1,000Wh+ battery."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container calc-page">
+    <span class="pill"><span class="pill-dot"></span> USB-C PD 100W Check, 12V RV, Power Tools &amp; Solar Sizer</span>
+    <h1>Starlink Mini Battery &amp; Power Bank Runtime Calculator</h1>
+    <p class="calc-lead">
+      Find real off-grid runtime for Starlink Mini on any USB-C power bank, portable power station, 12V RV battery, or cordless tool battery. Check USB-C 100W port compatibility, snow melt drain, AC vs. DC losses, and solar panel sizing in one place.
+    </p>
+
+    <div class="calc-grid">
+      <!-- Left Inputs -->
+      <section class="panel" aria-label="Starlink Mini Power Settings">
+        <div class="group-title first">1. Choose Your Battery Type</div>
+        <div class="source-tabs" role="group" aria-label="Battery type">
+          <button type="button" class="tab-btn active" id="srcStation" onclick="setSource('station')">Power Station</button>
+          <button type="button" class="tab-btn" id="srcBank" onclick="setSource('bank')">Power Bank</button>
+          <button type="button" class="tab-btn" id="srcRV" onclick="setSource('rv')">12V/24V RV</button>
+          <button type="button" class="tab-btn" id="srcTool" onclick="setSource('tool')">Tool Battery</button>
+        </div>
+
+        <!-- Source A: Portable Power Station -->
+        <div class="source-box active" id="boxStation">
+          <div class="field">
+            <label for="stationWh"><span>Power Station Capacity (Wh)</span><strong id="stationWhVal">256 Wh</strong></label>
+            <input type="number" id="stationWh" min="50" max="10000" step="10" value="256" oninput="clearChips('stationChips'); calc();" />
+            <div class="chip-row" id="stationChips">
+              <button type="button" class="mini-chip active" onclick="pickStation(this, 256)">256Wh Compact</button>
+              <button type="button" class="mini-chip" onclick="pickStation(this, 512)">512Wh Mid</button>
+              <button type="button" class="mini-chip" onclick="pickStation(this, 1024)">1,024Wh Standard</button>
+              <button type="button" class="mini-chip" onclick="pickStation(this, 2048)">2,048Wh Large</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Source B: USB-C Power Bank -->
+        <div class="source-box" id="boxBank">
+          <div class="two-col">
+            <div class="field">
+              <label for="bankUnit">Input Unit</label>
+              <select id="bankUnit" onchange="toggleBankUnit()">
+                <option value="wh" selected>Watt-hours (Wh)</option>
+                <option value="mah">mAh (at 3.7V cell)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bankVal" id="bankValLabel">Power Bank Capacity (Wh)</label>
+              <input type="number" id="bankVal" min="20" max="100000" step="1" value="99" oninput="clearChips('bankChips'); calc();" />
+            </div>
+          </div>
+          <div class="chip-row" id="bankChips" style="margin:-6px 0 14px;">
+            <button type="button" class="mini-chip" onclick="pickBank(this, 74, 20000)">20,000mAh (74Wh)</button>
+            <button type="button" class="mini-chip active" onclick="pickBank(this, 99, 27000)">27,000mAh (99Wh FAA)</button>
+            <button type="button" class="mini-chip" onclick="pickBank(this, 148, 40000)">40,000mAh (148Wh)</button>
+            <button type="button" class="mini-chip" onclick="pickBank(this, 158, 42700)">158Wh Dedicated Mini</button>
+          </div>
+          <div class="field">
+            <label for="bankPortW">Single USB-C Port Rating (Watts)</label>
+            <select id="bankPortW" onchange="calc()">
+              <option value="140">140W USB-C PD 3.1 (28V/5A or 20V/5A)</option>
+              <option value="100" selected>100W USB-C PD Single Port (20V/5A)</option>
+              <option value="65">65W USB-C PD Port (20V/3.25A)</option>
+              <option value="45">45W or Lower USB-C Port</option>
+              <option value="dc">Dedicated DC Barrel Output (15V-24V)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Source C: RV / Van House Battery -->
+        <div class="source-box" id="boxRV">
+          <div class="two-col">
+            <div class="field">
+              <label for="rvAh">Battery Bank Size (Ah)</label>
+              <input type="number" id="rvAh" min="20" max="1200" step="10" value="100" oninput="clearChips('rvChips'); calc();" />
+            </div>
+            <div class="field">
+              <label for="rvVolts">System Voltage</label>
+              <select id="rvVolts" onchange="calc()">
+                <option value="12.8" selected>12V LiFePO4 (12.8V nominal)</option>
+                <option value="12.0">12V AGM / Lead-Acid (12.0V)</option>
+                <option value="25.6">24V LiFePO4 (25.6V nominal)</option>
+              </select>
+            </div>
+          </div>
+          <div class="chip-row" id="rvChips" style="margin:-6px 0 14px;">
+            <button type="button" class="mini-chip" onclick="pickRV(this, 50)">50 Ah</button>
+            <button type="button" class="mini-chip active" onclick="pickRV(this, 100)">100 Ah</button>
+            <button type="button" class="mini-chip" onclick="pickRV(this, 200)">200 Ah</button>
+            <button type="button" class="mini-chip" onclick="pickRV(this, 300)">300 Ah</button>
+          </div>
+          <div class="field">
+            <label for="rvChem">Battery Chemistry &amp; Safe Depth of Discharge</label>
+            <select id="rvChem" onchange="syncRvChem()">
+              <option value="0.85" selected>LiFePO4 Lithium (85% usable capacity)</option>
+              <option value="0.50">AGM / Lead-Acid (50% usable capacity)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Source D: Cordless Power Tool Battery -->
+        <div class="source-box" id="boxTool">
+          <div class="two-col">
+            <div class="field">
+              <label for="toolVolt">Tool Platform Voltage</label>
+              <select id="toolVolt" onchange="calc()">
+                <option value="18" selected>18V / 20V Max (Milwaukee, DeWalt, Makita, Ryobi)</option>
+                <option value="36">36V / 40V Max</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="toolAh">Battery Pack Size (Ah)</label>
+              <input type="number" id="toolAh" min="2" max="15" step="0.5" value="5" oninput="clearChips('toolChips'); calc();" />
+            </div>
+          </div>
+          <div class="chip-row" id="toolChips" style="margin:-6px 0 14px;">
+            <button type="button" class="mini-chip active" onclick="pickTool(this, 5)">5 Ah (90Wh)</button>
+            <button type="button" class="mini-chip" onclick="pickTool(this, 6)">6 Ah (108Wh)</button>
+            <button type="button" class="mini-chip" onclick="pickTool(this, 8)">8 Ah (144Wh)</button>
+            <button type="button" class="mini-chip" onclick="pickTool(this, 12)">12 Ah (216Wh)</button>
+          </div>
+          <div style="font-size:0.79rem;color:var(--muted);margin-bottom:14px;">
+            Tool packs use an 80% safe discharge limit in this tool so you swap packs before hitting low-voltage cutoff.
+          </div>
+        </div>
+
+        <div class="group-title">2. Starlink Mini Usage &amp; Snow Melt</div>
+        <div class="field">
+          <label for="drawWatts"><span>Average Dish Power Draw (Watts)</span><strong id="drawWattsVal">28 W</strong></label>
+          <input type="number" id="drawWatts" min="14" max="60" step="1" value="28" oninput="clearChips('usageChips'); calc();" />
+          <div class="chip-row" id="usageChips">
+            <button type="button" class="mini-chip" onclick="pickUsage(this, 18)">Idle (18W)</button>
+            <button type="button" class="mini-chip" onclick="pickUsage(this, 22)">Light Web (22W)</button>
+            <button type="button" class="mini-chip active" onclick="pickUsage(this, 28)">Mixed Work (28W)</button>
+            <button type="button" class="mini-chip" onclick="pickUsage(this, 35)">Video Calls (35W)</button>
+            <button type="button" class="mini-chip" onclick="pickUsage(this, 40)">Heavy / Trees (40W)</button>
+          </div>
+        </div>
+
+        <label class="toggle-card" id="snowCard">
+          <div class="toggle-meta">
+            <strong>Snow Melt Heater Active</strong>
+            <span>Adds +20W average (up to 60W max input in freezing snow)</span>
+          </div>
+          <input type="checkbox" id="snowToggle" onchange="syncSnow()" />
+        </label>
+
+        <div class="group-title">3. Cable / Power Delivery Method</div>
+        <div class="delivery-tabs" role="group" aria-label="Power delivery method">
+          <button type="button" class="tab-btn active" id="delUSBC" onclick="setDelivery('USBC')">USB-C PD (90%)</button>
+          <button type="button" class="tab-btn" id="delDC" onclick="setDelivery('DC')">12V-48V DC (88%)</button>
+          <button type="button" class="tab-btn" id="delAC" onclick="setDelivery('AC')">AC Plug (82%+15W)</button>
+        </div>
+
+        <div class="group-title">4. Daily Schedule &amp; Off-Grid Solar</div>
+        <div class="two-col">
+          <div class="field">
+            <label for="dailyHrs"><span>Hours Online / Day</span><strong id="dailyHrsVal">8 hrs/day</strong></label>
+            <input type="range" id="dailyHrs" min="1" max="24" step="1" value="8" oninput="calc()" />
+          </div>
+          <div class="field">
+            <label for="sunHrs"><span>Peak Sun Hours / Day</span><strong id="sunHrsVal">4.5 hrs</strong></label>
+            <input type="range" id="sunHrs" min="2" max="7" step="0.5" value="4.5" oninput="calc()" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Live Results -->
+      <section class="panel panel-dark" aria-label="Starlink Mini Runtime Output">
+        <div class="hero-result">
+          <div class="res-kicker" id="runtimeKicker">Estimated Runtime on 256Wh (USB-C PD)</div>
+          <div class="res-big" id="runtimeBig">8.2 hrs</div>
+          <div class="res-sub" id="runtimeSub">Covers 1.0 full workday (8 hrs/day) | Dish draw: 28W</div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Daily Battery Energy</small>
+            <strong id="dailyWhOut">249 Wh</strong>
+            <span id="ampDrawOut">2.3A at 12V | 1.4A at 20V</span>
+          </div>
+          <div class="dark-stat">
+            <small>Min Solar For Daily Use</small>
+            <strong id="solarRecOut" style="color:var(--volt);">79 W</strong>
+            <span id="solarTipOut">Buy a 100W portable panel</span>
+          </div>
+        </div>
+
+        <!-- USB-C vs DC vs AC Comparison Bars -->
+        <div class="dark-block">
+          <div class="dark-block-head">
+            <span>Same Battery: USB-C vs. DC vs. AC Runtime</span>
+            <span id="acPenaltyTag" style="color:var(--volt);">+3.3 hrs vs. AC</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>100W USB-C PD (90% eff.)</span><strong id="barUsbcVal">8.2 hrs</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-usbc" id="barUsbc" style="width:100%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Direct DC / Step-Up (88% eff.)</span><strong id="barDcVal">8.0 hrs</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-dc" id="barDc" style="width:98%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>AC Wall Outlet (82% + 15W idle)</span><strong id="barAcVal">4.9 hrs</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-ac" id="barAc" style="width:60%;"></div></div>
+          </div>
+        </div>
+
+        <!-- Dynamic Compatibility / Voltage / PD Warning -->
+        <div class="alert-box" id="compatBox">
+          <strong id="compatTitle">USB-C PD Check: Confirm 100W (20V / 5A) on One Port</strong>
+          <span id="compatText">Starlink Mini officially requires 100W USB-C PD (20V/5A) on a single port. Verify the output label is not split across two ports.</span>
+        </div>
+
+        <!-- FAA Carry-On Status -->
+        <div class="alert-box warn" id="faaBox" style="margin-bottom:14px;">
+          <strong id="faaTitle">FAA Flight Limit: Road &amp; Camp Only (256Wh)</strong>
+          <span id="faaText">Over the 160Wh passenger airline limit. Switch to a 99Wh 100W PD power bank for carry-on flights.</span>
+        </div>
+
+        <button type="button" class="btn btn-volt print-hide" style="width:100%;" onclick="window.print()">
+          Print / Save PDF Starlink Power Plan
+        </button>
+      </section>
+    </div>
+
+    <!-- Plain HTML Internal Links -->
+    <div class="related-strip print-hide">
+      <a class="rel-card" href="/calculators/portable-power-station-calculator">
+        <div>
+          <strong>Power Station Sizer</strong>
+          <span>Combine Starlink, laptop &amp; fridge</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/cpap-battery-backup-calculator">
+        <div>
+          <strong>CPAP Battery Calculator</strong>
+          <span>AirSense 10/11 &amp; FAA flight check</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/ev-home-charging-cost">
+        <div>
+          <strong>EV Charging Cost</strong>
+          <span>Home tariffs vs. gas &amp; petrol</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+    </div>
+
+    <article class="content-card">
+      <h2>Starlink Mini Real-World Battery Runtime Table</h2>
+      <p>
+        Numbers below use realistic conversion efficiencies: <strong>90% over 100W USB-C PD</strong>, <strong>88% on direct DC</strong>, and <strong>82% plus 15W inverter idle draw on AC wall plugs</strong>. Notice how running Starlink Mini on an AC inverter cuts runtime by roughly 40% on a 512Wh station.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Battery &amp; Connection</th>
+              <th>Light Web (22W)</th>
+              <th>Mixed Work (28W)</th>
+              <th>Video Calls (35W)</th>
+              <th>Snow Melt (48W)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>99Wh USB-C Power Bank (FAA Max)</td>
+              <td>4.1 hrs</td>
+              <td>3.2 hrs</td>
+              <td>2.5 hrs</td>
+              <td>1.9 hrs</td>
+            </tr>
+            <tr>
+              <td>158Wh Dedicated Mini Pack (DC)</td>
+              <td>6.3 hrs</td>
+              <td>5.0 hrs</td>
+              <td>4.0 hrs</td>
+              <td>2.9 hrs</td>
+            </tr>
+            <tr>
+              <td>256Wh Compact Station (USB-C)</td>
+              <td>10.5 hrs</td>
+              <td>8.2 hrs</td>
+              <td>6.6 hrs</td>
+              <td>4.8 hrs</td>
+            </tr>
+            <tr>
+              <td>512Wh Power Station (USB-C)</td>
+              <td>20.9 hrs</td>
+              <td>16.5 hrs</td>
+              <td>13.2 hrs</td>
+              <td>9.6 hrs</td>
+            </tr>
+            <tr>
+              <td>512Wh Power Station (AC Plug)</td>
+              <td>11.3 hrs</td>
+              <td>9.8 hrs</td>
+              <td>8.4 hrs</td>
+              <td>6.7 hrs</td>
+            </tr>
+            <tr>
+              <td>1,024Wh Power Station (USB-C)</td>
+              <td>41.9 hrs</td>
+              <td>32.9 hrs</td>
+              <td>26.3 hrs</td>
+              <td>19.2 hrs</td>
+            </tr>
+            <tr>
+              <td>1,024Wh Power Station (AC Plug)</td>
+              <td>22.7 hrs</td>
+              <td>19.5 hrs</td>
+              <td>16.8 hrs</td>
+              <td>13.3 hrs</td>
+            </tr>
+            <tr>
+              <td>100Ah 12.8V LiFePO4 RV (85% DoD, DC)</td>
+              <td>43.5 hrs</td>
+              <td>34.2 hrs</td>
+              <td>27.4 hrs</td>
+              <td>19.9 hrs</td>
+            </tr>
+            <tr>
+              <td>100Ah 12V AGM RV (50% DoD, DC)</td>
+              <td>24.0 hrs</td>
+              <td>18.9 hrs</td>
+              <td>15.1 hrs</td>
+              <td>11.0 hrs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Solar Panel Sizing Guide for Off-Grid Starlink Mini</h2>
+      <p>
+        Portable solar panels deliver roughly <strong>70% of their sticker wattage</strong> in normal outdoor sun. Here is the realistic battery draw and recommended panel size at 4.5 peak sun hours per day (28W mixed load over USB-C PD):
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Daily Usage Schedule</th>
+              <th>Daily Battery Energy</th>
+              <th>Minimum Solar Needed</th>
+              <th>Recommended Panel</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Evening Check-In (4 hrs/day)</td>
+              <td>124 Wh</td>
+              <td>40 W</td>
+              <td>60W to 100W foldable panel</td>
+            </tr>
+            <tr>
+              <td>Remote Workday (8 hrs/day)</td>
+              <td>249 Wh</td>
+              <td>79 W</td>
+              <td>100W solar panel</td>
+            </tr>
+            <tr>
+              <td>Full Daytime Camp (12 hrs/day)</td>
+              <td>373 Wh</td>
+              <td>119 W</td>
+              <td>150W to 200W solar panel</td>
+            </tr>
+            <tr>
+              <td>24/7 Always-On RV (24 hrs/day)</td>
+              <td>747 Wh</td>
+              <td>237 W</td>
+              <td>250W to 300W roof or ground array</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why "100W" Power Banks Still Make Starlink Mini Reboot</h2>
+      <p>
+        Even though Starlink Mini averages 20W to 35W while running, it briefly spikes to 45W to 60W during bootup and satellite lock. Starlink's official USB-C cable negotiates a <strong>20V / 5A (100W) USB-C Power Delivery</strong> contract before switching on. Two hidden mistakes catch buyers off guard:
+      </p>
+      <ul>
+        <li><strong>Split port output:</strong> Many banks print "100W" on the front box, but that is the combined total of a 65W port plus a 35W port. Check the fine print on the back for <strong>20V / 5A</strong> on a single USB-C port.</li>
+        <li><strong>Multi-device drop:</strong> Some 100W power banks drop their main port down to 65W the second you plug a phone into the second USB port, which instantly reboots the dish.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Can I run Starlink Mini straight off a 12V car socket or RV battery?</h3>
+      <p>
+        Yes, Starlink Mini accepts 12V to 48V DC input, but 12V sits right at the bottom edge of its voltage range. If you use the long 15-meter factory DC cable on a 12V car socket or partially drained lead-acid battery, voltage drop along the cable can cause random restarts. Use either a short thick cable (14AWG to 16AWG), a 12V-to-24V/30V DC step-up booster, or a 100W 12V car USB-C PD charger.
+      </p>
+
+      <h3>Does turning off Snow Melt actually save battery power?</h3>
+      <p>
+        Yes. In freezing weather with rain or snow, Snow Melt boosts total dish power toward 50W to 60W and can cut battery runtime nearly in half. Open the Starlink app, go to <strong>Settings &gt; Starlink &gt; Snow Melt</strong>, and set it to <strong>Off</strong> whenever you are running on battery power.
+      </p>
+
+      <h3>Is USB-C better than the AC plug on a portable power station?</h3>
+      <p>
+        Almost always. On a portable power station, turning on the AC outlet wakes up an internal inverter that burns 10W to 20W continuously on top of your dish load. Plugging Starlink Mini into the station's 100W USB-C PD port skips the AC inverter completely and adds 3 to 13 extra hours of runtime depending on battery size.
+      </p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+
+  <script>
+    var EFF_USBC = 0.90;
+    var EFF_DC = 0.88;
+    var EFF_AC = 0.82;
+    var AC_IDLE_W = 15;
+    var SOLAR_REAL_FACTOR = 0.70;
+
+    var activeSource = "station";
+    var delivery = "USBC";
+
+    function setSource(src) {
+      activeSource = src;
+      ["station", "bank", "rv", "tool"].forEach(function (k) {
+        var cap = k === "rv" ? "RV" : k.charAt(0).toUpperCase() + k.slice(1);
+        document.getElementById("src" + cap).classList.toggle("active", k === src);
+        document.getElementById("box" + cap).classList.toggle("active", k === src);
+      });
+
+      if (src === "bank") {
+        var p = document.getElementById("bankPortW").value;
+        setDelivery(p === "dc" ? "DC" : "USBC");
+      } else if (src === "rv" || src === "tool") {
+        setDelivery("DC");
+      } else {
+        setDelivery("USBC");
+      }
+    }
+
+    function setDelivery(m) {
+      delivery = m;
+      document.getElementById("delUSBC").classList.toggle("active", m === "USBC");
+      document.getElementById("delDC").classList.toggle("active", m === "DC");
+      document.getElementById("delAC").classList.toggle("active", m === "AC");
+      calc();
+    }
+
+    function clearChips(groupId) {
+      document.querySelectorAll("#" + groupId + " .mini-chip").forEach(function (c) { c.classList.remove("active"); });
+    }
+
+    function pickStation(btn, wh) {
+      clearChips("stationChips");
+      btn.classList.add("active");
+      document.getElementById("stationWh").value = wh;
+      calc();
+    }
+
+    function toggleBankUnit() {
+      var u = document.getElementById("bankUnit").value;
+      var valEl = document.getElementById("bankVal");
+      var cur = Number(valEl.value) || 99;
+      if (u === "mah") {
+        document.getElementById("bankValLabel").textContent = "Power Bank Capacity (mAh at 3.7V)";
+        valEl.value = cur < 1000 ? Math.round((cur * 1000) / 3.7) : cur;
+      } else {
+        document.getElementById("bankValLabel").textContent = "Power Bank Capacity (Wh)";
+        valEl.value = cur >= 1000 ? Math.round((cur * 3.7) / 1000) : cur;
+      }
+      calc();
+    }
+
+    function pickBank(btn, wh, mah) {
+      clearChips("bankChips");
+      btn.classList.add("active");
+      var u = document.getElementById("bankUnit").value;
+      document.getElementById("bankVal").value = u === "mah" ? mah : wh;
+      if (wh === 158) {
+        document.getElementById("bankPortW").value = "dc";
+        setDelivery("DC");
+      }
+      calc();
+    }
+
+    function pickRV(btn, ah) {
+      clearChips("rvChips");
+      btn.classList.add("active");
+      document.getElementById("rvAh").value = ah;
+      calc();
+    }
+
+    function syncRvChem() {
+      var dod = document.getElementById("rvChem").value;
+      if (dod === "0.50") document.getElementById("rvVolts").value = "12.0";
+      else if (document.getElementById("rvVolts").value === "12.0") document.getElementById("rvVolts").value = "12.8";
+      calc();
+    }
+
+    function pickTool(btn, ah) {
+      clearChips("toolChips");
+      btn.classList.add("active");
+      document.getElementById("toolAh").value = ah;
+      calc();
+    }
+
+    function pickUsage(btn, w) {
+      clearChips("usageChips");
+      btn.classList.add("active");
+      document.getElementById("drawWatts").value = w;
+      calc();
+    }
+
+    function syncSnow() {
+      var on = document.getElementById("snowToggle").checked;
+      document.getElementById("snowCard").classList.toggle("active", on);
+      calc();
+    }
+
+    function getBatteryInfo() {
+      var rawWh = 256, dod = 1.0, label = "256Wh";
+      if (activeSource === "station") {
+        rawWh = Math.max(20, Number(document.getElementById("stationWh").value) || 256);
+        dod = 1.0;
+        label = Math.round(rawWh).toLocaleString() + "Wh";
+        document.getElementById("stationWhVal").textContent = label;
+      } else if (activeSource === "bank") {
+        var u = document.getElementById("bankUnit").value;
+        var v = Math.max(10, Number(document.getElementById("bankVal").value) || 99);
+        rawWh = u === "mah" ? (v * 3.7) / 1000 : v;
+        dod = 1.0;
+        label = Math.round(rawWh).toLocaleString() + "Wh";
+      } else if (activeSource === "rv") {
+        var ah = Math.max(10, Number(document.getElementById("rvAh").value) || 100);
+        var volts = Number(document.getElementById("rvVolts").value) || 12.8;
+        dod = Number(document.getElementById("rvChem").value) || 0.85;
+        rawWh = ah * volts;
+        label = ah + "Ah " + (volts > 20 ? "24V" : "12V") + " (" + Math.round(rawWh).toLocaleString() + "Wh)";
+      } else {
+        var tAh = Math.max(1, Number(document.getElementById("toolAh").value) || 5);
+        var tV = Number(document.getElementById("toolVolt").value) || 18;
+        dod = 0.80;
+        rawWh = tAh * tV;
+        label = tAh + "Ah " + tV + "V (" + Math.round(rawWh) + "Wh)";
+      }
+      return { rawWh: rawWh, usableBaseWh: rawWh * dod, dod: dod, label: label };
+    }
+
+    function fmtHrs(h) {
+      if (h >= 48) return (h / 24).toFixed(1) + " days (" + Math.round(h) + " hrs)";
+      return h.toFixed(1) + " hrs";
+    }
+
+    function recommendPanelText(minW) {
+      if (minW <= 60) return "Buy a 60W to 100W foldable panel";
+      if (minW <= 105) return "Buy a 100W portable solar panel";
+      if (minW <= 165) return "Buy a 160W to 200W solar panel";
+      if (minW <= 220) return "Buy a 200W to 250W solar panel";
+      if (minW <= 320) return "Use 300W to 400W of solar panels";
+      return "Use a 400W+ rooftop or ground array";
+    }
+
+    function calc() {
+      var bat = getBatteryInfo();
+      var baseW = Math.max(10, Number(document.getElementById("drawWatts").value) || 28);
+      var snowOn = document.getElementById("snowToggle").checked;
+      var dishW = Math.min(60, baseW + (snowOn ? 20 : 0));
+      var dailyHrs = Number(document.getElementById("dailyHrs").value) || 8;
+      var sunHrs = Number(document.getElementById("sunHrs").value) || 4.5;
+
+      document.getElementById("drawWattsVal").textContent = dishW + " W" + (snowOn ? " (Snow Melt)" : "");
+      document.getElementById("dailyHrsVal").textContent = dailyHrs + (dailyHrs === 1 ? " hr/day" : " hrs/day");
+      document.getElementById("sunHrsVal").textContent = sunHrs + " hrs";
+
+      var hrsUsbc = (bat.usableBaseWh * EFF_USBC) / dishW;
+      var hrsDc = (bat.usableBaseWh * EFF_DC) / dishW;
+      var hrsAc = (bat.usableBaseWh * EFF_AC) / (dishW + AC_IDLE_W);
+
+      var activeHrs = delivery === "USBC" ? hrsUsbc : delivery === "DC" ? hrsDc : hrsAc;
+      var activeEff = delivery === "USBC" ? EFF_USBC : delivery === "DC" ? EFF_DC : EFF_AC;
+      var activeIdle = delivery === "AC" ? AC_IDLE_W : 0;
+      var delName = delivery === "USBC" ? "USB-C PD" : delivery === "DC" ? "12V-48V DC" : "AC Outlet";
+
+      var daysCovered = activeHrs / dailyHrs;
+      var dailyBatWh = ((dishW + activeIdle) * dailyHrs) / activeEff;
+      var minSolarW = dailyBatWh / (sunHrs * SOLAR_REAL_FACTOR);
+
+      document.getElementById("runtimeKicker").textContent = "Estimated Runtime on " + bat.label + " (" + delName + ")";
+      document.getElementById("runtimeBig").textContent = activeHrs >= 48 ? (activeHrs / 24).toFixed(1) + " days" : activeHrs.toFixed(1) + " hrs";
+      document.getElementById("runtimeSub").textContent =
+        "Covers " + daysCovered.toFixed(1) + " days (at " + dailyHrs + " hrs/day) | Dish draw: " + dishW + "W";
+
+      document.getElementById("dailyWhOut").textContent = Math.round(dailyBatWh).toLocaleString() + " Wh";
+      document.getElementById("ampDrawOut").textContent =
+        (dishW / 12).toFixed(1) + "A at 12V | " + (dishW / 20).toFixed(1) + "A at 20V";
+
+      document.getElementById("solarRecOut").textContent = Math.ceil(minSolarW) + " W";
+      document.getElementById("solarTipOut").textContent = recommendPanelText(minSolarW);
+
+      /* Side-by-Side Delivery Bars */
+      var gainVsAc = Math.max(0, hrsUsbc - hrsAc);
+      document.getElementById("acPenaltyTag").textContent = "+" + gainVsAc.toFixed(1) + " hrs vs. AC";
+      document.getElementById("barUsbcVal").textContent = fmtHrs(hrsUsbc);
+      document.getElementById("barDcVal").textContent = fmtHrs(hrsDc);
+      document.getElementById("barAcVal").textContent = fmtHrs(hrsAc);
+
+      var maxH = Math.max(hrsUsbc, hrsDc, hrsAc, 1);
+      document.getElementById("barUsbc").style.width = Math.max(6, (hrsUsbc / maxH) * 100) + "%";
+      document.getElementById("barDc").style.width = Math.max(6, (hrsDc / maxH) * 100) + "%";
+      document.getElementById("barAc").style.width = Math.max(6, (hrsAc / maxH) * 100) + "%";
+
+      /* Compatibility / Cable Check */
+      var compatBox = document.getElementById("compatBox");
+      var compatTitle = document.getElementById("compatTitle");
+      var compatText = document.getElementById("compatText");
+      compatBox.classList.remove("warn", "bad");
+
+      if (activeSource === "bank") {
+        var portVal = document.getElementById("bankPortW").value;
+        if (portVal === "45") {
+          compatBox.classList.add("bad");
+          compatTitle.textContent = "Not Compatible: 45W USB-C Will Not Start Starlink Mini";
+          compatText.textContent = "Starlink Mini requires a 100W (20V/5A) USB-C PD port to negotiate power. A 45W phone or laptop bank will fail on boot.";
+        } else if (portVal === "65") {
+          compatBox.classList.add("warn");
+          compatTitle.textContent = "Reboot Risk: Below Official 100W USB-C PD Spec";
+          compatText.textContent = "Starlink officially requires 100W (20V/5A) on a single port. A 65W port often drops out during boot spikes, heavy uploads, or snow melt.";
+        } else if (portVal === "dc") {
+          compatTitle.textContent = "Direct DC Pack: Cleanest Connection (No PD Handshake)";
+          compatText.textContent = "Dedicated DC packs output 15V to 24V straight into the barrel port, skipping USB-C PD negotiation and inverter loss.";
+        } else {
+          compatTitle.textContent = "USB-C PD Ready: Meets Official 100W (20V / 5A) Spec";
+          compatText.textContent = "Confirm your power bank delivers " + portVal + "W on one single port (not split across two ports) and use a 5A-rated USB-C cable.";
+        }
+      } else if (activeSource === "rv") {
+        var rvV = Number(document.getElementById("rvVolts").value);
+        if (rvV < 20 && delivery === "DC") {
+          compatBox.classList.add("warn");
+          compatTitle.textContent = "12V Cable Drop Tip: Use a Step-Up Booster Over 15ft";
+          compatText.textContent = "12V sits at the bottom of Starlink Mini's 12V-48V range. For long RV cable runs, add a cheap 12V-to-24V/30V step-up converter to stop reboots.";
+        } else if (delivery === "AC") {
+          compatBox.classList.add("warn");
+          compatTitle.textContent = "AC Inverter Penalty: Losing Extra Battery Hours";
+          compatText.textContent = "Running your RV AC inverter burns about 15W continuously just to stay on. Wiring direct DC or a 100W 12V USB-C PD outlet saves " + gainVsAc.toFixed(1) + " hours.";
+        } else {
+          compatTitle.textContent = "24V Direct DC: Ideal Off-Grid RV Setup";
+          compatText.textContent = "24V sits right in Starlink Mini's sweet spot with minimal cable voltage drop and no AC inverter standby drain.";
+        }
+      } else if (activeSource === "tool") {
+        compatTitle.textContent = "Power Tool Adapter Tip: Pick One With Low-Voltage Cutoff";
+        compatText.textContent = "18V/20V tool batteries match Starlink Mini's DC range well, but use a tool adapter with built-in low-voltage protection so you do not ruin the pack.";
+      } else {
+        if (delivery === "AC") {
+          compatBox.classList.add("warn");
+          compatTitle.textContent = "Switch to 100W USB-C PD to Gain +" + gainVsAc.toFixed(1) + " Hours";
+          compatText.textContent = "Leaving your power station's AC outlet on wastes energy in inverter heat and standby drain. Use a 100W USB-C port whenever available.";
+        } else {
+          compatTitle.textContent = "Power Station USB-C / DC: High Efficiency Setup";
+          compatText.textContent = "Make sure the station's USB-C port is rated 100W (20V/5A) on one port, or use the 12V car socket with a 100W car PD adapter or 24V booster.";
+        }
+      }
+
+      /* FAA Airline Carry-On Check */
+      var faaBox = document.getElementById("faaBox");
+      var faaTitle = document.getElementById("faaTitle");
+      var faaText = document.getElementById("faaText");
+      faaBox.classList.remove("warn", "bad");
+
+      if (bat.rawWh <= 100) {
+        faaTitle.textContent = "FAA Flight Rule: Carry-On Approved (" + Math.round(bat.rawWh) + "Wh)";
+        faaText.textContent = "At or under the 100Wh FAA limit. Pack in carry-on luggage only (never checked bags) with no advance airline approval required.";
+      } else if (bat.rawWh <= 160) {
+        faaBox.classList.add("warn");
+        faaTitle.textContent = "FAA Flight Rule: Needs Airline Approval (" + Math.round(bat.rawWh) + "Wh)";
+        faaText.textContent = "Between 101Wh and 160Wh. Contact your airline before flying (limit 2 spare batteries, carry-on bags only).";
+      } else {
+        faaBox.classList.add("bad");
+        faaTitle.textContent = "FAA Flight Rule: Road & Camp Only (" + Math.round(bat.rawWh).toLocaleString() + "Wh)";
+        faaText.textContent = "Exceeds the 160Wh passenger flight cap. Great for overlanding, vans, and blackouts; drop to a 99Wh 100W PD pack for flights.";
+      }
+    }
+
+    calc();
+  </script>
+</body>
+</html>
