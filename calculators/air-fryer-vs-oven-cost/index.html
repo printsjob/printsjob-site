@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Fryer vs. Electric Oven Running Cost Calculator (2027 UK &amp; US Rates) | PrintsJob</title>
+  <meta name="description" content="Compare the exact electricity cost of an air fryer vs. an electric oven using 2027 UK Ofgem (32.69p/kWh) and US EIA rates. Includes preheat time, thermostat cycling, multi-batch family cooking, and payback time." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://printsjob.com/calculators/air-fryer-vs-oven-cost" />
+  <link rel="icon" href="/static/favicon.ico" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+
+  <style>
+    .calc-page { padding: 34px 0 56px; }
+    .calc-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 12px 0 10px; line-height: 1.16; }
+    .calc-lead { color: var(--muted); max-width: 770px; margin: 0 0 20px; }
+
+    .meal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .meal-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-dark {
+      background: radial-gradient(125% 100% at 100% 0%, #1d2e2c 0%, #111317 60%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-dark);
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 900px) { .panel-dark { position: static; } }
+
+    .region-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .group-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .group-title.first { margin-top: 0; padding-top: 0; border-top: none; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.87rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .field label strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .field input[type="number"], .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) {
+      .two-col, .three-col { grid-template-columns: 1fr; }
+    }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .mini-chip {
+      padding: 5px 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .mini-chip:hover, .mini-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hero-result {
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.34);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .hero-result.oven-win {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .res-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+    }
+    .hero-result.oven-win .res-kicker { color: #38bdf8; }
+    .res-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-sub { font-size: 0.85rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dark-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .dark-stat small { display: block; font-size: 0.74rem; color: var(--muted-dark); font-weight: 600; }
+    .dark-stat strong { display: block; font-size: 1.2rem; color: #ffffff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .dark-stat span { font-size: 0.76rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .dark-block {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .dark-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .bar-row { margin-bottom: 10px; font-size: 0.81rem; color: #d4d4d8; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.11); overflow: hidden; margin-top: 5px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.22s ease; }
+    .bar-af { background: var(--volt); }
+    .bar-ov { background: #38bdf8; }
+
+    .tip-pill {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.82rem;
+      color: #d1fae5;
+      margin-bottom: 14px;
+    }
+    .tip-pill.warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #fef3c7;
+    }
+
+    .related-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .related-strip { grid-template-columns: 1fr; } }
+    .rel-card {
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .rel-card strong { display: block; font-size: 0.94rem; margin-bottom: 2px; }
+    .rel-card span { font-size: 0.81rem; color: var(--muted); }
+
+    .content-card {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    .content-card h2 { font-size: 1.35rem; margin: 22px 0 10px; }
+    .content-card h2:first-child { margin-top: 0; }
+    .content-card h3 { font-size: 1.03rem; margin: 18px 0 6px; }
+    .content-card p { color: var(--muted); margin: 0 0 12px; }
+    .content-card ul { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
+    .content-card li { margin-bottom: 6px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    @media print {
+      #pjSiteHeader, .site-footer, .meal-bar, .region-tabs, .chip-row, .print-hide { display: none !important; }
+      .panel-dark { background: #ffffff !important; color: #111317 !important; border: 1px solid #cbd5e1 !important; position: static; }
+      .res-big, .dark-stat strong, .dark-stat span, .res-sub, .dark-block-head, .bar-row, .tip-pill { color: #111317 !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Air Fryer vs. Electric Oven Running Cost Calculator (UK & US 2027)",
+        "url": "https://printsjob.com/calculators/air-fryer-vs-oven-cost",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much cheaper is an air fryer than an electric oven in the UK in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under the UK Jan to Mar 2027 Ofgem electricity cap of 32.69p per kWh, cooking chicken breasts or thighs in a 1,500W air fryer costs about £0.13 (0.40 kWh) compared to £0.43 (1.32 kWh) in a 2,400W fan oven including preheat. Swapping 5 oven meals a week saves roughly £78.19 per year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does an air fryer save vs. an electric oven in the US?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At the US residential average of 18.17 cents per kWh, a typical chicken meal costs about $0.07 in a 1,500W air fryer versus $0.25 in a 2,500W electric oven. Swapping 5 meals per week saves about $46.06 per year, plus over 100 hours of cooking and preheat time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is an electric oven actually cheaper than an air fryer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you are cooking for a large family and need to run 4 separate batches in a single-basket air fryer (about 1.38 kWh total), heating a 2,400W built-in oven once (about 1.32 kWh) uses slightly less electricity and finishes all portions at the same time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a 2,400W dual-zone air fryer still cheaper than a 2,400W oven?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Even when both drawers run at 2,400W, a dual-zone air fryer skips the 10 to 15 minute oven preheat and finishes cooking much faster. On a standard chicken meal in the UK, a 2,400W dual-zone air fryer uses about 0.64 kWh (£0.21) versus 1.32 kWh (£0.43) in a 2,400W oven."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container calc-page">
+    <span class="pill"><span class="pill-dot"></span> Updated for Jan to Mar 2027 UK Ofgem &amp; US EIA Rates</span>
+    <h1>Air Fryer vs. Electric Oven Running Cost Calculator</h1>
+    <p class="calc-lead">
+      See the real per-meal and yearly electricity savings of switching from an electric oven to an air fryer. Accounts for full-power preheating, thermostat cycling, multi-batch family meals, and payback time.
+    </p>
+
+    <!-- One-Click Meal Presets -->
+    <div class="meal-bar">
+      <span class="meal-label">Quick Meal Presets:</span>
+      <button type="button" class="filter-btn" onclick="pickMeal(this, 3, 15, 12, 25)">Frozen Chips / Fries</button>
+      <button type="button" class="filter-btn active" onclick="pickMeal(this, 3, 20, 12, 35)">Chicken Breasts / Thighs</button>
+      <button type="button" class="filter-btn" onclick="pickMeal(this, 2, 12, 10, 22)">Salmon / Sausages</button>
+      <button type="button" class="filter-btn" onclick="pickMeal(this, 2, 42, 12, 60)">Jacket / Baked Potato</button>
+      <button type="button" class="filter-btn" onclick="pickMeal(this, 3, 48, 12, 68)">Small Roast Chicken</button>
+    </div>
+
+    <div class="calc-grid">
+      <!-- Left Inputs -->
+      <section class="panel" aria-label="Air Fryer and Oven Settings">
+        <div class="region-tabs">
+          <button type="button" class="tab-btn active" id="btnUK" onclick="setRegion('UK')">UK (£ &amp; 2027 Cap)</button>
+          <button type="button" class="tab-btn" id="btnUS" onclick="setRegion('US')">US ($ &amp; EIA States)</button>
+        </div>
+
+        <div class="group-title first">1. Electricity Rate &amp; Weekly Meals</div>
+        <div class="two-col">
+          <div class="field">
+            <label for="tariffPreset">Tariff Preset</label>
+            <select id="tariffPreset" onchange="applyTariff()"></select>
+          </div>
+          <div class="field">
+            <label for="elecRate"><span id="rateLabel">Rate (pence / kWh)</span></label>
+            <input type="number" id="elecRate" step="0.01" min="0.5" value="32.69" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="mealsWk"><span>Meals Swapped / Week</span><strong id="mealsWkVal">5 / week</strong></label>
+            <input type="range" id="mealsWk" min="1" max="14" step="1" value="5" oninput="calc()" />
+          </div>
+          <div class="field">
+            <label for="batches"><span>Air Fryer Batches Needed</span><strong id="batchesVal">1 batch</strong></label>
+            <input type="range" id="batches" min="1" max="4" step="1" value="1" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="group-title">2. Air Fryer Details</div>
+        <div class="field">
+          <label for="afWatts">Air Fryer Power (Watts)</label>
+          <input type="number" id="afWatts" min="600" max="3200" step="50" value="1500" oninput="clearChips('afChips'); calc();" />
+          <div class="chip-row" id="afChips">
+            <button type="button" class="mini-chip" onclick="pickAfW(this, 1200)">Compact (1,200W)</button>
+            <button type="button" class="mini-chip active" onclick="pickAfW(this, 1500)">Standard Basket (1,500W)</button>
+            <button type="button" class="mini-chip" onclick="pickAfW(this, 1750)">US Dual-Zone (1,750W)</button>
+            <button type="button" class="mini-chip" onclick="pickAfW(this, 2400)">UK Dual-Zone (2,400W)</button>
+          </div>
+        </div>
+
+        <div class="three-col">
+          <div class="field">
+            <label for="afPre">Preheat (mins)</label>
+            <input type="number" id="afPre" min="0" max="15" step="1" value="3" oninput="clearMealTabs(); calc();" />
+          </div>
+          <div class="field">
+            <label for="afCook">Cook / Batch (mins)</label>
+            <input type="number" id="afCook" min="1" max="120" step="1" value="20" oninput="clearMealTabs(); calc();" />
+          </div>
+          <div class="field">
+            <label for="afDuty">Thermostat (%)</label>
+            <input type="number" id="afDuty" min="35" max="100" step="5" value="65" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="group-title">3. Electric Oven Details</div>
+        <div class="field">
+          <label for="ovWatts">Electric Oven Power (Watts)</label>
+          <input type="number" id="ovWatts" min="1200" max="5000" step="100" value="2400" oninput="clearChips('ovChips'); calc();" />
+          <div class="chip-row" id="ovChips">
+            <button type="button" class="mini-chip" onclick="pickOvW(this, 2000)">Small Fan (2,000W)</button>
+            <button type="button" class="mini-chip active" onclick="pickOvW(this, 2400)">UK Built-In Fan (2,400W)</button>
+            <button type="button" class="mini-chip" onclick="pickOvW(this, 2500)">US Standard (2,500W)</button>
+            <button type="button" class="mini-chip" onclick="pickOvW(this, 3000)">Large Static (3,000W)</button>
+          </div>
+        </div>
+
+        <div class="three-col">
+          <div class="field">
+            <label for="ovPre">Preheat (mins)</label>
+            <input type="number" id="ovPre" min="0" max="25" step="1" value="12" oninput="clearMealTabs(); calc();" />
+          </div>
+          <div class="field">
+            <label for="ovCook">Cook Time (mins)</label>
+            <input type="number" id="ovCook" min="5" max="180" step="1" value="35" oninput="clearMealTabs(); calc();" />
+          </div>
+          <div class="field">
+            <label for="ovDuty">Thermostat (%)</label>
+            <input type="number" id="ovDuty" min="35" max="100" step="5" value="60" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="group-title">4. Payback Check (Optional)</div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="fryerPrice"><span id="priceLabel">Air Fryer Purchase Price (£)</span></label>
+          <input type="number" id="fryerPrice" min="0" max="600" step="5" value="90" oninput="calc()" />
+        </div>
+      </section>
+
+      <!-- Right Live Results -->
+      <section class="panel panel-dark" aria-label="Air Fryer vs. Oven Cost Comparison">
+        <div class="hero-result" id="heroBox">
+          <div class="res-kicker" id="winnerKicker">Air Fryer Wins (70% Less Electricity)</div>
+          <div class="res-big" id="yearlySavings">£78.19 / yr</div>
+          <div class="res-sub" id="mealSavingsSub">Saves £0.30 per meal (£6.52 / month at 5 meals/wk)</div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Air Fryer Cost / Meal</small>
+            <strong id="afMealCost">£0.13</strong>
+            <span id="afMealMeta">0.40 kWh | 23 mins total</span>
+          </div>
+          <div class="dark-stat">
+            <small>Electric Oven Cost / Meal</small>
+            <strong id="ovMealCost">£0.43</strong>
+            <span id="ovMealMeta">1.32 kWh | 47 mins total</span>
+          </div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Kitchen Time Saved</small>
+            <strong id="timeSavedYr" style="color:var(--volt);">104 hrs / yr</strong>
+            <span id="timeSavedMeal">24 mins faster per meal</span>
+          </div>
+          <div class="dark-stat">
+            <small>Air Fryer Payback Time</small>
+            <strong id="paybackOut">13.8 months</strong>
+            <span id="paybackMeals">About 300 meals to break even</span>
+          </div>
+        </div>
+
+        <div class="dark-block">
+          <div class="dark-block-head">
+            <span>Yearly Cooking Cost Comparison</span>
+            <span id="yearlyMealsTag" style="color:var(--volt);">260 meals / yr</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Air Fryer</span><strong id="barAfVal">£34.00 / yr</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-af" id="barAf" style="width:30%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Electric Oven</span><strong id="barOvVal">£112.19 / yr</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-ov" id="barOv" style="width:100%;"></div></div>
+          </div>
+        </div>
+
+        <div class="tip-pill" id="batchTip">
+          Single-batch cooking gives the biggest win. Try sliding Air Fryer Batches to 3 or 4 if you cook for a large family to see where the full oven catches up.
+        </div>
+
+        <button type="button" class="btn btn-volt print-hide" style="width:100%;" onclick="window.print()">
+          Print / Save PDF Cost Breakdown
+        </button>
+      </section>
+    </div>
+
+    <!-- Plain HTML Internal Links -->
+    <div class="related-strip print-hide">
+      <a class="rel-card" href="/calculators/space-heater-electricity-cost">
+        <div>
+          <strong>Space Heater Cost</strong>
+          <span>Hourly &amp; monthly 2027 heating bills</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/dehumidifier-vs-tumble-dryer-cost">
+        <div>
+          <strong>Dehumidifier vs. Dryer</strong>
+          <span>Compare winter laundry costs</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/ev-home-charging-cost">
+        <div>
+          <strong>EV Charging Cost</strong>
+          <span>Home tariffs vs. petrol &amp; gas</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+    </div>
+
+    <article class="content-card">
+      <h2>2027 Meal-by-Meal Running Cost Table (UK &amp; US)</h2>
+      <p>
+        Every meal below compares a <strong>1,500W single-basket air fryer</strong> (65% thermostat duty cycle after preheat) against a built-in electric oven (60% duty cycle after preheat: 2,400W UK fan oven at <strong>32.69p/kWh</strong> Jan to Mar 2027 Ofgem cap, and 2,500W US oven at <strong>18.17c/kWh</strong> EIA average).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Everyday Meal (1 Batch)</th>
+              <th>Air Fryer kWh</th>
+              <th>UK Air Fryer vs. Oven</th>
+              <th>US Air Fryer vs. Oven</th>
+              <th>Energy Saved</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Frozen Chips / Fries</td>
+              <td>0.32 kWh</td>
+              <td>£0.10 vs. £0.35</td>
+              <td>$0.06 vs. $0.20</td>
+              <td>70% to 72%</td>
+            </tr>
+            <tr>
+              <td>Chicken Breasts / Thighs</td>
+              <td>0.40 kWh</td>
+              <td>£0.13 vs. £0.43</td>
+              <td>$0.07 vs. $0.25</td>
+              <td>70% to 71%</td>
+            </tr>
+            <tr>
+              <td>Salmon Fillets / Sausages</td>
+              <td>0.24 kWh</td>
+              <td>£0.08 vs. £0.30</td>
+              <td>$0.04 vs. $0.18</td>
+              <td>74% to 75%</td>
+            </tr>
+            <tr>
+              <td>Jacket / Baked Potato</td>
+              <td>0.73 kWh</td>
+              <td>£0.24 vs. £0.63</td>
+              <td>$0.13 vs. $0.36</td>
+              <td>62% to 63%</td>
+            </tr>
+            <tr>
+              <td>Small Roast Chicken (1.4 kg)</td>
+              <td>0.86 kWh</td>
+              <td>£0.28 vs. £0.69</td>
+              <td>$0.16 vs. $0.40</td>
+              <td>60% to 61%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why Air Fryers Use Less Electricity Than Full Ovens</h2>
+      <p>
+        A built-in electric oven has to heat a large 60 to 70 litre metal cavity to 200°C (400°F) before your food even starts cooking. That 10 to 15 minute preheat runs the heating element at 100% power. An air fryer blows fast hot air inside a compact 4 to 8 litre drawer, so it reaches cooking heat in 2 to 3 minutes and finishes most weeknight meals 25% to 40% faster.
+      </p>
+
+      <h2>How This Calculator Computes Real Energy Use</h2>
+      <ul>
+        <li><strong>Preheat Energy:</strong> (Watts / 1,000) x (Preheat Minutes / 60) at 100% full power.</li>
+        <li><strong>Cooking Energy:</strong> (Watts / 1,000) x (Cook Minutes / 60) x Thermostat Duty Cycle % (elements switch on and off to hold temperature once hot).</li>
+        <li><strong>Multi-Batch Air Fryer Rule:</strong> Batch 1 includes preheat plus cook time; batches 2, 3, and 4 skip preheating because the basket is already hot.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>What if I have a gas oven instead of an electric oven?</h3>
+      <p>
+        Gas costs much less per kWh than electricity in both the UK and US. Even though gas ovens waste more heat than electric ovens, a typical gas oven meal often costs about the same as an electric air fryer (roughly 12p to 18p in the UK). With a gas oven, an air fryer is still great for speed, crispy food, and keeping your kitchen cool in summer, though pure bill savings are smaller.
+      </p>
+
+      <h3>Does a dual-zone 2,400W air fryer waste more electricity than a 1,500W model?</h3>
+      <p>
+        Only if you run both drawers when one drawer would fit your food. If you use just one drawer on a dual-zone machine, it typically draws around 1,200W to 1,400W. Running both drawers together at 2,400W for a full meal still uses roughly half the electricity of a 2,400W built-in oven because you avoid long preheating and cook faster.
+      </p>
+
+      <h3>When should I use my oven instead of my air fryer?</h3>
+      <p>
+        Use the oven for big family roasts, multiple baking trays, large lasagnes, or any meal that would force you to cook 3 or 4 back-to-back batches in a small air fryer basket. At 4 batches, a 1,500W air fryer uses about 1.38 kWh for chicken, slightly more than a single 2,400W fan oven run (1.32 kWh).
+      </p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+
+  <script>
+    var TARIFFS = {
+      UK: [
+        { name: "UK Ofgem Cap (Jan to Mar 2027) - 32.69p/kWh", rate: 32.69 },
+        { name: "UK Ofgem Cap (Oct to Dec 2026) - 26.32p/kWh", rate: 26.32 },
+        { name: "UK Typical Fixed Tariff - 28.00p/kWh", rate: 28.00 },
+        { name: "UK Off-Peak Rate - 14.00p/kWh", rate: 14.00 }
+      ],
+      US: [
+        { name: "US National Average (EIA) - 18.17c/kWh", rate: 18.17 },
+        { name: "California Average - 30.86c/kWh", rate: 30.86 },
+        { name: "New York Average - 28.42c/kWh", rate: 28.42 },
+        { name: "New Jersey Average - 24.64c/kWh", rate: 24.64 },
+        { name: "Illinois Average - 19.14c/kWh", rate: 19.14 },
+        { name: "Texas Average - 15.91c/kWh", rate: 15.91 },
+        { name: "Florida Average - 14.74c/kWh", rate: 14.74 }
+      ]
+    };
+
+    var region = "UK";
+
+    function setRegion(r) {
+      region = r;
+      document.getElementById("btnUK").classList.toggle("active", r === "UK");
+      document.getElementById("btnUS").classList.toggle("active", r === "US");
+
+      var sel = document.getElementById("tariffPreset");
+      sel.innerHTML = "";
+      TARIFFS[r].forEach(function (t, i) {
+        var opt = document.createElement("option");
+        opt.value = t.rate;
+        opt.textContent = t.name;
+        if (i === 0) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      document.getElementById("elecRate").value = TARIFFS[r][0].rate;
+
+      if (r === "UK") {
+        document.getElementById("rateLabel").textContent = "Rate (pence / kWh)";
+        document.getElementById("priceLabel").textContent = "Air Fryer Purchase Price (£)";
+        if (Number(document.getElementById("ovWatts").value) === 2500) document.getElementById("ovWatts").value = 2400;
+        if (Number(document.getElementById("fryerPrice").value) === 100) document.getElementById("fryerPrice").value = 90;
+      } else {
+        document.getElementById("rateLabel").textContent = "Rate (cents / kWh)";
+        document.getElementById("priceLabel").textContent = "Air Fryer Purchase Price ($)";
+        if (Number(document.getElementById("ovWatts").value) === 2400) document.getElementById("ovWatts").value = 2500;
+        if (Number(document.getElementById("fryerPrice").value) === 90) document.getElementById("fryerPrice").value = 100;
+      }
+      calc();
+    }
+
+    function applyTariff() {
+      document.getElementById("elecRate").value = document.getElementById("tariffPreset").value;
+      calc();
+    }
+
+    function clearMealTabs() {
+      document.querySelectorAll(".meal-bar .filter-btn").forEach(function (b) { b.classList.remove("active"); });
+    }
+
+    function pickMeal(btn, afPre, afCook, ovPre, ovCook) {
+      clearMealTabs();
+      btn.classList.add("active");
+      document.getElementById("afPre").value = afPre;
+      document.getElementById("afCook").value = afCook;
+      document.getElementById("ovPre").value = ovPre;
+      document.getElementById("ovCook").value = ovCook;
+      calc();
+    }
+
+    function clearChips(id) {
+      document.querySelectorAll("#" + id + " .mini-chip").forEach(function (c) { c.classList.remove("active"); });
+    }
+
+    function pickAfW(btn, w) {
+      clearChips("afChips");
+      btn.classList.add("active");
+      document.getElementById("afWatts").value = w;
+      calc();
+    }
+
+    function pickOvW(btn, w) {
+      clearChips("ovChips");
+      btn.classList.add("active");
+      document.getElementById("ovWatts").value = w;
+      calc();
+    }
+
+    function fmtMoney(v) {
+      var sym = region === "UK" ? "£" : "$";
+      return sym + Math.abs(v).toFixed(2);
+    }
+
+    function calc() {
+      var rate = Math.max(0, Number(document.getElementById("elecRate").value) || 0) / 100;
+      var mealsWk = Number(document.getElementById("mealsWk").value) || 1;
+      var mealsYr = mealsWk * 52;
+      var batches = Number(document.getElementById("batches").value) || 1;
+
+      var afW = Math.max(200, Number(document.getElementById("afWatts").value) || 1500);
+      var afPre = Math.max(0, Number(document.getElementById("afPre").value) || 0);
+      var afCook = Math.max(1, Number(document.getElementById("afCook").value) || 20);
+      var afDuty = Math.min(100, Math.max(20, Number(document.getElementById("afDuty").value) || 65)) / 100;
+
+      var ovW = Math.max(500, Number(document.getElementById("ovWatts").value) || 2400);
+      var ovPre = Math.max(0, Number(document.getElementById("ovPre").value) || 0);
+      var ovCook = Math.max(1, Number(document.getElementById("ovCook").value) || 35);
+      var ovDuty = Math.min(100, Math.max(20, Number(document.getElementById("ovDuty").value) || 60)) / 100;
+
+      var fryerPrice = Math.max(0, Number(document.getElementById("fryerPrice").value) || 0);
+
+      document.getElementById("mealsWkVal").textContent = mealsWk + " / week";
+      document.getElementById("batchesVal").textContent = batches + (batches === 1 ? " batch" : " batches");
+      document.getElementById("yearlyMealsTag").textContent = mealsYr + " meals / yr";
+
+      var afKwh = (afW / 1000) * ((afPre / 60) + (afCook / 60) * afDuty * batches);
+      var ovKwh = (ovW / 1000) * ((ovPre / 60) + (ovCook / 60) * ovDuty);
+
+      var afMeal = afKwh * rate;
+      var ovMeal = ovKwh * rate;
+      var afYr = afMeal * mealsYr;
+      var ovYr = ovMeal * mealsYr;
+
+      var diffMeal = ovMeal - afMeal;
+      var diffYr = ovYr - afYr;
+      var diffMo = diffYr / 12;
+
+      var afMins = afPre + afCook * batches;
+      var ovMins = ovPre + ovCook;
+      var minsDiff = ovMins - afMins;
+      var hrsYrDiff = (minsDiff * mealsYr) / 60;
+
+      document.getElementById("afMealCost").textContent = fmtMoney(afMeal);
+      document.getElementById("afMealMeta").textContent = afKwh.toFixed(2) + " kWh | " + afMins + " mins total";
+      document.getElementById("ovMealCost").textContent = fmtMoney(ovMeal);
+      document.getElementById("ovMealMeta").textContent = ovKwh.toFixed(2) + " kWh | " + ovMins + " mins total";
+
+      var heroBox = document.getElementById("heroBox");
+      var tipEl = document.getElementById("batchTip");
+      heroBox.classList.remove("oven-win");
+      tipEl.classList.remove("warn");
+
+      if (diffMeal > 0.001) {
+        var pctSaved = Math.round((1 - (afKwh / Math.max(ovKwh, 0.001))) * 100);
+        document.getElementById("winnerKicker").textContent = "Air Fryer Wins (" + pctSaved + "% Less Electricity)";
+        document.getElementById("yearlySavings").textContent = fmtMoney(diffYr) + " / yr";
+        document.getElementById("mealSavingsSub").textContent =
+          "Saves " + fmtMoney(diffMeal) + " per meal (" + fmtMoney(diffMo) + " / month at " + mealsWk + " meals/wk)";
+
+        if (fryerPrice > 0) {
+          var months = (fryerPrice / diffYr) * 12;
+          var mealsBreak = Math.ceil(fryerPrice / diffMeal);
+          document.getElementById("paybackOut").textContent = months >= 24 ? (months / 12).toFixed(1) + " years" : months.toFixed(1) + " months";
+          document.getElementById("paybackMeals").textContent = "About " + mealsBreak.toLocaleString() + " meals to break even";
+        } else {
+          document.getElementById("paybackOut").textContent = "Already Paid";
+          document.getElementById("paybackMeals").textContent = "Enter fryer price to estimate";
+        }
+
+        if (batches >= 2) {
+          tipEl.textContent = "Even with " + batches + " air fryer batches, it still beats your oven by " + fmtMoney(diffMeal) + " per meal, though batch cooking takes longer.";
+        } else {
+          tipEl.textContent = "Single-batch cooking gives the biggest win. Try sliding Air Fryer Batches to 3 or 4 if you cook for a large family to see where the full oven catches up.";
+        }
+      } else if (diffMeal < -0.001) {
+        heroBox.classList.add("oven-win");
+        tipEl.classList.add("warn");
+        var ovPct = Math.round((1 - (ovKwh / Math.max(afKwh, 0.001))) * 100);
+        document.getElementById("winnerKicker").textContent = "Electric Oven Wins (" + ovPct + "% Less Electricity)";
+        document.getElementById("yearlySavings").textContent = fmtMoney(Math.abs(diffYr)) + " / yr";
+        document.getElementById("mealSavingsSub").textContent =
+          "Oven is " + fmtMoney(Math.abs(diffMeal)) + " cheaper here (" + batches + " air fryer batches cost more)";
+        document.getElementById("paybackOut").textContent = "No Payback";
+        document.getElementById("paybackMeals").textContent = "Oven costs less for this batch size";
+        tipEl.textContent = "Running " + batches + " back-to-back batches in an air fryer uses more energy than heating your built-in oven once. Use the oven for big family portions.";
+      } else {
+        document.getElementById("winnerKicker").textContent = "Exact Tie";
+        document.getElementById("yearlySavings").textContent = fmtMoney(0) + " / yr";
+        document.getElementById("mealSavingsSub").textContent = "Both appliances use the same electricity for this meal.";
+        document.getElementById("paybackOut").textContent = "Tie";
+        document.getElementById("paybackMeals").textContent = "Same running cost per meal";
+      }
+
+      var timeEl = document.getElementById("timeSavedYr");
+      if (minsDiff >= 0) {
+        timeEl.textContent = Math.round(hrsYrDiff) + " hrs / yr";
+        timeEl.style.color = "var(--volt)";
+        document.getElementById("timeSavedMeal").textContent = minsDiff + " mins faster per meal";
+      } else {
+        timeEl.textContent = Math.abs(Math.round(hrsYrDiff)) + " hrs slower";
+        timeEl.style.color = "#f59e0b";
+        document.getElementById("timeSavedMeal").textContent = Math.abs(minsDiff) + " mins slower (" + batches + " batches)";
+      }
+
+      document.getElementById("barAfVal").textContent = fmtMoney(afYr) + " / yr";
+      document.getElementById("barOvVal").textContent = fmtMoney(ovYr) + " / yr";
+      var maxYr = Math.max(afYr, ovYr, 0.01);
+      document.getElementById("barAf").style.width = Math.max(6, (afYr / maxYr) * 100) + "%";
+      document.getElementById("barOv").style.width = Math.max(6, (ovYr / maxYr) * 100) + "%";
+    }
+
+    setRegion("UK");
+  </script>
+</body>
+</html>
