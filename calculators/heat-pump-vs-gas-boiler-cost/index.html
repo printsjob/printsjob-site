@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heat Pump vs. Gas Boiler &amp; Furnace Running Cost Calculator (2027 UK &amp; US) | PrintsJob</title>
+  <meta name="description" content="Compare annual running costs of an air source or ground source heat pump vs. gas boiler, gas furnace, propane, heating oil, or electric heating using Jan 2027 UK Ofgem and US EIA rates. Includes break-even SCOP, standing charge savings, and payback." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://printsjob.com/calculators/heat-pump-vs-gas-boiler-cost" />
+  <link rel="icon" href="/static/favicon.ico" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+
+  <style>
+    .calc-page { padding: 34px 0 56px; }
+    .calc-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 12px 0 10px; line-height: 1.16; }
+    .calc-lead { color: var(--muted); max-width: 780px; margin: 0 0 20px; }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .preset-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-dark {
+      background: radial-gradient(125% 100% at 100% 0%, #1d2e2c 0%, #111317 60%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-dark);
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 900px) { .panel-dark { position: static; } }
+
+    .region-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .group-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .group-title.first { margin-top: 0; padding-top: 0; border-top: none; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.87rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .field label strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .field input[type="number"], .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .mini-chip {
+      padding: 5px 9px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .mini-chip:hover, .mini-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .toggle-card {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .toggle-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .toggle-meta strong { display: block; font-size: 0.86rem; }
+    .toggle-meta span { font-size: 0.76rem; color: var(--muted); }
+    .toggle-card input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+
+    .hero-result {
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.34);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .hero-result.fuel-win {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+    .res-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+    }
+    .hero-result.fuel-win .res-kicker { color: #38bdf8; }
+    .res-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-sub { font-size: 0.85rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .dark-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .dark-stat small { display: block; font-size: 0.74rem; color: var(--muted-dark); font-weight: 600; }
+    .dark-stat strong { display: block; font-size: 1.18rem; color: #ffffff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .dark-stat span { font-size: 0.75rem; color: #d4d4d8; font-variant-numeric: tabular-nums; }
+
+    .dark-block {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .dark-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .bar-row { margin-bottom: 10px; font-size: 0.81rem; color: #d4d4d8; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.11); overflow: hidden; margin-top: 5px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.22s ease; }
+    .bar-hp { background: var(--volt); }
+    .bar-fuel { background: #38bdf8; }
+
+    .breakeven-box {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.81rem;
+      color: #d1fae5;
+      margin-bottom: 14px;
+    }
+    .breakeven-box.warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #fef3c7;
+    }
+    .breakeven-box strong { display: block; font-size: 0.84rem; margin-bottom: 3px; color: #ffffff; }
+
+    .related-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .related-strip { grid-template-columns: 1fr; } }
+    .rel-card {
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .rel-card strong { display: block; font-size: 0.94rem; margin-bottom: 2px; }
+    .rel-card span { font-size: 0.81rem; color: var(--muted); }
+
+    .content-card {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    .content-card h2 { font-size: 1.35rem; margin: 22px 0 10px; }
+    .content-card h2:first-child { margin-top: 0; }
+    .content-card h3 { font-size: 1.03rem; margin: 18px 0 6px; }
+    .content-card p { color: var(--muted); margin: 0 0 12px; }
+    .content-card ul { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
+    .content-card li { margin-bottom: 6px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    @media print {
+      #pjSiteHeader, .site-footer, .preset-bar, .region-tabs, .chip-row, .print-hide { display: none !important; }
+      .panel-dark { background: #ffffff !important; color: #111317 !important; border: 1px solid #cbd5e1 !important; position: static; }
+      .res-big, .dark-stat strong, .dark-stat span, .res-sub, .dark-block-head, .bar-row, .breakeven-box, .breakeven-box strong { color: #111317 !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Heat Pump vs. Gas Boiler & Furnace Running Cost Calculator (2027 UK & US)",
+        "url": "https://printsjob.com/calculators/heat-pump-vs-gas-boiler-cost",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is an air source heat pump cheaper to run than a gas boiler in the UK in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Under the Jan to Mar 2027 UK Ofgem cap (32.69p/kWh electricity and 10.96p/kWh gas), a heat pump only needs a seasonal COP above 2.62 to beat an 88% efficient gas boiler. For a typical 3-bed home needing 12,000 kWh of heat, a heat pump at SCOP 3.5 costs £1,120.80 per year versus £1,494.55 for gas (£1,602.77 including the £108.22 gas standing charge)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a heat pump cheaper than a natural gas furnace in the US?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on your local electricity-to-gas price ratio and furnace efficiency. At the US average of 18.64 cents/kWh electricity and $1.59/therm natural gas, a heat pump at SCOP 3.2 saves about $143.49/year over an 80% AFUE furnace, while a 95% AFUE condensing gas furnace costs roughly the same ($856.63 vs. $873.75/year). Against propane ($2.82/gal), heating oil ($4.76/gal), or electric baseboards, a heat pump saves $980 to $1,920 per year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Break-Even SCOP (Spark Gap) for a heat pump?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Break-Even SCOP equals (Electricity Price per kWh / Fuel Price per kWh) multiplied by your current boiler or furnace efficiency. Whenever your heat pump's seasonal COP is higher than that number, the heat pump costs less to run per unit of heat delivered."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What UK heat pump grants are available in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under the Boiler Upgrade Scheme in England and Wales, homeowners can claim £7,500 toward an air-to-water or ground source heat pump, £2,500 for an air-to-air heat pump, and up to £9,000 for eligible off-gas-grid homes replacing oil or LPG heating until 31 March 2027. Scotland also offers up to £7,500 in grants (up to £9,000 rural) plus interest-free loans."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container calc-page">
+    <span class="pill"><span class="pill-dot"></span> Updated for Jan 2027 UK Ofgem Cap &amp; US EIA Rates</span>
+    <h1>Heat Pump vs. Gas Boiler &amp; Furnace Running Cost Calculator</h1>
+    <p class="calc-lead">
+      Compare yearly home heating bills between an air source or ground source heat pump and a gas boiler, gas furnace, propane, heating oil, or electric system. Includes Break-Even SCOP, UK gas standing charge removal, grant payback, and CO2 savings.
+    </p>
+
+    <!-- One-Click Home Size Presets -->
+    <div class="preset-bar">
+      <span class="preset-label">Home Heat Demand Presets:</span>
+      <button type="button" class="filter-btn" onclick="pickHome(this, 8000)">Small / Well-Insulated (8,000 kWh)</button>
+      <button type="button" class="filter-btn active" onclick="pickHome(this, 12000)">3-Bed Semi / Avg Home (12,000 kWh)</button>
+      <button type="button" class="filter-btn" onclick="pickHome(this, 15000)">2,000 sq ft US Home (15,000 kWh)</button>
+      <button type="button" class="filter-btn" onclick="pickHome(this, 20000)">Large / Older Home (20,000 kWh)</button>
+    </div>
+
+    <div class="calc-grid">
+      <!-- Left Inputs -->
+      <section class="panel" aria-label="Heating System Comparison Inputs">
+        <div class="region-tabs">
+          <button type="button" class="tab-btn active" id="btnUK" onclick="setRegion('UK')">UK (£ &amp; 2027 Cap)</button>
+          <button type="button" class="tab-btn" id="btnUS" onclick="setRegion('US')">US ($ &amp; Therms/Gal)</button>
+        </div>
+
+        <div class="group-title first">1. Annual Home Heat Demand</div>
+        <div class="field">
+          <label for="heatDemand">
+            <span>Yearly Heat Needed (Space + Hot Water)</span>
+            <strong id="heatDemandVal">12,000 kWh / yr</strong>
+          </label>
+          <input type="range" id="heatDemand" min="4000" max="32000" step="500" value="12000" oninput="clearHomeTabs(); calc();" />
+          <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;" id="heatSubNote">
+            Tip: Look at your last 12 months of gas kWh on your bill and multiply by 0.85 to estimate real heat demand.
+          </div>
+        </div>
+
+        <div class="group-title">2. Your Current Heating System</div>
+        <div class="two-col">
+          <div class="field">
+            <label for="fuelType">Current Fuel / Boiler Type</label>
+            <select id="fuelType" onchange="applyFuelDefaults()"></select>
+          </div>
+          <div class="field">
+            <label for="fuelPrice"><span id="fuelPriceLabel">Gas Unit Rate (pence / kWh)</span></label>
+            <input type="number" id="fuelPrice" step="0.01" min="0.01" value="10.96" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fuelEff">
+            <span id="fuelEffLabel">Boiler / Furnace Seasonal Efficiency</span>
+            <strong id="fuelEffVal">88%</strong>
+          </label>
+          <input type="range" id="fuelEff" min="65" max="100" step="1" value="88" oninput="calc()" />
+          <div class="chip-row" id="effChips">
+            <button type="button" class="mini-chip" onclick="setEff(75)">Old Boiler (75%)</button>
+            <button type="button" class="mini-chip" onclick="setEff(80)">80% AFUE Furnace</button>
+            <button type="button" class="mini-chip active" onclick="setEff(88)">Modern Condensing (88%)</button>
+            <button type="button" class="mini-chip" onclick="setEff(95)">High-Eff 95% AFUE</button>
+          </div>
+        </div>
+
+        <label class="toggle-card active" id="standingWrap">
+          <div class="toggle-meta">
+            <strong>Remove Gas Meter (Drop Gas Standing Charge)</strong>
+            <span>Saves £108.22/year (29.65p/day Jan 2027 Ofgem cap) if you go 100% electric</span>
+          </div>
+          <input type="checkbox" id="dropStanding" checked onchange="syncStanding()" />
+        </label>
+
+        <div class="group-title">3. Heat Pump Efficiency &amp; Electricity Rate</div>
+        <div class="two-col">
+          <div class="field">
+            <label for="elecPreset">Electricity Tariff Preset</label>
+            <select id="elecPreset" onchange="applyElecPreset()"></select>
+          </div>
+          <div class="field">
+            <label for="elecRate"><span id="elecRateLabel">Electricity Rate (pence / kWh)</span></label>
+            <input type="number" id="elecRate" step="0.01" min="1" value="32.69" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="hpScop">
+            <span>Heat Pump Seasonal Efficiency (SCOP)</span>
+            <strong id="hpScopVal">3.50 (350% eff.)</strong>
+          </label>
+          <input type="range" id="hpScop" min="2.0" max="5.0" step="0.1" value="3.5" oninput="clearChips('scopChips'); calc();" />
+          <div class="chip-row" id="scopChips">
+            <button type="button" class="mini-chip" onclick="pickScop(this, 2.8)">Cold Climate (2.8)</button>
+            <button type="button" class="mini-chip" onclick="pickScop(this, 3.2)">Standard Air Source (3.2)</button>
+            <button type="button" class="mini-chip active" onclick="pickScop(this, 3.5)">Well-Designed ASHP (3.5)</button>
+            <button type="button" class="mini-chip" onclick="pickScop(this, 4.2)">Ground Source (4.2)</button>
+          </div>
+        </div>
+
+        <div class="group-title">4. Upgrade Payback (Optional)</div>
+        <div class="field" style="margin-bottom:0;">
+          <label for="netInstall"><span id="installLabel">Net Extra Upfront Cost After £7,500 BUS Grant (£)</span></label>
+          <input type="number" id="netInstall" min="0" max="40000" step="250" value="4500" oninput="calc()" />
+          <div style="font-size:0.77rem;color:var(--muted);margin-top:4px;" id="grantHint">
+            England &amp; Wales BUS grant: £7,500 (£9,000 off-gas oil/LPG until Mar 31, 2027). Set to 0 to skip payback.
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Live Results -->
+      <section class="panel panel-dark" aria-label="Heat Pump Running Cost Results">
+        <div class="hero-result" id="heroBox">
+          <div class="res-kicker" id="winnerKicker">Heat Pump Wins (30% Lower Annual Bill)</div>
+          <div class="res-big" id="annualDiff">£481.97 / yr</div>
+          <div class="res-sub" id="monthlyDiffSub">Saves £40.16 / month (includes £108.22 gas meter savings)</div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Heat Pump Yearly Bill</small>
+            <strong id="hpCostOut">£1,120.80</strong>
+            <span id="hpKwhOut">3,429 kWh electricity / yr</span>
+          </div>
+          <div class="dark-stat">
+            <small id="fuelCostTitle">Gas Boiler Yearly Bill</small>
+            <strong id="fuelCostOut">£1,602.77</strong>
+            <span id="fuelInputOut">13,636 kWh gas + £108 SC</span>
+          </div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Break-Even SCOP Needed</small>
+            <strong id="breakevenOut" style="color:var(--volt);">2.62</strong>
+            <span id="sparkGapOut">Spark gap ratio: 2.98x</span>
+          </div>
+          <div class="dark-stat">
+            <small>Payback &amp; Carbon Cut</small>
+            <strong id="paybackOut">9.3 years</strong>
+            <span id="co2Out">Cuts ~1,947 kg CO2 / year</span>
+          </div>
+        </div>
+
+        <div class="dark-block">
+          <div class="dark-block-head">
+            <span>Annual Heating Cost Visual</span>
+            <span id="unitHeatTag" style="color:var(--volt);">9.3p vs 12.5p / kWh heat</span>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Heat Pump (SCOP <span id="barScopTxt">3.5</span>)</span><strong id="barHpVal">£1,120.80 / yr</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-hp" id="barHp" style="width:70%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span id="barFuelLabel">Current Gas Boiler (88%)</span><strong id="barFuelVal">£1,602.77 / yr</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-fuel" id="barFuel" style="width:100%;"></div></div>
+          </div>
+        </div>
+
+        <div class="breakeven-box" id="verdictBox">
+          <strong id="verdictTitle">Clears Break-Even SCOP With Room to Spare</strong>
+          <div id="verdictText">
+            At your rates, any heat pump SCOP above 2.62 beats your gas boiler. Moving to a 22p/kWh smart heat pump tariff drops your bill further to £754.29/year.
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-volt print-hide" style="width:100%;" onclick="window.print()">
+          Print / Save PDF Heating Comparison
+        </button>
+      </section>
+    </div>
+
+    <!-- Plain HTML Internal Links -->
+    <div class="related-strip print-hide">
+      <a class="rel-card" href="/calculators/space-heater-electricity-cost">
+        <div>
+          <strong>Space Heater Calculator</strong>
+          <span>Room-by-room winter heating bills</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/ev-home-charging-cost">
+        <div>
+          <strong>EV Home Charging Cost</strong>
+          <span>Compare smart tariffs vs. petrol/gas</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/electric-blanket-vs-space-heater-cost">
+        <div>
+          <strong>Electric Blanket vs. Heater</strong>
+          <span>Save 95% on overnight bedroom heat</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">&rarr;</span>
+      </a>
+    </div>
+
+    <article class="content-card">
+      <h2>UK 2027 Running Cost Table (12,000 kWh Annual Heat Demand)</h2>
+      <p>
+        Costs below compare common UK home heating setups for a typical 3-bed semi-detached house under the <strong>1 January to 31 March 2027 Ofgem Direct Debit price cap</strong> (32.69p/kWh electricity, 10.96p/kWh gas, 29.65p/day gas standing charge).
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>UK Heating Setup</th>
+              <th>Annual Energy Input</th>
+              <th>Estimated Yearly Bill</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Air Source Heat Pump (SCOP 3.5, 22p Smart HP Tariff)</td>
+              <td>3,429 kWh electricity</td>
+              <td>£754.29 / yr</td>
+            </tr>
+            <tr>
+              <td>Ground Source Heat Pump (SCOP 4.2, 32.69p Cap)</td>
+              <td>2,857 kWh electricity</td>
+              <td>£934.00 / yr</td>
+            </tr>
+            <tr>
+              <td>Heating Oil Boiler (85% eff., 72p/litre)</td>
+              <td>14,118 kWh (1,364 L)</td>
+              <td>£982.10 / yr</td>
+            </tr>
+            <tr>
+              <td>Air Source Heat Pump (SCOP 3.5, 32.69p Cap)</td>
+              <td>3,429 kWh electricity</td>
+              <td>£1,120.80 / yr</td>
+            </tr>
+            <tr>
+              <td>Air Source Heat Pump (SCOP 3.2, 32.69p Cap)</td>
+              <td>3,750 kWh electricity</td>
+              <td>£1,225.88 / yr</td>
+            </tr>
+            <tr>
+              <td>Gas Boiler (88% eff., 10.96p Cap, fuel only)</td>
+              <td>13,636 kWh gas</td>
+              <td>£1,494.55 / yr</td>
+            </tr>
+            <tr>
+              <td>Gas Boiler + Gas Standing Charge (£108.22/yr)</td>
+              <td>13,636 kWh gas</td>
+              <td>£1,602.77 / yr</td>
+            </tr>
+            <tr>
+              <td>Electric Radiators (100% eff., 32.69p Cap)</td>
+              <td>12,000 kWh electricity</td>
+              <td>£3,922.80 / yr</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>US 2026-2027 Running Cost Table (15,000 kWh / 51.2 MMBtu Heat Demand)</h2>
+      <p>
+        Numbers below model a typical 2,000 sq ft US home using late-2026 EIA national residential averages: <strong>18.64c/kWh electricity</strong>, <strong>$1.59/therm natural gas</strong>, <strong>$2.82/gallon propane</strong>, and <strong>$4.76/gallon heating oil</strong>.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>US Heating Setup</th>
+              <th>Annual Fuel / Electricity</th>
+              <th>Estimated Yearly Bill</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>High-Efficiency Gas Furnace (95% AFUE, $1.59/therm)</td>
+              <td>539 therms gas</td>
+              <td>$856.63 / yr</td>
+            </tr>
+            <tr>
+              <td>Heat Pump (SCOP 3.2 / ~10.9 HSPF2, 18.64c/kWh)</td>
+              <td>4,688 kWh electricity</td>
+              <td>$873.75 / yr</td>
+            </tr>
+            <tr>
+              <td>Cold-Climate Heat Pump (SCOP 2.8 / ~9.6 HSPF2, 18.64c/kWh)</td>
+              <td>5,357 kWh electricity</td>
+              <td>$998.57 / yr</td>
+            </tr>
+            <tr>
+              <td>Standard Gas Furnace (80% AFUE, $1.59/therm)</td>
+              <td>640 therms gas</td>
+              <td>$1,017.24 / yr</td>
+            </tr>
+            <tr>
+              <td>Propane Furnace (85% AFUE, $2.82/gal)</td>
+              <td>658 gallons propane</td>
+              <td>$1,856.75 / yr</td>
+            </tr>
+            <tr>
+              <td>Heating Oil Furnace (83% AFUE, $4.76/gal)</td>
+              <td>445 gallons oil</td>
+              <td>$2,119.34 / yr</td>
+            </tr>
+            <tr>
+              <td>Electric Baseboard / Furnace (100%, 18.64c/kWh)</td>
+              <td>15,000 kWh electricity</td>
+              <td>$2,796.00 / yr</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How the Break-Even SCOP Formula Works</h2>
+      <p>
+        Unlike a boiler or space heater that burns fuel or heats a wire, a heat pump moves existing heat from outdoor air into your home. A SCOP of 3.5 means it delivers 3.5 kWh of heat for every 1 kWh of electricity it uses.
+      </p>
+      <ul>
+        <li><strong>Heat Pump Yearly Cost:</strong> (Annual Heat Demand / SCOP) x Electricity Price per kWh.</li>
+        <li><strong>Boiler / Furnace Yearly Cost:</strong> (Annual Heat Demand / Seasonal Efficiency) x Fuel Price per kWh (+ Gas Standing Charge if applicable).</li>
+        <li><strong>Break-Even SCOP:</strong> (Electricity Price per kWh / Fuel Price per kWh) x Boiler Efficiency. If your real SCOP beats this number, the heat pump wins on running cost.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Why do some homes see higher electricity bills after fitting a heat pump?</h3>
+      <p>
+        Two common setup mistakes cause high bills: undersized radiators that force the heat pump to run at high water flow temperatures (55°C+ instead of 40°C to 45°C, which drops SCOP from 3.8 down to 2.4), and staying on a flat standard tariff instead of a time-of-use heat pump tariff. Ask your installer for a full room-by-room heat loss calculation before signing.
+      </p>
+
+      <h3>What happens to heat pump costs during freezing winter weeks?</h3>
+      <p>
+        When outdoor temperatures drop below freezing, air source heat pump efficiency dips temporarily. If you live in a cold US state like Minnesota, Maine, or Vermont, lower the SCOP slider to 2.5 to 2.8 to see realistic cold-climate winter costs, or consider a dual-fuel setup that runs the heat pump on mild days and switches to gas on sub-zero nights.
+      </p>
+
+      <h3>How do I convert my US gas bill in therms or CCF to this calculator?</h3>
+      <p>
+        Switch the top toggle to <strong>US ($ &amp; Therms/Gal)</strong> and enter your utility's exact price per therm directly (1 therm equals 29.31 kWh, and 1 CCF of natural gas is roughly 1.038 therms). If you know your annual therms used for heating, multiply therms by 25 to estimate your home's delivered heat demand in kWh (assuming an 85% furnace).
+      </p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+
+  <script>
+    var KWH_PER_THERM = 29.3071;
+    var KWH_PER_GAL_PROPANE = 26.802;
+    var KWH_PER_GAL_OIL = 40.59;
+    var KWH_PER_LITRE_UK_OIL = 10.35;
+    var KWH_PER_LITRE_UK_LPG = 7.08;
+    var UK_GAS_STANDING_YR = 0.2965 * 365;
+
+    var FUELS = {
+      UK: [
+        { id: "uk_gas", name: "Mains Gas Boiler", unitLabel: "Gas Unit Rate (pence / kWh)", defPrice: 10.96, defEff: 88, kwhPerUnit: 1, minorUnit: true, co2: 0.183, isGas: true, unitText: "kWh gas" },
+        { id: "uk_oil", name: "Heating Oil Boiler (Kerosene)", unitLabel: "Heating Oil Price (pence / litre)", defPrice: 72.0, defEff: 85, kwhPerUnit: KWH_PER_LITRE_UK_OIL, minorUnit: true, co2: 0.247, isGas: false, unitText: "L oil" },
+        { id: "uk_lpg", name: "LPG Boiler (Bulk Tank)", unitLabel: "LPG Price (pence / litre)", defPrice: 62.0, defEff: 88, kwhPerUnit: KWH_PER_LITRE_UK_LPG, minorUnit: true, co2: 0.214, isGas: false, unitText: "L LPG" },
+        { id: "uk_elec", name: "Electric Radiators / Baseboard", unitLabel: "Electric Rate (pence / kWh)", defPrice: 32.69, defEff: 100, kwhPerUnit: 1, minorUnit: true, co2: 0.16, isGas: false, unitText: "kWh elec", useElecRate: true }
+      ],
+      US: [
+        { id: "us_gas", name: "Natural Gas Furnace / Boiler", unitLabel: "Natural Gas Price ($ / therm)", defPrice: 1.59, defEff: 85, kwhPerUnit: KWH_PER_THERM, minorUnit: false, co2: 0.183, isGas: false, unitText: "therms" },
+        { id: "us_prop", name: "Propane Furnace", unitLabel: "Propane Price ($ / US gallon)", defPrice: 2.82, defEff: 85, kwhPerUnit: KWH_PER_GAL_PROPANE, minorUnit: false, co2: 0.214, isGas: false, unitText: "gal propane" },
+        { id: "us_oil", name: "Heating Oil Furnace", unitLabel: "Heating Oil Price ($ / US gallon)", defPrice: 4.76, defEff: 83, kwhPerUnit: KWH_PER_GAL_OIL, minorUnit: false, co2: 0.247, isGas: false, unitText: "gal oil" },
+        { id: "us_elec", name: "Electric Baseboard / Furnace", unitLabel: "Electric Rate (cents / kWh)", defPrice: 18.64, defEff: 100, kwhPerUnit: 1, minorUnit: true, co2: 0.36, isGas: false, unitText: "kWh elec", useElecRate: true }
+      ]
+    };
+
+    var ELEC_PRESETS = {
+      UK: [
+        { name: "UK Jan-Mar 2027 Ofgem Cap - 32.69p/kWh", rate: 32.69 },
+        { name: "UK Smart Heat Pump Tariff Avg - 22.00p/kWh", rate: 22.00 },
+        { name: "UK Typical Fixed Tariff - 28.00p/kWh", rate: 28.00 },
+        { name: "UK Oct-Dec 2026 Cap - 26.32p/kWh", rate: 26.32 }
+      ],
+      US: [
+        { name: "US National Average (EIA) - 18.64c/kWh", rate: 18.64 },
+        { name: "California Average - 30.86c/kWh", rate: 30.86 },
+        { name: "Massachusetts / New England - 30.97c/kWh", rate: 30.97 },
+        { name: "New York Average - 28.42c/kWh", rate: 28.42 },
+        { name: "Illinois / Midwest Avg - 19.14c/kWh", rate: 19.14 },
+        { name: "Texas Average - 15.91c/kWh", rate: 15.91 },
+        { name: "Washington / Pacific NW - 15.00c/kWh", rate: 15.00 },
+        { name: "Florida Average - 14.74c/kWh", rate: 14.74 }
+      ]
+    };
+
+    var region = "UK";
+
+    function getFuelObj() {
+      var id = document.getElementById("fuelType").value;
+      var list = FUELS[region];
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === id) return list[i];
+      }
+      return list[0];
+    }
+
+    function setRegion(r) {
+      region = r;
+      document.getElementById("btnUK").classList.toggle("active", r === "UK");
+      document.getElementById("btnUS").classList.toggle("active", r === "US");
+
+      var fSel = document.getElementById("fuelType");
+      fSel.innerHTML = "";
+      FUELS[r].forEach(function (f, idx) {
+        var opt = document.createElement("option");
+        opt.value = f.id;
+        opt.textContent = f.name;
+        if (idx === 0) opt.selected = true;
+        fSel.appendChild(opt);
+      });
+
+      var eSel = document.getElementById("elecPreset");
+      eSel.innerHTML = "";
+      ELEC_PRESETS[r].forEach(function (p, idx) {
+        var opt = document.createElement("option");
+        opt.value = p.rate;
+        opt.textContent = p.name;
+        if (idx === 0) opt.selected = true;
+        eSel.appendChild(opt);
+      });
+      document.getElementById("elecRate").value = ELEC_PRESETS[r][0].rate;
+
+      if (r === "UK") {
+        document.getElementById("elecRateLabel").textContent = "Electricity Rate (pence / kWh)";
+        document.getElementById("installLabel").textContent = "Net Extra Upfront Cost After £7,500 BUS Grant (£)";
+        document.getElementById("grantHint").textContent = "England & Wales BUS grant: £7,500 (£9,000 off-gas oil/LPG until Mar 31, 2027). Set to 0 to skip payback.";
+        document.getElementById("netInstall").value = "4500";
+        document.getElementById("heatDemand").value = "12000";
+        document.getElementById("hpScop").value = "3.5";
+        document.getElementById("heatSubNote").textContent = "Tip: Take your last 12 months of gas kWh on your bill and multiply by 0.85 to estimate real heat demand.";
+      } else {
+        document.getElementById("elecRateLabel").textContent = "Electricity Rate (cents / kWh)";
+        document.getElementById("installLabel").textContent = "Net Extra Upfront Cost After Rebates ($)";
+        document.getElementById("grantHint").textContent = "Enter the net price difference vs. a new furnace after state or utility rebates. Set to 0 to skip payback.";
+        document.getElementById("netInstall").value = "5000";
+        document.getElementById("heatDemand").value = "15000";
+        document.getElementById("hpScop").value = "3.2";
+        document.getElementById("heatSubNote").textContent = "Tip: Multiply your annual heating gas therms by 25 to estimate delivered heat demand in kWh.";
+      }
+
+      applyFuelDefaults();
+    }
+
+    function applyFuelDefaults() {
+      var f = getFuelObj();
+      document.getElementById("fuelPriceLabel").textContent = f.unitLabel;
+      var priceEl = document.getElementById("fuelPrice");
+      priceEl.value = f.useElecRate ? document.getElementById("elecRate").value : f.defPrice;
+      priceEl.disabled = !!f.useElecRate;
+      document.getElementById("fuelEff").value = f.defEff;
+      document.getElementById("standingWrap").style.display = f.isGas ? "flex" : "none";
+      calc();
+    }
+
+    function applyElecPreset() {
+      document.getElementById("elecRate").value = document.getElementById("elecPreset").value;
+      var f = getFuelObj();
+      if (f.useElecRate) document.getElementById("fuelPrice").value = document.getElementById("elecRate").value;
+      calc();
+    }
+
+    function clearHomeTabs() {
+      document.querySelectorAll(".preset-bar .filter-btn").forEach(function (b) { b.classList.remove("active"); });
+    }
+
+    function pickHome(btn, kwh) {
+      clearHomeTabs();
+      btn.classList.add("active");
+      document.getElementById("heatDemand").value = kwh;
+      calc();
+    }
+
+    function setEff(val) {
+      document.getElementById("fuelEff").value = val;
+      calc();
+    }
+
+    function clearChips(id) {
+      document.querySelectorAll("#" + id + " .mini-chip").forEach(function (c) { c.classList.remove("active"); });
+    }
+
+    function pickScop(btn, s) {
+      clearChips("scopChips");
+      btn.classList.add("active");
+      document.getElementById("hpScop").value = s;
+      calc();
+    }
+
+    function syncStanding() {
+      var on = document.getElementById("dropStanding").checked;
+      document.getElementById("standingWrap").classList.toggle("active", on);
+      calc();
+    }
+
+    function fmtMoney(v) {
+      var sym = region === "UK" ? "£" : "$";
+      return sym + Math.abs(v).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtUnitHeat(majorPerKwh) {
+      return region === "UK" ? (majorPerKwh * 100).toFixed(1) + "p" : (majorPerKwh * 100).toFixed(1) + "c";
+    }
+
+    function calc() {
+      var f = getFuelObj();
+      var heatKwh = Number(document.getElementById("heatDemand").value) || 12000;
+      var elecMinor = Math.max(0.5, Number(document.getElementById("elecRate").value) || 18.64);
+      var elecMajor = elecMinor / 100;
+
+      if (f.useElecRate) {
+        document.getElementById("fuelPrice").value = elecMinor;
+      }
+
+      var rawFuelPrice = Math.max(0.01, Number(document.getElementById("fuelPrice").value) || f.defPrice);
+      var fuelPriceMajorPerUnit = f.minorUnit ? (rawFuelPrice / 100) : rawFuelPrice;
+      var fuelPricePerKwh = fuelPriceMajorPerUnit / f.kwhPerUnit;
+
+      var fuelEffPct = Number(document.getElementById("fuelEff").value) || 88;
+      var fuelEff = fuelEffPct / 100;
+      var scop = Number(document.getElementById("hpScop").value) || 3.5;
+      var netInstall = Math.max(0, Number(document.getElementById("netInstall").value) || 0);
+      var includeGasSC = f.isGas && document.getElementById("dropStanding").checked;
+      var gasSC = includeGasSC ? UK_GAS_STANDING_YR : 0;
+
+      /* Update Input Labels */
+      var mmbtu = (heatKwh * 3412.14) / 1000000;
+      document.getElementById("heatDemandVal").textContent =
+        region === "US"
+          ? heatKwh.toLocaleString() + " kWh (" + mmbtu.toFixed(1) + " MMBtu)"
+          : heatKwh.toLocaleString() + " kWh / yr";
+      document.getElementById("fuelEffVal").textContent = fuelEffPct + "%";
+      document.getElementById("hpScopVal").textContent =
+        region === "US"
+          ? scop.toFixed(1) + " (~" + (scop * 3.412).toFixed(1) + " HSPF2)"
+          : scop.toFixed(2) + " (" + Math.round(scop * 100) + "% eff.)";
+
+      /* Core Heating Math */
+      var fuelInputKwh = heatKwh / fuelEff;
+      var fuelUnits = fuelInputKwh / f.kwhPerUnit;
+      var fuelEnergyCost = fuelInputKwh * fuelPricePerKwh;
+      var fuelTotalCost = fuelEnergyCost + gasSC;
+
+      var hpElecKwh = heatKwh / scop;
+      var hpTotalCost = hpElecKwh * elecMajor;
+
+      var diffYr = fuelTotalCost - hpTotalCost;
+      var diffMo = diffYr / 12;
+
+      var sparkGap = elecMajor / Math.max(fuelPricePerKwh, 0.0001);
+      var breakevenScop = sparkGap * fuelEff;
+
+      /* Carbon Savings */
+      var gridCo2 = region === "UK" ? 0.16 : 0.36;
+      var co2Fuel = fuelInputKwh * f.co2;
+      var co2Hp = hpElecKwh * gridCo2;
+      var co2Saved = co2Fuel - co2Hp;
+
+      /* Populate Results */
+      var heroBox = document.getElementById("heroBox");
+      heroBox.classList.remove("fuel-win");
+
+      if (diffYr > 0.5) {
+        var pctLower = Math.round((diffYr / Math.max(fuelTotalCost, 1)) * 100);
+        document.getElementById("winnerKicker").textContent = "Heat Pump Wins (" + pctLower + "% Lower Annual Bill)";
+        document.getElementById("annualDiff").textContent = fmtMoney(diffYr) + " / yr";
+        document.getElementById("monthlyDiffSub").textContent =
+          "Saves " + fmtMoney(diffMo) + " / month" + (includeGasSC ? " (includes £108.22 gas meter savings)" : "");
+      } else if (diffYr < -0.5) {
+        heroBox.classList.add("fuel-win");
+        document.getElementById("winnerKicker").textContent = f.name + " Costs Less Right Now";
+        document.getElementById("annualDiff").textContent = "+" + fmtMoney(Math.abs(diffYr)) + " / yr";
+        document.getElementById("monthlyDiffSub").textContent =
+          "Heat pump costs " + fmtMoney(Math.abs(diffMo)) + " / month more at these rates";
+      } else {
+        document.getElementById("winnerKicker").textContent = "Roughly Equal Running Cost";
+        document.getElementById("annualDiff").textContent = fmtMoney(0) + " / yr";
+        document.getElementById("monthlyDiffSub").textContent = "Both systems cost nearly the same per year";
+      }
+
+      document.getElementById("hpCostOut").textContent = fmtMoney(hpTotalCost);
+      document.getElementById("hpKwhOut").textContent = Math.round(hpElecKwh).toLocaleString() + " kWh electricity / yr";
+      document.getElementById("fuelCostTitle").textContent = f.name + " Bill";
+      document.getElementById("fuelCostOut").textContent = fmtMoney(fuelTotalCost);
+      document.getElementById("fuelInputOut").textContent =
+        Math.round(fuelUnits).toLocaleString() + " " + f.unitText + (includeGasSC ? " + £108 SC" : "");
+
+      document.getElementById("breakevenOut").textContent = breakevenScop.toFixed(2);
+      document.getElementById("sparkGapOut").textContent = "Spark gap ratio: " + sparkGap.toFixed(2) + "x";
+
+      if (netInstall > 0 && diffYr > 1) {
+        var yrs = netInstall / diffYr;
+        document.getElementById("paybackOut").textContent = yrs > 30 ? "30+ years" : yrs.toFixed(1) + " years";
+      } else if (netInstall === 0) {
+        document.getElementById("paybackOut").textContent = "Running Only";
+      } else {
+        document.getElementById("paybackOut").textContent = "No Payback";
+      }
+
+      document.getElementById("co2Out").textContent =
+        co2Saved >= 0
+          ? "Cuts ~" + Math.round(co2Saved).toLocaleString() + " kg CO2 / yr"
+          : "Adds ~" + Math.round(Math.abs(co2Saved)).toLocaleString() + " kg CO2 / yr";
+
+      /* Cost per kWh of delivered heat */
+      var hpPerHeat = elecMajor / scop;
+      var fuelPerHeat = fuelPricePerKwh / fuelEff;
+      document.getElementById("unitHeatTag").textContent =
+        fmtUnitHeat(hpPerHeat) + " vs " + fmtUnitHeat(fuelPerHeat) + " / kWh heat";
+
+      document.getElementById("barScopTxt").textContent = scop.toFixed(1);
+      document.getElementById("barFuelLabel").textContent = f.name + " (" + fuelEffPct + "%)";
+      document.getElementById("barHpVal").textContent = fmtMoney(hpTotalCost) + " / yr";
+      document.getElementById("barFuelVal").textContent = fmtMoney(fuelTotalCost) + " / yr";
+
+      var maxCost = Math.max(hpTotalCost, fuelTotalCost, 1);
+      document.getElementById("barHp").style.width = Math.max(6, (hpTotalCost / maxCost) * 100) + "%";
+      document.getElementById("barFuel").style.width = Math.max(6, (fuelTotalCost / maxCost) * 100) + "%";
+
+      /* Smart Verdict Box */
+      var vBox = document.getElementById("verdictBox");
+      var vTitle = document.getElementById("verdictTitle");
+      var vText = document.getElementById("verdictText");
+      vBox.classList.remove("warn");
+
+      if (scop >= breakevenScop) {
+        vTitle.textContent = "Clears Break-Even SCOP (" + breakevenScop.toFixed(2) + ") Comfortably";
+        if (region === "UK" && elecMajor > 0.25) {
+          var smartBill = hpElecKwh * 0.22;
+          vText.textContent =
+            "At your rates, any SCOP above " + breakevenScop.toFixed(2) + " beats your current fuel. Switching to a 22p/kWh smart heat pump tariff drops your bill further to " + fmtMoney(smartBill) + "/year.";
+        } else {
+          vText.textContent =
+            "Your heat pump SCOP of " + scop.toFixed(1) + " sits comfortably above the " + breakevenScop.toFixed(2) + " break-even point, cutting annual fuel costs and carbon output at the same time.";
+        }
+      } else {
+        vBox.classList.add("warn");
+        vTitle.textContent = "Below Break-Even SCOP (" + breakevenScop.toFixed(2) + ") on Current Rates";
+        var targetElec = (fuelPricePerKwh / fuelEff) * scop * 100;
+        var unitTxt = region === "UK" ? "p/kWh" : "c/kWh";
+        vText.textContent =
+          "Because electricity is " + sparkGap.toFixed(2) + "x pricier per kWh than your fuel, a heat pump needs either a SCOP above " + breakevenScop.toFixed(2) + " or an electricity tariff below " + targetElec.toFixed(1) + unitTxt + " to beat fuel-only costs.";
+      }
+    }
+
+    setRegion("UK");
+  </script>
+</body>
+</html>
