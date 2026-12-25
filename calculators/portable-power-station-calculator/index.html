@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portable Power Station Size &amp; Runtime Calculator (Real AC/DC Math) | PrintsJob</title>
+  <meta name="description" content="Find the right portable power station size or check exact battery runtime for fridges, CPAPs, Wi-Fi routers, and camping gear. Accounts for AC inverter loss, standby drain, startup surge, and solar recharge." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://printsjob.com/calculators/portable-power-station-calculator" />
+  <link rel="icon" href="/static/favicon.ico" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+
+  <style>
+    .calc-page { padding: 34px 0 56px; }
+    .calc-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); margin: 12px 0 10px; line-height: 1.16; }
+    .calc-lead { color: var(--muted); max-width: 760px; margin: 0 0 22px; }
+
+    .scenario-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .scenario-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-dark {
+      background: radial-gradient(125% 100% at 100% 0%, #1d2e2c 0%, #111317 60%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-dark);
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 920px) { .panel-dark { position: static; } }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .panel-head h2 { font-size: 1.08rem; margin: 0; }
+    .panel-note { font-size: 0.8rem; color: var(--muted); }
+
+    .device-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .device-row {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px;
+      transition: border-color 0.16s ease, opacity 0.16s ease;
+    }
+    .device-row.off { opacity: 0.52; }
+    .device-row.on { border-color: var(--accent-border); }
+
+    .dev-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .dev-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+    .dev-check input { width: 17px; height: 17px; accent-color: var(--accent); cursor: pointer; }
+    .dev-wh { font-size: 0.82rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+    .dev-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 0.9fr;
+      gap: 8px;
+    }
+    @media (max-width: 600px) { .dev-inputs { grid-template-columns: 1fr 1fr; } }
+
+    .mini-field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .mini-field input, .mini-field select {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .add-custom-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .settings-grid {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 600px) { .settings-grid { grid-template-columns: 1fr; } }
+
+    .hero-result {
+      background: rgba(163, 230, 53, 0.12);
+      border: 1px solid rgba(163, 230, 53, 0.34);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .res-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--volt);
+    }
+    .res-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 4px 0;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .res-sub { font-size: 0.84rem; color: #d4d4d8; }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .dark-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .dark-stat small { display: block; font-size: 0.74rem; color: var(--muted-dark); font-weight: 600; }
+    .dark-stat strong { display: block; font-size: 1.18rem; color: #ffffff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .dark-stat span { font-size: 0.76rem; color: #d4d4d8; }
+
+    .dark-block {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .dark-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e4e4e7;
+      margin-bottom: 10px;
+    }
+    .station-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .st-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e4e4e7;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .st-chip.active, .st-chip:hover {
+      background: rgba(163, 230, 53, 0.18);
+      border-color: var(--volt);
+      color: var(--volt);
+    }
+
+    .dark-inline-input {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .dark-inline-input input, .dark-inline-input select {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(11, 14, 20, 0.65);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .coverage-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .coverage-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--volt);
+      transition: width 0.22s ease;
+    }
+    .coverage-fill.warn { background: #f59e0b; }
+    .coverage-text { font-size: 0.82rem; color: #e4e4e7; font-variant-numeric: tabular-nums; }
+
+    .related-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 720px) { .related-strip { grid-template-columns: 1fr; } }
+    .rel-card {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .rel-card strong { display: block; font-size: 0.96rem; margin-bottom: 2px; }
+    .rel-card span { font-size: 0.83rem; color: var(--muted); }
+
+    .content-card {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    .content-card h2 { font-size: 1.35rem; margin: 22px 0 10px; }
+    .content-card h2:first-child { margin-top: 0; }
+    .content-card h3 { font-size: 1.03rem; margin: 18px 0 6px; }
+    .content-card p { color: var(--muted); margin: 0 0 12px; }
+    .content-card ul { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
+    .content-card li { margin-bottom: 6px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    @media print {
+      #site-header-slot, #site-footer-slot, .scenario-bar, .add-custom-box, .station-chips, .print-hide { display: none !important; }
+      .panel-dark { background: #ffffff !important; color: #111317 !important; border: 1px solid #cbd5e1 !important; position: static; }
+      .res-big, .dark-stat strong, .dark-stat span, .res-sub, .coverage-text, .dark-block-head { color: #111317 !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How long will a 1000Wh portable power station run a full-size refrigerator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A typical full-size refrigerator averages around 65W over an hour because its compressor cycles on and off. On a 1,024Wh station at 85% AC inverter efficiency (870.4Wh usable) plus 15W of inverter standby draw, expect about 10.9 hours of real runtime."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does my power station drain faster than Wh divided by watts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Two hidden losses reduce runtime on AC outlets: inverter conversion loss (typically 12% to 15%) and constant inverter standby draw (usually 15W to 30W whenever the AC button is switched on). Using 12V DC or USB-C ports skips the AC inverter and gives longer runtimes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How fast does a 200W or 400W solar panel recharge a 1,024Wh station?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In good sunlight, portable solar panels deliver around 70% of their rated wattage. Recharging a 1,024Wh station from 20% to 100% (819Wh needed) takes about 5.9 hours with a 200W panel (140W real output) or about 2.9 hours with 400W of panels (280W real output)."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container calc-page">
+    <span class="pill"><span class="pill-dot"></span> Real AC/DC Efficiency, Standby Drain &amp; Surge Check</span>
+    <h1>Portable Power Station Size &amp; Runtime Calculator</h1>
+    <p class="calc-lead">
+      Pick what you need to keep running during a blackout or camping trip. This tool adds up real AC inverter losses, standby drain, startup surge watts, and solar recharge time so you buy the right battery size once.
+    </p>
+
+    <div class="scenario-bar">
+      <span class="scenario-label">Quick Presets:</span>
+      <button type="button" class="filter-btn active" onclick="loadScenario('outage', this)">Home Outage (12h)</button>
+      <button type="button" class="filter-btn" onclick="loadScenario('wfh', this)">Work From Home (8h)</button>
+      <button type="button" class="filter-btn" onclick="loadScenario('camping', this)">Camping Trip (24h)</button>
+      <button type="button" class="filter-btn" onclick="loadScenario('cpap', this)">CPAP Overnight (8h)</button>
+    </div>
+
+    <div class="calc-grid">
+      <!-- Left: Device Load Builder -->
+      <section class="panel" aria-label="Appliance Load Builder">
+        <div class="panel-head">
+          <h2>1. Choose Your Devices</h2>
+          <span class="panel-note">Edit watts, surge, hours, or AC/DC port</span>
+        </div>
+
+        <div class="device-list" id="deviceList"></div>
+
+        <div class="add-custom-box">
+          <span class="panel-note">Need another appliance (sump pump, TV, kettle, fan)?</span>
+          <button type="button" class="btn btn-outline" style="padding:8px 14px;font-size:0.84rem;" onclick="addCustomDevice()">
+            + Add Custom Device
+          </button>
+        </div>
+
+        <div class="settings-grid">
+          <div class="mini-field">
+            <label for="acEff">AC Inverter Efficiency (%)</label>
+            <input type="number" id="acEff" min="70" max="96" value="85" oninput="recalc()" />
+          </div>
+          <div class="mini-field">
+            <label for="acIdle">AC Standby Draw (Watts)</label>
+            <input type="number" id="acIdle" min="0" max="60" value="15" oninput="recalc()" />
+          </div>
+          <div class="mini-field">
+            <label for="reservePct">Safety Reserve (%)</label>
+            <input type="number" id="reservePct" min="0" max="30" value="10" oninput="recalc()" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Live Sizing & Runtime Output -->
+      <section class="panel panel-dark" aria-label="Power Station Recommendations">
+        <div class="hero-result">
+          <div class="res-kicker">Recommended Battery Capacity</div>
+          <div class="res-big" id="recWh">1,643 Wh</div>
+          <div class="res-sub" id="recTier">Best fit: 2,000Wh-class station (e.g., 2,048Wh LiFePO4)</div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Continuous Load (Peak)</small>
+            <strong id="peakRunning">116 W</strong>
+            <span id="minInverter">Min inverter: 300W+</span>
+          </div>
+          <div class="dark-stat">
+            <small>Highest Startup Surge</small>
+            <strong id="peakSurge">651 W</strong>
+            <span id="surgeNote">Safe for 1,000W+ stations</span>
+          </div>
+        </div>
+
+        <div class="stat-pair">
+          <div class="dark-stat">
+            <small>Raw Device Energy</small>
+            <strong id="rawLoadWh">1,116 Wh</strong>
+            <span id="acDcSplit">AC: 960Wh | DC: 156Wh</span>
+          </div>
+          <div class="dark-stat">
+            <small>Hidden Inverter Losses</small>
+            <strong id="lossWh">363 Wh</strong>
+            <span id="idleNote">Includes 180Wh AC idle</span>
+          </div>
+        </div>
+
+        <!-- Test Your Own Battery -->
+        <div class="dark-block">
+          <div class="dark-block-head">
+            <span>2. Test a Specific Station Size</span>
+            <span id="testPct" style="color:var(--volt);">62% covered</span>
+          </div>
+          <div class="station-chips">
+            <button type="button" class="st-chip" onclick="setTestWh(512, this)">512 Wh</button>
+            <button type="button" class="st-chip active" onclick="setTestWh(1024, this)">1,024 Wh</button>
+            <button type="button" class="st-chip" onclick="setTestWh(1536, this)">1,536 Wh</button>
+            <button type="button" class="st-chip" onclick="setTestWh(2048, this)">2,048 Wh</button>
+          </div>
+          <div class="dark-inline-input">
+            <input type="number" id="testWhInput" min="100" max="20000" step="50" value="1024" oninput="clearStationChips(); recalc();" aria-label="Test station capacity in Watt-hours" />
+            <span style="font-size:0.84rem;color:#d4d4d8;">Wh</span>
+          </div>
+          <div class="coverage-bar"><div class="coverage-fill" id="coverageFill" style="width:62%;"></div></div>
+          <div class="coverage-text" id="testSummary">A 1,024Wh station covers 62% of this plan (about 7.5 hrs at average draw).</div>
+        </div>
+
+        <!-- Solar Recharge Estimator -->
+        <div class="dark-block">
+          <div class="dark-block-head">
+            <span>3. Solar Recharge Time (20% to 100%)</span>
+            <span id="solarHours" style="color:var(--volt);">5.9 hrs</span>
+          </div>
+          <div class="dark-inline-input">
+            <select id="solarWatts" onchange="recalc()" aria-label="Solar panel wattage">
+              <option value="100">100W Portable Panel (~70W real)</option>
+              <option value="200" selected>200W Solar Panel (~140W real)</option>
+              <option value="400">400W Solar Array (~280W real)</option>
+              <option value="800">800W Solar Array (~560W real)</option>
+            </select>
+          </div>
+          <div class="coverage-text" id="solarNote">Based on 70% real sun efficiency on your selected 1,024Wh battery.</div>
+        </div>
+
+        <button type="button" class="btn btn-volt print-hide" style="width:100%;" onclick="window.print()">
+          Print / Save PDF Backup Plan
+        </button>
+      </section>
+    </div>
+
+    <!-- Plain HTML Internal Links for SEO -->
+    <div class="related-strip print-hide">
+      <a class="rel-card" href="/calculators/space-heater-electricity-cost">
+        <div>
+          <strong>Space Heater Cost Calculator</strong>
+          <span>Check hourly and monthly heating bills (US &amp; UK 2027 rates)</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">Open &rarr;</span>
+      </a>
+      <a class="rel-card" href="/calculators/dehumidifier-vs-tumble-dryer-cost">
+        <div>
+          <strong>Dehumidifier vs. Tumble Dryer Cost</strong>
+          <span>Compare winter laundry drying costs per load and per year</span>
+        </div>
+        <span style="font-weight:800;color:var(--accent);">Open &rarr;</span>
+      </a>
+    </div>
+
+    <article class="content-card">
+      <h2>Real-World Runtime Reference Chart</h2>
+      <p>
+        Every number below includes real AC inverter efficiency (85% with 15W standby draw) for wall-plug gear and 92% efficiency for direct 12V or USB-C DC loads. Notice how switching a CPAP from AC to 12V DC more than doubles its runtime.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Appliance &amp; Port Type</th>
+              <th>512 Wh Station</th>
+              <th>1,024 Wh Station</th>
+              <th>2,048 Wh Station</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Full-Size Fridge (65W avg, AC)</td>
+              <td>5.4 hrs</td>
+              <td>10.9 hrs</td>
+              <td>21.8 hrs</td>
+            </tr>
+            <tr>
+              <td>Wi-Fi Router + Laptop (75W, AC)</td>
+              <td>4.8 hrs</td>
+              <td>9.7 hrs</td>
+              <td>19.3 hrs</td>
+            </tr>
+            <tr>
+              <td>CPAP with Humidifier (50W, AC)</td>
+              <td>6.7 hrs</td>
+              <td>13.4 hrs</td>
+              <td>26.8 hrs</td>
+            </tr>
+            <tr>
+              <td>CPAP without Humidifier (15W, 12V DC)</td>
+              <td>31.4 hrs</td>
+              <td>2.6 days</td>
+              <td>5.2 days</td>
+            </tr>
+            <tr>
+              <td>Starlink Mini (30W, USB-C DC)</td>
+              <td>15.7 hrs</td>
+              <td>31.4 hrs</td>
+              <td>2.6 days</td>
+            </tr>
+            <tr>
+              <td>12V Camping Fridge (15W avg, DC)</td>
+              <td>31.4 hrs</td>
+              <td>2.6 days</td>
+              <td>5.2 days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Popular 1,000Wh-Class LiFePO4 Stations Compared (Neutral Specs)</h2>
+      <p>
+        Most buyers searching for a "1000W power station" land in the 1,024Wh to 1,152Wh LiFePO4 tier. Storage capacity is nearly identical across major brands, so pick based on weight, solar charging speed, and surge power:
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Battery Capacity</th>
+              <th>Continuous / Surge AC</th>
+              <th>Max Solar Input</th>
+              <th>Weight</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Jackery Explorer 1000 v2</td>
+              <td>1,070 Wh</td>
+              <td>1,500 W / 3,000 W</td>
+              <td>400 W</td>
+              <td>23.8 lb (10.8 kg)</td>
+            </tr>
+            <tr>
+              <td>EcoFlow DELTA 3 Plus</td>
+              <td>1,024 Wh</td>
+              <td>1,800 W / 3,600 W</td>
+              <td>1,000 W</td>
+              <td>27.6 lb (12.5 kg)</td>
+            </tr>
+            <tr>
+              <td>Anker SOLIX C1000</td>
+              <td>1,056 Wh</td>
+              <td>1,800 W / 2,400 W</td>
+              <td>600 W</td>
+              <td>28.4 lb (12.9 kg)</td>
+            </tr>
+            <tr>
+              <td>BLUETTI AC180</td>
+              <td>1,152 Wh</td>
+              <td>1,800 W / 2,700 W</td>
+              <td>500 W</td>
+              <td>35.3 lb (16.0 kg)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How This Calculator Computes Real Battery Capacity</h2>
+      <ul>
+        <li><strong>AC Battery Draw:</strong> (AC Device Wh / Inverter Efficiency) + (Standby Watts x Longest AC Run Hours).</li>
+        <li><strong>DC Battery Draw:</strong> DC Device Wh / 0.92 (skips the AC inverter and avoids standby drain).</li>
+        <li><strong>Safety Buffer:</strong> Divides total battery energy needed by (1 - Reserve %) so you do not plan to hit 0% in the middle of an outage.</li>
+        <li><strong>Peak Startup Surge:</strong> Takes your combined running watts and adds the extra startup spike from your heaviest motor or compressor (such as a refrigerator).</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Why is a refrigerator listed at 65W when the label says 150W to 200W?</h3>
+      <p>
+        A fridge compressor does not run nonstop. Once the inside is cold, it switches off and cycles on roughly 30% to 40% of the time. Entering the average hourly draw (60W to 75W) gives an accurate runtime, while entering 600W to 800W in the Surge box ensures your inverter can handle the brief startup kick.
+      </p>
+
+      <h3>Can a portable power station run a 1500W space heater?</h3>
+      <p>
+        A 1,800W inverter can power a 1500W space heater safely, but it drains a 1,024Wh battery in roughly 30 to 35 minutes. During winter blackouts, a 60W electric heated blanket or warm sleeping bag lasts 10 to 15 times longer than a space heater.
+      </p>
+
+      <h3>Do cold temperatures affect LiFePO4 battery runtime?</h3>
+      <p>
+        Yes. Freezing temperatures temporarily reduce usable lithium battery capacity by 15% to 20%, and most LiFePO4 stations block charging below 32°F (0°C) to protect the cells. Keep your station indoors during winter storms.
+      </p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+
+  <script>
+    const SCENARIOS = {
+      outage: [
+        { name: "Full-Size Fridge (avg)", watts: 65, surge: 600, hours: 12, port: "AC", on: true },
+        { name: "Wi-Fi Router & Modem", watts: 15, surge: 15, hours: 12, port: "AC", on: true },
+        { name: "LED Lamps (2x)", watts: 16, surge: 16, hours: 6, port: "DC", on: true },
+        { name: "Phone & Tablet Charging", watts: 20, surge: 20, hours: 3, port: "DC", on: true },
+        { name: "Laptop (Work/News)", watts: 55, surge: 55, hours: 4, port: "DC", on: false }
+      ],
+      wfh: [
+        { name: "Laptop (USB-C PD)", watts: 60, surge: 60, hours: 8, port: "DC", on: true },
+        { name: "27-inch External Monitor", watts: 35, surge: 35, hours: 8, port: "AC", on: true },
+        { name: "Wi-Fi Router & Modem", watts: 15, surge: 15, hours: 8, port: "AC", on: true },
+        { name: "Starlink Mini (Backup Net)", watts: 30, surge: 40, hours: 8, port: "DC", on: false },
+        { name: "Desk Fan or LED Light", watts: 20, surge: 20, hours: 6, port: "DC", on: true }
+      ],
+      camping: [
+        { name: "12V Portable Cooler (avg)", watts: 18, surge: 60, hours: 24, port: "DC", on: true },
+        { name: "Starlink Mini (USB-C)", watts: 30, surge: 40, hours: 6, port: "DC", on: true },
+        { name: "Camp String Lights", watts: 10, surge: 10, hours: 8, port: "DC", on: true },
+        { name: "Phone / Camera Charging", watts: 25, surge: 25, hours: 4, port: "DC", on: true },
+        { name: "Electric Kettle (Short Use)", watts: 1200, surge: 1200, hours: 0.3, port: "AC", on: false }
+      ],
+      cpap: [
+        { name: "CPAP Machine (No Humidifier)", watts: 15, surge: 25, hours: 8, port: "DC", on: true },
+        { name: "CPAP Heated Humidifier", watts: 35, surge: 45, hours: 8, port: "AC", on: false },
+        { name: "Phone Overnight Charge", watts: 15, surge: 15, hours: 2, port: "DC", on: true },
+        { name: "Small Bedside Fan", watts: 12, surge: 12, hours: 8, port: "DC", on: true }
+      ]
+    };
+
+    let devices = [];
+
+    function loadScenario(key, btn) {
+      document.querySelectorAll(".scenario-bar .filter-btn").forEach(function (b) { b.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+      devices = SCENARIOS[key].map(function (d) { return Object.assign({}, d); });
+      renderDevices();
+      recalc();
+    }
+
+    function addCustomDevice() {
+      devices.push({
+        name: "Custom Appliance " + (devices.length + 1),
+        watts: 100,
+        surge: 100,
+        hours: 4,
+        port: "AC",
+        on: true
+      });
+      renderDevices();
+      recalc();
+    }
+
+    function renderDevices() {
+      var list = document.getElementById("deviceList");
+      list.innerHTML = devices.map(function (d, i) {
+        var wh = Math.round(d.watts * d.hours);
+        return (
+          '<div class="device-row ' + (d.on ? "on" : "off") + '">' +
+            '<div class="dev-top">' +
+              '<label class="dev-check">' +
+                '<input type="checkbox" ' + (d.on ? "checked" : "") + ' onchange="toggleDev(' + i + ', this.checked)" />' +
+                '<span>' + d.name + '</span>' +
+              '</label>' +
+              '<span class="dev-wh" id="devWh' + i + '">' + wh + ' Wh</span>' +
+            '</div>' +
+            '<div class="dev-inputs">' +
+              '<div class="mini-field"><label>Avg Watts</label><input type="number" min="1" max="5000" step="1" value="' + d.watts + '" oninput="updateDev(' + i + ',\'watts\',this.value)" /></div>' +
+              '<div class="mini-field"><label>Surge (W)</label><input type="number" min="1" max="8000" step="10" value="' + d.surge + '" oninput="updateDev(' + i + ',\'surge\',this.value)" /></div>' +
+              '<div class="mini-field"><label>Hours</label><input type="number" min="0.1" max="168" step="0.5" value="' + d.hours + '" oninput="updateDev(' + i + ',\'hours\',this.value)" /></div>' +
+              '<div class="mini-field"><label>Port</label>' +
+                '<select onchange="updateDev(' + i + ',\'port\',this.value)">' +
+                  '<option value="AC"' + (d.port === "AC" ? " selected" : "") + '>AC Plug</option>' +
+                  '<option value="DC"' + (d.port === "DC" ? " selected" : "") + '>12V / USB</option>' +
+                '</select>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    function toggleDev(i, checked) {
+      devices[i].on = checked;
+      renderDevices();
+      recalc();
+    }
+
+    function updateDev(i, field, val) {
+      if (field === "port") {
+        devices[i].port = val;
+      } else {
+        devices[i][field] = Math.max(0, Number(val) || 0);
+      }
+      var whEl = document.getElementById("devWh" + i);
+      if (whEl) whEl.textContent = Math.round(devices[i].watts * devices[i].hours) + " Wh";
+      recalc();
+    }
+
+    function setTestWh(wh, btn) {
+      document.querySelectorAll(".st-chip").forEach(function (c) { c.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+      document.getElementById("testWhInput").value = wh;
+      recalc();
+    }
+
+    function clearStationChips() {
+      document.querySelectorAll(".st-chip").forEach(function (c) { c.classList.remove("active"); });
+    }
+
+    function getTierText(wh) {
+      if (wh <= 0) return "Select at least one device on the left.";
+      if (wh <= 320) return "Best fit: 300Wh compact station (e.g., 256Wh to 300Wh)";
+      if (wh <= 560) return "Best fit: 500Wh-class station (e.g., 512Wh LiFePO4)";
+      if (wh <= 1150) return "Best fit: 1,000Wh-class station (e.g., 1,024Wh to 1,152Wh)";
+      if (wh <= 1650) return "Best fit: 1,500Wh to 2,000Wh station";
+      if (wh <= 2200) return "Best fit: 2,000Wh-class station (e.g., 2,048Wh LiFePO4)";
+      return "Best fit: 3,000Wh+ expandable home backup system";
+    }
+
+    function formatHours(h) {
+      if (h >= 48) return (h / 24).toFixed(1) + " days";
+      return h.toFixed(1) + " hrs";
+    }
+
+    function recalc() {
+      var acEff = Math.min(0.98, Math.max(0.5, (Number(document.getElementById("acEff").value) || 85) / 100));
+      var dcEff = 0.92;
+      var acIdle = Math.max(0, Number(document.getElementById("acIdle").value) || 0);
+      var reserve = Math.min(0.4, Math.max(0, (Number(document.getElementById("reservePct").value) || 0) / 100));
+
+      var acLoadWh = 0, dcLoadWh = 0;
+      var maxAcHours = 0, maxAllHours = 0;
+      var peakRunW = 0, maxExtraSurge = 0;
+
+      devices.forEach(function (d) {
+        if (!d.on) return;
+        var wh = d.watts * d.hours;
+        if (d.port === "AC") {
+          acLoadWh += wh;
+          if (d.hours > maxAcHours) maxAcHours = d.hours;
+        } else {
+          dcLoadWh += wh;
+        }
+        if (d.hours > maxAllHours) maxAllHours = d.hours;
+        peakRunW += d.watts;
+        var extra = Math.max(0, d.surge - d.watts);
+        if (extra > maxExtraSurge) maxExtraSurge = extra;
+      });
+
+      var rawLoad = acLoadWh + dcLoadWh;
+      var idleWh = maxAcHours > 0 ? acIdle * maxAcHours : 0;
+      var batteryUsedAc = acLoadWh > 0 ? (acLoadWh / acEff) + idleWh : 0;
+      var batteryUsedDc = dcLoadWh > 0 ? (dcLoadWh / dcEff) : 0;
+      var totalBatteryNeeded = batteryUsedAc + batteryUsedDc;
+      var recommendedWh = totalBatteryNeeded > 0 ? totalBatteryNeeded / (1 - reserve) : 0;
+      var lossesOnly = Math.max(0, totalBatteryNeeded - rawLoad);
+
+      var peakSurgeW = peakRunW + maxExtraSurge;
+      var minInv = Math.max(300, Math.ceil((peakRunW * 1.2) / 100) * 100);
+
+      document.getElementById("recWh").textContent = Math.round(recommendedWh).toLocaleString() + " Wh";
+      document.getElementById("recTier").textContent = getTierText(recommendedWh);
+      document.getElementById("peakRunning").textContent = Math.round(peakRunW).toLocaleString() + " W";
+      document.getElementById("minInverter").textContent = peakRunW > 0 ? "Min inverter: " + minInv.toLocaleString() + "W+" : "No active load";
+      document.getElementById("peakSurge").textContent = Math.round(peakSurgeW).toLocaleString() + " W";
+      document.getElementById("surgeNote").textContent =
+        peakSurgeW <= 600 ? "Easy for 300W-500W stations" :
+        peakSurgeW <= 2000 ? "Safe for 1,000Wh-class stations" :
+        "Needs heavy-duty 2,000W+ surge inverter";
+
+      document.getElementById("rawLoadWh").textContent = Math.round(rawLoad).toLocaleString() + " Wh";
+      document.getElementById("acDcSplit").textContent = "AC: " + Math.round(acLoadWh) + "Wh | DC: " + Math.round(dcLoadWh) + "Wh";
+      document.getElementById("lossWh").textContent = Math.round(lossesOnly).toLocaleString() + " Wh";
+      document.getElementById("idleNote").textContent = idleWh > 0 ? "Includes " + Math.round(idleWh) + "Wh AC standby" : "Zero AC standby loss (DC only)";
+
+      /* Station Runtime Simulator */
+      var testWh = Math.max(100, Number(document.getElementById("testWhInput").value) || 1024);
+      var pctCovered = totalBatteryNeeded > 0 ? Math.min(999, Math.round((testWh / totalBatteryNeeded) * 100)) : 0;
+      var fill = document.getElementById("coverageFill");
+      fill.style.width = Math.min(100, pctCovered) + "%";
+      fill.classList.toggle("warn", pctCovered < 100);
+      document.getElementById("testPct").textContent = pctCovered + "% covered";
+
+      if (totalBatteryNeeded <= 0) {
+        document.getElementById("testSummary").textContent = "Turn on at least one device to estimate runtime.";
+      } else {
+        var avgBatteryWatts = maxAllHours > 0 ? totalBatteryNeeded / maxAllHours : 0;
+        var estRuntimeHrs = avgBatteryWatts > 0 ? testWh / avgBatteryWatts : 0;
+        document.getElementById("testSummary").textContent =
+          "A " + testWh.toLocaleString() + "Wh station covers " + pctCovered + "% of this plan (about " + formatHours(estRuntimeHrs) + " at this mix).";
+      }
+
+      /* Solar Recharge (20% to 100% at 70% real efficiency) */
+      var solarPanelW = Number(document.getElementById("solarWatts").value) || 200;
+      var realSolarW = solarPanelW * 0.70;
+      var solarHrs = (testWh * 0.80) / realSolarW;
+      document.getElementById("solarHours").textContent = solarHrs.toFixed(1) + " hrs";
+      document.getElementById("solarNote").textContent =
+        "Using " + Math.round(realSolarW) + "W real sun output to top up " + testWh.toLocaleString() + "Wh (20% to 100%).";
+    }
+
+    loadScenario("outage", document.querySelector(".scenario-bar .filter-btn"));
+  </script>
+</body>
+</html>
