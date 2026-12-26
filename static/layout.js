@@ -1,4 +1,4 @@
-/* PrintsJob Shared Layout: Auto Tab Logo, Fixed Sticky Header, Footer, Ctrl+K Search, Theme Toggle & Cursor Glow */
+/* PrintsJob Shared Layout: GA4 + Events, Auto Tab Logo, Fixed Sticky Header, Footer, Ctrl+K Search, Theme Toggle & Cursor Glow */
 (function () {
   /* -1. Google Analytics 4 (Safe Single-Load Guard) */
   var GA4_ID = "G-8R7SHTW8JZ";
@@ -12,39 +12,36 @@
     gaScript.async = true;
     gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
     document.head.appendChild(gaScript);
-
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", GA4_ID);
   }
+
   var SEARCH_ITEMS = [
-    { title: "Space Heater Electricity Cost Calculator (US & UK)", url: "/calculators/space-heater-electricity-cost", tag: "Heating" },
-    { title: "Solar Panel & Battery Payback Calculator (2027)", url: "/calculators/solar-panel-payback-calculator", tag: "EV & Solar" },
-    { title: "Portable Power Station Size & Runtime Calculator", url: "/calculators/portable-power-station-calculator", tag: "Backup Power" },
-    { title: "EV Home Charging Cost Calculator (US & UK)", url: "/calculators/ev-home-charging-cost", tag: "EV & Solar" },
-    { title: "Heat Pump vs. Gas Boiler & Furnace Cost Calculator", url: "/calculators/heat-pump-vs-gas-boiler-cost", tag: "Heating" },
-    { title: "Dehumidifier vs. Tumble Dryer Running Cost", url: "/calculators/dehumidifier-vs-tumble-dryer-cost", tag: "Appliances" },
-    { title: "CPAP Battery Backup Runtime Calculator", url: "/calculators/cpap-battery-backup-calculator", tag: "Backup Power" },
-    { title: "Starlink Mini Battery & Power Bank Calculator", url: "/calculators/starlink-mini-battery-calculator", tag: "Backup Power" },
-    { title: "Air Fryer vs. Electric Oven Cost Calculator", url: "/calculators/air-fryer-vs-oven-cost", tag: "Appliances" },
-    { title: "Electric Blanket vs. Space Heater Overnight Cost", url: "/calculators/electric-blanket-vs-space-heater-cost", tag: "Heating" },
-    { title: "Hot Tub & Swim Spa Electricity Cost Calculator", url: "/calculators/hot-tub-electricity-cost", tag: "Heating" },
-    { title: "Refrigerator & Freezer Cost + Blackout Calculator", url: "/calculators/refrigerator-electricity-cost", tag: "Appliances" },
-    { title: "URL Encoder & Decoder", url: "/url-encode-decode", tag: "Web Tool" },
-    { title: "Resume Maker", url: "/resume-maker", tag: "PDF & Docs" },
-    { title: "Merge PDF", url: "/merge-pdf", tag: "PDF & Docs" },
-    { title: "Split PDF", url: "/split-pdf", tag: "PDF & Docs" },
-    { title: "Image to PDF", url: "/image-to-pdf", tag: "PDF & Docs" },
-    { title: "Resize Image", url: "/resize-image", tag: "Image Tool" },
-    { title: "Compress Image", url: "/compress-image", tag: "Image Tool" },
-    { title: "Image Converter", url: "/image-converter", tag: "Image Tool" },
-    { title: "Image Editor", url: "/image-editor", tag: "Image Tool" },
-    { title: "Word Counter", url: "/word-counter", tag: "Text Tool" },
-    { title: "Text Compare", url: "/text-compare", tag: "Text Tool" },
-    { title: "QR Code Generator", url: "/qr-code-generator", tag: "Web Tool" },
-    { title: "Unit Converter", url: "/unit-converter", tag: "Web Tool" },
-    { title: "All Utility Tools Directory", url: "/tools", tag: "Directory" }
+    { title: "All 12 Home Energy Calculators Hub", url: "/calculators/", tag: "Hub" },
+    { title: "Space Heater Electricity Cost Calculator (US & UK)", url: "/calculators/space-heater-electricity-cost/", tag: "Heating" },
+    { title: "Solar Panel & Battery Payback Calculator (2027)", url: "/calculators/solar-panel-payback-calculator/", tag: "EV & Solar" },
+    { title: "Portable Power Station Size & Runtime Calculator", url: "/calculators/portable-power-station-calculator/", tag: "Backup Power" },
+    { title: "EV Home Charging Cost Calculator (US & UK)", url: "/calculators/ev-home-charging-cost/", tag: "EV & Solar" },
+    { title: "Heat Pump vs. Gas Boiler & Furnace Cost Calculator", url: "/calculators/heat-pump-vs-gas-boiler-cost/", tag: "Heating" },
+    { title: "Dehumidifier vs. Tumble Dryer Running Cost", url: "/calculators/dehumidifier-vs-tumble-dryer-cost/", tag: "Appliances" },
+    { title: "CPAP Battery Backup Runtime Calculator", url: "/calculators/cpap-battery-backup-calculator/", tag: "Backup Power" },
+    { title: "Starlink Mini Battery & Power Bank Calculator", url: "/calculators/starlink-mini-battery-calculator/", tag: "Backup Power" },
+    { title: "Air Fryer vs. Electric Oven Cost Calculator", url: "/calculators/air-fryer-vs-oven-cost/", tag: "Appliances" },
+    { title: "Electric Blanket vs. Space Heater Overnight Cost", url: "/calculators/electric-blanket-vs-space-heater-cost/", tag: "Heating" },
+    { title: "Hot Tub & Swim Spa Electricity Cost Calculator", url: "/calculators/hot-tub-electricity-cost/", tag: "Heating" },
+    { title: "Refrigerator & Freezer Cost + Blackout Calculator", url: "/calculators/refrigerator-electricity-cost/", tag: "Appliances" },
+    { title: "URL Encoder & Decoder", url: "/url-encode-decode/", tag: "Web Tool" },
+    { title: "Resume Maker", url: "/resume-maker/", tag: "PDF & Docs" },
+    { title: "Merge PDF", url: "/merge-pdf/", tag: "PDF & Docs" },
+    { title: "Split PDF", url: "/split-pdf/", tag: "PDF & Docs" },
+    { title: "Image to PDF", url: "/image-to-pdf/", tag: "PDF & Docs" },
+    { title: "Resize Image", url: "/resize-image/", tag: "Image Tool" },
+    { title: "Compress Image", url: "/compress-image/", tag: "Image Tool" },
+    { title: "Image Converter", url: "/image-converter/", tag: "Image Tool" },
+    { title: "Image Editor", url: "/image-editor/", tag: "Image Tool" },
+    { title: "Word Counter", url: "/word-counter/", tag: "Text Tool" },
+    { title: "Text Compare", url: "/text-compare/", tag: "Text Tool" },
+    { title: "QR Code Generator", url: "/qr-code-generator/", tag: "Web Tool" },
+    { title: "Unit Converter", url: "/unit-converter/", tag: "Web Tool" },
+    { title: "All Utility Tools Directory", url: "/tools/", tag: "Directory" }
   ];
 
   var LOGO_SVG =
@@ -79,7 +76,7 @@
 
   var path = window.location.pathname || "/";
   var isHome = path === "/" || path === "/index.html";
-  var isCalc = isHome || path.indexOf("/calculators") === 0;
+  var isCalc = path.indexOf("/calculators") === 0;
   var isTools = path.indexOf("/tools") === 0 || path.indexOf("/url-encode-decode") === 0;
   var isAbout = path.indexOf("/about") === 0;
 
@@ -105,10 +102,10 @@
             '<span class="brand-text">PrintsJob</span>' +
           '</a>' +
           '<nav class="nav-links" aria-label="Main navigation">' +
-            '<a href="/#calculators" class="' + (isCalc ? "active" : "") + '">Calculators</a>' +
+            '<a href="/calculators/" class="' + (isCalc || isHome ? "active" : "") + '">Calculators</a>' +
             '<a href="/#tools" class="' + (isTools ? "active" : "") + '">Utility Tools</a>' +
-            '<a href="/tools">All Tools</a>' +
-            '<a href="/about" class="' + (isAbout ? "active" : "") + '">About</a>' +
+            '<a href="/tools/">All Tools</a>' +
+            '<a href="/about/" class="' + (isAbout ? "active" : "") + '">About</a>' +
           '</nav>' +
           '<div class="nav-actions">' +
             '<button type="button" class="search-trigger" id="pjOpenSearch" aria-label="Search tools and calculators">' +
@@ -123,12 +120,12 @@
           '</div>' +
         '</div>' +
         '<div class="mobile-drawer" id="pjMobileDrawer">' +
-          '<a href="/#calculators">All 12 Energy Calculators</a>' +
+          '<a href="/calculators/">All 12 Energy Calculators</a>' +
           '<a href="/#tools">Utility Tools</a>' +
-          '<a href="/tools">All Tools Directory</a>' +
-          '<a href="/url-encode-decode">URL Encoder / Decoder</a>' +
-          '<a href="/about">About PrintsJob</a>' +
-          '<a href="/contact">Contact</a>' +
+          '<a href="/tools/">All Tools Directory</a>' +
+          '<a href="/url-encode-decode/">URL Encoder / Decoder</a>' +
+          '<a href="/about/">About &amp; Methodology</a>' +
+          '<a href="/contact/">Contact</a>' +
         '</div>' +
       '</header>';
   }
@@ -150,32 +147,32 @@
             '<div class="footer-col">' +
               '<h4>Top Energy Calculators</h4>' +
               '<ul>' +
-                '<li><a href="/calculators/space-heater-electricity-cost">Space Heater Cost (US &amp; UK)</a></li>' +
-                '<li><a href="/calculators/portable-power-station-calculator">Portable Power Station Sizer</a></li>' +
-                '<li><a href="/calculators/ev-home-charging-cost">EV Home Charging Cost</a></li>' +
-                '<li><a href="/calculators/heat-pump-vs-gas-boiler-cost">Heat Pump vs. Gas Boiler</a></li>' +
-                '<li><a href="/calculators/solar-panel-payback-calculator">Solar Panel &amp; Battery Payback</a></li>' +
-                '<li><a href="/#calculators">View All 12 Calculators &rarr;</a></li>' +
+                '<li><a href="/calculators/space-heater-electricity-cost/">Space Heater Cost (US &amp; UK)</a></li>' +
+                '<li><a href="/calculators/portable-power-station-calculator/">Portable Power Station Sizer</a></li>' +
+                '<li><a href="/calculators/ev-home-charging-cost/">EV Home Charging Cost</a></li>' +
+                '<li><a href="/calculators/heat-pump-vs-gas-boiler-cost/">Heat Pump vs. Gas Boiler</a></li>' +
+                '<li><a href="/calculators/solar-panel-payback-calculator/">Solar Panel &amp; Battery Payback</a></li>' +
+                '<li><a href="/calculators/">View All 12 Calculators &rarr;</a></li>' +
               '</ul>' +
             '</div>' +
             '<div class="footer-col">' +
               '<h4>Popular Utilities</h4>' +
               '<ul>' +
-                '<li><a href="/tools">All Utility Tools</a></li>' +
-                '<li><a href="/url-encode-decode">URL Encoder / Decoder</a></li>' +
-                '<li><a href="/resume-maker">Resume Maker</a></li>' +
-                '<li><a href="/merge-pdf">Merge PDF</a></li>' +
-                '<li><a href="/resize-image">Resize Image</a></li>' +
-                '<li><a href="/compress-image">Compress Image</a></li>' +
+                '<li><a href="/tools/">All Utility Tools</a></li>' +
+                '<li><a href="/url-encode-decode/">URL Encoder / Decoder</a></li>' +
+                '<li><a href="/resume-maker/">Resume Maker</a></li>' +
+                '<li><a href="/merge-pdf/">Merge PDF</a></li>' +
+                '<li><a href="/resize-image/">Resize Image</a></li>' +
+                '<li><a href="/compress-image/">Compress Image</a></li>' +
               '</ul>' +
             '</div>' +
             '<div class="footer-col">' +
               '<h4>Company &amp; Legal</h4>' +
               '<ul>' +
-                '<li><a href="/about">About</a></li>' +
-                '<li><a href="/contact">Contact</a></li>' +
-                '<li><a href="/privacy-policy">Privacy Policy</a></li>' +
-                '<li><a href="/terms-of-use">Terms of Use</a></li>' +
+                '<li><a href="/about/">About &amp; Methodology</a></li>' +
+                '<li><a href="/contact/">Contact</a></li>' +
+                '<li><a href="/privacy-policy/">Privacy Policy</a></li>' +
+                '<li><a href="/terms-of-use/">Terms of Use</a></li>' +
               '</ul>' +
             '</div>' +
           '</div>' +
@@ -205,7 +202,7 @@
     '</div>';
   document.body.appendChild(modalWrap);
 
-  /* 5. Wire Up Search */
+  /* 5. Wire Up Search + GA4 Search Tracking */
   var cmdInput = document.getElementById("pjCmdInput");
   var cmdList = document.getElementById("pjCmdList");
   function renderSearch(q) {
@@ -218,7 +215,7 @@
       return;
     }
     cmdList.innerHTML = hits.map(function (i) {
-      return '<a class="cmd-item" href="' + i.url + '"><span>' + i.title + '</span><span class="cmd-tag">' + i.tag + '</span></a>';
+      return '<a class="cmd-item" href="' + i.url + '" data-tool-title="' + i.title.replace(/"/g, "&quot;") + '"><span>' + i.title + '</span><span class="cmd-tag">' + i.tag + '</span></a>';
     }).join("");
   }
   function openSearch() {
@@ -234,6 +231,15 @@
   document.getElementById("pjCloseSearch").addEventListener("click", closeSearch);
   modalWrap.addEventListener("click", function (e) { if (e.target === modalWrap) closeSearch(); });
   cmdInput.addEventListener("input", function (e) { renderSearch(e.target.value); });
+  cmdList.addEventListener("click", function (e) {
+    var item = e.target.closest(".cmd-item");
+    if (item && typeof window.gtag === "function") {
+      window.gtag("event", "tool_search_select", {
+        search_term: (cmdInput.value || "").trim().slice(0, 60),
+        selected_tool: item.getAttribute("data-tool-title") || item.getAttribute("href")
+      });
+    }
+  });
   document.addEventListener("keydown", function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
@@ -309,4 +315,28 @@
     }, { passive: true });
     document.addEventListener("pointerleave", function () { aura.style.opacity = "0"; });
   }
+
+  /* 10. Lightweight GA4 Engagement Events (1x Calculator Interaction + Print PDF) */
+  var mainEl = document.querySelector("main");
+  if (mainEl && (isCalc || isHome)) {
+    var calcTracked = false;
+    function trackFirstCalcUse(e) {
+      if (calcTracked || typeof window.gtag !== "function") return;
+      var t = e.target;
+      if (!t || (!t.matches("input, select, .tab-btn, .mini-chip, .filter-btn, .preset-chip, .st-chip") && !t.closest(".toggle-card"))) return;
+      calcTracked = true;
+      window.gtag("event", "calculator_interaction", {
+        calculator_path: path,
+        control_id: t.id || t.tagName.toLowerCase()
+      });
+    }
+    mainEl.addEventListener("change", trackFirstCalcUse, { passive: true });
+    mainEl.addEventListener("click", trackFirstCalcUse, { passive: true });
+  }
+
+  window.addEventListener("beforeprint", function () {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "print_pdf", { page_path: path });
+    }
+  });
 })();
