@@ -1,954 +1,502 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>    
-    <meta charset="UTF-8">    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">    
-    
-    <title>Free Online Utilities, PDF & Video Tools | PrintsJob</title>        
-    
-    <meta name="description" content="Access our complete suite of free online utilities. Edit videos, convert PDFs, manipulate images, and enhance your digital workflow instantly without signing up.">    
-    <meta name="keywords" content="free video editor, free pdf tools, online image editor, video compressor, client-side video editor, printsjob tools">    
-    
-    <link rel="canonical" href="https://printsjob.com/tools">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Browser Utility Tools - PDF, Image, Text &amp; Web Tools | PrintsJob</title>
+  <meta name="description" content="Use 13 free browser-native utility tools on PrintsJob: merge and split PDFs, build ATS resumes, resize or compress images, convert formats, count words, compare text, and encode URLs with zero sign-ups." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111317" />
+  <link rel="canonical" href="https://printsjob.com/tools/" />
 
-    <meta name="theme-color" content="#050505">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    
-    <link rel="manifest" href="/site.webmanifest">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="icon" type="image/png" href="/favicon.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/web-app-manifest-192x192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="/web-app-manifest-512x512.png">
+  <!-- Root Favicons & Web Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" data-custom-favicon="true" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-custom-favicon="true" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
-    <meta property="og:title" content="PrintsJob | Free Premium Online Tools">
-    <meta property="og:description" content="Use PrintsJob for fast, free, and secure online tools. Edit videos, convert Word to PDF, compress images, and extract text instantly.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://printsjob.com/tools">
-    <meta property="og:image" content="https://printsjob.com/mainlogo.png">
-    
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="PrintsJob | Free Premium Online Tools">
-    <meta name="twitter:description" content="Use PrintsJob for fast, free, and secure online tools. Your files are safe, private, and processed locally.">
-    <meta name="twitter:image" content="https://printsjob.com/mainlogo.png">
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PrintsJob" />
+  <meta property="og:title" content="Free Browser Utility Tools - PDF, Image &amp; Web | PrintsJob" />
+  <meta property="og:description" content="13 fast, private browser tools for PDFs, images, resumes, text drafts, QR codes, and URLs. Runs locally on your device with no file uploads." />
+  <meta property="og:url" content="https://printsjob.com/tools/" />
+  <meta property="og:image" content="https://printsjob.com/android-chrome-512x512.png" />
+  <meta name="twitter:card" content="summary" />
 
-    <script id="cookieyes" type="text/javascript" defer src="https://cdn-cookieyes.com/client_data/081a06f9e51cdfa1d8a344090c24f93e/script.js"></script> 
-    
-    <style>
-        /* GLOBAL FIX */
-        * { box-sizing: border-box; }
-        html, body { overflow-x: hidden; width: 100%; }
-
-        /* BODY SCROLL LOCK FOR MOBILE MENU */
-        body.no-scroll { overflow: hidden !important; touch-action: none; }
-
-        /* MASTER STYLES */
-        :root {
-            --dark-bg: #050505;
-            --box-grey: #121212;
-            --text-white: #ffffff;
-            --text-grey: #a0a0a0;
-            --theme-red: #ff3131;
-            --theme-red-gradient: linear-gradient(135deg, #ff3131 0%, #b21f1f 100%);
+  <!-- Zero-Flash Dark Mode Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
         }
+      } catch (e) {}
+    })();
+  </script>
 
-        html { scroll-behavior: smooth; }
-        body { background-color: var(--dark-bg); color: var(--text-white); font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh;}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
 
-        /* =========================================================
-           MODERN HEADER LAYOUT (3 Columns)
-           ========================================================= */        
-        header {            
-            position: fixed; top: 0; left: 0; width: 100%; z-index: 9999;            
-            display: flex; justify-content: space-between; align-items: center;            
-            padding: 15px 4%;              
-            background: rgba(5, 5, 5, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);            
-            border-bottom: 1px solid rgba(255,255,255,0.03);
-        }                
-        
-        .header-left { flex: 1; display: flex; justify-content: flex-start; }
-        .header-center { flex: 2; display: flex; justify-content: center; align-items: center; }
-        .header-right { flex: 1; display: flex; justify-content: flex-end; align-items: center; gap: 15px; }
+  <style>
+    .hub-page { padding: 28px 0 60px; }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .breadcrumb a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .breadcrumb a:hover { color: var(--accent); text-decoration: underline; }
+    .breadcrumb span[aria-current="page"] { color: var(--text); font-weight: 700; }
 
-        .logo { font-size: 1.8rem; font-weight: bold; text-decoration: none; color: #fff; letter-spacing: 1px; }        
-        .logo span { color: var(--theme-red); }
+    .hub-page h1 { font-size: clamp(1.8rem, 3.4vw, 2.55rem); margin: 12px 0 12px; line-height: 1.15; }
+    .hub-lead { color: var(--muted); max-width: 780px; margin: 0 0 22px; font-size: 1.02rem; }
 
-        /* =========================================================
-           THE PREMIUM CAPSULE NAVIGATION (Desktop)
-           ========================================================= */ 
-        .nav-capsule-wrapper {
-            position: relative; display: flex; border-radius: 50px; padding: 1.5px; 
-            background: rgba(255, 255, 255, 0.05); box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 1;
-        }
+    .hub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .hub-search {
+      flex: 1;
+      min-width: 240px;
+      max-width: 380px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.94rem;
+    }
 
-        .nav-capsule-bg {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            border-radius: 50px; overflow: hidden; z-index: -1;
-        }
+    .cluster-section { margin-top: 30px; }
+    .cluster-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cluster-head h2 { font-size: 1.3rem; margin: 0; }
+    .cluster-head span { font-size: 0.85rem; color: var(--muted); }
 
-        .nav-capsule-bg::before {
-            content: ''; position: absolute; top: 50%; left: 50%; width: 200%; height: 300%;
-            background: conic-gradient(from 0deg, transparent 60%, var(--theme-red) 100%);
-            animation: spin 3s linear infinite; transform-origin: center; transform: translate(-50%, -50%);
-        }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) { .hub-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .hub-grid { grid-template-columns: 1fr; } }
 
-        @keyframes spin { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+    .hub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .hub-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .hub-card.hidden { display: none; }
+    .hub-card h3 { font-size: 1.05rem; margin: 10px 0 6px; line-height: 1.3; }
+    .hub-card p { font-size: 0.88rem; color: var(--muted); margin: 0; line-height: 1.5; }
+    .hub-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
 
-        nav#navMenu {
-            position: relative; z-index: 10; background: #11131a; border-radius: 48px;
-            display: flex; align-items: center; gap: 5px; padding: 6px 10px;
-        }
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--muted);
+      margin-top: 20px;
+    }
 
-        nav#navMenu > a, .dropdown { 
-            color: #d1d5db; text-decoration: none; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.5px;
-            padding: 10px 20px; border-radius: 30px; transition: all 0.3s ease; display: flex; align-items: center; gap: 6px;
-        }
-        
-        .dropbtn { 
-            color: inherit; text-decoration: none; font-size: inherit; font-weight: inherit; letter-spacing: inherit; 
-            border: none; background: none; outline: none; font-family: inherit; display: flex; align-items: center; gap: 6px;
-            padding: 0; margin: 0; cursor: pointer;
-        }
+    .cross-banner {
+      margin-top: 36px;
+      background: radial-gradient(125% 100% at 100% 0%, #1d2e2c 0%, #111317 60%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .cross-banner h2 { color: #ffffff; font-size: 1.25rem; margin: 0 0 6px; }
+    .cross-banner p { color: #d4d4d8; margin: 0; max-width: 640px; font-size: 0.92rem; }
 
-        nav#navMenu > a:hover, .dropdown:hover { background: var(--theme-red-gradient); color: #ffffff; box-shadow: 0 4px 15px rgba(255, 49, 49, 0.3); }
+    .content-card {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    .content-card h2 { font-size: 1.35rem; margin: 22px 0 10px; }
+    .content-card h2:first-child { margin-top: 0; }
+    .content-card h3 { font-size: 1.03rem; margin: 18px 0 6px; }
+    .content-card p { color: var(--muted); margin: 0 0 12px; }
+    .content-card ul { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
+    .content-card li { margin-bottom: 6px; }
+  </style>
 
-        .dropbtn svg { width: 12px; height: 12px; transition: transform 0.3s ease; fill: currentColor; }
-        .dropdown:hover .dropbtn svg { transform: rotate(180deg); }
-
-        .dropdown { position: relative; }
-        .dropdown::after { content: ''; position: absolute; bottom: -20px; left: 0; width: 100%; height: 20px; }
-
-        .dropdown-content {
-            visibility: hidden; opacity: 0; pointer-events: none; position: absolute; background-color: #161824;
-            min-width: 220px; box-shadow: 0px 15px 35px rgba(0,0,0,0.8); z-index: 99; border-radius: 12px; border: 1px solid #1f2233; 
-            top: calc(100% + 15px); left: 50%; transform: translateX(-50%) translateY(10px);
-            padding: 10px 0; text-align: left; transition: all 0.3s ease;
-        }
-        
-        .dropdown:hover .dropdown-content { visibility: visible; opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
-        .dropdown-content a {
-            color: #d1d5db; padding: 12px 20px; text-decoration: none; display: block; font-size: 0.95rem; font-weight: 600; transition: 0.2s;
-            border-radius: 0; background: transparent;
-        }
-        .dropdown-content a:hover { background-color: #1f2233; color: var(--theme-red); padding-left: 25px; box-shadow: none; }
-
-        /* =========================================================
-           HOVER-TO-EXPAND SEARCH BUTTON (Desktop)
-           ========================================================= */
-        .search-wrapper { position: relative; display: flex; align-items: center; justify-content: flex-end; }
-        .search-input {
-            width: 48px; height: 48px; padding: 10px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.1); 
-            background: #11131a; color: var(--text-white); font-size: 15px !important; outline: none; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
-            font-family: inherit; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-        .search-input::placeholder { color: transparent; transition: color 0.3s; font-weight: 600;}
-        .search-icon { position: absolute; right: 16px; color: #ffffff; pointer-events: none; transition: 0.3s; font-size: 16px; }
-        
-        .search-wrapper:hover .search-input, .search-input:focus { width: 250px; cursor: text; padding: 10px 45px 10px 20px; background: #11131a; border-color: var(--theme-red); }
-        .search-wrapper:hover .search-input::placeholder, .search-input:focus::placeholder { color: #8b949e; }
-        .search-wrapper:hover .search-icon, .search-input:focus + .search-icon { color: var(--theme-red); }
-        
-        .search-results {
-            display: none; position: absolute; top: calc(100% + 15px); right: 0; width: 280px;
-            background: #161824; border: 1px solid #1f2233; border-radius: 12px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.8); z-index: 1005; max-height: 300px; overflow-y: auto; text-align: left;
-        }
-        .search-results.active { display: block; animation: dropFadeSearch 0.2s ease; }
-        @keyframes dropFadeSearch { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .search-item { display: block; padding: 12px 20px; color: #d1d5db; text-decoration: none; border-bottom: 1px solid #1f2233; transition: 0.2s; font-size: 0.95rem; font-weight: 600;}
-        .search-item:last-child { border-bottom: none; }
-        .search-item:hover { background: #1f2233; color: var(--theme-red); padding-left: 25px; }
-
-        /* =========================================================
-           STRICT DESKTOP RULES
-           ========================================================= */
-        @media (min-width: 1025px) {
-            .mobile-sidebar, 
-            .mobile-controls, 
-            .mobile-search-wrapper { 
-                display: none !important; 
+  <!-- Clean CollectionPage + ItemList + BreadcrumbList + FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://printsjob.com/tools/#webpage",
+        "name": "Free Browser Utility Tools Directory",
+        "url": "https://printsjob.com/tools/",
+        "description": "Directory of 13 free, client-side PDF, image, resume, text, and web utility tools on PrintsJob.",
+        "isPartOf": { "@id": "https://printsjob.com/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://printsjob.com/" },
+          { "@type": "ListItem", "position": 2, "name": "All Utility Tools", "item": "https://printsjob.com/tools/" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "All 13 PrintsJob Browser Utility Tools",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Resume Maker", "url": "https://printsjob.com/resume-maker/" },
+          { "@type": "ListItem", "position": 2, "name": "Merge PDF", "url": "https://printsjob.com/merge-pdf/" },
+          { "@type": "ListItem", "position": 3, "name": "Split PDF", "url": "https://printsjob.com/split-pdf/" },
+          { "@type": "ListItem", "position": 4, "name": "Image to PDF", "url": "https://printsjob.com/image-to-pdf/" },
+          { "@type": "ListItem", "position": 5, "name": "Resize Image", "url": "https://printsjob.com/resize-image/" },
+          { "@type": "ListItem", "position": 6, "name": "Compress Image", "url": "https://printsjob.com/compress-image/" },
+          { "@type": "ListItem", "position": 7, "name": "Image Converter", "url": "https://printsjob.com/image-converter/" },
+          { "@type": "ListItem", "position": 8, "name": "Image Editor", "url": "https://printsjob.com/image-editor/" },
+          { "@type": "ListItem", "position": 9, "name": "URL Encoder & Decoder", "url": "https://printsjob.com/url-encode-decode/" },
+          { "@type": "ListItem", "position": 10, "name": "Word Counter", "url": "https://printsjob.com/word-counter/" },
+          { "@type": "ListItem", "position": 11, "name": "Text Compare", "url": "https://printsjob.com/text-compare/" },
+          { "@type": "ListItem", "position": 12, "name": "QR Code Generator", "url": "https://printsjob.com/qr-code-generator/" },
+          { "@type": "ListItem", "position": 13, "name": "Unit Converter", "url": "https://printsjob.com/unit-converter/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are PrintsJob PDF and image tools safe for private documents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PrintsJob utility tools process your PDFs, photos, resumes, and text locally inside your browser. Your files are not uploaded to or stored on a PrintsJob server."
             }
-        }
-
-        /* =========================================================
-           MOBILE ARCHITECTURE & LAYOUT
-           ========================================================= */        
-        @media (max-width: 1024px) {            
-            header { padding: 15px 5%; }
-            
-            .header-center { display: none !important; }
-            .header-right .search-wrapper { display: none !important; } 
-            
-            .mobile-controls { display: flex !important; align-items: center; gap: 20px; z-index: 10001; }
-            .mobile-search-btn { background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; padding: 0; outline: none; }
-
-            .menu-toggle { display: flex; flex-direction: column; cursor: pointer; gap: 6px; z-index: 10001; }
-            .menu-toggle span { width: 30px; height: 3px; background-color: #fff; transition: 0.3s; border-radius: 2px; }
-            .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
-            .menu-toggle.active span:nth-child(2) { opacity: 0; }
-            .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
-            
-            /* Mobile Search Overlay */
-            .mobile-search-wrapper { 
-                display: none; position: absolute; top: 65px; left: 0; width: 100%; margin: 0; 
-                padding: 15px 5%; background: #050505; border-bottom: 1px solid #1f2233; z-index: 999; 
+          },
+          {
+            "@type": "Question",
+            "name": "Do PrintsJob tools add watermarks or require an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every PDF, image, resume, and web tool in this directory is 100% free with zero watermarks, zero daily paywalls, and no account registration."
             }
-            .mobile-search-wrapper.mobile-active { display: flex; animation: slideDown 0.3s ease; }
-            .mobile-search-input { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #333; background: #121212; color: #fff; outline: none; font-size: 16px;}
-            
-            /* THE BULLETPROOF MOBILE SIDEBAR */
-            .mobile-sidebar {
-                position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; height: 100dvh; 
-                background: #050505; z-index: 9998; display: flex; flex-direction: column;
-                padding: 80px 5% 50px; overflow-y: auto; transition: right 0.3s ease-in-out;
+          },
+          {
+            "@type": "Question",
+            "name": "Do these utility tools work on phones and slow internet connections?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Because processing runs locally on your own device without uploading large files back and forth over the internet, every tool stays fast on mobile browsers and low-bandwidth connections."
             }
-
-            .mobile-sidebar.active { right: 0; }
-
-            /* Mobile Links & Accordions */
-            .mobile-link {
-                display: flex; width: 100%; padding: 20px 0; font-size: 1.3rem;
-                color: #d1d5db; text-decoration: none; border-bottom: 1px solid #1a1a1a;
-                font-weight: 600; justify-content: center; transition: 0.2s;
-            }
-            .mobile-dropdown { width: 100%; border-bottom: 1px solid #1a1a1a; display: flex; flex-direction: column; }
-            .mobile-dropdown-btn {
-                display: flex; align-items: center; justify-content: center; width: 100%;
-                padding: 20px 0; font-size: 1.3rem; color: #d1d5db; font-weight: 600;
-                background: transparent; border: none; cursor: pointer; font-family: inherit; transition: 0.2s;
-            }
-            .mobile-link:hover, .mobile-dropdown-btn:hover { color: var(--theme-red); }
-            .mobile-dropdown-btn svg { width: 14px; height: 14px; margin-left: 8px; fill: currentColor; transition: transform 0.3s;}
-            .mobile-dropdown.active .mobile-dropdown-btn svg { transform: rotate(180deg); color: var(--theme-red); }
-            
-            .mobile-dropdown-content { 
-                display: none; background: #0a0a0a; border-radius: 8px; border: 1px solid #1a1a1a; 
-                margin-bottom: 15px; width: 95%; margin-left: auto; margin-right: auto; overflow: hidden;
-            }
-            .mobile-dropdown.active .mobile-dropdown-content { display: block; animation: dropFade 0.3s ease; }
-            .mobile-dropdown-content a {
-                display: block; text-align: center; padding: 15px; font-size: 1.1rem;
-                color: #a0a0a0; text-decoration: none; border-bottom: 1px solid #151515; transition: 0.2s;
-            }
-            .mobile-dropdown-content a:last-child { border-bottom: none; }
-            .mobile-dropdown-content a:hover { color: #ffffff; background: #151515; }
-            
-            .main-content { padding-top: 80px; } 
-
-            /* 🚀 MOBILE HERO FIX: Forces homepage text/buttons up into visible space */
-            .hero {
-                min-height: auto !important; 
-                padding-top: 40px !important; 
-                padding-bottom: 80px !important; 
-                justify-content: flex-start !important; 
-            }
-            
-            footer { flex-direction: column; text-align: center; align-items: center; }    
-            .footer-col { width: 100%; display: flex; flex-direction: column; align-items: center; }
-            .footer-col p { margin-left: auto; margin-right: auto; text-align: center; }    
-        }
-        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-        @keyframes dropFade { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .main-content { padding-top: 100px; flex: 1; padding-bottom: 50px; }
-
-        /* FOOTER */
-        footer { background: #000; border-top: 1px solid #111; padding: 60px 8%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin-top: auto; }
-        .footer-col { min-width: 200px; display: flex; flex-direction: column; }
-        .footer-col h3 { color: var(--theme-red); margin-top: 0; margin-bottom: 25px; font-size: 1.2rem; }
-        .footer-col a { display: block; color: var(--text-grey); text-decoration: none; margin-bottom: 12px; font-size: 0.95rem; transition: 0.3s; }
-        .footer-col a:hover { color: var(--text-white); padding-left: 5px; }
-    </style>
-    
-    
-<style>
-    /* =========================================================
-       PREMIUM DASHBOARD THEME
-       ========================================================= */
-    .tools-wrapper {
-        background-color: #050505;
-        padding: 40px 0 80px 0; 
-        min-height: 100vh;
-    }
-
-    .tools-container { 
-        max-width: 1400px; 
-        margin: 0 auto; 
-        padding: 0 4%; 
-        box-sizing: border-box; 
-    }
-
-    /* =========================================================
-       HERO SECTION
-       ========================================================= */
-    .tools-hero { 
-        text-align: center; 
-        padding: 80px 20px; 
-        background: linear-gradient(180deg, #12141d 0%, #050505 100%); 
-        border: 1px solid #1f2233; 
-        border-radius: 16px; 
-        margin-bottom: 60px; 
-        box-shadow: 0 20px 50px rgba(0,0,0,0.5); 
-        position: relative; 
-        overflow: hidden; 
-    }
-    .tools-hero::before { 
-        content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%); 
-        width: 800px; height: 800px; background: radial-gradient(circle, rgba(255,49,49,0.1) 0%, transparent 70%); 
-        z-index: 0; pointer-events: none; 
-    }
-    .tools-hero h1 { font-size: 52px; color: #ffffff; margin: 0 0 15px 0; position: relative; z-index: 1; letter-spacing: -1px;}
-    .tools-hero h1 span { color: #ff3131; }
-    .tools-hero p { font-size: 18px; color: #8b949e; max-width: 700px; margin: 0 auto; position: relative; z-index: 1; line-height: 1.6;}
-
-    /* =========================================================
-       CATEGORY HEADERS
-       ========================================================= */
-    .category-header {
-        display: flex; align-items: center; gap: 15px; margin: 60px 0 30px 0;
-        /* CRITICAL FIX: Ensures the fixed header doesn't cover the title when scrolling down via anchor links */
-        scroll-margin-top: 120px; 
-    }
-    .category-icon-box {
-        width: 40px; height: 40px; border-radius: 8px; background: rgba(255, 49, 49, 0.1);
-        display: flex; align-items: center; justify-content: center; color: #ff3131; font-size: 18px;
-    }
-    .category-header h2 { margin: 0; color: #ffffff; font-size: 26px; font-weight: bold; letter-spacing: -0.5px;}
-    
-    .category-line {
-        flex-grow: 1; height: 1px; background: linear-gradient(90deg, #1f2233 0%, transparent 100%);
-        margin-left: 15px;
-    }
-
-    /* =========================================================
-       MODERN TOOL CARDS (Enterprise Dashboard Style)
-       ========================================================= */
-    .tool-grid { 
-        display: grid; 
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
-        gap: 25px; 
-    }
-
-    .tool-card { 
-        background: #11131a; 
-        border: 1px solid rgba(255,255,255,0.05); 
-        border-radius: 14px; 
-        padding: 24px; 
-        display: flex; 
-        align-items: center; 
-        gap: 20px;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
-        text-decoration: none; 
-        position: relative;
-        overflow: hidden;
-    }
-
-    /* Subtle hover glow and lift */
-    .tool-card:hover { 
-        transform: translateY(-4px); 
-        border-color: rgba(255, 49, 49, 0.3); 
-        box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 15px rgba(255, 49, 49, 0.05);
-        background: #161824;
-    }
-
-    /* Left Side: Soft glowing icon tile */
-    .tool-icon {
-        width: 55px; height: 55px; border-radius: 12px;
-        background: #1a1d26; color: #a1a1aa;
-        border: 1px solid rgba(255,255,255,0.05);
-        display: flex; align-items: center; justify-content: center;
-        font-size: 22px; flex-shrink: 0;
-        transition: all 0.3s ease;
-    }
-    
-    .tool-card:hover .tool-icon {
-        background: rgba(255, 49, 49, 0.1); 
-        color: #ff3131;
-        border-color: rgba(255, 49, 49, 0.2);
-    }
-
-    /* Right Side: Content */
-    .tool-info { flex: 1; }
-    .tool-title { color: #ffffff; font-size: 17px; font-weight: 700; margin: 0 0 6px 0; transition: color 0.3s; display: flex; align-items: center; justify-content: space-between;}
-    .tool-desc { color: #8b949e; font-size: 13px; line-height: 1.5; margin: 0; }
-
-    /* The sliding arrow effect */
-    .tool-arrow {
-        color: #ff3131;
-        font-size: 14px;
-        opacity: 0;
-        transform: translateX(-10px);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .tool-card:hover .tool-arrow {
-        opacity: 1;
-        transform: translateX(0);
-    }
-
-    /* =========================================================
-       SEO SECTION
-       ========================================================= */
-    .seo-section { background: #12141d; padding: 60px; border-radius: 16px; border: 1px solid #1f2233; margin-top: 80px; line-height: 1.8; box-shadow: 0 10px 30px rgba(0,0,0,0.2);}
-    .seo-section h2 { color: #ffffff; margin-top: 0; font-size: 32px; margin-bottom: 25px; letter-spacing: -0.5px;}
-    .seo-section h3 { color: #ffffff; font-size: 20px; margin-top: 40px; margin-bottom: 15px; border-left: 4px solid #ff3131; padding-left: 15px;}
-    .seo-section p { color: #8b949e; font-size: 16px; margin-bottom: 20px; }
-    .seo-section ul { color: #8b949e; font-size: 16px; margin-bottom: 20px; padding-left: 20px;}
-    .seo-section li { margin-bottom: 10px; }
-    .seo-section strong { color: #ffffff; }
-
-    /* Responsive overrides for Mobile */
-    @media (max-width: 768px) { 
-        .tools-hero { padding: 50px 20px; } 
-        .tools-hero h1 { font-size: 38px; } 
-        .tools-hero p { font-size: 15px; } 
-        .tool-grid { grid-template-columns: 1fr; } 
-        .seo-section { padding: 30px 20px; }
-    }
-</style>
-
-    
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8R7SHTW8JZ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-8R7SHTW8JZ');
-    </script>    
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
-
 <body>
-    <header>        
-        <div class="header-left">
-            <a href="/" class="logo" style="margin-bottom: 0px;">Prints<span>Job</span></a>        
-        </div>
-        
-        <div class="header-center">
-            <div class="nav-capsule-wrapper" id="navWrapper">
-                <div class="nav-capsule-bg"></div>
-                <nav id="navMenu">            
-                    <div class="dropdown">
-                        <a href="/academy" class="dropbtn">Academy 
-                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-                        </a>
-                        <div class="dropdown-content">
-                            <a href="/tutorials">Tutorials</a>
-                            <a href="/courses">Courses</a>
-                        </div>
-                    </div>
-                    
-                    <div class="dropdown">
-                        <a href="/tools" class="dropbtn">Our Tools 
-                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-                        </a>
-                        <div class="dropdown-content">
-                            <a href="/tools#video-tools">Video Editing Tools</a>
-                            <a href="/tools#image-tools">Image & Design Tools</a>
-                            <a href="/tools#pdf-tools">PDF Utilities</a>
-                            <a href="/tools#text-tools">Text & Audio Tools</a>
-                            <a href="/tools#web-tools">Web & Utility Tools</a>
-                        </div>
-                    </div>            
-                    
-                    <a href="/resume-maker">Resume Maker</a>
-                    
-                    <div class="dropdown">
-                        <a href="/typing-hub" class="dropbtn">Typing Hub 
-                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-                        </a>
-                        <div class="dropdown-content">
-                            <a href="/typing-hub/typing-test">Typing Test</a>
-                            <a href="/typing-hub/typing-word-game">Word Play Game</a>
-                        </div>
-                    </div>
+  <div id="site-header-slot" style="min-height:64px"></div>
 
-                    <a href="https://printsjob.com/blog">Blogs</a>            
-                </nav> 
-            </div>
-        </div>
-
-        <div class="header-right">
-            <div class="search-wrapper">
-                <input type="text" class="search-input" id="desktopSearchInput" placeholder="Search..." autocomplete="off">
-                <span class="search-icon"><i class="fas fa-search"></i></span>
-                <div class="search-results" id="desktopSearchResults"></div>
-            </div>
-
-            <div class="mobile-controls">
-                <button class="mobile-search-btn" onclick="toggleMobileSearch()">
-                    <i class="fas fa-search"></i>
-                </button>
-                <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
-                    <span></span><span></span><span></span>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <nav id="mobileSidebar" class="mobile-sidebar">
-        <div class="mobile-dropdown">
-            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
-                Academy <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-            </button>
-            <div class="mobile-dropdown-content">
-                <a href="/tutorials">Tutorials</a>
-                <a href="/courses">Courses</a>
-            </div>
-        </div>
-
-        <div class="mobile-dropdown">
-            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
-                Our Tools <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-            </button>
-            <div class="mobile-dropdown-content">
-                <a href="/tools#video-tools">Video Editing Tools</a>
-                <a href="/tools#image-tools">Image & Design Tools</a>
-                <a href="/tools#pdf-tools">PDF Utilities</a>
-                <a href="/tools#text-tools">Text & Audio Tools</a>
-                <a href="/tools#web-tools">Web & Utility Tools</a>
-            </div>
-        </div>
-
-        <a href="/resume-maker" class="mobile-link">Resume Maker</a>
-
-        <div class="mobile-dropdown">
-            <button class="mobile-dropdown-btn" onclick="toggleMobileDropdown(event)">
-                Typing Hub <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-            </button>
-            <div class="mobile-dropdown-content">
-                <a href="/typing-hub/typing-test">Typing Test</a>
-                <a href="/typing-hub/typing-word-game">Word Play Game</a>
-            </div>
-        </div>
-
-        <a href="https://printsjob.com/blog" class="mobile-link">Blogs</a>
+  <main class="container hub-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">All Utility Tools</span>
     </nav>
 
-    <div class="mobile-search-wrapper" id="mobileSearchWrapper">
-        <input type="text" class="mobile-search-input" id="mobileSearchInput" placeholder="Search courses, tools, resume..." autocomplete="off">
-        <div class="search-results" id="mobileSearchResults" style="top: 100%; right: 5%; width: 90%;"></div>
+    <span class="pill"><span class="pill-dot"></span> 13 Browser-Native Utilities - Zero File Uploads &amp; Zero Watermarks</span>
+    <h1>Free Online PDF, Image, Text &amp; Web Utility Tools</h1>
+    <p class="hub-lead">
+      Finish everyday document, photo, and formatting tasks directly inside your web browser. Every tool runs locally on your device for instant speed and full file privacy, with no logins or usage caps.
+    </p>
+
+    <!-- Live Category Filters & Instant Search -->
+    <div class="hub-controls">
+      <div class="filter-bar" id="toolsFilterBar" role="group" aria-label="Filter utility tools">
+        <button type="button" class="filter-btn active" onclick="filterDir('all', this)">All (13)</button>
+        <button type="button" class="filter-btn" onclick="filterDir('pdf', this)">PDF &amp; Docs (4)</button>
+        <button type="button" class="filter-btn" onclick="filterDir('image', this)">Images (4)</button>
+        <button type="button" class="filter-btn" onclick="filterDir('text', this)">Text &amp; Web (5)</button>
+      </div>
+      <input type="search" id="dirSearch" class="hub-search" placeholder="Filter tools (e.g., PDF, resize, QR, URL)..." oninput="applyDirFilter()" aria-label="Filter utility tools by keyword" />
     </div>
 
-    <main class="main-content">
-        
-<div class="tools-wrapper">
-    <div class="tools-container">
-        
-        <div class="tools-hero">
-            <h1>PrintsJob <span>Workspace</span></h1>
-            <p>Your ultimate suite of high-performance digital utilities. Edit videos, manipulate PDFs, and process images instantly directly in your browser.</p>
-        </div>
+    <!-- Cluster 1: PDF & Document Tools -->
+    <section class="cluster-section" data-cluster="pdf">
+      <div class="cluster-head">
+        <h2>1. PDF &amp; Document Tools</h2>
+        <span>Combine, split, build resumes, and convert scanned photos to clean PDFs</span>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card" data-cat="pdf" href="/resume-maker/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128196;</span><span class="status-tag tag-cat">PDF &amp; Docs</span></div>
+            <h3>Resume Maker</h3>
+            <p>Build a clean, ATS-friendly resume with live preview and export straight to PDF with no sign-up.</p>
+          </div>
+          <div class="hub-meta"><span>ATS Ready PDF</span><span>Open &rarr;</span></div>
+        </a>
 
-        <!-- NEW VIDEO CATEGORY -->
-        <div class="category-header" id="video-tools">
-            <div class="category-icon-box"><i class="fas fa-video"></i></div>
-            <h2>Video Editing & Processing Tools</h2>
-            <div class="category-line"></div>
-        </div>
-        <div class="tool-grid">
-            <a href="/video-cropper-trimmer" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-scissors"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Cropper & Trimmer <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Visually re-frame videos for TikTok, trim timelines, and export looping GIFs.</p>
-                </div>
-            </a>
-            <a href="/video-compressor" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-file-video"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Video Compressor <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Drastically reduce MP4 file sizes for Discord and email without losing quality.</p>
-                </div>
-            </a>
-            <a href="/audio-mixer" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-headphones"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Audio & Video Mixer <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Extract MP3s, mute noise, and blend custom background music tracks effortlessly.</p>
-                </div>
-            </a>
-            <a href="/video-merger" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-object-group"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Sequence Merger <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Combine multiple clips with auto-letterboxing and seamless resolution matching.</p>
-                </div>
-            </a>
-            <a href="/cinematic-studio" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Cinematic Studio <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Color grade, remap speed, and bake secure logo watermarks into your videos.</p>
-                </div>
-            </a>
-        </div>
+        <a class="hub-card" data-cat="pdf" href="/merge-pdf/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128209;</span><span class="status-tag tag-cat">PDF &amp; Docs</span></div>
+            <h3>Merge PDF</h3>
+            <p>Combine multiple PDF documents into one ordered file directly in your browser with zero uploads.</p>
+          </div>
+          <div class="hub-meta"><span>Drag &amp; Reorder</span><span>Open &rarr;</span></div>
+        </a>
 
-        <!-- EXISTING IMAGE CATEGORY -->
-        <div class="category-header" id="image-tools">
-            <div class="category-icon-box"><i class="fas fa-image"></i></div>
-            <h2>Image Processing & Design Tools</h2>
-            <div class="category-line"></div>
-        </div>
-        <div class="tool-grid">
-            <a href="/image-editor" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-crop-simple"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Pro Image Editor <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Crop, rotate, filter, and adjust image properties directly in-browser.</p>
-                </div>
-            </a>
-            <a href="/photo-enhancer" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-magic"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Photo Enhancer <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Sharpen edges and improve the contrast of low-quality or blurry photos.</p>
-                </div>
-            </a>
-            <a href="/compress-image" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-compress"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Smart Compressor <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Reduce massive image file sizes dramatically without losing visible quality.</p>
-                </div>
-            </a>
-            <a href="/resize-image" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-expand"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Image Resizer <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Perfectly scale image dimensions for social media, web uploads, or print.</p>
-                </div>
-            </a>
-            <a href="/image-converter" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-exchange-alt"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Format Converter <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Quickly convert files between JPG, PNG, WEBP, and other formats.</p>
-                </div>
-            </a>
-            <a href="/meme-generator" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-face-laugh-squint"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Meme Generator <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Upload templates, add custom impact text, and export your memes.</p>
-                </div>
-            </a>
-        </div>
+        <a class="hub-card" data-cat="pdf" href="/split-pdf/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#9986;&#65039;</span><span class="status-tag tag-cat">PDF &amp; Docs</span></div>
+            <h3>Split PDF</h3>
+            <p>Extract specific page ranges or break large PDF packets into smaller files in seconds.</p>
+          </div>
+          <div class="hub-meta"><span>Custom Page Ranges</span><span>Open &rarr;</span></div>
+        </a>
 
-        <!-- EXISTING PDF CATEGORY -->
-        <div class="category-header" id="pdf-tools">
-            <div class="category-icon-box"><i class="fas fa-file-pdf"></i></div>
-            <h2>Document & PDF Utilities</h2>
-            <div class="category-line"></div>
-        </div>
-        <div class="tool-grid">
-            <a href="/image-to-pdf" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-images"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Image to PDF <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Combine multiple JPGs or PNGs into a single, clean PDF document.</p>
-                </div>
-            </a>
-            <a href="/split-pdf" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-cut"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Split PDF <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Extract specific pages or separate a large PDF into multiple files.</p>
-                </div>
-            </a>
-            <a href="/merge-pdf" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-layer-group"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Merge PDF <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Seamlessly combine multiple PDF documents into one continuous file.</p>
-                </div>
-            </a>
-            <a href="/pdf-to-text-extraction" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-file-code"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">PDF to Text <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Instantly extract all raw, copyable text from any PDF document.</p>
-                </div>
-            </a>
-        </div>
+        <a class="hub-card" data-cat="pdf" href="/image-to-pdf/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128444;&#65039;</span><span class="status-tag tag-cat">PDF &amp; Docs</span></div>
+            <h3>Image to PDF</h3>
+            <p>Convert JPG, PNG, or scanned form photos into a single watermark-free PDF ready for upload.</p>
+          </div>
+          <div class="hub-meta"><span>Multi-Image Support</span><span>Open &rarr;</span></div>
+        </a>
+      </div>
+    </section>
 
-        <!-- EXISTING TEXT CATEGORY -->
-        <div class="category-header" id="text-tools">
-            <div class="category-icon-box"><i class="fas fa-font"></i></div>
-            <h2>Text & Audio Tools</h2>
-            <div class="category-line"></div>
-        </div>
-        <div class="tool-grid">
-            <a href="/voice-to-text" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-microphone-lines"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Voice to Text <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Speak into your microphone and generate highly accurate written text instantly.</p>
-                </div>
-            </a>
-            <a href="/text-to-speech" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-volume-high"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Text to Speech <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Convert any block of text into realistic, natural-sounding audio files.</p>
-                </div>
-            </a>
-            <a href="/text-compare" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-code-compare"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Text Compare Diff <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Find exact line-by-line differences between two large blocks of text or code.</p>
-                </div>
-            </a>
-            <a href="/word-counter" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-calculator"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Word & Character Count <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Calculate total words, characters (with/without spaces), and reading time.</p>
-                </div>
-            </a>
-            <a href="/ppt-to-text-extraction" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-file-powerpoint"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">PPT Extraction <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Instantly rip all slide text and speaker notes out of PowerPoint files.</p>
-                </div>
-            </a>
-        </div>
+    <!-- Cluster 2: Image Tools -->
+    <section class="cluster-section" data-cluster="image">
+      <div class="cluster-head">
+        <h2>2. Image Resize, Compress &amp; Edit Tools</h2>
+        <span>Prep exam photos, blog visuals, and portal uploads to exact pixel and KB limits</span>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card" data-cat="image" href="/resize-image/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128208;</span><span class="status-tag tag-cat">Images</span></div>
+            <h3>Resize Image</h3>
+            <p>Set exact pixel width and height or lock aspect ratio for online applications, forms, and websites.</p>
+          </div>
+          <div class="hub-meta"><span>Exact Pixel Control</span><span>Open &rarr;</span></div>
+        </a>
 
-        <!-- EXISTING WEB TOOLS CATEGORY -->
-        <div class="category-header" id="web-tools">
-            <div class="category-icon-box"><i class="fas fa-terminal"></i></div>
-            <h2>Web & Utility Tools</h2>
-            <div class="category-line"></div>
-        </div>
-        <div class="tool-grid">
-            <a href="/qr-code-generator" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-qrcode"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">QR Code Generator <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Create fast, scannable QR codes for URLs, plain text, Wi-Fi, or emails.</p>
-                </div>
-            </a>
-            <a href="/html-encode-decode" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-code"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">HTML Encoder <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Safely encode or decode special HTML entities and raw markup tags.</p>
-                </div>
-            </a>
-            <a href="/url-encode-decode" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-link"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">URL Encoder <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Format complex URLs safely for HTTP transmission and API requests.</p>
-                </div>
-            </a>
-            <a href="/unit-converter" class="tool-card">
-                <div class="tool-icon"><i class="fas fa-ruler-combined"></i></div>
-                <div class="tool-info">
-                    <h3 class="tool-title">Unit Converter <i class="fas fa-arrow-right tool-arrow"></i></h3>
-                    <p class="tool-desc">Instantly convert measurements spanning length, weight, temperature, and data.</p>
-                </div>
-            </a>
-        </div>
+        <a class="hub-card" data-cat="image" href="/compress-image/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128476;&#65039;</span><span class="status-tag tag-cat">Images</span></div>
+            <h3>Compress Image</h3>
+            <p>Reduce heavy JPG and PNG file sizes cleanly to pass strict portal KB limits without blurry text.</p>
+          </div>
+          <div class="hub-meta"><span>Shrink File Size</span><span>Open &rarr;</span></div>
+        </a>
 
-        <!-- UPDATED HUMANIZED SEO SECTION -->
-        <div class="seo-section">
-            <h2>The Ultimate Suite of Free Online Digital Utilities</h2>
-            <p>In modern digital workflows—whether you are a content creator, software engineer, digital marketer, or administrative professional—speed and efficiency are everything. <strong>PrintsJob Tools</strong> was built to eliminate the friction of everyday digital tasks. We provide a massive, centralized dashboard of highly optimized browser-based utilities designed to save you time and preserve your privacy.</p>
+        <a class="hub-card" data-cat="image" href="/image-converter/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128260;</span><span class="status-tag tag-cat">Images</span></div>
+            <h3>Image Converter</h3>
+            <p>Switch cleanly between JPG, PNG, and lightweight WebP formats locally with zero quality guesswork.</p>
+          </div>
+          <div class="hub-meta"><span>JPG / PNG / WebP</span><span>Open &rarr;</span></div>
+        </a>
 
-            <h3>Why Use PrintsJob Workspace?</h3>
-            <ul>
-                <li><strong>100% Free & No Registration:</strong> Every tool on this page is completely free to use. There are no hidden paywalls, no forced account registrations, and no restrictive daily limits.</li>
-                <li><strong>Lightning Fast Processing:</strong> Whenever possible, our tools utilize advanced Client-Side JavaScript and WebAssembly. This means the processing happens directly inside your browser rather than relying on slow server uploads.</li>
-                <li><strong>Strict Data Privacy:</strong> Because we prioritize client-side engineering, your highly sensitive videos, images, and documents never leave your device. We do not store, view, or sell your files. Once you close your browser tab, your data vanishes.</li>
-            </ul>
+        <a class="hub-card" data-cat="image" href="/image-editor/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#127912;</span><span class="status-tag tag-cat">Images</span></div>
+            <h3>Image Editor</h3>
+            <p>Crop, rotate, adjust brightness, and clean up photos quickly without installing desktop software.</p>
+          </div>
+          <div class="hub-meta"><span>Crop &amp; Adjust</span><span>Open &rarr;</span></div>
+        </a>
+      </div>
+    </section>
 
-            <h3>Next-Generation Client-Side Video Editing</h3>
-            <p>We are pushing the boundaries of what web browsers can accomplish. Our brand-new <strong>Video Processing Suite</strong> utilizes WebAssembly (Wasm) and FFmpeg engines to bring desktop-grade video editing directly to your internet browser. You can crop visual frames for TikTok, compress massive MP4s for Discord, color grade footage, and merge entire sequences together. The best part? <strong>Zero uploads.</strong> Your massive gigabyte video files are mathematically processed locally on your own computer's CPU, ensuring unparalleled speed and absolute security.</p>
+    <!-- Cluster 3: Text & Web Developer Tools -->
+    <section class="cluster-section" data-cluster="text">
+      <div class="cluster-head">
+        <h2>3. Text, SEO &amp; Web Developer Utilities</h2>
+        <span>Fast helpers for writers, marketers, students, and developers</span>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card" data-cat="text" href="/url-encode-decode/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128279;</span><span class="status-tag tag-cat">Web Tool</span></div>
+            <h3>URL Encoder &amp; Decoder</h3>
+            <p>Encode or decode URLs, UTM query strings, and percent-encoded parameters cleanly in one click.</p>
+          </div>
+          <div class="hub-meta"><span>UTF-8 &amp; Query Safe</span><span>Open &rarr;</span></div>
+        </a>
 
-            <h3>Comprehensive PDF and Image Management</h3>
-            <p>Handling documents and media shouldn't require expensive monthly software subscriptions. Our <strong>PDF Utilities</strong> allow you to merge disparate reports, split large textbooks, and extract raw text from locked documents effortlessly. Similarly, our <strong>Image Processing Suite</strong> empowers you to compress massive photo files for faster web loading, convert between next-gen web formats like WEBP, and visually enhance clarity without downloading a single app.</p>
+        <a class="hub-card" data-cat="text" href="/word-counter/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128290;</span><span class="status-tag tag-cat">Text Tool</span></div>
+            <h3>Word Counter</h3>
+            <p>Track live word count, characters with and without spaces, sentences, and estimated reading time.</p>
+          </div>
+          <div class="hub-meta"><span>Live Writing Stats</span><span>Open &rarr;</span></div>
+        </a>
 
-            <h3>Empowering Developers and Professionals</h3>
-            <p>Beyond standard file management, we offer specialized tools tailored for technical efficiency. Need to transcribe an interview? Use our instant Voice-to-Text engine. Troubleshooting code? Our Text Compare Diff tool highlights exact line-by-line discrepancies. From generating static QR codes for marketing campaigns to safely encoding HTML entities for secure web transmission, PrintsJob serves as your ultimate digital swiss-army knife.</p>
-        </div>
+        <a class="hub-card" data-cat="text" href="/text-compare/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#9878;&#65039;</span><span class="status-tag tag-cat">Text Tool</span></div>
+            <h3>Text Compare</h3>
+            <p>Highlight exact line-by-line edits, insertions, and deletions between two text or code drafts.</p>
+          </div>
+          <div class="hub-meta"><span>Side-by-Side Diff</span><span>Open &rarr;</span></div>
+        </a>
 
+        <a class="hub-card" data-cat="text" href="/qr-code-generator/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128241;</span><span class="status-tag tag-cat">Web Tool</span></div>
+            <h3>QR Code Generator</h3>
+            <p>Generate permanent, high-contrast QR codes for websites, Wi-Fi, or text that never expire.</p>
+          </div>
+          <div class="hub-meta"><span>Static &amp; Permanent</span><span>Open &rarr;</span></div>
+        </a>
+
+        <a class="hub-card" data-cat="text" href="/unit-converter/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128207;</span><span class="status-tag tag-cat">Web Tool</span></div>
+            <h3>Unit Converter</h3>
+            <p>Convert Metric and Imperial measurements for length, weight, temperature, area, and volume instantly.</p>
+          </div>
+          <div class="hub-meta"><span>Metric &amp; Imperial</span><span>Open &rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <div class="empty-state" id="emptyState">
+      No matching tools found. Try searching for <strong>PDF</strong>, <strong>image</strong>, <strong>resume</strong>, or <strong>URL</strong>.
     </div>
-</div>
 
-    </main>
+    <!-- Cross-Cluster Link to Energy Calculators Hub -->
+    <section class="cross-banner" aria-label="Home Energy Calculators Hub">
+      <div>
+        <h2>Looking for Home Energy &amp; Backup Power Calculators?</h2>
+        <p>
+          Explore our 12 independent US and UK electricity cost calculators updated for 2027 US EIA (18.64c/kWh) and UK Ofgem (32.69p/kWh) rates, including power station, CPAP, Starlink Mini, EV, and solar tools.
+        </p>
+      </div>
+      <a class="btn btn-volt" href="/calculators/">Open 12 Energy Calculators &rarr;</a>
+    </section>
 
-    <footer>
-        <div class="footer-col">
-            <a href="/" class="logo" style="margin-bottom: 20px; display: block;">Prints<span>Job</span></a>
-            <p style="color: #666; font-size: 0.9rem; max-width: 250px;">Your trusted platform for career growth, premium courses, and fast, secure online utilities.</p>
-            <p style="color: #444; font-size: 0.8rem; margin-top: 30px;">&copy; 2026 PrintsJob. All Rights Reserved.</p>
-        </div>
-        <div class="footer-col">
-            <h3>Menu</h3>
-            <a href="/academy">Academy</a>
-            <a href="/tools">Our Tools</a>
-            <a href="/resume-maker">Resume Maker</a>
-            <a href="/typing-hub">Typing Hub</a>
-            <a href="https://printsjob.com/blog">Blogs</a>
-        </div>
-        <div class="footer-col">
-            <h3>Support & Legal</h3>
-            <a href="/about">About Us</a>
-            <a href="/contact">Contact Us</a>            
-            <a href="/privacy-policy">Privacy Policy</a>            
-            <a href="/terms-of-use">Terms of Use</a>
-        </div>
-    </footer>
+    <!-- Privacy & Frequently Asked Questions -->
+    <article class="content-card">
+      <h2>Why Browser-Local Tools Are Safer and Faster</h2>
+      <p>
+        Traditional online PDF and image converters force you to upload personal IDs, resumes, tax forms, or private photos to a remote server before sending the file back. That creates unnecessary privacy risk and slows down on mobile data.
+      </p>
+      <ul>
+        <li><strong>Zero Server Uploads:</strong> Your browser runs the file processing directly on your own phone or laptop memory, so sensitive documents stay under your control.</li>
+        <li><strong>No Artificial File Limits or Watermarks:</strong> Because there is no heavy backend file queue to pay for, we do not lock basic downloads behind paid subscriptions or stamp logos across your PDFs.</li>
+        <li><strong>Keyboard-First Navigation:</strong> Press <code>Ctrl + K</code> (or <code>Cmd + K</code> on Mac) from any PrintsJob page to jump straight to any utility tool or energy calculator in one second.</li>
+      </ul>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <h2>Frequently Asked Questions</h2>
 
-    <script>
-        // --- MOBILE UI LOGIC ---
-        function toggleMobileMenu() {
-            const sidebar = document.getElementById('mobileSidebar');
-            const menuToggle = document.getElementById('menuToggle');
-            const searchWrapper = document.getElementById('mobileSearchWrapper');
-            const body = document.body;
+      <h3>Are PrintsJob PDF and image tools safe for private documents?</h3>
+      <p>
+        Yes. Our utilities execute locally inside your browser without storing your resumes, PDFs, or images in a PrintsJob database. You can review our full data handling practices on the <a href="/privacy-policy/">Privacy Policy page</a>.
+      </p>
 
-            sidebar.classList.toggle('active');
-            menuToggle.classList.toggle('active');
-            searchWrapper.classList.remove('mobile-active');
+      <h3>Do PrintsJob tools add watermarks or require an account?</h3>
+      <p>
+        No. All 13 tools in this directory are completely free to use with no watermarks, no email gates, and no forced sign-ups.
+      </p>
 
-            // Toggle Body Scroll Lock
-            if (sidebar.classList.contains('active')) {
-                body.classList.add('no-scroll');
-            } else {
-                body.classList.remove('no-scroll');
-            }
-        }
+      <h3>Do these utility tools work on phones and slow internet connections?</h3>
+      <p>
+        Yes. Once the lightweight webpage loads, processing runs locally on your device instead of uploading multi-megabyte photos or PDFs over mobile data.
+      </p>
+    </article>
+  </main>
 
-        function toggleMobileSearch() {
-            const searchWrapper = document.getElementById('mobileSearchWrapper');
-            const searchInput = document.getElementById('mobileSearchInput');
-            const sidebar = document.getElementById('mobileSidebar');
-            const menuToggle = document.getElementById('menuToggle');
-            const body = document.body;
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
 
-            searchWrapper.classList.toggle('mobile-active');
-            
-            if (searchWrapper.classList.contains('mobile-active')) {
-                searchInput.focus();
-            }
+  <script>
+    var activeDirCat = "all";
 
-            // Ensure sidebar closes when search opens
-            sidebar.classList.remove('active');
-            menuToggle.classList.remove('active');
-            body.classList.remove('no-scroll');
-        }
+    function filterDir(cat, btn) {
+      activeDirCat = cat;
+      document.querySelectorAll("#toolsFilterBar .filter-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      applyDirFilter();
+    }
 
-        function toggleMobileDropdown(event) {
-            event.preventDefault();
-            // Toggle the active class on the parent .mobile-dropdown container
-            event.currentTarget.parentElement.classList.toggle('active');
-        }
+    function applyDirFilter() {
+      var q = (document.getElementById("dirSearch").value || "").trim().toLowerCase();
+      var totalVisible = 0;
 
-        // Auto-close sidebar and unlock scroll when a mobile link is clicked
-        document.querySelectorAll('.mobile-sidebar a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('mobileSidebar').classList.remove('active');
-                document.getElementById('menuToggle').classList.remove('active');
-                document.body.classList.remove('no-scroll');
-            });
+      document.querySelectorAll(".cluster-section").forEach(function (sec) {
+        var visibleInSec = 0;
+        sec.querySelectorAll(".hub-card").forEach(function (card) {
+          var catOk = activeDirCat === "all" || card.dataset.cat === activeDirCat;
+          var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+          var show = catOk && textOk;
+          card.classList.toggle("hidden", !show);
+          if (show) {
+            visibleInSec++;
+            totalVisible++;
+          }
         });
+        sec.style.display = visibleInSec > 0 ? "block" : "none";
+      });
 
-        // --- SMART SEARCH ENGINE LOGIC ---
-        const siteTools = [
-            { name: "PrintsJob Academy (All Courses)", url: "/academy" },
-            { name: "Course: Cyber Security & OSINT", url: "/academy" },
-            { name: "Course: Computer Network Fundamentals", url: "/academy" },
-            { name: "Course: Data Science Interviews", url: "/academy" },
-            { name: "Course: SEBI Grade A IT Mock Tests", url: "/academy" },
-            
-            // NEW VIDEO TOOLS ADDED HERE
-            { name: "Video Cropper & Trimmer", url: "/video-cropper-trimmer" },
-            { name: "Video Compressor", url: "/video-compressor" },
-            { name: "Audio & Video Mixer", url: "/audio-mixer" },
-            { name: "Video Sequence Merger", url: "/video-merger" },
-            { name: "Cinematic Enhancer & Branding Studio", url: "/cinematic-studio" },
-
-            { name: "Image Editor & Cropper", url: "/image-editor" },
-            { name: "Voice to Text", url: "/voice-to-text" },
-            { name: "Photo Enhancer", url: "/photo-enhancer" },
-            { name: "Meme Generator", url: "/meme-generator" },
-            { name: "Compress Image", url: "/compress-image" },
-            { name: "Resize Image", url: "/resize-image" },
-            { name: "JPG to PNG", url: "/jpg-to-png" },
-            { name: "Image to PDF", url: "/image-to-pdf" },
-            { name: "Split PDF", url: "/split-pdf" },
-            { name: "Merge PDF", url: "/merge-pdf" },
-            { name: "PDF to Text", url: "/pdf-to-text-extraction" },
-            { name: "Text Compare", url: "/text-compare" },
-            { name: "Word Counter", url: "/word-counter" },
-            { name: "Text to Speech", url: "/text-to-speech" },
-            { name: "PPT to Text", url: "/ppt-to-text-extraction" },
-            { name: "QR Code Generator", url: "/qr-code-generator" },
-            { name: "Unit Converter", url: "/unit-converter" },
-            { name: "URL Encode Decode", url: "/url-encode-decode" },
-            { name: "HTML Encode Decode", url: "/html-encode-decode" },
-            { name: "Resume Maker", url: "/resume-maker" },
-            { name: "Typing Hub Main Menu", url: "/typing-hub" },
-            { name: "Typing Test (Speed & Accuracy)", url: "/typing-hub/typing-test" },
-            { name: "Word Play Game", url: "/typing-hub/typing-word-game" }
-        ];
-
-        function attachSearchLogic(inputId, resultsId) {
-            const input = document.getElementById(inputId);
-            const results = document.getElementById(resultsId);
-
-            if(input && results) {
-                input.addEventListener('keyup', function() {
-                    const query = this.value.toLowerCase().trim();
-                    results.innerHTML = ''; 
-
-                    if (query.length > 0) {
-                        const matches = siteTools.filter(tool => tool.name.toLowerCase().includes(query));
-                        
-                        if (matches.length > 0) {
-                            matches.forEach(tool => {
-                                const link = document.createElement('a');
-                                link.href = tool.url;
-                                link.className = 'search-item';
-                                if (tool.name.startsWith("Course:")) {
-                                    link.innerHTML = `<span style="color: var(--theme-red);">🎓 ${tool.name}</span>`;
-                                } else {
-                                    link.textContent = tool.name;
-                                }
-                                results.appendChild(link);
-                            });
-                            results.classList.add('active');
-                        } else {
-                            const noResult = document.createElement('div');
-                            noResult.className = 'search-item';
-                            noResult.textContent = "No courses or tools found...";
-                            noResult.style.color = "var(--text-grey)";
-                            results.appendChild(noResult);
-                            results.classList.add('active');
-                        }
-                    } else {
-                        results.classList.remove('active');
-                    }
-                });
-
-                document.addEventListener('click', function(event) {
-                    if (!input.contains(event.target) && !results.contains(event.target)) {
-                        results.classList.remove('active');
-                    }
-                });
-            }
-        }
-
-        attachSearchLogic('desktopSearchInput', 'desktopSearchResults');
-        attachSearchLogic('mobileSearchInput', 'mobileSearchResults');
-    </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2a68eb1a01ad4abcb02a60d63680d934","r":1,"spa":2}' crossorigin="anonymous"></script>
+      document.getElementById("emptyState").style.display = totalVisible === 0 ? "block" : "none";
+    }
+  </script>
 </body>
 </html>
