@@ -12,7 +12,7 @@
   <!-- Root Favicons & Web Manifest (Google Search & Mobile Ready) -->
   <link rel="icon" href="/favicon.ico" sizes="32x32" data-custom-favicon="true" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-custom-favicon="true" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" data-custom-favicon="true" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
 
@@ -113,7 +113,9 @@
 </head>
 <body>
   <!-- Shared Sticky Header injected by /static/layout.js -->
-  <div id="site-header-slot" style="min-height:64px"></div>
+  <div id="site-header-slot" style="min-height:64px">
+  <header style="padding:16px 24px;font-weight:800;"><a href="/">PrintsJob</a></header>
+  </div>
 
   <main>
     <!-- Split Hero + Live Interactive Energy Estimator -->
