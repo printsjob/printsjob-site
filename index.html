@@ -8,7 +8,14 @@
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#111317" />
   <link rel="canonical" href="https://printsjob.com/" />
-  <link rel="icon" href="/static/favicon.ico" />
+
+  <!-- Root Favicons & Web Manifest (Google Search & Mobile Ready) -->
+  <link rel="icon" href="/favicon.ico" sizes="any" data-custom-favicon="true" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" data-custom-favicon="true" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
@@ -16,7 +23,11 @@
   <meta property="og:title" content="PrintsJob - Free Home Energy Calculators &amp; Browser Tools" />
   <meta property="og:description" content="Check real 2027 US &amp; UK appliance electricity costs, size backup batteries, or finish PDF, image, and web tasks privately in your browser." />
   <meta property="og:url" content="https://printsjob.com/" />
+  <meta property="og:image" content="https://printsjob.com/android-chrome-512x512.png" />
   <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PrintsJob - Free Home Energy Calculators &amp; Browser Tools" />
+  <meta name="twitter:description" content="Check real 2027 US &amp; UK appliance electricity costs, size backup batteries, or finish PDF, image, and web tasks privately in your browser." />
+  <meta name="twitter:image" content="https://printsjob.com/android-chrome-512x512.png" />
 
   <!-- Zero-Flash Theme Initialization (Prevents Light/Dark Flicker) -->
   <script>
@@ -36,6 +47,8 @@
   <link rel="stylesheet" href="/static/site.css" />
   <style>
     .calc-card.hidden { display: none; }
+    .inline-hub-link { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .inline-hub-link:hover { text-decoration: underline; }
   </style>
 
   <!-- Instant Navigation Prefetch (Chrome Speculation Rules) -->
@@ -61,6 +74,7 @@
         "@id": "https://printsjob.com/#organization",
         "name": "PrintsJob",
         "url": "https://printsjob.com/",
+        "logo": "https://printsjob.com/android-chrome-512x512.png",
         "description": "Independent online home energy calculators and privacy-first browser utility tools."
       },
       {
@@ -75,21 +89,22 @@
         "@type": "ItemList",
         "name": "PrintsJob Home Energy Calculators and Utility Tools",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Space Heater Electricity Cost Calculator", "url": "https://printsjob.com/calculators/space-heater-electricity-cost" },
-          { "@type": "ListItem", "position": 2, "name": "Solar Panel & Battery Payback Calculator", "url": "https://printsjob.com/calculators/solar-panel-payback-calculator" },
-          { "@type": "ListItem", "position": 3, "name": "Portable Power Station Size & Runtime Calculator", "url": "https://printsjob.com/calculators/portable-power-station-calculator" },
-          { "@type": "ListItem", "position": 4, "name": "EV Home Charging Cost Calculator", "url": "https://printsjob.com/calculators/ev-home-charging-cost" },
-          { "@type": "ListItem", "position": 5, "name": "Heat Pump vs. Gas Boiler & Furnace Cost Calculator", "url": "https://printsjob.com/calculators/heat-pump-vs-gas-boiler-cost" },
-          { "@type": "ListItem", "position": 6, "name": "Dehumidifier vs. Tumble Dryer Cost Calculator", "url": "https://printsjob.com/calculators/dehumidifier-vs-tumble-dryer-cost" },
-          { "@type": "ListItem", "position": 7, "name": "CPAP Battery Backup Runtime Calculator", "url": "https://printsjob.com/calculators/cpap-battery-backup-calculator" },
-          { "@type": "ListItem", "position": 8, "name": "Starlink Mini Battery & Power Bank Calculator", "url": "https://printsjob.com/calculators/starlink-mini-battery-calculator" },
-          { "@type": "ListItem", "position": 9, "name": "Air Fryer vs. Electric Oven Cost Calculator", "url": "https://printsjob.com/calculators/air-fryer-vs-oven-cost" },
-          { "@type": "ListItem", "position": 10, "name": "Electric Blanket vs. Space Heater Cost Calculator", "url": "https://printsjob.com/calculators/electric-blanket-vs-space-heater-cost" },
-          { "@type": "ListItem", "position": 11, "name": "Hot Tub & Swim Spa Electricity Cost Calculator", "url": "https://printsjob.com/calculators/hot-tub-electricity-cost" },
-          { "@type": "ListItem", "position": 12, "name": "Refrigerator & Freezer Electricity Cost Calculator", "url": "https://printsjob.com/calculators/refrigerator-electricity-cost" },
-          { "@type": "ListItem", "position": 13, "name": "URL Encoder & Decoder", "url": "https://printsjob.com/url-encode-decode" },
-          { "@type": "ListItem", "position": 14, "name": "Resume Maker", "url": "https://printsjob.com/resume-maker" },
-          { "@type": "ListItem", "position": 15, "name": "Merge PDF", "url": "https://printsjob.com/merge-pdf" }
+          { "@type": "ListItem", "position": 1, "name": "All Home Energy Calculators Hub", "url": "https://printsjob.com/calculators/" },
+          { "@type": "ListItem", "position": 2, "name": "Space Heater Electricity Cost Calculator", "url": "https://printsjob.com/calculators/space-heater-electricity-cost/" },
+          { "@type": "ListItem", "position": 3, "name": "Solar Panel & Battery Payback Calculator", "url": "https://printsjob.com/calculators/solar-panel-payback-calculator/" },
+          { "@type": "ListItem", "position": 4, "name": "Portable Power Station Size & Runtime Calculator", "url": "https://printsjob.com/calculators/portable-power-station-calculator/" },
+          { "@type": "ListItem", "position": 5, "name": "EV Home Charging Cost Calculator", "url": "https://printsjob.com/calculators/ev-home-charging-cost/" },
+          { "@type": "ListItem", "position": 6, "name": "Heat Pump vs. Gas Boiler & Furnace Cost Calculator", "url": "https://printsjob.com/calculators/heat-pump-vs-gas-boiler-cost/" },
+          { "@type": "ListItem", "position": 7, "name": "Dehumidifier vs. Tumble Dryer Cost Calculator", "url": "https://printsjob.com/calculators/dehumidifier-vs-tumble-dryer-cost/" },
+          { "@type": "ListItem", "position": 8, "name": "CPAP Battery Backup Runtime Calculator", "url": "https://printsjob.com/calculators/cpap-battery-backup-calculator/" },
+          { "@type": "ListItem", "position": 9, "name": "Starlink Mini Battery & Power Bank Calculator", "url": "https://printsjob.com/calculators/starlink-mini-battery-calculator/" },
+          { "@type": "ListItem", "position": 10, "name": "Air Fryer vs. Electric Oven Cost Calculator", "url": "https://printsjob.com/calculators/air-fryer-vs-oven-cost/" },
+          { "@type": "ListItem", "position": 11, "name": "Electric Blanket vs. Space Heater Cost Calculator", "url": "https://printsjob.com/calculators/electric-blanket-vs-space-heater-cost/" },
+          { "@type": "ListItem", "position": 12, "name": "Hot Tub & Swim Spa Electricity Cost Calculator", "url": "https://printsjob.com/calculators/hot-tub-electricity-cost/" },
+          { "@type": "ListItem", "position": 13, "name": "Refrigerator & Freezer Electricity Cost Calculator", "url": "https://printsjob.com/calculators/refrigerator-electricity-cost/" },
+          { "@type": "ListItem", "position": 14, "name": "URL Encoder & Decoder", "url": "https://printsjob.com/url-encode-decode/" },
+          { "@type": "ListItem", "position": 15, "name": "Resume Maker", "url": "https://printsjob.com/resume-maker/" },
+          { "@type": "ListItem", "position": 16, "name": "Merge PDF", "url": "https://printsjob.com/merge-pdf/" }
         ]
       }
     ]
@@ -118,7 +133,7 @@
               Check real appliance running costs, size blackout backup batteries, and compare EV or solar payback before you spend. Or finish everyday PDF, image, and web tasks privately in seconds with zero sign-ups.
             </p>
             <div class="hero-cta">
-              <a class="btn btn-primary" href="#calculators">
+              <a class="btn btn-primary" href="/calculators/">
                 Explore 12 Energy Calculators &rarr;
               </a>
               <a class="btn btn-outline" href="#tools">
@@ -143,10 +158,10 @@
             </div>
 
             <div class="preset-row">
-              <button type="button" class="preset-chip active" onclick="pickPreset(this, 1500, 6)">Space Heater (1500W)</button>
-              <button type="button" class="preset-chip" onclick="pickPreset(this, 1500, 1)">Air Fryer (1500W)</button>
-              <button type="button" class="preset-chip" onclick="pickPreset(this, 280, 6)">Dehumidifier (280W)</button>
-              <button type="button" class="preset-chip" onclick="pickPreset(this, 100, 8)">Electric Blanket (100W)</button>
+              <button type="button" class="preset-chip active" onclick="pickPreset(this, 1500, 6, '/calculators/space-heater-electricity-cost/', 'Full State & Thermostat Tool')">Space Heater (1500W)</button>
+              <button type="button" class="preset-chip" onclick="pickPreset(this, 1500, 1, '/calculators/air-fryer-vs-oven-cost/', 'Air Fryer vs. Oven Tool')">Air Fryer (1500W)</button>
+              <button type="button" class="preset-chip" onclick="pickPreset(this, 280, 6, '/calculators/dehumidifier-vs-tumble-dryer-cost/', 'Dehumidifier vs. Dryer Tool')">Dehumidifier (280W)</button>
+              <button type="button" class="preset-chip" onclick="pickPreset(this, 100, 8, '/calculators/electric-blanket-vs-space-heater-cost/', 'Blanket vs. Heater Tool')">Electric Blanket (100W)</button>
             </div>
 
             <div class="slider-block">
@@ -179,7 +194,7 @@
 
             <div class="widget-foot">
               <span class="rate-note" id="miniRateNote">Using US Avg: 18.64c/kWh (EIA)</span>
-              <a class="btn btn-volt" style="padding: 9px 14px; font-size: 0.84rem;" href="/calculators/space-heater-electricity-cost">
+              <a class="btn btn-volt" id="miniCtaLink" style="padding: 9px 14px; font-size: 0.84rem;" href="/calculators/space-heater-electricity-cost/">
                 Full State &amp; Thermostat Tool &rarr;
               </a>
             </div>
@@ -194,7 +209,10 @@
         <div class="section-head reveal">
           <div>
             <h2>Home Energy &amp; Backup Power Calculators</h2>
-            <p>12 independent calculators built on official 2027 US EIA state tariffs, UK Ofgem caps, and real device physics.</p>
+            <p>
+              12 independent calculators built on official 2027 US EIA state tariffs, UK Ofgem caps, and real device physics.
+              <a class="inline-hub-link" href="/calculators/">Open full hub &rarr;</a>
+            </p>
           </div>
           <div class="filter-bar" id="calcFilters" role="group" aria-label="Filter energy calculators">
             <button type="button" class="filter-btn active" onclick="filterCalcs('all', this)">All (12)</button>
@@ -207,7 +225,7 @@
 
         <div class="bento-grid" id="calcsGrid">
           <!-- Row 1: 7 + 5 = 12 -->
-          <a class="bento-card dark-tile is-link span-7 calc-card reveal" data-cat="heating" href="/calculators/space-heater-electricity-cost">
+          <a class="bento-card dark-tile is-link span-7 calc-card reveal" data-cat="heating" href="/calculators/space-heater-electricity-cost/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128293;</span>
@@ -237,7 +255,7 @@
             <span class="card-arrow">Open Full Calculator <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-5 calc-card reveal" data-cat="evsolar" href="/calculators/solar-panel-payback-calculator">
+          <a class="bento-card is-link span-5 calc-card reveal" data-cat="evsolar" href="/calculators/solar-panel-payback-calculator/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#9728;&#65039;</span>
@@ -250,7 +268,7 @@
           </a>
 
           <!-- Row 2: 4 + 4 + 4 = 12 -->
-          <a class="bento-card is-link span-4 calc-card reveal" data-cat="backup" href="/calculators/portable-power-station-calculator">
+          <a class="bento-card is-link span-4 calc-card reveal" data-cat="backup" href="/calculators/portable-power-station-calculator/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128267;</span>
@@ -262,7 +280,7 @@
             <span class="card-arrow">Size Your Battery <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-4 calc-card reveal" data-cat="evsolar" href="/calculators/ev-home-charging-cost">
+          <a class="bento-card is-link span-4 calc-card reveal" data-cat="evsolar" href="/calculators/ev-home-charging-cost/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128663;</span>
@@ -274,7 +292,7 @@
             <span class="card-arrow">Compare EV Savings <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-4 calc-card reveal" data-cat="heating" href="/calculators/heat-pump-vs-gas-boiler-cost">
+          <a class="bento-card is-link span-4 calc-card reveal" data-cat="heating" href="/calculators/heat-pump-vs-gas-boiler-cost/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#127968;</span>
@@ -287,7 +305,7 @@
           </a>
 
           <!-- Row 3: 4 + 4 + 4 = 12 -->
-          <a class="bento-card is-link span-4 calc-card reveal" data-cat="appliances" href="/calculators/dehumidifier-vs-tumble-dryer-cost">
+          <a class="bento-card is-link span-4 calc-card reveal" data-cat="appliances" href="/calculators/dehumidifier-vs-tumble-dryer-cost/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128167;</span>
@@ -299,7 +317,7 @@
             <span class="card-arrow">Compare Drying Costs <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-4 calc-card reveal" data-cat="backup" href="/calculators/cpap-battery-backup-calculator">
+          <a class="bento-card is-link span-4 calc-card reveal" data-cat="backup" href="/calculators/cpap-battery-backup-calculator/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#127769;</span>
@@ -311,7 +329,7 @@
             <span class="card-arrow">Check CPAP Hours <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-4 calc-card reveal" data-cat="backup" href="/calculators/starlink-mini-battery-calculator">
+          <a class="bento-card is-link span-4 calc-card reveal" data-cat="backup" href="/calculators/starlink-mini-battery-calculator/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128225;</span>
@@ -324,7 +342,7 @@
           </a>
 
           <!-- Row 4: 3 + 3 + 3 + 3 = 12 -->
-          <a class="bento-card is-link span-3 calc-card reveal" data-cat="appliances" href="/calculators/air-fryer-vs-oven-cost">
+          <a class="bento-card is-link span-3 calc-card reveal" data-cat="appliances" href="/calculators/air-fryer-vs-oven-cost/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#127839;</span>
@@ -336,7 +354,7 @@
             <span class="card-arrow">Compare <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-3 calc-card reveal" data-cat="heating" href="/calculators/electric-blanket-vs-space-heater-cost">
+          <a class="bento-card is-link span-3 calc-card reveal" data-cat="heating" href="/calculators/electric-blanket-vs-space-heater-cost/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128719;&#65039;</span>
@@ -348,7 +366,7 @@
             <span class="card-arrow">Compare <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-3 calc-card reveal" data-cat="heating" href="/calculators/hot-tub-electricity-cost">
+          <a class="bento-card is-link span-3 calc-card reveal" data-cat="heating" href="/calculators/hot-tub-electricity-cost/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128705;</span>
@@ -360,7 +378,7 @@
             <span class="card-arrow">Calculate <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-3 calc-card reveal" data-cat="appliances backup" href="/calculators/refrigerator-electricity-cost">
+          <a class="bento-card is-link span-3 calc-card reveal" data-cat="appliances backup" href="/calculators/refrigerator-electricity-cost/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#129482;</span>
@@ -381,7 +399,10 @@
         <div class="section-head reveal">
           <div>
             <h2>Everyday Browser Utility Tools</h2>
-            <p>Clean, fast PDF, image, resume, and web utilities that run privately on your device.</p>
+            <p>
+              Clean, fast PDF, image, resume, and web utilities that run privately on your device.
+              <a class="inline-hub-link" href="/tools/">View directory &rarr;</a>
+            </p>
           </div>
           <div class="filter-bar" id="toolFilters" role="group" aria-label="Filter utility tools">
             <button type="button" class="filter-btn active" onclick="filterTools('all', this)">All (13)</button>
@@ -393,7 +414,7 @@
 
         <div class="bento-grid" id="toolsGrid">
           <!-- Row 1 (PDF & Docs): 3 + 3 + 3 + 3 = 12 -->
-          <a class="bento-card is-link span-3 tool-card reveal" data-cat="pdf" href="/resume-maker">
+          <a class="bento-card is-link span-3 tool-card reveal" data-cat="pdf" href="/resume-maker/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128196;</span>
@@ -405,7 +426,7 @@
             <span class="card-arrow">Open Tool <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-3 tool-card reveal" data-cat="pdf" href="/merge-pdf">
+          <a class="bento-card is-link span-3 tool-card reveal" data-cat="pdf" href="/merge-pdf/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128209;</span>
@@ -417,7 +438,7 @@
             <span class="card-arrow">Open Tool <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-3 tool-card reveal" data-cat="pdf" href="/split-pdf">
+          <a class="bento-card is-link span-3 tool-card reveal" data-cat="pdf" href="/split-pdf/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#9986;&#65039;</span>
@@ -429,7 +450,7 @@
             <span class="card-arrow">Open Tool <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-3 tool-card reveal" data-cat="pdf" href="/image-to-pdf">
+          <a class="bento-card is-link span-3 tool-card reveal" data-cat="pdf" href="/image-to-pdf/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128444;&#65039;</span>
@@ -442,7 +463,7 @@
           </a>
 
           <!-- Row 2 (Images): 3 + 3 + 3 + 3 = 12 -->
-          <a class="bento-card is-link span-3 tool-card reveal" data-cat="image" href="/resize-image">
+          <a class="bento-card is-link span-3 tool-card reveal" data-cat="image" href="/resize-image/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128208;</span>
@@ -454,7 +475,7 @@
             <span class="card-arrow">Open Tool <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-3 tool-card reveal" data-cat="image" href="/compress-image">
+          <a class="bento-card is-link span-3 tool-card reveal" data-cat="image" href="/compress-image/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128476;&#65039;</span>
@@ -466,7 +487,7 @@
             <span class="card-arrow">Open Tool <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-3 tool-card reveal" data-cat="image" href="/image-converter">
+          <a class="bento-card is-link span-3 tool-card reveal" data-cat="image" href="/image-converter/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128260;</span>
@@ -478,7 +499,7 @@
             <span class="card-arrow">Open Tool <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-3 tool-card reveal" data-cat="image" href="/image-editor">
+          <a class="bento-card is-link span-3 tool-card reveal" data-cat="image" href="/image-editor/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#127912;</span>
@@ -491,7 +512,7 @@
           </a>
 
           <!-- Row 3 (Text & Web): 4 + 4 + 4 = 12 -->
-          <a class="bento-card is-link span-4 tool-card reveal" data-cat="text" href="/url-encode-decode">
+          <a class="bento-card is-link span-4 tool-card reveal" data-cat="text" href="/url-encode-decode/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128279;</span>
@@ -503,7 +524,7 @@
             <span class="card-arrow">Open Tool <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-4 tool-card reveal" data-cat="text" href="/word-counter">
+          <a class="bento-card is-link span-4 tool-card reveal" data-cat="text" href="/word-counter/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128290;</span>
@@ -515,7 +536,7 @@
             <span class="card-arrow">Open Tool <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-4 tool-card reveal" data-cat="text" href="/text-compare">
+          <a class="bento-card is-link span-4 tool-card reveal" data-cat="text" href="/text-compare/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#9878;&#65039;</span>
@@ -528,7 +549,7 @@
           </a>
 
           <!-- Row 4 (Web): 6 + 6 = 12 -->
-          <a class="bento-card is-link span-6 tool-card reveal" data-cat="text" href="/qr-code-generator">
+          <a class="bento-card is-link span-6 tool-card reveal" data-cat="text" href="/qr-code-generator/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128241;</span>
@@ -540,7 +561,7 @@
             <span class="card-arrow">Open Tool <span class="arr">&rarr;</span></span>
           </a>
 
-          <a class="bento-card is-link span-6 tool-card reveal" data-cat="text" href="/unit-converter">
+          <a class="bento-card is-link span-6 tool-card reveal" data-cat="text" href="/unit-converter/">
             <div>
               <div class="card-top">
                 <span class="icon-box">&#128207;</span>
@@ -562,12 +583,12 @@
           <div class="trust-card span-4 reveal">
             <span class="icon-box">&#128274;</span>
             <h3>Private by Default</h3>
-            <p>Your documents, photos, and numbers stay on your device. No account walls and no hidden data uploads.</p>
+            <p>Your documents, photos, and numbers stay on your device. No account walls and no hidden data uploads. <a class="inline-hub-link" href="/privacy-policy/">Privacy policy &rarr;</a></p>
           </div>
           <div class="trust-card span-4 reveal">
             <span class="icon-box">&#128202;</span>
             <h3>Verified 2027 Rates</h3>
-            <p>Energy calculators pull real US EIA state averages and official UK Ofgem price cap figures, not outdated guesses.</p>
+            <p>Energy calculators pull official US EIA state averages and UK Ofgem price cap figures, not outdated guesses. <a class="inline-hub-link" href="/about/">Methodology &rarr;</a></p>
           </div>
           <div class="trust-card span-4 reveal">
             <span class="icon-box">&#9889;</span>
@@ -589,7 +610,7 @@
     var displayedMonthly = 50.33;
     var MINI_RATES = {
       US: { sym: "$", rate: 0.1864, label: "Using US Avg: 18.64c/kWh (EIA)" },
-      UK: { sym: "£", rate: 0.3269, label: "Using UK Jan-Mar 2027 Cap: 32.69p/kWh" }
+      UK: { sym: "£", rate: 0.3269, label: "Using UK Jan to Mar 2027 Cap: 32.69p/kWh" }
     };
 
     function animateMonthly(from, to, sym) {
@@ -615,11 +636,16 @@
       updateMiniCalc(true);
     }
 
-    function pickPreset(btn, watts, hrs) {
+    function pickPreset(btn, watts, hrs, targetUrl, ctaLabel) {
       document.querySelectorAll(".preset-chip").forEach(function (c) { c.classList.remove("active"); });
       btn.classList.add("active");
       document.getElementById("miniWatts").value = watts;
       document.getElementById("miniHours").value = hrs;
+      var cta = document.getElementById("miniCtaLink");
+      if (cta && targetUrl) {
+        cta.href = targetUrl;
+        cta.innerHTML = ctaLabel + " &rarr;";
+      }
       updateMiniCalc(true);
     }
 
