@@ -362,7 +362,7 @@
         '<h2>' + cfg.heading + '</h2>' +
         '<p>' + cfg.sub + '</p>' +
       '</div>' +
-      '<div class="pj-ftc-note"><strong>Paid links:</strong> PrintsJob earns a commission if you buy through the merchant links below, at no extra cost to you. Hardware specs never affect our calculator math.</div>' +
+      '<div class="pj-ftc-note"><strong>Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. PrintsJob may also earn a commission from merchant links below at no extra cost to you. Hardware specs never affect our calculator math.</div>' +
       '<div class="pj-gear-grid">' + cardsHtml + '</div>';
 
     wrap.addEventListener("click", function (e) {
