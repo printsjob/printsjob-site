@@ -2,7 +2,12 @@
 (function () {
   /* -1. Google Analytics 4 (Safe Single-Load Guard) */
   var GA4_ID = "G-8R7SHTW8JZ";
-  if (GA4_ID !== "G-8R7SHTW8JZ" && !window.gtag && !document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+  if (!window.gtag && !document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", GA4_ID);
+
     var gaScript = document.createElement("script");
     gaScript.async = true;
     gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
