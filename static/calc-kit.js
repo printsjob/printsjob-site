@@ -9,52 +9,176 @@
 
   /* =========================================================================
      CENTRAL MONETIZATION & AFFILIATE CONFIG (EDIT ONLY HERE FOR ALL 12 TOOLS)
-     Flip SHOW_GEAR_MODULE to true once you paste approved merchant URLs below.
      ========================================================================= */
-  var SHOW_GEAR_MODULE = false;
+  var SHOW_GEAR_MODULE = true;
 
   var GEAR_CONFIG = {
     "portable-power-station-calculator": {
-      heading: "Power Stations Matched to Common Backup Loads",
-      sub: "All models below use long-life LiFePO4 battery cells. Pick the Wh tier that covers your calculated daily demand plus 20% headroom.",
+      heading: "Power Stations Matched to Real Backup Loads",
+      sub: "All units below use long-life LiFePO4 battery cells. Choose the Wh class that covers your calculated daily draw plus 20% headroom.",
       items: [
-        { tier: "~300Wh Ultra-Portable", name: "EcoFlow RIVER 3 / Jackery 300 Plus", specs: "245-288Wh LiFePO4 | Routers, laptops, phones, 1 night DC CPAP", merchant: "Check Price", url: "" },
-        { tier: "~1,000Wh All-Rounder", name: "EcoFlow DELTA 3 / Jackery 1000 v2", specs: "1,024-1,070Wh LiFePO4 | 1,500-1,800W AC | Overnight fridge or weekend camp", merchant: "Check Price", url: "" },
-        { tier: "~2,000Wh Home & RV", name: "BLUETTI AC200L / EcoFlow DELTA 2 Max", specs: "2,048Wh LiFePO4 | 2,400W AC | Multi-day fridge, sump pump & heavy loads", merchant: "Check Price", url: "" }
+        {
+          tier: "~1,000Wh All-Rounder",
+          name: "EcoFlow DELTA 3 (1,024Wh)",
+          specs: "1,024Wh LiFePO4 | 1,800W AC (3,600W surge) | <10ms UPS & fast AC recharge | Ideal for overnight fridge or camping",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B08sE4f6u"
+        },
+        {
+          tier: "~2,000Wh Fast-Charge Backup",
+          name: "Anker SOLIX C2000 Gen 2 (2,048Wh)",
+          specs: "2,048Wh LiFePO4 | 2,400W rated / 4,000W peak AC | Fast AC + solar recharge | Built for outages & RV loads",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B08fuo04C"
+        },
+        {
+          tier: "~2,000Wh High-Output Quiet",
+          name: "BLUETTI Elite 200 V2 (2,080Wh)",
+          specs: "2,080Wh LiFePO4 | 2,600W AC (3,900W lifting) | Ultra-quiet 16dB low-load fan & dual 100W USB-C ports",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B02ynvE2W"
+        }
+      ]
+    },
+    "refrigerator-electricity-cost": {
+      heading: "Power Stations & Watt Meters for Fridge Backup",
+      sub: "A modern kitchen fridge averages 60W to 150W with compressor startup surges. Size a LiFePO4 station or measure your exact 24-hour kWh draw below.",
+      items: [
+        {
+          tier: "Overnight Outage (~1,000Wh)",
+          name: "EcoFlow DELTA 3 (1,024Wh)",
+          specs: "1,024Wh LiFePO4 | 1,800W AC (3,600W surge) | Handles fridge compressor startups cleanly for 12 to 18+ hours",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B08sE4f6u"
+        },
+        {
+          tier: "Multi-Day Backup (~2,000Wh)",
+          name: "Anker SOLIX C2000 Gen 2 (2,048Wh)",
+          specs: "2,048Wh LiFePO4 | 2,400W AC output | Runs most kitchen fridges or chest freezers for 24 to 36+ hours",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B08fuo04C"
+        },
+        {
+          tier: "Heavy Outage (~4,084Wh Total)",
+          name: "Jackery Explorer 2000 v2 (2-Pack, 2,042Wh Each)",
+          specs: "Dual 2,042Wh LiFePO4 units | Extended multi-day coverage for kitchen fridge, freezer, and home essentials",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B0iM4dIJh"
+        }
       ]
     },
     "cpap-battery-backup-calculator": {
       heading: "Travel & Outage CPAP Backup Gear",
-      sub: "Using a dedicated 12V/24V DC converter cable skips the AC inverter and typically extends CPAP battery runtime by 40% to 100%.",
+      sub: "Using a dedicated 12V-to-24V DC converter skips AC inverter losses and typically increases CPAP runtime by 40% to 100%.",
       items: [
-        { tier: "FAA Flight Safe (<100Wh)", name: "99Wh Dedicated CPAP Travel Battery", specs: "Under 100Wh FAA carry-on limit | 1 to 2 nights with humidifier off", merchant: "Check Price", url: "" },
-        { tier: "2-3 Nights Outage (~300Wh)", name: "300Wh LiFePO4 Power Station", specs: "Anker SOLIX C300 / Jackery 300 Plus | Quiet bedside blackout backup", merchant: "Check Price", url: "" },
-        { tier: "Essential Efficiency Cable", name: "12V/24V DC CPAP Converter Cable", specs: "Match exact model: AirSense 11 (24V), AirSense 10 (24V), or DreamStation", merchant: "Check Price", url: "" }
+        {
+          tier: "FAA Flight Safe (95Wh)",
+          name: "Medistrom Pilot-24 Lite CPAP Battery (Bundle)",
+          specs: "95Wh (under 100Wh FAA carry-on cap) | Native 24V DC for ResMed AirSense 10 & AirMini (AirSense 11 needs adapter kit)",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B0d8XYBbs"
+        },
+        {
+          tier: "Essential DC Efficiency Cable",
+          name: "TAIFU 12V-24V DC Converter for ResMed AirSense 11",
+          specs: "65W 24V DC car/power-station adapter for AirSense 11 AutoSet & Elite | Cuts battery waste vs. AC plugs",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B0eNREHAf"
+        },
+        {
+          tier: "Multi-Night Home Outage",
+          name: "EcoFlow DELTA 3 (1,024Wh LiFePO4)",
+          specs: "1,024Wh capacity | Quiet 30dB bedside operation | Powers a DC CPAP for a week+ or with humidifier on",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B08sE4f6u"
+        }
       ]
     },
     "starlink-mini-battery-calculator": {
       heading: "Starlink Mini Off-Grid Power Essentials",
-      sub: "Make sure any USB-C power bank supports a sustained 100W (20V/5A) USB-C PD output port so Starlink Mini boots reliably.",
+      sub: "Starlink Mini requires a sustained 100W (20V/5A) USB-C PD output or clean 12V-48V DC feed to boot and stay online without reboots.",
       items: [
-        { tier: "Ultra-Light (2-3 hrs)", name: "100W USB-C PD Power Bank (25,000mAh+)", specs: "90-99Wh flight-legal | Must support 20V/5A PD output", merchant: "Check Price", url: "" },
-        { tier: "Full Workday (8-12 hrs)", name: "300Wh LiFePO4 Portable Station", specs: "Built-in 100W-140W USB-C PD port | Zero AC inverter waste", merchant: "Check Price", url: "" },
-        { tier: "Direct DC Cable", name: "Waterproof USB-C to Starlink Mini DC Cable", specs: "20V/5A 100W PD rated barrel cable for power banks & 12V/24V vehicles", merchant: "Check Price", url: "" }
+        {
+          tier: "Flight-Safe Power Bank (86.4Wh)",
+          name: "Anker 737 Power Bank (24,000mAh, 140W PD Bundle)",
+          specs: "86.4Wh (FAA carry-on safe) | 140W USB-C PD 3.1 output | Built-in live wattage & runtime display",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B07G5lgQF"
+        },
+        {
+          tier: "Long RV / Roof Run Cable",
+          name: "100ft (30m) 16AWG USB-C to DC Starlink Mini Cable",
+          specs: "Heavy-duty 16AWG replacement cord for extended campsite, RV, or roof-mount Starlink Mini power runs",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B0iLf34LU"
+        },
+        {
+          tier: "Multi-Day Remote Work",
+          name: "BLUETTI Elite 200 V2 (2,080Wh, Dual 100W USB-C)",
+          specs: "2,080Wh LiFePO4 | Built-in 100W USB-C PD ports skip AC inverter loss | Days of continuous Starlink Mini + laptop use",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B02ynvE2W"
+        }
       ]
     },
     "space-heater-electricity-cost": {
       heading: "Tools to Cut Winter Space Heating Bills",
-      sub: "Measure your heater's real thermostat duty cycle or switch overnight bedroom heat to a 100W electric throw.",
+      sub: "Measure your heater's real thermostat duty cycle or swap overnight bedroom heating for a low-wattage electric throw.",
       items: [
-        { tier: "Measure Exact kWh", name: "Plug-In Energy Usage Monitor (US / UK)", specs: "Shows live watts, 24h kWh & exact thermostat cycling cost", merchant: "Check Price", url: "" },
-        { tier: "95% Lower Sleep Cost", name: "Low-Wattage Heated Throw / Blanket", specs: "50W-100W vs. 1,500W heater | Costs pennies per night", merchant: "Check Price", url: "" }
+        {
+          tier: "Measure Exact kWh (2-Pack)",
+          name: "P3 P4400 Kill A Watt Electricity Monitor (2-Pack)",
+          specs: "Displays live watts, cumulative kWh, and real thermostat cycling draw across two appliances at once",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B0d0GXz57"
+        },
+        {
+          tier: "90%+ Lower Bedtime Cost",
+          name: "50\"x60\" Electric Heated Throw Blanket (ETL Certified)",
+          specs: "Low-wattage personal warmth vs. 1,500W room heater | Costs pennies per evening to stay warm",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B0hXzub8O"
+        }
+      ]
+    },
+    "electric-blanket-vs-space-heater-cost": {
+      heading: "Low-Wattage Heating & Power Tracking Gear",
+      sub: "Verify your exact overnight wattage or switch to a certified heated throw to slash winter bedroom electricity costs.",
+      items: [
+        {
+          tier: "Low-Wattage Personal Warmth",
+          name: "50\"x60\" Electric Heated Throw Blanket (ETL Certified)",
+          specs: "Fraction of a space heater's draw | ETL safety certified for couch or bedroom warmth",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B0hXzub8O"
+        },
+        {
+          tier: "Verify Real Overnight kWh",
+          name: "P3 P4400 Kill A Watt Electricity Monitor (2-Pack)",
+          specs: "Track exact overnight kWh of both your electric blanket and space heater side by side",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B0d0GXz57"
+        }
       ]
     },
     "dehumidifier-vs-tumble-dryer-cost": {
-      heading: "Low-Energy Indoor Laundry Drying Gear",
-      sub: "Compressor models with a dedicated Laundry Mode and hygrometer shutoff deliver the lowest cost per load inside heated rooms.",
+      heading: "High-Efficiency Compressor Dehumidifiers",
+      sub: "Compressor dehumidifiers with smart humidistats and continuous drain hoses cut indoor dampness and dry laundry at a fraction of tumble dryer wattage.",
       items: [
-        { tier: "Flats & 1-2 Beds (200W)", name: "12L Low-Energy Compressor Dehumidifier", specs: "Low hourly draw | Stops window condensation & damp", merchant: "Check Price", url: "" },
-        { tier: "Family Loads (280W)", name: "20L Compressor Dehumidifier (Laundry Mode)", specs: "Handles 1 to 2 airers together | Built-in digital hygrometer", merchant: "Check Price", url: "" }
+        {
+          tier: "Home & Bedroom (~380W, 40dB)",
+          name: "AEOCKY 50 Pint/Day Quiet Dehumidifier (3,500 Sq.Ft)",
+          specs: "380W compressor draw | Quiet 40dB operation | Smart humidistat & continuous drain hose included",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B0gwRebzj"
+        },
+        {
+          tier: "Basement & Whole-Home Heavy Duty",
+          name: "AEOCKY 6,500 Sq.Ft Commercial Dehumidifier",
+          specs: "ENERGY STAR Most Efficient certified | High-capacity moisture extraction for damp basements and large spaces",
+          merchant: "Check Price on Amazon",
+          url: "https://link.amazon/B02ZyVTnG"
+        }
       ]
     }
   };
@@ -72,8 +196,7 @@
     ".pj-gear-head h2{font-size:1.2rem;margin:0 0 4px;}" +
     ".pj-gear-head p{font-size:0.88rem;color:var(--muted);margin:0 0 10px;}" +
     ".pj-ftc-note{font-size:0.78rem;color:var(--muted);background:var(--surface-soft);border:1px solid var(--border);border-radius:8px;padding:8px 11px;margin-bottom:14px;}" +
-    ".pj-gear-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}" +
-    "@media(max-width:820px){.pj-gear-grid{grid-template-columns:1fr;}}" +
+    ".pj-gear-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}" +
     ".pj-gear-card{border:1px solid var(--border);border-radius:12px;padding:15px;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:10px;}" +
     ".pj-gear-tier{font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:var(--accent);}" +
     ".pj-gear-card h3{font-size:0.96rem;margin:4px 0 5px;line-height:1.3;}" +
@@ -351,7 +474,7 @@
             '<p>' + item.specs + '</p>' +
           '</div>' +
           '<a class="pj-gear-cta" href="' + item.url + '" target="_blank" rel="sponsored noopener noreferrer" data-gear-name="' + item.name.replace(/"/g, "&quot;") + '">' +
-            (item.merchant || "Check Current Price") + ' &rarr;' +
+            (item.merchant || "Check Price on Amazon") + ' &rarr;' +
           '</a>' +
         '</div>'
       );
