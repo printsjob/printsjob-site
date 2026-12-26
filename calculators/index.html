@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Home Energy, Electricity &amp; Battery Backup Calculators (2027 US &amp; UK) | PrintsJob</title>
+  <meta name="description" content="Explore 12 free US &amp; UK home energy calculators built on 2027 US EIA (18.64c/kWh) and UK Ofgem (32.69p/kWh) rates. Compare heating, appliances, EV charging, solar payback, and backup battery runtime." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://printsjob.com/calculators/" />
+  <link rel="icon" href="/static/favicon.ico" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+
+  <style>
+    .hub-page { padding: 36px 0 60px; }
+    .hub-page h1 { font-size: clamp(1.8rem, 3.4vw, 2.55rem); margin: 12px 0 12px; line-height: 1.15; }
+    .hub-lead { color: var(--muted); max-width: 780px; margin: 0 0 22px; font-size: 1.02rem; }
+
+    .hub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .hub-search {
+      flex: 1;
+      min-width: 240px;
+      max-width: 380px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.94rem;
+    }
+
+    .cluster-section { margin-top: 30px; }
+    .cluster-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cluster-head h2 { font-size: 1.3rem; margin: 0; }
+    .cluster-head span { font-size: 0.85rem; color: var(--muted); }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) { .hub-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .hub-grid { grid-template-columns: 1fr; } }
+
+    .hub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .hub-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .hub-card.hidden { display: none; }
+    .hub-card h3 { font-size: 1.05rem; margin: 10px 0 6px; line-height: 1.3; }
+    .hub-card p { font-size: 0.88rem; color: var(--muted); margin: 0; line-height: 1.5; }
+    .hub-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .rate-banner {
+      margin-top: 34px;
+      background: radial-gradient(125% 100% at 100% 0%, #1d2e2c 0%, #111317 60%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .rate-banner h2 { color: #ffffff; font-size: 1.25rem; margin: 0 0 8px; }
+    .rate-banner p { color: #d4d4d8; margin: 0 0 16px; font-size: 0.92rem; }
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 820px) { .rate-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .rate-grid { grid-template-columns: 1fr; } }
+    .rate-tile {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .rate-tile small { display: block; color: var(--muted-dark); font-size: 0.74rem; font-weight: 600; }
+    .rate-tile strong { display: block; color: var(--volt); font-size: 1.22rem; margin: 3px 0; font-variant-numeric: tabular-nums; }
+    .rate-tile span { font-size: 0.76rem; color: #d4d4d8; }
+
+    .content-card {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+    .content-card h2 { font-size: 1.35rem; margin: 22px 0 10px; }
+    .content-card h2:first-child { margin-top: 0; }
+    .content-card h3 { font-size: 1.03rem; margin: 18px 0 6px; }
+    .content-card p { color: var(--muted); margin: 0 0 12px; }
+    .content-card ul { color: var(--muted); padding-left: 20px; margin: 0 0 16px; }
+    .content-card li { margin-bottom: 6px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); font-weight: 700; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "PrintsJob Home Energy & Backup Power Calculators",
+        "url": "https://printsjob.com/calculators/",
+        "description": "12 independent US and UK electricity cost, heating, EV, solar, and backup battery runtime calculators updated for 2027 tariffs."
+      },
+      {
+        "@type": "ItemList",
+        "name": "All 12 PrintsJob Energy Calculators",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Space Heater Electricity Cost Calculator", "url": "https://printsjob.com/calculators/space-heater-electricity-cost/" },
+          { "@type": "ListItem", "position": 2, "name": "Heat Pump vs. Gas Boiler & Furnace Cost Calculator", "url": "https://printsjob.com/calculators/heat-pump-vs-gas-boiler-cost/" },
+          { "@type": "ListItem", "position": 3, "name": "Electric Blanket vs. Space Heater Overnight Cost Calculator", "url": "https://printsjob.com/calculators/electric-blanket-vs-space-heater-cost/" },
+          { "@type": "ListItem", "position": 4, "name": "Hot Tub & Swim Spa Electricity Cost Calculator", "url": "https://printsjob.com/calculators/hot-tub-electricity-cost/" },
+          { "@type": "ListItem", "position": 5, "name": "Portable Power Station Size & Runtime Calculator", "url": "https://printsjob.com/calculators/portable-power-station-calculator/" },
+          { "@type": "ListItem", "position": 6, "name": "CPAP Battery Backup Runtime Calculator", "url": "https://printsjob.com/calculators/cpap-battery-backup-calculator/" },
+          { "@type": "ListItem", "position": 7, "name": "Starlink Mini Battery & Power Bank Runtime Calculator", "url": "https://printsjob.com/calculators/starlink-mini-battery-calculator/" },
+          { "@type": "ListItem", "position": 8, "name": "Dehumidifier vs. Tumble Dryer Running Cost Calculator", "url": "https://printsjob.com/calculators/dehumidifier-vs-tumble-dryer-cost/" },
+          { "@type": "ListItem", "position": 9, "name": "Air Fryer vs. Electric Oven Running Cost Calculator", "url": "https://printsjob.com/calculators/air-fryer-vs-oven-cost/" },
+          { "@type": "ListItem", "position": 10, "name": "Refrigerator & Freezer Electricity Cost + Blackout Calculator", "url": "https://printsjob.com/calculators/refrigerator-electricity-cost/" },
+          { "@type": "ListItem", "position": 11, "name": "EV Home Charging Cost Calculator", "url": "https://printsjob.com/calculators/ev-home-charging-cost/" },
+          { "@type": "ListItem", "position": 12, "name": "Solar Panel & Battery Payback Calculator", "url": "https://printsjob.com/calculators/solar-panel-payback-calculator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What electricity rates do PrintsJob calculators use in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every calculator defaults to verified public benchmarks: 32.69p/kWh for electricity and 10.96p/kWh for gas under the UK Jan to Mar 2027 Ofgem Direct Debit cap, and 18.64 cents/kWh for the US national residential average from the US EIA (with 15 state presets). You can overwrite any default with the exact tariff printed on your bill."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do PrintsJob estimates differ from simple Watts x Hours calculators?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Multiplying sticker wattage by 24 hours gives inflated results because real appliances cycle on and off. Our calculators model thermostat duty cycles for heaters and ovens, annual kWh labels for fridges, AC inverter standby loss (15W) for backup batteries, and DC vs. AC efficiency."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are PrintsJob calculators free and private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All 12 energy calculators run 100% inside your web browser with zero logins, paywalls, or data uploads. You can print or save any breakdown straight to PDF."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container hub-page">
+    <span class="pill"><span class="pill-dot"></span> 12 Independent Tools - Updated for 2027 US EIA &amp; UK Ofgem Rates</span>
+    <h1>Home Energy, Electricity &amp; Backup Power Calculators</h1>
+    <p class="hub-lead">
+      Check real running costs before your next utility bill arrives, or size a backup battery before a storm hits. Every calculator models realistic thermostat cycling, conversion losses, and current 2027 US and UK tariffs with zero sign-ups.
+    </p>
+
+    <!-- Live Filter & Quick Search -->
+    <div class="hub-controls">
+      <div class="filter-bar" id="hubFilters" role="group" aria-label="Filter calculator clusters">
+        <button type="button" class="filter-btn active" onclick="filterHub('all', this)">All (12)</button>
+        <button type="button" class="filter-btn" onclick="filterHub('heating', this)">Heating &amp; Hot Water (4)</button>
+        <button type="button" class="filter-btn" onclick="filterHub('backup', this)">Battery &amp; Off-Grid (3)</button>
+        <button type="button" class="filter-btn" onclick="filterHub('appliances', this)">Kitchen &amp; Laundry (3)</button>
+        <button type="button" class="filter-btn" onclick="filterHub('evsolar', this)">EV &amp; Solar (2)</button>
+      </div>
+      <input type="search" id="hubSearch" class="hub-search" placeholder="Filter calculators (e.g., CPAP, solar, heater)..." oninput="applyHubFilter()" aria-label="Filter calculators by name" />
+    </div>
+
+    <!-- Cluster 1: Heating & Home Comfort -->
+    <section class="cluster-section" data-cluster="heating">
+      <div class="cluster-head">
+        <h2>1. Home Heating &amp; Winter Comfort</h2>
+        <span>Compare room heaters, whole-home heat pumps, electric blankets, and outdoor spas</span>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card" data-cat="heating" href="/calculators/space-heater-electricity-cost/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128293;</span><span class="status-tag tag-cat">Heating</span></div>
+            <h3>Space Heater Electricity Cost</h3>
+            <p>Hourly, daily, and monthly bills for 500W to 2,000W heaters with thermostat duty cycle and circuit amp safety check.</p>
+          </div>
+          <div class="hub-meta"><span>15 US States + UK Cap</span><span>Open &rarr;</span></div>
+        </a>
+
+        <a class="hub-card" data-cat="heating" href="/calculators/heat-pump-vs-gas-boiler-cost/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#127968;</span><span class="status-tag tag-cat">Heating</span></div>
+            <h3>Heat Pump vs. Gas Boiler &amp; Furnace</h3>
+            <p>Compare air or ground source heat pumps against gas, oil, propane, or electric heating with Break-Even SCOP and BUS grant payback.</p>
+          </div>
+          <div class="hub-meta"><span>Spark Gap + CO2</span><span>Open &rarr;</span></div>
+        </a>
+
+        <a class="hub-card" data-cat="heating" href="/calculators/electric-blanket-vs-space-heater-cost/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128719;&#65039;</span><span class="status-tag tag-cat">Heating</span></div>
+            <h3>Electric Blanket vs. Space Heater</h3>
+            <p>Compare overnight bedroom costs across preheat-only and low sleep modes, plus blackout runtime on a 1,024Wh battery.</p>
+          </div>
+          <div class="hub-meta"><span>Save ~95% Overnight</span><span>Open &rarr;</span></div>
+        </a>
+
+        <a class="hub-card" data-cat="heating" href="/calculators/hot-tub-electricity-cost/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128705;</span><span class="status-tag tag-cat">Heating</span></div>
+            <h3>Hot Tub &amp; Swim Spa Running Cost</h3>
+            <p>Model standby heat loss, filtration pumps, jet sessions, spa heat pump COP savings, and cold refill costs for inflatable or hard-shell tubs.</p>
+          </div>
+          <div class="hub-meta"><span>UK °C/L &amp; US °F/Gal</span><span>Open &rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Cluster 2: Battery Backup & Off-Grid Power -->
+    <section class="cluster-section" data-cluster="backup">
+      <div class="cluster-head">
+        <h2>2. Backup Power &amp; Off-Grid Battery Sizers</h2>
+        <span>Real AC inverter loss, 15W standby drain, DC cable boosts, and FAA flight rules</span>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card" data-cat="backup" href="/calculators/portable-power-station-calculator/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128267;</span><span class="status-tag tag-cat">Backup Power</span></div>
+            <h3>Portable Power Station Sizer</h3>
+            <p>Combine fridges, routers, laptops, and lights to find required Wh capacity, surge inverter rating, and solar recharge hours.</p>
+          </div>
+          <div class="hub-meta"><span>Multi-Device Planner</span><span>Open &rarr;</span></div>
+        </a>
+
+        <a class="hub-card" data-cat="backup" href="/calculators/cpap-battery-backup-calculator/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#127769;</span><span class="status-tag tag-cat">Backup Power</span></div>
+            <h3>CPAP Battery Backup Runtime</h3>
+            <p>Test ResMed AirSense 10/11, AirMini, and DreamStation 2 with or without humidifier, DC vs. AC runtime, and FAA 100Wh/160Wh rules.</p>
+          </div>
+          <div class="hub-meta"><span>Includes mAh to Wh</span><span>Open &rarr;</span></div>
+        </a>
+
+        <a class="hub-card" data-cat="backup" href="/calculators/starlink-mini-battery-calculator/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128225;</span><span class="status-tag tag-cat">Backup Power</span></div>
+            <h3>Starlink Mini Battery Runtime</h3>
+            <p>Calculate hours on USB-C 100W PD power banks, portable power stations, 12V/24V RV banks, and tool batteries with snow melt and solar sizing.</p>
+          </div>
+          <div class="hub-meta"><span>100W PD Port Check</span><span>Open &rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Cluster 3: Kitchen & Laundry Appliances -->
+    <section class="cluster-section" data-cluster="appliances">
+      <div class="cluster-head">
+        <h2>3. Kitchen &amp; Laundry Appliances</h2>
+        <span>Cut daily household electric bills without buying gimmicks</span>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card" data-cat="appliances" href="/calculators/dehumidifier-vs-tumble-dryer-cost/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128167;</span><span class="status-tag tag-cat">Laundry</span></div>
+            <h3>Dehumidifier vs. Tumble Dryer</h3>
+            <p>3-way comparison of compressor/desiccant dehumidifiers, heat pump/condenser/vented dryers, and heated clothes airers.</p>
+          </div>
+          <div class="hub-meta"><span>1 vs. 2 Loads + Payback</span><span>Open &rarr;</span></div>
+        </a>
+
+        <a class="hub-card" data-cat="appliances" href="/calculators/air-fryer-vs-oven-cost/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#127839;</span><span class="status-tag tag-cat">Kitchen</span></div>
+            <h3>Air Fryer vs. Electric Oven</h3>
+            <p>Compare meal bills with full-power preheating, thermostat cycling, 1 to 4 family batches, payback months, and hours saved.</p>
+          </div>
+          <div class="hub-meta"><span>5 One-Click Meals</span><span>Open &rarr;</span></div>
+        </a>
+
+        <a class="hub-card" data-cat="appliances backup" href="/calculators/refrigerator-electricity-cost/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#129482;</span><span class="status-tag tag-cat">Kitchen</span></div>
+            <h3>Refrigerator Cost &amp; Outage Runtime</h3>
+            <p>Estimate kitchen or warm garage fridge bills from annual kWh labels, check replacement payback, and test blackout battery hours.</p>
+          </div>
+          <div class="hub-meta"><span>Garage Fridge Audit</span><span>Open &rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Cluster 4: EV & Home Solar -->
+    <section class="cluster-section" data-cluster="evsolar">
+      <div class="cluster-head">
+        <h2>4. EV Charging &amp; Home Solar Payback</h2>
+        <span>Smart off-peak tariffs, fuel comparisons, and 25-year solar return math</span>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card" data-cat="evsolar" href="/calculators/ev-home-charging-cost/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#128663;</span><span class="status-tag tag-cat">EV &amp; Solar</span></div>
+            <h3>EV Home Charging Cost</h3>
+            <p>Compare overnight EV tariffs against standard rates, public fast chargers, and petrol or gas cars with realistic 12% wallbox loss.</p>
+          </div>
+          <div class="hub-meta"><span>Cost Per Mile + Yearly</span><span>Open &rarr;</span></div>
+        </a>
+
+        <a class="hub-card" data-cat="evsolar" href="/calculators/solar-panel-payback-calculator/">
+          <div>
+            <div class="card-top"><span class="icon-box">&#9728;&#65039;</span><span class="status-tag tag-cat">EV &amp; Solar</span></div>
+            <h3>Solar Panel &amp; Battery Payback</h3>
+            <p>Calculate break-even payback years and 25-year profit with UK 0% VAT deadline math (March 2027) and post-25D US cash/NEM 3.0 rules.</p>
+          </div>
+          <div class="hub-meta"><span>25-Year Cashflow</span><span>Open &rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Verified 2027 Tariff Reference Banner -->
+    <section class="rate-banner" aria-label="2027 Energy Tariff Benchmarks">
+      <h2>2027 Baseline Tariffs Used Across PrintsJob</h2>
+      <p>
+        All default values are audited against public US and UK energy regulators and remain 100% editable inside every calculator.
+        <a href="/about/" style="color:var(--volt);font-weight:700;text-decoration:underline;">Read our full Data Sources &amp; Methodology &rarr;</a>
+      </p>
+      <div class="rate-grid">
+        <div class="rate-tile">
+          <small>UK Ofgem Electricity (Jan-Mar 2027)</small>
+          <strong>32.69p / kWh</strong>
+          <span>Direct Debit GB average cap</span>
+        </div>
+        <div class="rate-tile">
+          <small>UK Ofgem Gas (Jan-Mar 2027)</small>
+          <strong>10.96p / kWh</strong>
+          <span>Standing charge: 29.65p/day</span>
+        </div>
+        <div class="rate-tile">
+          <small>US Residential Electricity (EIA)</small>
+          <strong>18.64c / kWh</strong>
+          <span>15 state presets up to 48.31c</span>
+        </div>
+        <div class="rate-tile">
+          <small>US Residential Natural Gas (EIA)</small>
+          <strong>$1.59 / therm</strong>
+          <span>Propane $2.82/gal | Oil $4.76/gal</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide & FAQ for Broad Ranking -->
+    <article class="content-card">
+      <h2>How to Estimate Any Home Appliance Cost Yourself</h2>
+      <p>
+        Every utility bill is priced per <strong>kilowatt-hour (kWh)</strong>. While our individual calculators handle preheating, thermostat cycling, and battery conversion losses automatically, you can verify any simple plug-in load with three steps:
+      </p>
+      <ul>
+        <li><strong>Find the wattage (W):</strong> Check the rating sticker on the back of the appliance, or multiply Volts x Amps if only amps are printed.</li>
+        <li><strong>Calculate daily kWh:</strong> Divide Watts by 1,000, then multiply by daily active hours (adjusting down to 55% to 65% if the device has a cycling thermostat).</li>
+        <li><strong>Multiply by your unit rate:</strong> Multiply daily kWh by your tariff (for example, $0.1864 in the US or £0.3269 in the UK) to get daily cost, then multiply by 30 for your monthly bill.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Which PrintsJob calculator saves households the most money right away?</h3>
+      <p>
+        During winter, switching from a bedroom space heater to an electric blanket (roughly 95% less electricity) and drying clothes with a 20L compressor dehumidifier instead of an old condenser or vented tumble dryer usually deliver the fastest payback, often paying back the appliance cost in under one year.
+      </p>
+
+      <h3>Why do battery backup calculators include a 15W AC standby penalty?</h3>
+      <p>
+        Portable power stations keep an internal AC inverter awake whenever the wall-outlet button is turned on. That inverter burns 10W to 20W continuously even before powering your CPAP or Starlink dish. Switching low-watt devices to a 12V/24V DC cable or 100W USB-C PD port skips that standby drain and often adds 40% to 150% more runtime.
+      </p>
+
+      <h3>How often are US and UK energy rates updated on PrintsJob?</h3>
+      <p>
+        We update UK Ofgem defaults at every quarterly price cap change (January, April, July, and October) and refresh US EIA electricity and fuel benchmarks regularly. Every calculator also lets you type in your exact local tariff directly.
+      </p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+
+  <script>
+    var activeCat = "all";
+
+    function filterHub(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll("#hubFilters .filter-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      applyHubFilter();
+    }
+
+    function applyHubFilter() {
+      var q = (document.getElementById("hubSearch").value || "").trim().toLowerCase();
+      document.querySelectorAll(".cluster-section").forEach(function (sec) {
+        var visibleCount = 0;
+        sec.querySelectorAll(".hub-card").forEach(function (card) {
+          var cats = (card.dataset.cat || "").split(" ");
+          var catOk = activeCat === "all" || cats.indexOf(activeCat) !== -1;
+          var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+          var show = catOk && textOk;
+          card.classList.toggle("hidden", !show);
+          if (show) visibleCount++;
+        });
+        sec.style.display = visibleCount > 0 ? "block" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
