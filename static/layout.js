@@ -315,6 +315,13 @@
     }, { passive: true });
     document.addEventListener("pointerleave", function () { aura.style.opacity = "0"; });
   }
+  /* 11. Auto-Load Universal Calculator Growth Engine on All Individual Calculator Pages */
+  if (isCalc && path !== "/calculators/" && path !== "/calculators/index.html") {
+    var ck = document.createElement("script");
+    ck.src = "/static/calc-kit.js";
+    ck.defer = true;
+    document.body.appendChild(ck);
+  }
 
   /* 10. Lightweight GA4 Engagement Events (1x Calculator Interaction + Print PDF) */
   var mainEl = document.querySelector("main");
