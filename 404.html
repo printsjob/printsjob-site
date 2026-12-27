@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found (404) | PrintsJob</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#111317" />
+
+  <!-- Root Favicons & Web Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" data-custom-favicon="true" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-custom-favicon="true" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" data-custom-favicon="true" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Zero-Flash Dark Mode Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+
+  <style>
+    .nf-wrap { padding: 64px 0 80px; }
+    .nf-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .nf-code {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-bottom: 14px;
+    }
+    .nf-card h1 { font-size: clamp(1.7rem, 3vw, 2.25rem); margin: 0 0 10px; line-height: 1.2; }
+    .nf-card p { color: var(--muted); margin: 0 auto 24px; max-width: 520px; line-height: 1.6; }
+    .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  </style>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container nf-wrap">
+    <section class="nf-card">
+      <div class="nf-code">Error 404</div>
+      <h1>This Page Has Moved or Been Retired</h1>
+      <p>
+        We cleaned up older sections of PrintsJob to focus on fast, accurate US &amp; UK home energy calculators and private browser utility tools. Pick a hub below or press <code>Ctrl + K</code> to search.
+      </p>
+      <div class="nf-actions">
+        <a class="btn btn-primary" href="/calculators/">12 Energy Calculators</a>
+        <a class="btn btn-outline" href="/tools/">13 Browser Utility Tools</a>
+        <a class="btn btn-outline" href="/">Go to Homepage</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+</body>
+</html>
