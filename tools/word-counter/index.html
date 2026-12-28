@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Word Counter, Character &amp; SEO Keyword Density Tool | PrintsJob</title>
+  <meta name="description" content="Count words, characters, sentences, paragraphs, reading time, readability grade, AI tokens, and 1 to 3-word SEO keyword density locally in your browser. Includes true Google SERP pixel-width checker, social media limit bars, Find &amp; Replace, and auto-save with zero uploads." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111317" />
+  <link rel="canonical" href="https://printsjob.com/tools/word-counter/" />
+
+  <!-- Root Favicons & Web Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" data-custom-favicon="true" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-custom-favicon="true" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" data-custom-favicon="true" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PrintsJob" />
+  <meta property="og:title" content="Free Browser-Local Word Counter &amp; SEO Text Analyzer | PrintsJob" />
+  <meta property="og:description" content="Analyze words, characters, readability score, 1 to 3-word keyword density, true Google SERP pixel widths, and social media limits privately inside your browser." />
+  <meta property="og:url" content="https://printsjob.com/tools/word-counter/" />
+  <meta property="og:image" content="https://printsjob.com/android-chrome-512x512.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Zero-Flash Dark Mode Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+  <link rel="stylesheet" href="/static/tool-kit.css" />
+
+  <style>
+    /* Primary KPI Strip Above Editor */
+    .wc-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 960px) {
+      .wc-kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .wc-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .wc-kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .wc-kpi-card.primary {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+    .wc-kpi-val {
+      display: block;
+      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .wc-kpi-card.primary .wc-kpi-val { color: var(--accent); }
+    .wc-kpi-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Main 2-Column Workspace */
+    .wc-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.95fr);
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 26px;
+    }
+    @media (max-width: 980px) {
+      .wc-workspace { grid-template-columns: 1fr; }
+    }
+
+    .wc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Editor Toolbar */
+    .wc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wc-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .wc-chip-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+    .wc-chip-btn:hover,
+    .wc-chip-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+    .wc-chip-btn.danger:hover {
+      border-color: #ef4444;
+      color: #ef4444;
+    }
+    .wc-chip-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Find & Replace Inline Bar */
+    .wc-find-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .wc-find-bar.open { display: flex; }
+    .wc-find-bar input[type="text"] {
+      flex: 1;
+      min-width: 130px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+    .wc-find-bar input[type="text"]:focus { outline: none; border-color: var(--accent); }
+
+    /* Goal Progress Strip */
+    .wc-goal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .wc-goal-inputs {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .wc-goal-inputs input {
+      width: 82px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .wc-goal-inputs select {
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .wc-goal-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .wc-goal-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .wc-goal-fill.done { background: #16a34a; }
+    .wc-goal-fill.over { background: #ef4444; }
+
+    /* Selection Live Pill */
+    .wc-editor-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      min-height: 24px;
+    }
+    .wc-selection-pill {
+      display: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .wc-save-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Main Textarea */
+    .wc-textarea {
+      width: 100%;
+      min-height: 390px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.68;
+      resize: vertical;
+      transition: border-color 0.15s ease;
+    }
+    .wc-textarea:focus { outline: none; border-color: var(--accent); }
+
+    .wc-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      margin-top: 14px;
+    }
+    .wc-footer-actions .tool-btn {
+      width: auto;
+      padding: 10px 15px;
+      font-size: 0.84rem;
+    }
+
+    /* Right Analytics Sidebar */
+    .wc-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 980px) {
+      .wc-sidebar { position: static; }
+    }
+
+    .wc-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wc-panel-head h2 {
+      font-size: 0.92rem;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .wc-detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .wc-detail-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .wc-detail-row strong { color: var(--text); font-weight: 700; text-align: right; }
+
+    /* Readability Badge */
+    .wc-read-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    /* Sidebar Tabs (SEO Density vs Platform Limits) */
+    .wc-side-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .wc-side-tab {
+      padding: 8px 6px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wc-side-tab.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    /* N-Gram Tabs */
+    .wc-ngram-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .wc-ngram-tabs {
+      display: inline-flex;
+      gap: 5px;
+    }
+    .wc-ngram-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wc-ngram-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+    .wc-kw-item { margin-bottom: 10px; }
+    .wc-kw-item:last-child { margin-bottom: 0; }
+    .wc-kw-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.81rem;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .wc-kw-word {
+      color: var(--text);
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .wc-kw-count {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+      font-size: 0.76rem;
+    }
+    .wc-kw-track {
+      height: 6px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .wc-kw-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    /* Platform & SERP Pixel Limit Bars */
+    .wc-limit-item { margin-bottom: 12px; }
+    .wc-limit-item:last-child { margin-bottom: 0; }
+    .wc-limit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.79rem;
+      margin-bottom: 4px;
+    }
+    .wc-limit-name { font-weight: 700; color: var(--text); }
+    .wc-limit-stat { font-weight: 700; font-size: 0.74rem; color: var(--muted); }
+    .wc-limit-stat.ok { color: #16a34a; }
+    [data-theme="dark"] .wc-limit-stat.ok { color: #4ade80; }
+    .wc-limit-stat.warn { color: #d97706; }
+    [data-theme="dark"] .wc-limit-stat.warn { color: #fbbf24; }
+    .wc-limit-stat.over { color: #ef4444; }
+    .wc-limit-track {
+      height: 6px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .wc-limit-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.16s ease;
+    }
+    .wc-limit-fill.ok { background: #16a34a; }
+    .wc-limit-fill.warn { background: #f59e0b; }
+    .wc-limit-fill.over { background: #ef4444; }
+
+    /* Reference Tables inside SEO Article */
+    .wc-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .wc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 520px;
+    }
+    .wc-table th,
+    .wc-table td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .wc-table th { background: var(--surface-soft); color: var(--text); font-weight: 700; }
+    .wc-table td { color: var(--muted); }
+    .wc-table tr:last-child td { border-bottom: none; }
+    .wc-table td:first-child { color: var(--text); font-weight: 600; }
+  </style>
+
+  <!-- WebApplication + HowTo + BreadcrumbList + FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PrintsJob Browser-Local Word Counter & SEO Text Analyzer",
+        "url": "https://printsjob.com/tools/word-counter/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "100% browser-local word and character counting with zero server uploads and zero ads",
+          "Selection-aware live counting when highlighting any paragraph or sentence",
+          "True Google SERP rendered pixel-width measurement for Title Tags (600px) and Meta Descriptions (920px)",
+          "1-word, 2-word, and 3-word n-gram SEO keyword density analyzer with stop-word filter",
+          "Flesch Reading Ease score, Flesch-Kincaid Grade Level, unique word diversity, and reading/speaking time",
+          "Live character limit bars for X, LinkedIn, Instagram, YouTube, SMS, and custom word/character goals",
+          "Estimated AI prompt token counter for ChatGPT, Claude, and Gemini workflows",
+          "Case converter, extra-space cleaner, blank-line remover, Find & Replace, and local auto-save"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free client-side word counter, character counter, readability analyzer, n-gram SEO keyword density checker, and Google SERP pixel-width meter running locally in your browser."
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Count Words, Check Readability, and Measure SEO Keyword Density",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Type, paste, or import your text",
+            "text": "Paste an essay, blog post, meta tag, or social caption into the editor, or upload a local .txt or .md file. All text stays locally in browser memory."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Review live counts, readability, and SEO density",
+            "text": "Check total words, characters with and without spaces, Flesch-Kincaid reading level, 1 to 3-word keyword density, and true Google SERP pixel widths or social character bars."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Clean formatting and copy or export",
+            "text": "Use one-click case conversion, Find and Replace, or extra-space cleanup, then copy your polished draft or download it as a .txt file."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://printsjob.com/" },
+          { "@type": "ListItem", "position": 2, "name": "All Utility Tools", "item": "https://printsjob.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Word Counter", "item": "https://printsjob.com/tools/word-counter/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my writing saved or uploaded to a server when I use this word counter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. PrintsJob analyzes every word locally inside your browser using JavaScript. Your draft auto-saves only in your own browser localStorage and is never sent to external servers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does PrintsJob measure Google Title and Meta Description length in pixels?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google truncates search titles around 600 pixels and desktop meta descriptions around 920 pixels rather than a strict character number. Wide letters like W and M use much more pixel space than narrow letters like i and l, so pixel measurement prevents unexpected SERP truncation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does PrintsJob calculate reading time, speaking time, and page count?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Silent reading time uses the standard 225 words per minute benchmark, speaking time uses 130 words per minute for clear presentations, and page counts estimate 500 words per single-spaced page and 250 words per double-spaced academic page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a good Flesch Reading Ease score for blogs and online articles?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most clear web articles and blog posts score between 60 and 75 on the Flesch Reading Ease scale (roughly 7th to 9th grade reading level). Technical or academic writing often scores between 30 and 55."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I count words in just one paragraph without deleting the rest of my text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Simply highlight any sentence or paragraph inside the text box with your mouse or keyboard. A live selection counter appears immediately above the editor showing the exact word and character count of your highlighted text."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a healthy SEO keyword density percentage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no strict universal quota, but most SEO editors keep a primary keyword around 0.5% to 2.0% while covering natural 2-word and 3-word supporting phrases. Checking the 1-word, 2-word, and 3-word tabs helps spot accidental repetition before publishing."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/tools/">All Utility Tools</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Word Counter</span>
+    </nav>
+
+    <div class="tool-hero">
+      <span class="pill"><span class="pill-dot"></span> 100% Browser-Local - Zero Uploads, Auto-Save &amp; True SERP Pixel Meter</span>
+      <h1>Word Counter &amp; SEO Text Analyzer</h1>
+      <p class="tool-lead">
+        Count words, characters, sentences, reading level, AI tokens, and 1 to 3-word SEO keyword density in real time. Highlight text for selection counts, check exact Google SERP pixel widths, track custom word goals, and clean formatting privately in your browser.
+      </p>
+    </div>
+
+    <!-- Top Live KPI Strip -->
+    <section class="wc-kpi-grid" aria-label="Core text counters">
+      <div class="wc-kpi-card primary">
+        <span class="wc-kpi-val" id="valWords">0</span>
+        <span class="wc-kpi-label">Words</span>
+      </div>
+      <div class="wc-kpi-card">
+        <span class="wc-kpi-val" id="valChars">0</span>
+        <span class="wc-kpi-label">Characters</span>
+      </div>
+      <div class="wc-kpi-card">
+        <span class="wc-kpi-val" id="valCharsNoSpaces">0</span>
+        <span class="wc-kpi-label">No Spaces</span>
+      </div>
+      <div class="wc-kpi-card">
+        <span class="wc-kpi-val" id="valSentences">0</span>
+        <span class="wc-kpi-label">Sentences</span>
+      </div>
+      <div class="wc-kpi-card">
+        <span class="wc-kpi-val" id="valParagraphs">0</span>
+        <span class="wc-kpi-label">Paragraphs</span>
+      </div>
+      <div class="wc-kpi-card">
+        <span class="wc-kpi-val" id="valReadShort">0m 0s</span>
+        <span class="wc-kpi-label">Read Time</span>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="wc-workspace">
+      <!-- Left: Editor & Cleanup Tools -->
+      <section class="wc-card" aria-label="Text editor workspace">
+        <div class="wc-toolbar">
+          <div class="wc-btn-row" aria-label="Case and cleanup controls">
+            <button type="button" class="wc-chip-btn" onclick="transformText('upper')">UPPERCASE</button>
+            <button type="button" class="wc-chip-btn" onclick="transformText('lower')">lowercase</button>
+            <button type="button" class="wc-chip-btn" onclick="transformText('title')">Title Case</button>
+            <button type="button" class="wc-chip-btn" onclick="transformText('sentence')">Sentence case</button>
+            <button type="button" class="wc-chip-btn" onclick="transformText('spaces')">Fix Spaces</button>
+            <button type="button" class="wc-chip-btn" onclick="transformText('blanks')">Trim Blank Lines</button>
+          </div>
+          <div class="wc-btn-row">
+            <button type="button" class="wc-chip-btn" id="btnFindToggle" onclick="toggleFindBar()">Find &amp; Replace</button>
+            <button type="button" class="wc-chip-btn" id="btnUndo" onclick="undoLastTransform()" disabled>Undo</button>
+          </div>
+        </div>
+
+        <!-- Inline Find & Replace -->
+        <div class="wc-find-bar" id="findBar">
+          <input type="text" id="findQuery" placeholder="Find text..." autocomplete="off" />
+          <input type="text" id="replaceQuery" placeholder="Replace with..." autocomplete="off" />
+          <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.78rem;font-weight:600;color:var(--text);cursor:pointer;">
+            <input type="checkbox" id="findMatchCase" style="accent-color:var(--accent);" /> Match case
+          </label>
+          <button type="button" class="wc-chip-btn" onclick="runFindReplace()">Replace All</button>
+          <span id="findMsg" style="font-size:0.76rem;font-weight:700;color:var(--accent);"></span>
+        </div>
+
+        <!-- Optional Custom Goal Tracker -->
+        <div class="wc-goal-bar">
+          <div class="wc-goal-inputs">
+            <span style="font-weight:700;color:var(--text);">Goal:</span>
+            <input type="number" id="goalTarget" min="1" placeholder="e.g. 500" oninput="updateGoalProgress()" />
+            <select id="goalType" onchange="updateGoalProgress()">
+              <option value="words">Words</option>
+              <option value="chars">Characters</option>
+            </select>
+          </div>
+          <span id="goalStatusText" style="font-weight:700;">Set an optional word or character target</span>
+        </div>
+        <div class="wc-goal-track" id="goalTrack">
+          <div class="wc-goal-fill" id="goalFill"></div>
+        </div>
+
+        <!-- Selection Counter & Local Save Status -->
+        <div class="wc-editor-meta">
+          <span class="wc-selection-pill" id="selectionPill">Selected: 0 words | 0 chars</span>
+          <span class="wc-save-note" id="saveStatusNote">Auto-saved locally in browser</span>
+        </div>
+
+        <textarea id="textInput" class="wc-textarea" placeholder="Start typing, paste your article, essay, SEO meta tag, or social post here... Highlight any portion to count just your selection." oninput="onTextInput()" onselect="updateSelectionStats()" onkeyup="updateSelectionStats()" onmouseup="updateSelectionStats()"></textarea>
+
+        <input type="file" id="txtUpload" accept=".txt,.md,.csv,.html,text/plain" style="display:none;" onchange="handleFileImport(event)" />
+
+        <div class="wc-footer-actions">
+          <button type="button" class="tool-btn tool-btn-primary" id="copyBtn" onclick="copyText()">Copy Text</button>
+          <button type="button" class="tool-btn tool-btn-outline" onclick="downloadTxt()">Download .txt</button>
+          <button type="button" class="tool-btn tool-btn-outline" onclick="document.getElementById('txtUpload').click()">Import .txt / .md</button>
+          <button type="button" class="tool-btn tool-btn-outline" onclick="loadSampleText()">Load Sample</button>
+          <button type="button" class="tool-btn tool-btn-ghost" onclick="clearText()">Clear</button>
+        </div>
+      </section>
+
+      <!-- Right: Readability, Times, SEO Density & Platform Limits -->
+      <aside class="wc-sidebar" aria-label="Detailed writing and SEO analytics">
+
+        <!-- 1. Readability, Times & Estimates -->
+        <section class="wc-card">
+          <div class="wc-panel-head">
+            <h2>Readability &amp; Metrics</h2>
+            <span class="wc-read-pill" id="readabilityBadge">Waiting for text</span>
+          </div>
+          <div class="wc-detail-row">
+            <span>Flesch Reading Ease</span>
+            <strong id="valFlesch">-</strong>
+          </div>
+          <div class="wc-detail-row">
+            <span>Reading Grade Level</span>
+            <strong id="valGrade">-</strong>
+          </div>
+          <div class="wc-detail-row">
+            <span>Reading Time (225 WPM)</span>
+            <strong id="valReadTime">0 min 0 sec</strong>
+          </div>
+          <div class="wc-detail-row">
+            <span>Speaking Time (130 WPM)</span>
+            <strong id="valSpeakTime">0 min 0 sec</strong>
+          </div>
+          <div class="wc-detail-row">
+            <span>Unique Words (Diversity)</span>
+            <strong id="valUnique">0 (0%)</strong>
+          </div>
+          <div class="wc-detail-row">
+            <span>Avg Word / Sentence</span>
+            <strong id="valAvgLen">0 ch / 0 w</strong>
+          </div>
+          <div class="wc-detail-row">
+            <span>Pages (Single / Double)</span>
+            <strong id="valPages">0 / 0</strong>
+          </div>
+          <div class="wc-detail-row">
+            <span>Estimated AI Tokens</span>
+            <strong id="valTokens">~0 tokens</strong>
+          </div>
+        </section>
+
+        <!-- 2. Tabbed SEO Density + SERP/Social Platform Limits -->
+        <section class="wc-card">
+          <div class="wc-side-tabs" role="tablist">
+            <button type="button" class="wc-side-tab active" id="tabDensityBtn" onclick="switchSideTab('density')">SEO Keyword Density</button>
+            <button type="button" class="wc-side-tab" id="tabLimitsBtn" onclick="switchSideTab('limits')">SERP &amp; Social Limits</button>
+          </div>
+
+          <!-- Panel A: 1/2/3-Word Keyword Density -->
+          <div id="sidePanelDensity">
+            <div class="wc-ngram-row">
+              <div class="wc-ngram-tabs" role="group" aria-label="Keyword phrase length">
+                <button type="button" class="wc-ngram-btn active" data-n="1" onclick="setNgram(1)">1-Word</button>
+                <button type="button" class="wc-ngram-btn" data-n="2" onclick="setNgram(2)">2-Word</button>
+                <button type="button" class="wc-ngram-btn" data-n="3" onclick="setNgram(3)">3-Word</button>
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.75rem;font-weight:600;color:var(--muted);cursor:pointer;">
+                <input type="checkbox" id="ignoreStopWords" checked style="accent-color:var(--accent);" onchange="analyzeText()" /> Hide stop words
+              </label>
+            </div>
+            <div id="keywordContainer">
+              <p style="font-size:0.82rem;color:var(--muted);text-align:center;margin:16px 0;">Type or paste at least 5 words to see top SEO keywords and phrases.</p>
+            </div>
+          </div>
+
+          <!-- Panel B: True Google Pixel Width & Social Limits -->
+          <div id="sidePanelLimits" style="display:none;">
+            <div class="wc-limit-item">
+              <div class="wc-limit-head">
+                <span class="wc-limit-name">Google Title Tag (600px max)</span>
+                <span class="wc-limit-stat" id="limTitleStat">0 px / 0 ch</span>
+              </div>
+              <div class="wc-limit-track"><div class="wc-limit-fill" id="limTitleFill"></div></div>
+            </div>
+
+            <div class="wc-limit-item">
+              <div class="wc-limit-head">
+                <span class="wc-limit-name">Google Meta Desc (920px max)</span>
+                <span class="wc-limit-stat" id="limDescStat">0 px / 0 ch</span>
+              </div>
+              <div class="wc-limit-track"><div class="wc-limit-fill" id="limDescFill"></div></div>
+            </div>
+
+            <div class="wc-limit-item">
+              <div class="wc-limit-head">
+                <span class="wc-limit-name">X / Twitter Post (280 ch)</span>
+                <span class="wc-limit-stat" id="limXStat">0 / 280</span>
+              </div>
+              <div class="wc-limit-track"><div class="wc-limit-fill" id="limXFill"></div></div>
+            </div>
+
+            <div class="wc-limit-item">
+              <div class="wc-limit-head">
+                <span class="wc-limit-name">LinkedIn Post (3,000 ch)</span>
+                <span class="wc-limit-stat" id="limLiStat">0 / 3,000</span>
+              </div>
+              <div class="wc-limit-track"><div class="wc-limit-fill" id="limLiFill"></div></div>
+            </div>
+
+            <div class="wc-limit-item">
+              <div class="wc-limit-head">
+                <span class="wc-limit-name">Instagram Caption (2,200 ch)</span>
+                <span class="wc-limit-stat" id="limIgStat">0 / 2,200</span>
+              </div>
+              <div class="wc-limit-track"><div class="wc-limit-fill" id="limIgFill"></div></div>
+            </div>
+
+            <div class="wc-limit-item">
+              <div class="wc-limit-head">
+                <span class="wc-limit-name">YouTube Video Title (100 ch)</span>
+                <span class="wc-limit-stat" id="limYtStat">0 / 100</span>
+              </div>
+              <div class="wc-limit-track"><div class="wc-limit-fill" id="limYtFill"></div></div>
+            </div>
+
+            <div class="wc-limit-item">
+              <div class="wc-limit-head">
+                <span class="wc-limit-name">SMS Text Segment (160 ch)</span>
+                <span class="wc-limit-stat" id="limSmsStat">0 / 160 (0 SMS)</span>
+              </div>
+              <div class="wc-limit-track"><div class="wc-limit-fill" id="limSmsFill"></div></div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Related Tools Strip -->
+    <section class="tool-related" aria-label="Related Text and Career Tools">
+      <h2>Related Writing &amp; Web Tools</h2>
+      <div class="tool-related-grid">
+        <a class="tool-related-link" href="/tools/resume-maker/"><span>ATS Resume Maker</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/url-encode-decode/"><span>URL Encode &amp; Decode</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/qr-code-generator/"><span>QR Code Generator</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/unit-converter/"><span>Unit Converter</span><span>&rarr;</span></a>
+      </div>
+    </section>
+
+    <!-- SEO & AI-Citation Reference Guide -->
+    <article class="tool-content-card">
+      <h2>Why Use PrintsJob Instead of Ad-Heavy Online Word Counters</h2>
+      <p>
+        Whether you are drafting a university essay, tightening a Google meta description, preparing a keynote speech, or auditing an SEO blog post, your writing tool should be fast, accurate, and completely private. PrintsJob calculates every count, readability score, multi-word keyword density table, and rendered Google SERP pixel width directly inside your browser with zero server uploads and zero account prompts.
+      </p>
+
+      <div class="wc-table-wrap">
+        <table class="wc-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>PrintsJob Word Counter</th>
+              <th>Typical Basic Word Counters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Draft Privacy</td>
+              <td>100% browser-local + private localStorage auto-save</td>
+              <td>Often ad-heavy or nudges cloud account login</td>
+            </tr>
+            <tr>
+              <td>Google SERP Measurement</td>
+              <td>True rendered pixel width (600px title / 920px meta)</td>
+              <td>Rough character guess only</td>
+            </tr>
+            <tr>
+              <td>SEO Keyword Density</td>
+              <td>1-word, 2-word, and 3-word phrases + stop-word toggle</td>
+              <td>Single-word frequency only</td>
+            </tr>
+            <tr>
+              <td>Selection Counting</td>
+              <td>Highlight any paragraph to count selection instantly</td>
+              <td>Requires cutting and pasting sections separately</td>
+            </tr>
+            <tr>
+              <td>Cleanup &amp; Goal Tools</td>
+              <td>Find &amp; Replace, space fixer, case converter &amp; custom goal bar</td>
+              <td>Counts text only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2026-2027 SEO &amp; Social Media Character and Pixel Limits Reference</h2>
+      <div class="wc-table-wrap">
+        <table class="wc-table">
+          <thead>
+            <tr>
+              <th>Platform / Placement</th>
+              <th>Recommended Limit</th>
+              <th>Practical Display Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Google Desktop Title Tag</td>
+              <td>50 to 60 chars (~600 px max)</td>
+              <td>Measured in rendered pixels; wide letters (W, M, caps) truncate sooner</td>
+            </tr>
+            <tr>
+              <td>Google Meta Description</td>
+              <td>120 to 158 chars (~920 px desktop / ~680 px mobile)</td>
+              <td>Place your main benefit and target keyword in the first 120 characters</td>
+            </tr>
+            <tr>
+              <td>X (Twitter) Standard Post</td>
+              <td>280 characters</td>
+              <td>URLs count as 23 characters via t.co shortening</td>
+            </tr>
+            <tr>
+              <td>LinkedIn Feed Post</td>
+              <td>3,000 characters max</td>
+              <td>Truncated behind "See more" after roughly 210 characters</td>
+            </tr>
+            <tr>
+              <td>Instagram Caption</td>
+              <td>2,200 characters max</td>
+              <td>Only the first ~125 characters show before the fold</td>
+            </tr>
+            <tr>
+              <td>YouTube Video Title</td>
+              <td>100 characters max</td>
+              <td>Keep primary keywords under 65 to 70 characters so mobile does not clip</td>
+            </tr>
+            <tr>
+              <td>Academic Paper Pages</td>
+              <td>~500 words (single-spaced) / ~250 words (double-spaced)</td>
+              <td>Based on standard 12pt Times New Roman with 1-inch margins</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Is my writing saved or uploaded to a server when I use this word counter?</h3>
+      <p>No. Every calculation runs locally inside your browser using JavaScript. Your text auto-saves only in your own device localStorage so refreshing the page does not wipe your draft, and clicking <strong>Clear</strong> deletes that saved draft immediately.</p>
+
+      <h3>Why does PrintsJob measure Google Title and Meta Description length in pixels?</h3>
+      <p>Google truncates search titles around <strong>600 pixels</strong> and desktop snippets around <strong>920 pixels</strong> rather than a fixed character count. Because uppercase letters and wide characters like <code>W</code> or <code>M</code> take far more horizontal space than <code>i</code> or <code>l</code>, measuring true rendered pixels tells you accurately whether your snippet will cut off.</p>
+
+      <h3>How does PrintsJob calculate reading time, speaking time, and page count?</h3>
+      <p>Reading time uses <strong>225 words per minute</strong> (the standard adult silent reading average), speaking time uses <strong>130 words per minute</strong> (comfortable presentation pacing), and page estimates divide by <strong>500 words</strong> for single-spaced pages or <strong>250 words</strong> for double-spaced academic essays.</p>
+
+      <h3>What is a good Flesch Reading Ease score for blogs and online articles?</h3>
+      <p>A score between <strong>60 and 75</strong> (roughly 7th to 9th grade reading level) is ideal for clear, scannable web content. Technical documentation, legal copy, and university papers typically fall between <strong>30 and 55</strong>.</p>
+
+      <h3>How can I count words in just one paragraph without deleting the rest of my text?</h3>
+      <p>Highlight any sentence or paragraph inside the editor with your mouse or keyboard. A live selection badge immediately appears above the text box showing the exact word and character count of your highlighted portion.</p>
+
+      <h3>What is a healthy SEO keyword density percentage?</h3>
+      <p>Aim for natural readability first rather than hitting a rigid quota. Most high-ranking pages keep their primary phrase around <strong>0.5% to 2.0%</strong> while supporting the topic with natural 2-word and 3-word related phrases, which you can inspect directly using the <strong>1-Word, 2-Word, and 3-Word</strong> tabs above.</p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+
+  <script>
+    const DRAFT_KEY = "pj_word_counter_draft_v2";
+    const STOP_WORDS = new Set([
+      "the","and","a","an","to","of","in","i","is","that","it","on","you","this","for","but","with",
+      "are","have","be","at","or","as","was","so","if","out","not","can","my","they","we","your",
+      "all","would","there","their","what","about","which","when","one","up","by","from","how","do",
+      "has","had","were","will","more","into","than","its","also","been","can","could","should",
+      "just","like","into","over","after","most","such","only","then","them","these","those","our",
+      "his","her","she","him","who","why","where","while","through","before","between","under","very",
+      "much","many","some","any","each","both","does","did","done","being","because","during","using"
+    ]);
+
+    const textInput = document.getElementById("textInput");
+    const selectionPill = document.getElementById("selectionPill");
+    const saveStatusNote = document.getElementById("saveStatusNote");
+    const keywordContainer = document.getElementById("keywordContainer");
+    const btnUndo = document.getElementById("btnUndo");
+
+    let activeNgram = 1;
+    let lastUndoSnapshot = null;
+    let lastWordCount = 0;
+    let lastCharCount = 0;
+
+    // Offscreen canvas for true Google SERP pixel-width measurement (Arial 20px title, 14px desc)
+    const measureCanvas = document.createElement("canvas");
+    const measureCtx = measureCanvas.getContext("2d");
+
+    function measureSerpPixels(str, fontSpec) {
+      if (!str || !measureCtx) return 0;
+      const singleLine = str.replace(/\s+/g, " ").trim();
+      measureCtx.font = fontSpec;
+      return Math.round(measureCtx.measureText(singleLine).width);
+    }
+
+    function countSyllables(word) {
+      let w = (word || "").toLowerCase().replace(/[^a-z]/g, "");
+      if (!w) return 0;
+      if (w.length <= 3) return 1;
+      w = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, "");
+      w = w.replace(/^y/, "");
+      const matches = w.match(/[aeiouy]{1,2}/g);
+      return matches ? Math.max(1, matches.length) : 1;
+    }
+
+    function tokenizeWords(text) {
+      const cleaned = (text || "").trim();
+      if (!cleaned) return [];
+      // Match Unicode letters/numbers plus internal apostrophes or hyphens (matches Word/Docs behavior)
+      const matches = cleaned.match(/[\p{L}\p{N}]+(?:['\u2019-][\p{L}\p{N}]+)*/gu);
+      return matches || [];
+    }
+
+    function formatDuration(totalSeconds) {
+      if (!totalSeconds || totalSeconds <= 0) return { full: "0 min 0 sec", short: "0m 0s" };
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return {
+        full: mins + " min " + secs + " sec",
+        short: mins > 0 ? mins + "m " + secs + "s" : secs + "s"
+      };
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ============================================================
+       CORE REAL-TIME TEXT ANALYSIS ENGINE
+       ============================================================ */
+    function analyzeText() {
+      const raw = textInput.value || "";
+      const trimmed = raw.trim();
+
+      const chars = raw.length;
+      const charsNoSpaces = raw.replace(/\s+/g, "").length;
+      const wordsArr = tokenizeWords(raw);
+      const words = wordsArr.length;
+
+      const sentences = trimmed
+        ? trimmed.split(/[.!?]+(?:\s|$)/).filter(function (s) { return tokenizeWords(s).length > 0; }).length
+        : 0;
+      const effectiveSentences = Math.max(sentences, words > 0 ? 1 : 0);
+
+      const paragraphs = trimmed
+        ? raw.split(/\n\s*\n|\n/).filter(function (p) { return p.trim().length > 0; }).length
+        : 0;
+
+      const readSecs = words > 0 ? Math.max(1, Math.round((words / 225) * 60)) : 0;
+      const speakSecs = words > 0 ? Math.max(1, Math.round((words / 130) * 60)) : 0;
+      const readFmt = formatDuration(readSecs);
+      const speakFmt = formatDuration(speakSecs);
+
+      lastWordCount = words;
+      lastCharCount = chars;
+
+      // Primary KPI strip
+      document.getElementById("valWords").textContent = words.toLocaleString();
+      document.getElementById("valChars").textContent = chars.toLocaleString();
+      document.getElementById("valCharsNoSpaces").textContent = charsNoSpaces.toLocaleString();
+      document.getElementById("valSentences").textContent = sentences.toLocaleString();
+      document.getElementById("valParagraphs").textContent = paragraphs.toLocaleString();
+      document.getElementById("valReadShort").textContent = readFmt.short;
+
+      // Detailed metrics
+      document.getElementById("valReadTime").textContent = readFmt.full;
+      document.getElementById("valSpeakTime").textContent = speakFmt.full;
+
+      // Unique words, avg lengths & syllables
+      let totalWordChars = 0;
+      let totalSyllables = 0;
+      const uniqueSet = new Set();
+
+      wordsArr.forEach(function (w) {
+        totalWordChars += w.length;
+        totalSyllables += countSyllables(w);
+        uniqueSet.add(w.toLowerCase());
+      });
+
+      const uniquePct = words > 0 ? Math.round((uniqueSet.size / words) * 100) : 0;
+      const avgWordLen = words > 0 ? (totalWordChars / words).toFixed(1) : "0";
+      const avgSentLen = effectiveSentences > 0 ? (words / effectiveSentences).toFixed(1) : "0";
+
+      document.getElementById("valUnique").textContent = uniqueSet.size.toLocaleString() + " (" + uniquePct + "%)";
+      document.getElementById("valAvgLen").textContent = avgWordLen + " ch / " + avgSentLen + " w";
+
+      // Single & double-spaced academic pages
+      const singlePages = words > 0 ? (words / 500).toFixed(1) : "0";
+      const doublePages = words > 0 ? (words / 250).toFixed(1) : "0";
+      document.getElementById("valPages").textContent = singlePages + " / " + doublePages;
+
+      // Estimated AI Tokens (~1 token per 4 chars or ~1.33 per English word)
+      const estTokens = words > 0 ? Math.max(1, Math.round(chars / 4)) : 0;
+      document.getElementById("valTokens").textContent = "~" + estTokens.toLocaleString() + " tokens";
+
+      // Flesch Reading Ease & Flesch-Kincaid Grade Level
+      updateReadability(words, effectiveSentences, totalSyllables);
+
+      // N-gram SEO Keyword Density
+      renderKeywordDensity(wordsArr);
+
+      // SERP Pixel & Social Platform Limits
+      updatePlatformLimits(raw, chars);
+
+      // Custom Goal Bar
+      updateGoalProgress();
+    }
+
+    function updateReadability(words, sentences, syllables) {
+      const badge = document.getElementById("readabilityBadge");
+      const fleschEl = document.getElementById("valFlesch");
+      const gradeEl = document.getElementById("valGrade");
+
+      if (words < 10) {
+        badge.textContent = "Add 10+ words";
+        fleschEl.textContent = "-";
+        gradeEl.textContent = "-";
+        return;
+      }
+
+      const wordsPerSent = words / Math.max(1, sentences);
+      const sylPerWord = syllables / Math.max(1, words);
+      const rawFlesch = 206.835 - 1.015 * wordsPerSent - 84.6 * sylPerWord;
+      const flesch = Math.max(0, Math.min(100, Math.round(rawFlesch)));
+
+      const rawGrade = 0.39 * wordsPerSent + 11.8 * sylPerWord - 15.59;
+      const grade = Math.max(1, Math.min(18, rawGrade));
+
+      let levelLabel = "Standard";
+      if (flesch >= 80) levelLabel = "Very Easy";
+      else if (flesch >= 65) levelLabel = "Easy / Clear";
+      else if (flesch >= 50) levelLabel = "Standard Web";
+      else if (flesch >= 30) levelLabel = "College / Technical";
+      else levelLabel = "Academic / Dense";
+
+      badge.textContent = levelLabel;
+      fleschEl.textContent = flesch + " / 100";
+      gradeEl.textContent = "Grade " + grade.toFixed(1);
+    }
+
+    /* ============================================================
+       1 / 2 / 3-WORD SEO KEYWORD DENSITY ANALYZER
+       ============================================================ */
+    function setNgram(n) {
+      activeNgram = n;
+      document.querySelectorAll(".wc-ngram-btn").forEach(function (b) {
+        b.classList.toggle("active", parseInt(b.dataset.n, 10) === n);
+      });
+      analyzeText();
+    }
+
+    function renderKeywordDensity(wordsArr) {
+      if (wordsArr.length < Math.max(5, activeNgram)) {
+        keywordContainer.innerHTML = '<p style="font-size:0.82rem;color:var(--muted);text-align:center;margin:16px 0;">Type or paste more text to generate ' + activeNgram + '-word SEO keyword density.</p>';
+        return;
+      }
+
+      const hideStop = document.getElementById("ignoreStopWords").checked;
+      const cleanedWords = wordsArr
+        .map(function (w) { return w.toLowerCase().replace(/^['-]+|['-]+$/g, ""); })
+        .filter(function (w) { return w.length > 0; });
+
+      const freq = Object.create(null);
+      let totalNgrams = 0;
+
+      if (activeNgram === 1) {
+        cleanedWords.forEach(function (w) {
+          if (w.length < 2) return;
+          if (hideStop && STOP_WORDS.has(w)) return;
+          freq[w] = (freq[w] || 0) + 1;
+          totalNgrams++;
+        });
+      } else {
+        for (let i = 0; i <= cleanedWords.length - activeNgram; i++) {
+          const slice = cleanedWords.slice(i, i + activeNgram);
+          if (hideStop && (STOP_WORDS.has(slice[0]) || STOP_WORDS.has(slice[slice.length - 1]))) {
+            continue;
+          }
+          if (slice.every(function (tok) { return STOP_WORDS.has(tok); })) continue;
+          const phrase = slice.join(" ");
+          freq[phrase] = (freq[phrase] || 0) + 1;
+          totalNgrams++;
+        }
+      }
+
+      const sorted = Object.keys(freq)
+        .map(function (k) { return { phrase: k, count: freq[k] }; })
+        .filter(function (item) { return activeNgram === 1 ? item.count >= 1 : item.count >= 2; })
+        .sort(function (a, b) { return b.count - a.count || a.phrase.localeCompare(b.phrase); })
+        .slice(0, 8);
+
+      if (!sorted.length) {
+        keywordContainer.innerHTML = '<p style="font-size:0.82rem;color:var(--muted);text-align:center;margin:16px 0;">No repeated ' + activeNgram + '-word phrases found yet.</p>';
+        return;
+      }
+
+      const denom = Math.max(1, wordsArr.length - activeNgram + 1);
+      const maxCount = sorted[0].count;
+      keywordContainer.innerHTML = "";
+
+      sorted.forEach(function (item) {
+        const pct = ((item.count / denom) * 100).toFixed(1);
+        const barPct = Math.max(8, Math.round((item.count / maxCount) * 100));
+
+        const row = document.createElement("div");
+        row.className = "wc-kw-item";
+
+        const top = document.createElement("div");
+        top.className = "wc-kw-top";
+
+        const wordSpan = document.createElement("span");
+        wordSpan.className = "wc-kw-word";
+        wordSpan.textContent = item.phrase;
+
+        const countSpan = document.createElement("span");
+        countSpan.className = "wc-kw-count";
+        countSpan.textContent = item.count + "x (" + pct + "%)";
+
+        top.appendChild(wordSpan);
+        top.appendChild(countSpan);
+
+        const track = document.createElement("div");
+        track.className = "wc-kw-track";
+        const fill = document.createElement("div");
+        fill.className = "wc-kw-fill";
+        fill.style.width = barPct + "%";
+        track.appendChild(fill);
+
+        row.appendChild(top);
+        row.appendChild(track);
+        keywordContainer.appendChild(row);
+      });
+    }
+
+    /* ============================================================
+       TRUE GOOGLE SERP PIXEL WIDTHS & SOCIAL PLATFORM LIMITS
+       ============================================================ */
+    function setLimitBar(fillId, statId, current, max, labelText) {
+      const fill = document.getElementById(fillId);
+      const stat = document.getElementById(statId);
+      const pct = Math.min(100, Math.round((current / max) * 100));
+      fill.style.width = pct + "%";
+      stat.textContent = labelText;
+
+      let stateClass = "";
+      if (current === 0) stateClass = "";
+      else if (current > max) stateClass = "over";
+      else if (current >= max * 0.85) stateClass = "warn";
+      else stateClass = "ok";
+
+      fill.className = "wc-limit-fill" + (stateClass ? " " + stateClass : "");
+      stat.className = "wc-limit-stat" + (stateClass ? " " + stateClass : "");
+    }
+
+    function updatePlatformLimits(raw, chars) {
+      const titlePx = measureSerpPixels(raw, "400 20px Arial, sans-serif");
+      const descPx = measureSerpPixels(raw, "400 14px Arial, sans-serif");
+
+      setLimitBar("limTitleFill", "limTitleStat", titlePx, 600, titlePx + " / 600 px (" + chars + " ch)");
+      setLimitBar("limDescFill", "limDescStat", descPx, 920, descPx + " / 920 px (" + chars + " ch)");
+      setLimitBar("limXFill", "limXStat", chars, 280, chars.toLocaleString() + " / 280");
+      setLimitBar("limLiFill", "limLiStat", chars, 3000, chars.toLocaleString() + " / 3,000");
+      setLimitBar("limIgFill", "limIgStat", chars, 2200, chars.toLocaleString() + " / 2,200");
+      setLimitBar("limYtFill", "limYtStat", chars, 100, chars.toLocaleString() + " / 100");
+
+      const smsSegments = chars === 0 ? 0 : (chars <= 160 ? 1 : Math.ceil(chars / 153));
+      setLimitBar("limSmsFill", "limSmsStat", chars, 160, chars + " / 160 (" + smsSegments + " SMS)");
+    }
+
+    function switchSideTab(tab) {
+      document.getElementById("tabDensityBtn").classList.toggle("active", tab === "density");
+      document.getElementById("tabLimitsBtn").classList.toggle("active", tab === "limits");
+      document.getElementById("sidePanelDensity").style.display = tab === "density" ? "block" : "none";
+      document.getElementById("sidePanelLimits").style.display = tab === "limits" ? "block" : "none";
+    }
+
+    /* ============================================================
+       SELECTION COUNTER, CUSTOM GOAL & TEXT CLEANUP TOOLS
+       ============================================================ */
+    function updateSelectionStats() {
+      const start = textInput.selectionStart;
+      const end = textInput.selectionEnd;
+      if (typeof start === "number" && typeof end === "number" && end > start) {
+        const selectedText = textInput.value.slice(start, end);
+        const selWords = tokenizeWords(selectedText).length;
+        selectionPill.textContent = "Selected: " + selWords.toLocaleString() + " words | " + selectedText.length.toLocaleString() + " chars";
+        selectionPill.style.display = "inline-block";
+      } else {
+        selectionPill.style.display = "none";
+      }
+    }
+
+    function updateGoalProgress() {
+      const target = parseInt(document.getElementById("goalTarget").value, 10);
+      const type = document.getElementById("goalType").value;
+      const track = document.getElementById("goalTrack");
+      const fill = document.getElementById("goalFill");
+      const status = document.getElementById("goalStatusText");
+
+      if (!target || target <= 0) {
+        track.style.display = "none";
+        status.textContent = "Set an optional word or character target";
+        return;
+      }
+
+      const current = type === "words" ? lastWordCount : lastCharCount;
+      const pct = Math.min(100, Math.round((current / target) * 100));
+      const unitLabel = type === "words" ? "words" : "chars";
+
+      track.style.display = "block";
+      fill.style.width = pct + "%";
+
+      if (current > target) {
+        fill.className = "wc-goal-fill over";
+        status.textContent = (current - target).toLocaleString() + " " + unitLabel + " over target (" + Math.round((current / target) * 100) + "%)";
+      } else if (current === target) {
+        fill.className = "wc-goal-fill done";
+        status.textContent = "Exact goal reached! (" + target.toLocaleString() + " " + unitLabel + ")";
+      } else {
+        fill.className = "wc-goal-fill";
+        status.textContent = (target - current).toLocaleString() + " " + unitLabel + " remaining (" + pct + "%)";
+      }
+    }
+
+    function saveUndoSnapshot() {
+      lastUndoSnapshot = textInput.value;
+      btnUndo.disabled = false;
+    }
+
+    function undoLastTransform() {
+      if (lastUndoSnapshot === null) return;
+      textInput.value = lastUndoSnapshot;
+      lastUndoSnapshot = null;
+      btnUndo.disabled = true;
+      onTextInput();
+    }
+
+    function transformText(type) {
+      const raw = textInput.value;
+      if (!raw) return;
+      saveUndoSnapshot();
+
+      let next = raw;
+      if (type === "upper") {
+        next = raw.toUpperCase();
+      } else if (type === "lower") {
+        next = raw.toLowerCase();
+      } else if (type === "title") {
+        const smallWords = new Set(["a","an","and","as","at","but","by","for","in","nor","of","on","or","per","the","to","vs","via"]);
+        next = raw.toLowerCase().replace(/\b([a-z])([a-z']*)/g, function (match, first, rest, offset) {
+          if (offset > 0 && smallWords.has(match)) return match;
+          return first.toUpperCase() + rest;
+        });
+      } else if (type === "sentence") {
+        next = raw.toLowerCase().replace(/(^\s*|[.!?]\s+|\n\s*)([a-z])/g, function (m, p1, p2) {
+          return p1 + p2.toUpperCase();
+        });
+      } else if (type === "spaces") {
+        next = raw.replace(/[ \t]{2,}/g, " ").replace(/[ \t]+(\r?\n)/g, "$1").trim();
+      } else if (type === "blanks") {
+        next = raw.split(/\r?\n/).filter(function (line) { return line.trim().length > 0; }).join("\n");
+      }
+
+      textInput.value = next;
+      onTextInput();
+    }
+
+    function toggleFindBar() {
+      const bar = document.getElementById("findBar");
+      const open = bar.classList.toggle("open");
+      document.getElementById("btnFindToggle").classList.toggle("active", open);
+      if (open) document.getElementById("findQuery").focus();
+    }
+
+    function runFindReplace() {
+      const query = document.getElementById("findQuery").value;
+      const replacement = document.getElementById("replaceQuery").value;
+      const matchCase = document.getElementById("findMatchCase").checked;
+      const msg = document.getElementById("findMsg");
+
+      if (!query) {
+        msg.textContent = "Enter text to find.";
+        return;
+      }
+
+      const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(escaped, matchCase ? "g" : "gi");
+      const matches = textInput.value.match(regex);
+      if (!matches || !matches.length) {
+        msg.textContent = "0 matches found.";
+        return;
+      }
+
+      saveUndoSnapshot();
+      textInput.value = textInput.value.replace(regex, function () { return replacement; });
+      msg.textContent = "Replaced " + matches.length + (matches.length === 1 ? " match." : " matches.");
+      onTextInput();
+    }
+
+    /* ============================================================
+       LOCAL AUTO-SAVE, IMPORT, COPY & EXPORT
+       ============================================================ */
+    function onTextInput() {
+      analyzeText();
+      try {
+        localStorage.setItem(DRAFT_KEY, textInput.value);
+        saveStatusNote.textContent = textInput.value ? "Auto-saved locally in browser" : "Ready locally (zero uploads)";
+      } catch (e) {}
+    }
+
+    function copyText() {
+      if (!textInput.value.trim()) {
+        alert("There is no text to copy yet.");
+        return;
+      }
+      const btn = document.getElementById("copyBtn");
+      const done = function () {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(function () { btn.textContent = orig; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textInput.value).then(done).catch(function () {
+          textInput.select();
+          document.execCommand("copy");
+          done();
+        });
+      } else {
+        textInput.select();
+        document.execCommand("copy");
+        done();
+      }
+    }
+
+    function downloadTxt() {
+      if (!textInput.value.trim()) {
+        alert("Enter some text before downloading.");
+        return;
+      }
+      const blob = new Blob([textInput.value], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "PrintsJob_Text_Draft.txt";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "tool_action", {
+          tool_slug: "word-counter",
+          action: "download_txt",
+          word_count: lastWordCount
+        });
+      }
+    }
+
+    function handleFileImport(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        saveUndoSnapshot();
+        textInput.value = ev.target.result || "";
+        onTextInput();
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function loadSampleText() {
+      saveUndoSnapshot();
+      textInput.value =
+        "Browser-local utilities save time and protect sensitive documents. Instead of uploading drafts, resumes, or spreadsheets to remote servers, modern web tools process everything inside your device memory.\n\n" +
+        "Clear writing also improves search visibility. Keeping sentences concise, balancing keyword phrases naturally, and checking true Google pixel widths before publishing helps readers scan faster on both desktop and mobile screens.";
+      onTextInput();
+    }
+
+    function clearText() {
+      if (!textInput.value) return;
+      if (!confirm("Clear all text and remove your local saved draft?")) return;
+      saveUndoSnapshot();
+      textInput.value = "";
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      selectionPill.style.display = "none";
+      onTextInput();
+    }
+
+    (function initWordCounter() {
+      try {
+        const saved = localStorage.getItem(DRAFT_KEY);
+        if (saved) textInput.value = saved;
+      } catch (e) {}
+      analyzeText();
+    })();
+  </script>
+</body>
+</html>
