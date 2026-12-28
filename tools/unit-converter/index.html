@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Unit Converter (NIST Exact - 12 Categories, All-Units View) | PrintsJob</title>
+  <meta name="description" content="Convert length, weight, temperature, energy (kWh/BTU), power, area, US &amp; UK volume, speed, time, pressure, fuel economy, and decimal vs. binary data (GB/GiB) locally in your browser using exact NIST/SI constants." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111317" />
+  <link rel="canonical" href="https://printsjob.com/tools/unit-converter/" />
+
+  <!-- Root Favicons & Web Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" data-custom-favicon="true" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-custom-favicon="true" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" data-custom-favicon="true" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PrintsJob" />
+  <meta property="og:title" content="Universal Unit Converter - 12 Categories &amp; Exact NIST Factors | PrintsJob" />
+  <meta property="og:description" content="Fast, ad-free browser unit converter with bidirectional inputs, all-units live table, US vs. UK Imperial volumes, GB vs. GiB binary data, and kWh/BTU energy conversions." />
+  <meta property="og:url" content="https://printsjob.com/tools/unit-converter/" />
+  <meta property="og:image" content="https://printsjob.com/android-chrome-512x512.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Zero-Flash Dark Mode Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+  <link rel="stylesheet" href="/static/tool-kit.css" />
+
+  <style>
+    /* Quick Jump Search & Popular Pair Chips */
+    .uc-quick-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .uc-search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .uc-search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease;
+    }
+    .uc-search-input:focus { outline: none; border-color: var(--accent); }
+    .uc-search-drop {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      z-index: 40;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .uc-search-drop.open { display: block; }
+    .uc-search-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .uc-search-item:last-child { border-bottom: none; }
+    .uc-search-item:hover { background: var(--surface-soft); color: var(--accent); }
+    .uc-search-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .uc-popular-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .uc-pop-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .uc-pop-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+    .uc-pop-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    /* 12-Category Selector Grid */
+    .uc-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 900px) {
+      .uc-cat-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .uc-cat-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .uc-cat-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+    .uc-cat-btn:hover { border-color: var(--accent); color: var(--text); }
+    .uc-cat-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+    .uc-cat-sym {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    /* Main Bidirectional Converter Card */
+    .uc-main-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .uc-conv-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 780px) {
+      .uc-conv-grid { grid-template-columns: 1fr; }
+    }
+
+    .uc-side-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .uc-side-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .uc-num-input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      transition: border-color 0.15s ease;
+    }
+    .uc-num-input:focus { outline: none; border-color: var(--accent); }
+
+    .uc-swap-col {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .uc-swap-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.16s ease, color 0.16s ease, transform 0.2s ease;
+    }
+    .uc-swap-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: rotate(180deg);
+    }
+
+    /* Formula & Controls Footer */
+    .uc-formula-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .uc-formula-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .uc-formula-tag {
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .uc-ctrl-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .uc-ctrl-right select {
+      width: auto;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+    .uc-ctrl-right .tool-btn {
+      width: auto;
+      padding: 9px 15px;
+      font-size: 0.82rem;
+    }
+    .uc-energy-bridge {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--accent);
+      font-size: 0.83rem;
+      color: var(--text);
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .uc-energy-bridge a {
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .uc-energy-bridge a:hover { text-decoration: underline; }
+
+    /* All Equivalent Units Grid */
+    .uc-all-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+    .uc-all-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .uc-all-head h2 { font-size: 1rem; margin: 0; }
+    .uc-all-sub { font-size: 0.78rem; color: var(--muted); }
+    .uc-all-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .uc-equiv-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .uc-equiv-item:hover {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+    .uc-equiv-item.active-unit {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+    .uc-equiv-val {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .uc-equiv-name {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .uc-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 250;
+    }
+    .uc-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Reference Tables inside SEO Article */
+    .uc-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .uc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 520px;
+    }
+    .uc-table th,
+    .uc-table td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .uc-table th { background: var(--surface-soft); color: var(--text); font-weight: 700; }
+    .uc-table td { color: var(--muted); }
+    .uc-table tr:last-child td { border-bottom: none; }
+    .uc-table td:first-child { color: var(--text); font-weight: 600; }
+  </style>
+
+  <!-- WebApplication + HowTo + BreadcrumbList + FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PrintsJob Universal Unit Converter",
+        "url": "https://printsjob.com/tools/unit-converter/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "12 measurement categories using exact NIST SP 811, SI, and IEC definitions",
+          "Two-way bidirectional conversion inputs with live step-by-step formula display",
+          "All Equivalent Units live comparison grid with 1-click copy",
+          "Quick-jump unit pair search (e.g. kg to lb, kWh to BTU, GB to GiB, PSI to Bar)",
+          "Separate US Customary and UK Imperial volume units (US Gallon vs UK Gallon, US Pint vs UK Pint)",
+          "Separate SI Decimal (KB/MB/GB/TB = 1000) and IEC Binary (KiB/MiB/GiB/TiB = 1024) data storage units",
+          "Dedicated Energy (kWh, Wh, BTU, Therms) and Power (W, kW, BTU/h, Horsepower) categories",
+          "100% browser-local execution that works offline after loading"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free ad-free universal unit converter covering 12 categories with exact NIST/SI constants, bidirectional inputs, all-units simultaneous view, US vs UK Imperial clarity, and decimal vs binary data storage."
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Convert Units Accurately Across Metric, US Customary, and UK Imperial Systems",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Pick a category or type into Quick Jump",
+            "text": "Select one of the 12 categories (such as Length, Weight, Temperature, Energy, Volume, or Data) or type a shortcut like 'kg to lb' or 'kwh to btu' into the Quick Jump search box."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Type in either the From or To box",
+            "text": "Enter any number on either side for instant two-way conversion. Review the exact formula pill and check the All Equivalent Units grid below to see every related unit simultaneously."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Adjust decimal precision and copy",
+            "text": "Choose 2, 4, 6, or maximum precision decimals and click Copy Result or click any card in the All Equivalent Units grid to copy immediately."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://printsjob.com/" },
+          { "@type": "ListItem", "position": 2, "name": "All Utility Tools", "item": "https://printsjob.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Unit Converter", "item": "https://printsjob.com/tools/unit-converter/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is a UK Imperial gallon larger than a US gallon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A US liquid gallon is defined as exactly 231 cubic inches (3.785411784 liters), whereas a UK Imperial gallon is defined as exactly 4.54609 liters, making the UK gallon roughly 20.1 percent larger than the US gallon."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does a 1 TB hard drive show as 931 GiB in Windows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Storage manufacturers measure drives in SI decimal terabytes (1 TB = 1,000,000,000,000 bytes), while operating systems like Windows calculate binary tebibytes and gibibytes using powers of 1024 (1 GiB = 1,073,741,824 bytes). Dividing 10^12 by 1024^3 equals 931.32 GiB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many BTUs are in 1 kilowatt-hour (kWh)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Using the international NIST/ISO definition of the BTU (IT), 1 kilowatt-hour equals approximately 3,412.142 BTU (3,600,000 joules divided by 1,055.05585262 joules per BTU)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I convert MPG to Liters per 100 km (L/100km)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because L/100km measures fuel consumed per distance (inverse of distance per fuel), divide 235.214583 by US MPG (or 282.480936 by UK Imperial MPG) to get L/100km. For example, 30 US MPG equals 7.84 L/100km."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the conversion factors on PrintsJob based on NIST and SI standards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PrintsJob uses exact international definitions from NIST SP 811 and BIPM, including 1 foot = 0.3048 meters, 1 pound = 0.45359237 kilograms, 1 standard atmosphere = 101,325 pascals, and IEC 80000-13 binary prefixes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this unit converter work privately and offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All calculations execute locally inside your browser using JavaScript with zero server requests and zero query logging. Once loaded, conversions continue working even without an active internet connection."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/tools/">All Utility Tools</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Unit Converter</span>
+    </nav>
+
+    <div class="tool-hero">
+      <span class="pill"><span class="pill-dot"></span> Exact NIST / SI / IEC Constants - 12 Categories, Two-Way Inputs &amp; Zero Ads</span>
+      <h1>Universal Unit Converter</h1>
+      <p class="tool-lead">
+        Convert across 12 measurement categories with exact NIST SP 811 and IEC definitions. Type into either box for instant two-way results, inspect every equivalent unit in one grid, and compare US vs. UK Imperial volumes or decimal GB vs. binary GiB cleanly.
+      </p>
+    </div>
+
+    <!-- Quick Jump Search & Popular Shortcuts -->
+    <section class="uc-quick-card" aria-label="Quick unit search and popular conversions">
+      <div class="uc-search-wrap">
+        <input type="text" id="quickSearch" class="uc-search-input" placeholder="Quick jump: type e.g. 'kg to lb', 'kwh to btu', 'gb to gib', 'c to f', 'psi to bar', 'cm to in'..." autocomplete="off" oninput="onQuickSearch()" />
+        <div id="searchDrop" class="uc-search-drop" role="listbox"></div>
+      </div>
+      <div class="uc-popular-row">
+        <span class="uc-pop-label">Popular:</span>
+        <button type="button" class="uc-pop-chip" onclick="jumpToPair('length','cm','in')">cm &harr; in</button>
+        <button type="button" class="uc-pop-chip" onclick="jumpToPair('weight','kg','lb')">kg &harr; lb</button>
+        <button type="button" class="uc-pop-chip" onclick="jumpToPair('temperature','C','F')">&deg;C &harr; &deg;F</button>
+        <button type="button" class="uc-pop-chip" onclick="jumpToPair('energy','kWh','BTU')">kWh &harr; BTU</button>
+        <button type="button" class="uc-pop-chip" onclick="jumpToPair('power','kW','hp')">kW &harr; HP</button>
+        <button type="button" class="uc-pop-chip" onclick="jumpToPair('data','TB','GiB')">TB &harr; GiB</button>
+        <button type="button" class="uc-pop-chip" onclick="jumpToPair('volume','us_gal','L')">US Gal &harr; L</button>
+        <button type="button" class="uc-pop-chip" onclick="jumpToPair('pressure','psi','bar')">PSI &harr; Bar</button>
+        <button type="button" class="uc-pop-chip" onclick="jumpToPair('fuel','mpg_us','l100km')">MPG &harr; L/100km</button>
+      </div>
+    </section>
+
+    <!-- 12 Categories Grid -->
+    <section class="uc-cat-grid" id="categoryGrid" aria-label="Measurement categories"></section>
+
+    <!-- Main Bidirectional Converter -->
+    <section class="uc-main-card" aria-label="Unit conversion calculator">
+      <div class="uc-conv-grid">
+        <div class="uc-side-box">
+          <div class="uc-side-label">
+            <label for="inpFrom">From</label>
+            <span id="fromTag">Edit either side</span>
+          </div>
+          <input type="number" id="inpFrom" class="uc-num-input" value="1" step="any" oninput="calculate('from')" />
+          <select id="selFrom" class="tool-select" onchange="calculate('from')" aria-label="From unit"></select>
+        </div>
+
+        <div class="uc-swap-col">
+          <button type="button" class="uc-swap-btn" onclick="swapUnits()" title="Swap units" aria-label="Swap from and to units">&#8644;</button>
+        </div>
+
+        <div class="uc-side-box">
+          <div class="uc-side-label">
+            <label for="inpTo">To</label>
+            <span id="toTag">Two-way live</span>
+          </div>
+          <input type="number" id="inpTo" class="uc-num-input" value="" step="any" oninput="calculate('to')" />
+          <select id="selTo" class="tool-select" onchange="calculate('from')" aria-label="To unit"></select>
+        </div>
+      </div>
+
+      <div class="uc-formula-bar">
+        <div class="uc-formula-pill">
+          <span class="uc-formula-tag">Formula:</span>
+          <span id="formulaDisplay">1 m = 100 cm</span>
+        </div>
+
+        <div class="uc-ctrl-right">
+          <select id="selPrecision" class="tool-select" onchange="calculate(lastEditedSide)" aria-label="Decimal rounding">
+            <option value="2">2 Decimals</option>
+            <option value="4">4 Decimals</option>
+            <option value="6" selected>6 Decimals</option>
+            <option value="max">Full Precision</option>
+          </select>
+          <button type="button" class="tool-btn tool-btn-primary" id="btnCopy" onclick="copyMainResult()">Copy Result</button>
+        </div>
+      </div>
+
+      <!-- Contextual Energy Bridge to PrintsJob Calculators -->
+      <div class="uc-energy-bridge" id="energyBridge">
+        <span>Need real electricity costs, solar payback, or battery runtime in US &amp; UK rates?</span>
+        <a href="/calculators/">Open 12 Home Energy Calculators &rarr;</a>
+      </div>
+    </section>
+
+    <!-- All Equivalent Units Live Comparison Grid -->
+    <section class="uc-all-card" aria-label="All equivalent units in this category">
+      <div class="uc-all-head">
+        <h2 id="allUnitsHeading">All Equivalent Length Units</h2>
+        <span class="uc-all-sub">Click any card to copy its exact value</span>
+      </div>
+      <div class="uc-all-grid" id="allUnitsGrid"></div>
+    </section>
+
+    <!-- Related Tools & Calculators Strip -->
+    <section class="tool-related" aria-label="Related Calculators and Tools">
+      <h2>Related Calculators &amp; Utility Tools</h2>
+      <div class="tool-related-grid">
+        <a class="tool-related-link" href="/calculators/"><span>12 US &amp; UK Energy Calculators</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/word-counter/"><span>Word Counter &amp; SEO Analyzer</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/url-encode-decode/"><span>URL Encode &amp; Decode</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/qr-code-generator/"><span>QR Code Generator</span><span>&rarr;</span></a>
+      </div>
+    </section>
+
+    <!-- SEO & GEO Reference Content -->
+    <article class="tool-content-card">
+      <h2>Exact NIST, SI &amp; IEC Conversion Constants Used in PrintsJob</h2>
+      <p>
+        Small rounding shortcuts inside unit conversion tools compound quickly in engineering, HVAC sizing, shipping, and real estate work. PrintsJob builds every linear multiplier from exact international standards published in <strong>NIST Special Publication 811</strong>, <strong>BIPM SI definitions</strong>, and <strong>IEC 80000-13</strong> binary prefixes, performing full floating-point math internally and rounding only the displayed output.
+      </p>
+
+      <div class="uc-table-wrap">
+        <table class="uc-table">
+          <thead>
+            <tr>
+              <th>Conversion Pair</th>
+              <th>Exact Standard Value</th>
+              <th>Governing Standard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 Inch &rarr; Centimeters</td>
+              <td>2.54 cm (exact)</td>
+              <td>International Yard &amp; Pound Agreement / NIST</td>
+            </tr>
+            <tr>
+              <td>1 Foot &rarr; Meters</td>
+              <td>0.3048 m (exact)</td>
+              <td>NIST SP 811</td>
+            </tr>
+            <tr>
+              <td>1 Pound (lb) &rarr; Kilograms</td>
+              <td>0.45359237 kg (exact)</td>
+              <td>NIST SP 811 (Avoirdupois)</td>
+            </tr>
+            <tr>
+              <td>1 US Liquid Gallon &rarr; Liters</td>
+              <td>3.785411784 L (exact)</td>
+              <td>231 cubic inches (NIST)</td>
+            </tr>
+            <tr>
+              <td>1 UK Imperial Gallon &rarr; Liters</td>
+              <td>4.54609 L (exact)</td>
+              <td>UK Weights &amp; Measures Act</td>
+            </tr>
+            <tr>
+              <td>1 Kilowatt-hour (kWh) &rarr; BTU (IT)</td>
+              <td>3,412.1416 BTU (IT)</td>
+              <td>3.6 MJ / 1,055.05585262 J per BTU</td>
+            </tr>
+            <tr>
+              <td>1 Standard Atmosphere (atm) &rarr; Pascals</td>
+              <td>101,325 Pa (exact)</td>
+              <td>BIPM / NIST SP 811</td>
+            </tr>
+            <tr>
+              <td>1 Acre &rarr; Square Meters</td>
+              <td>4,046.8564224 m&sup2; (exact)</td>
+              <td>43,560 sq ft (International)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Decimal Storage (GB, TB) vs. Binary Storage (GiB, TiB) Explained</h2>
+      <p>
+        One of the most common points of confusion in computing is why a new 1 TB SSD or hard drive displays only <code>931.32 GB</code> (technically <strong>GiB</strong>) inside Windows. Hardware manufacturers use base-10 SI decimal prefixes (<code>1000</code>), while operating systems and RAM specs use base-2 IEC binary prefixes (<code>1024</code>). PrintsJob includes both sets inside the <strong>Data</strong> category so you never confuse them.
+      </p>
+      <div class="uc-table-wrap">
+        <table class="uc-table">
+          <thead>
+            <tr>
+              <th>Decimal (Base 1000 - Drive Labels)</th>
+              <th>Binary Equivalent (Base 1024 - OS View)</th>
+              <th>Size Gap</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>100 Kilobytes (KB)</td>
+              <td>97.66 Kibibytes (KiB)</td>
+              <td>-2.34%</td>
+            </tr>
+            <tr>
+              <td>100 Megabytes (MB)</td>
+              <td>95.37 Mebibytes (MiB)</td>
+              <td>-4.63%</td>
+            </tr>
+            <tr>
+              <td>100 Gigabytes (GB)</td>
+              <td>93.13 Gibibytes (GiB)</td>
+              <td>-6.87%</td>
+            </tr>
+            <tr>
+              <td>1 Terabyte (TB)</td>
+              <td>931.32 GiB (0.9095 TiB)</td>
+              <td>-9.05%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Why is a UK Imperial gallon larger than a US gallon?</h3>
+      <p>The US liquid gallon is defined as exactly 231 cubic inches (<code>3.785411784 L</code>), while the UK Imperial gallon is defined as exactly <code>4.54609 L</code>. That makes UK gallons and UK pints roughly 20.1% larger than their US counterparts, which also explains why UK MPG numbers read higher than US MPG for the exact same car.</p>
+
+      <h3>Why does a 1 TB hard drive show as 931 GiB in Windows?</h3>
+      <p>Drive labels count in base-10 decimal bytes (<code>1 TB = 10^12 bytes</code>), while Windows counts in base-2 binary gibibytes (<code>1 GiB = 1024^3 bytes</code>). Select <strong>Data</strong> above and convert <code>1 TB</code> to <code>GiB</code> to verify the exact <code>931.322575 GiB</code> figure.</p>
+
+      <h3>How many BTUs are in 1 kilowatt-hour (kWh)?</h3>
+      <p>Under the International Table BTU standard used across HVAC and energy engineering, <code>1 kWh = 3,412.14 BTU</code> (and <code>1 kW = 3,412.14 BTU/h</code>).</p>
+
+      <h3>How do I convert MPG to Liters per 100 km (L/100km)?</h3>
+      <p>Because L/100km is an inverse ratio (fuel used per fixed distance), divide <code>235.214583</code> by US MPG (or <code>282.480936</code> by UK MPG). Switch to the <strong>Fuel</strong> category above to calculate exact values in either direction.</p>
+
+      <h3>Are the conversion factors on PrintsJob based on NIST and SI standards?</h3>
+      <p>Yes. Every linear constant follows NIST SP 811 and BIPM definitions, and storage prefixes follow IEC 80000-13 so decimal and binary capacities remain clearly separated.</p>
+
+      <h3>Does this unit converter work privately and offline?</h3>
+      <p>Yes. Every calculation executes locally inside your browser with zero server calls, zero ad clutter, and zero tracking of your entered numbers.</p>
+    </article>
+  </main>
+
+  <div id="ucToast" class="uc-toast" role="status" aria-live="polite"></div>
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+
+  <script>
+    /* ============================================================
+       NIST SP 811 / BIPM / IEC EXACT UNIT DATABASE (12 CATEGORIES)
+       ============================================================ */
+    const CATEGORIES = {
+      length: {
+        name: "Length",
+        sym: "m",
+        defaultFrom: "cm",
+        defaultTo: "in",
+        units: [
+          { id: "m", name: "Meter", sym: "m", factor: 1 },
+          { id: "km", name: "Kilometer", sym: "km", factor: 1000 },
+          { id: "cm", name: "Centimeter", sym: "cm", factor: 0.01 },
+          { id: "mm", name: "Millimeter", sym: "mm", factor: 0.001 },
+          { id: "um", name: "Micrometer", sym: "\u00b5m", factor: 1e-6 },
+          { id: "nm", name: "Nanometer", sym: "nm", factor: 1e-9 },
+          { id: "in", name: "Inch", sym: "in", factor: 0.0254 },
+          { id: "ft", name: "Foot", sym: "ft", factor: 0.3048 },
+          { id: "yd", name: "Yard", sym: "yd", factor: 0.9144 },
+          { id: "mi", name: "Mile (Statute)", sym: "mi", factor: 1609.344 },
+          { id: "nmi", name: "Nautical Mile", sym: "nmi", factor: 1852 }
+        ]
+      },
+      weight: {
+        name: "Weight",
+        sym: "kg",
+        defaultFrom: "kg",
+        defaultTo: "lb",
+        units: [
+          { id: "kg", name: "Kilogram", sym: "kg", factor: 1 },
+          { id: "g", name: "Gram", sym: "g", factor: 0.001 },
+          { id: "mg", name: "Milligram", sym: "mg", factor: 1e-6 },
+          { id: "ug", name: "Microgram", sym: "\u00b5g", factor: 1e-9 },
+          { id: "t", name: "Metric Ton (Tonne)", sym: "t", factor: 1000 },
+          { id: "lb", name: "Pound (US/UK)", sym: "lb", factor: 0.45359237 },
+          { id: "oz", name: "Ounce", sym: "oz", factor: 0.028349523125 },
+          { id: "st", name: "Stone (UK)", sym: "st", factor: 6.35029318 },
+          { id: "us_ton", name: "US Short Ton", sym: "US ton", factor: 907.18474 }
+        ]
+      },
+      temperature: {
+        name: "Temp",
+        sym: "\u00b0C",
+        nonLinear: "temperature",
+        defaultFrom: "C",
+        defaultTo: "F",
+        units: [
+          { id: "C", name: "Celsius", sym: "\u00b0C" },
+          { id: "F", name: "Fahrenheit", sym: "\u00b0F" },
+          { id: "K", name: "Kelvin", sym: "K" },
+          { id: "R", name: "Rankine", sym: "\u00b0R" }
+        ]
+      },
+      energy: {
+        name: "Energy",
+        sym: "kWh",
+        defaultFrom: "kWh",
+        defaultTo: "BTU",
+        units: [
+          { id: "kWh", name: "Kilowatt-hour", sym: "kWh", factor: 3600000 },
+          { id: "Wh", name: "Watt-hour", sym: "Wh", factor: 3600 },
+          { id: "J", name: "Joule", sym: "J", factor: 1 },
+          { id: "kJ", name: "Kilojoule", sym: "kJ", factor: 1000 },
+          { id: "MJ", name: "Megajoule", sym: "MJ", factor: 1000000 },
+          { id: "BTU", name: "BTU (IT Standard)", sym: "BTU", factor: 1055.05585262 },
+          { id: "therm", name: "Therm (US Natural Gas)", sym: "therm", factor: 105480400 },
+          { id: "kcal", name: "Food Calorie (kcal)", sym: "kcal", factor: 4184 },
+          { id: "cal", name: "Gram Calorie", sym: "cal", factor: 4.184 },
+          { id: "ftlb", name: "Foot-Pound", sym: "ft-lbf", factor: 1.3558179483314004 }
+        ]
+      },
+      power: {
+        name: "Power",
+        sym: "W",
+        defaultFrom: "kW",
+        defaultTo: "hp",
+        units: [
+          { id: "W", name: "Watt", sym: "W", factor: 1 },
+          { id: "kW", name: "Kilowatt", sym: "kW", factor: 1000 },
+          { id: "MW", name: "Megawatt", sym: "MW", factor: 1000000 },
+          { id: "btuh", name: "BTU per hour", sym: "BTU/h", factor: 1055.05585262 / 3600 },
+          { id: "hp", name: "Horsepower (Mechanical)", sym: "hp", factor: 745.6998715822702 },
+          { id: "ps", name: "Horsepower (Metric PS)", sym: "PS", factor: 735.49875 }
+        ]
+      },
+      area: {
+        name: "Area",
+        sym: "m\u00b2",
+        defaultFrom: "sqft",
+        defaultTo: "sqm",
+        units: [
+          { id: "sqm", name: "Square Meter", sym: "m\u00b2", factor: 1 },
+          { id: "sqkm", name: "Square Kilometer", sym: "km\u00b2", factor: 1e6 },
+          { id: "sqcm", name: "Square Centimeter", sym: "cm\u00b2", factor: 0.0001 },
+          { id: "sqmm", name: "Square Millimeter", sym: "mm\u00b2", factor: 1e-6 },
+          { id: "ha", name: "Hectare", sym: "ha", factor: 10000 },
+          { id: "ac", name: "Acre", sym: "ac", factor: 4046.8564224 },
+          { id: "sqft", name: "Square Foot", sym: "ft\u00b2", factor: 0.09290304 },
+          { id: "sqyd", name: "Square Yard", sym: "yd\u00b2", factor: 0.83612736 },
+          { id: "sqin", name: "Square Inch", sym: "in\u00b2", factor: 0.00064516 },
+          { id: "sqmi", name: "Square Mile", sym: "mi\u00b2", factor: 2589988.110336 }
+        ]
+      },
+      volume: {
+        name: "Volume",
+        sym: "L",
+        defaultFrom: "us_gal",
+        defaultTo: "L",
+        units: [
+          { id: "L", name: "Liter", sym: "L", factor: 1 },
+          { id: "mL", name: "Milliliter", sym: "mL", factor: 0.001 },
+          { id: "m3", name: "Cubic Meter", sym: "m\u00b3", factor: 1000 },
+          { id: "us_gal", name: "US Liquid Gallon", sym: "US gal", factor: 3.785411784 },
+          { id: "uk_gal", name: "UK Imperial Gallon", sym: "UK gal", factor: 4.54609 },
+          { id: "us_qt", name: "US Quart", sym: "US qt", factor: 0.946352946 },
+          { id: "us_pt", name: "US Pint", sym: "US pt", factor: 0.473176473 },
+          { id: "uk_pt", name: "UK Imperial Pint", sym: "UK pt", factor: 0.56826125 },
+          { id: "us_cup", name: "US Cup", sym: "cup", factor: 0.2365882365 },
+          { id: "us_floz", name: "US Fluid Ounce", sym: "fl oz", factor: 0.0295735295625 },
+          { id: "tbsp", name: "US Tablespoon", sym: "tbsp", factor: 0.01478676478125 },
+          { id: "tsp", name: "US Teaspoon", sym: "tsp", factor: 0.00492892159375 },
+          { id: "ft3", name: "Cubic Foot", sym: "ft\u00b3", factor: 28.316846592 },
+          { id: "in3", name: "Cubic Inch", sym: "in\u00b3", factor: 0.016387064 }
+        ]
+      },
+      speed: {
+        name: "Speed",
+        sym: "km/h",
+        defaultFrom: "kmh",
+        defaultTo: "mph",
+        units: [
+          { id: "kmh", name: "Kilometer per hour", sym: "km/h", factor: 1 / 3.6 },
+          { id: "mph", name: "Mile per hour", sym: "mph", factor: 0.44704 },
+          { id: "ms", name: "Meter per second", sym: "m/s", factor: 1 },
+          { id: "fts", name: "Foot per second", sym: "ft/s", factor: 0.3048 },
+          { id: "kn", name: "Knot (Nautical)", sym: "kn", factor: 1852 / 3600 }
+        ]
+      },
+      time: {
+        name: "Time",
+        sym: "hr",
+        defaultFrom: "hr",
+        defaultTo: "min",
+        units: [
+          { id: "ms", name: "Millisecond", sym: "ms", factor: 0.001 },
+          { id: "s", name: "Second", sym: "s", factor: 1 },
+          { id: "min", name: "Minute", sym: "min", factor: 60 },
+          { id: "hr", name: "Hour", sym: "hr", factor: 3600 },
+          { id: "day", name: "Day", sym: "day", factor: 86400 },
+          { id: "wk", name: "Week", sym: "wk", factor: 604800 },
+          { id: "mo", name: "Month (30.4375 d avg)", sym: "mo", factor: 2629800 },
+          { id: "yr", name: "Year (365.25 d)", sym: "yr", factor: 31557600 }
+        ]
+      },
+      data: {
+        name: "Data",
+        sym: "GB",
+        defaultFrom: "TB",
+        defaultTo: "GiB",
+        units: [
+          { id: "bit", name: "Bit", sym: "b", factor: 0.125 },
+          { id: "B", name: "Byte", sym: "B", factor: 1 },
+          { id: "KB", name: "Kilobyte (Decimal 1000)", sym: "KB", factor: 1e3 },
+          { id: "MB", name: "Megabyte (Decimal 1000\u00b2)", sym: "MB", factor: 1e6 },
+          { id: "GB", name: "Gigabyte (Decimal 1000\u00b3)", sym: "GB", factor: 1e9 },
+          { id: "TB", name: "Terabyte (Decimal 1000\u2074)", sym: "TB", factor: 1e12 },
+          { id: "KiB", name: "Kibibyte (Binary 1024)", sym: "KiB", factor: 1024 },
+          { id: "MiB", name: "Mebibyte (Binary 1024\u00b2)", sym: "MiB", factor: 1048576 },
+          { id: "GiB", name: "Gibibyte (Binary 1024\u00b3)", sym: "GiB", factor: 1073741824 },
+          { id: "TiB", name: "Tebibyte (Binary 1024\u2074)", sym: "TiB", factor: 1099511627776 }
+        ]
+      },
+      pressure: {
+        name: "Pressure",
+        sym: "PSI",
+        defaultFrom: "psi",
+        defaultTo: "bar",
+        units: [
+          { id: "psi", name: "PSI (lb/in\u00b2)", sym: "psi", factor: 6894.757293168 },
+          { id: "bar", name: "Bar", sym: "bar", factor: 100000 },
+          { id: "mbar", name: "Millibar / hPa", sym: "mbar", factor: 100 },
+          { id: "kPa", name: "Kilopascal", sym: "kPa", factor: 1000 },
+          { id: "Pa", name: "Pascal", sym: "Pa", factor: 1 },
+          { id: "MPa", name: "Megapascal", sym: "MPa", factor: 1000000 },
+          { id: "atm", name: "Standard Atmosphere", sym: "atm", factor: 101325 },
+          { id: "mmHg", name: "mmHg / Torr", sym: "mmHg", factor: 133.322387415 }
+        ]
+      },
+      fuel: {
+        name: "Fuel",
+        sym: "MPG",
+        nonLinear: "fuel",
+        defaultFrom: "mpg_us",
+        defaultTo: "l100km",
+        units: [
+          { id: "mpg_us", name: "Miles per Gallon (US)", sym: "US MPG" },
+          { id: "mpg_uk", name: "Miles per Gallon (UK)", sym: "UK MPG" },
+          { id: "l100km", name: "Liters per 100 km", sym: "L/100km" },
+          { id: "kml", name: "Kilometers per Liter", sym: "km/L" }
+        ]
+      }
+    };
+
+    const US_MPG_TO_KML = 1.609344 / 3.785411784;
+    const UK_MPG_TO_KML = 1.609344 / 4.54609;
+
+    const categoryGrid = document.getElementById("categoryGrid");
+    const inpFrom = document.getElementById("inpFrom");
+    const inpTo = document.getElementById("inpTo");
+    const selFrom = document.getElementById("selFrom");
+    const selTo = document.getElementById("selTo");
+    const selPrecision = document.getElementById("selPrecision");
+    const formulaDisplay = document.getElementById("formulaDisplay");
+    const allUnitsHeading = document.getElementById("allUnitsHeading");
+    const allUnitsGrid = document.getElementById("allUnitsGrid");
+    const energyBridge = document.getElementById("energyBridge");
+    const quickSearch = document.getElementById("quickSearch");
+    const searchDrop = document.getElementById("searchDrop");
+
+    let activeCat = "length";
+    let lastEditedSide = "from";
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("ucToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1800);
+    }
+
+    function getUnitObj(catKey, unitId) {
+      return CATEGORIES[catKey].units.find(function (u) { return u.id === unitId; });
+    }
+
+    /* ============================================================
+       CONVERSION MATH (EXACT LINEAR + NON-LINEAR TEMP & FUEL)
+       ============================================================ */
+    function convertValue(catKey, val, fromId, toId) {
+      if (isNaN(val)) return NaN;
+      if (fromId === toId) return val;
+
+      const cat = CATEGORIES[catKey];
+
+      if (cat.nonLinear === "temperature") {
+        let c = val;
+        if (fromId === "F") c = (val - 32) * (5 / 9);
+        else if (fromId === "K") c = val - 273.15;
+        else if (fromId === "R") c = (val - 491.67) * (5 / 9);
+
+        if (toId === "C") return c;
+        if (toId === "F") return c * (9 / 5) + 32;
+        if (toId === "K") return c + 273.15;
+        if (toId === "R") return (c + 273.15) * (9 / 5);
+        return NaN;
+      }
+
+      if (cat.nonLinear === "fuel") {
+        if (val <= 0) return NaN;
+        let kml = val;
+        if (fromId === "mpg_us") kml = val * US_MPG_TO_KML;
+        else if (fromId === "mpg_uk") kml = val * UK_MPG_TO_KML;
+        else if (fromId === "l100km") kml = 100 / val;
+
+        if (toId === "kml") return kml;
+        if (toId === "mpg_us") return kml / US_MPG_TO_KML;
+        if (toId === "mpg_uk") return kml / UK_MPG_TO_KML;
+        if (toId === "l100km") return 100 / kml;
+        return NaN;
+      }
+
+      const uFrom = getUnitObj(catKey, fromId);
+      const uTo = getUnitObj(catKey, toId);
+      if (!uFrom || !uTo) return NaN;
+      return (val * uFrom.factor) / uTo.factor;
+    }
+
+    function formatResult(num, precisionMode) {
+      if (!isFinite(num)) return "";
+      if (Object.is(num, -0) || Math.abs(num) < 1e-15) return "0";
+
+      const abs = Math.abs(num);
+      if (abs >= 1e13 || (abs > 0 && abs < 1e-6)) {
+        const sig = precisionMode === "max" ? 10 : Math.min(8, parseInt(precisionMode, 10) + 2);
+        return Number(num.toPrecision(sig)).toExponential().replace("e+", "e");
+      }
+
+      if (precisionMode === "max") {
+        return Number(num.toPrecision(12)).toString();
+      }
+      const d = parseInt(precisionMode, 10);
+      return Number(num.toFixed(d)).toString();
+    }
+
+    function buildFormulaText(catKey, fromId, toId, precisionMode) {
+      const uFrom = getUnitObj(catKey, fromId);
+      const uTo = getUnitObj(catKey, toId);
+      if (!uFrom || !uTo) return "";
+      if (fromId === toId) return "1 " + uFrom.sym + " = 1 " + uTo.sym;
+
+      const cat = CATEGORIES[catKey];
+      if (cat.nonLinear === "temperature") {
+        if (fromId === "C" && toId === "F") return "\u00b0F = (\u00b0C \u00d7 9/5) + 32";
+        if (fromId === "F" && toId === "C") return "\u00b0C = (\u00b0F - 32) \u00d7 5/9";
+        if (fromId === "C" && toId === "K") return "K = \u00b0C + 273.15";
+        if (fromId === "K" && toId === "C") return "\u00b0C = K - 273.15";
+        if (fromId === "F" && toId === "K") return "K = (\u00b0F - 32) \u00d7 5/9 + 273.15";
+        if (fromId === "K" && toId === "F") return "\u00b0F = (K - 273.15) \u00d7 9/5 + 32";
+        return "Exact thermodynamic scale conversion";
+      }
+
+      if (cat.nonLinear === "fuel") {
+        if ((fromId === "mpg_us" && toId === "l100km") || (fromId === "l100km" && toId === "mpg_us")) {
+          return "L/100km = 235.214583 / US MPG";
+        }
+        if ((fromId === "mpg_uk" && toId === "l100km") || (fromId === "l100km" && toId === "mpg_uk")) {
+          return "L/100km = 282.480936 / UK MPG";
+        }
+        if ((fromId === "kml" && toId === "l100km") || (fromId === "l100km" && toId === "kml")) {
+          return "L/100km = 100 / (km/L)";
+        }
+      }
+
+      const rate = convertValue(catKey, 1, fromId, toId);
+      return "1 " + uFrom.sym + " = " + formatResult(rate, precisionMode) + " " + uTo.sym;
+    }
+
+    /* ============================================================
+       UI RENDERING & BIDIRECTIONAL CALCULATION
+       ============================================================ */
+    function renderCategoryGrid() {
+      categoryGrid.innerHTML = "";
+      Object.keys(CATEGORIES).forEach(function (key) {
+        const cat = CATEGORIES[key];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "uc-cat-btn" + (key === activeCat ? " active" : "");
+        btn.dataset.cat = key;
+        btn.innerHTML = '<span class="uc-cat-sym">' + cat.sym + '</span><span>' + cat.name + "</span>";
+        btn.addEventListener("click", function () {
+          selectCategory(key);
+        });
+        categoryGrid.appendChild(btn);
+      });
+    }
+
+    function selectCategory(catKey, presetFrom, presetTo) {
+      activeCat = catKey;
+      document.querySelectorAll(".uc-cat-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.dataset.cat === catKey);
+      });
+
+      const cat = CATEGORIES[catKey];
+      selFrom.innerHTML = "";
+      selTo.innerHTML = "";
+
+      cat.units.forEach(function (u) {
+        const opt1 = document.createElement("option");
+        opt1.value = u.id;
+        opt1.textContent = u.name + " (" + u.sym + ")";
+        selFrom.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = u.id;
+        opt2.textContent = u.name + " (" + u.sym + ")";
+        selTo.appendChild(opt2);
+      });
+
+      selFrom.value = presetFrom || cat.defaultFrom;
+      selTo.value = presetTo || cat.defaultTo;
+
+      if (catKey === "fuel" && (!parseFloat(inpFrom.value) || parseFloat(inpFrom.value) <= 0)) {
+        inpFrom.value = "30";
+      } else if (inpFrom.value === "") {
+        inpFrom.value = "1";
+      }
+
+      energyBridge.style.display = (catKey === "energy" || catKey === "power") ? "flex" : "none";
+      calculate("from");
+    }
+
+    function calculate(sourceSide) {
+      lastEditedSide = sourceSide || "from";
+      const fromId = selFrom.value;
+      const toId = selTo.value;
+      const precision = selPrecision.value;
+
+      let baseInputVal = NaN;
+      let baseUnitId = fromId;
+
+      if (lastEditedSide === "from") {
+        const raw = parseFloat(inpFrom.value);
+        if (isNaN(raw)) {
+          inpTo.value = "";
+          formulaDisplay.textContent = buildFormulaText(activeCat, fromId, toId, precision);
+          renderAllEquivalentUnits(NaN, fromId);
+          return;
+        }
+        const out = convertValue(activeCat, raw, fromId, toId);
+        inpTo.value = isNaN(out) ? "" : formatResult(out, precision);
+        baseInputVal = raw;
+        baseUnitId = fromId;
+      } else {
+        const raw = parseFloat(inpTo.value);
+        if (isNaN(raw)) {
+          inpFrom.value = "";
+          formulaDisplay.textContent = buildFormulaText(activeCat, fromId, toId, precision);
+          renderAllEquivalentUnits(NaN, toId);
+          return;
+        }
+        const out = convertValue(activeCat, raw, toId, fromId);
+        inpFrom.value = isNaN(out) ? "" : formatResult(out, precision);
+        baseInputVal = raw;
+        baseUnitId = toId;
+      }
+
+      formulaDisplay.textContent = buildFormulaText(activeCat, fromId, toId, precision);
+      renderAllEquivalentUnits(baseInputVal, baseUnitId);
+    }
+
+    function renderAllEquivalentUnits(val, sourceUnitId) {
+      const cat = CATEGORIES[activeCat];
+      const precision = selPrecision.value;
+      const srcUnit = getUnitObj(activeCat, sourceUnitId);
+
+      allUnitsHeading.textContent = isNaN(val)
+        ? "All Equivalent " + cat.name + " Units"
+        : formatResult(val, precision) + " " + (srcUnit ? srcUnit.sym : "") + " Across All " + cat.name + " Units";
+
+      allUnitsGrid.innerHTML = "";
+      cat.units.forEach(function (u) {
+        const converted = isNaN(val) ? NaN : convertValue(activeCat, val, sourceUnitId, u.id);
+        const formatted = isNaN(converted) ? "-" : formatResult(converted, precision);
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "uc-equiv-item" + (u.id === selTo.value ? " active-unit" : "");
+
+        const valSpan = document.createElement("span");
+        valSpan.className = "uc-equiv-val";
+        valSpan.textContent = formatted + (formatted !== "-" ? " " + u.sym : "");
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "uc-equiv-name";
+        nameSpan.textContent = u.name;
+
+        card.appendChild(valSpan);
+        card.appendChild(nameSpan);
+
+        card.addEventListener("click", function () {
+          if (formatted === "-") return;
+          copyTextHelper(formatted + " " + u.sym);
+          showToast("Copied: " + formatted + " " + u.sym);
+        });
+
+        allUnitsGrid.appendChild(card);
+      });
+    }
+
+    function swapUnits() {
+      const prevFrom = selFrom.value;
+      selFrom.value = selTo.value;
+      selTo.value = prevFrom;
+      calculate("from");
+    }
+
+    function jumpToPair(catKey, fromId, toId) {
+      selectCategory(catKey, fromId, toId);
+      searchDrop.classList.remove("open");
+      quickSearch.value = "";
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "tool_action", {
+          tool_slug: "unit-converter",
+          action: "quick_jump",
+          category: catKey,
+          pair: fromId + "_to_" + toId
+        });
+      }
+    }
+
+    /* ============================================================
+       SMART QUICK-JUMP UNIT & PAIR SEARCH
+       ============================================================ */
+    function buildSearchMatches(query) {
+      const q = (query || "").trim().toLowerCase();
+      if (!q) return [];
+
+      // Support natural pair queries like "kg to lb", "kwh in btu", "cm -> in"
+      const pairMatch = /^(.+?)\s+(?:to|in|->|=>|=)\s+(.+)$/.exec(q);
+      const results = [];
+
+      if (pairMatch) {
+        const q1 = pairMatch[1].trim();
+        const q2 = pairMatch[2].trim();
+        Object.keys(CATEGORIES).forEach(function (catKey) {
+          const cat = CATEGORIES[catKey];
+          const fromHits = cat.units.filter(function (u) {
+            return u.id.toLowerCase() === q1 || u.sym.toLowerCase() === q1 || u.name.toLowerCase().indexOf(q1) > -1;
+          });
+          const toHits = cat.units.filter(function (u) {
+            return u.id.toLowerCase() === q2 || u.sym.toLowerCase() === q2 || u.name.toLowerCase().indexOf(q2) > -1;
+          });
+          if (fromHits.length && toHits.length) {
+            const f = fromHits[0];
+            const t = toHits.find(function (x) { return x.id !== f.id; }) || toHits[0];
+            results.push({
+              label: f.name + " (" + f.sym + ") -> " + t.name + " (" + t.sym + ")",
+              catName: cat.name,
+              catKey: catKey,
+              fromId: f.id,
+              toId: t.id
+            });
+          }
+        });
+      }
+
+      // Single unit or category keyword search
+      Object.keys(CATEGORIES).forEach(function (catKey) {
+        const cat = CATEGORIES[catKey];
+        cat.units.forEach(function (u) {
+          const hay = (u.name + " " + u.sym + " " + u.id + " " + cat.name).toLowerCase();
+          if (hay.indexOf(q) > -1) {
+            const partner = u.id === cat.defaultTo ? cat.defaultFrom : cat.defaultTo;
+            results.push({
+              label: u.name + " (" + u.sym + ")",
+              catName: cat.name,
+              catKey: catKey,
+              fromId: u.id,
+              toId: partner
+            });
+          }
+        });
+      });
+
+      return results.slice(0, 8);
+    }
+
+    function onQuickSearch() {
+      const matches = buildSearchMatches(quickSearch.value);
+      searchDrop.innerHTML = "";
+      if (!matches.length) {
+        searchDrop.classList.remove("open");
+        return;
+      }
+      matches.forEach(function (m) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "uc-search-item";
+        btn.innerHTML = '<span>' + m.label + '</span><span class="uc-search-cat">' + m.catName + "</span>";
+        btn.addEventListener("click", function () {
+          jumpToPair(m.catKey, m.fromId, m.toId);
+        });
+        searchDrop.appendChild(btn);
+      });
+      searchDrop.classList.add("open");
+    }
+
+    document.addEventListener("click", function (e) {
+      if (!quickSearch.contains(e.target) && !searchDrop.contains(e.target)) {
+        searchDrop.classList.remove("open");
+      }
+    });
+
+    function copyTextHelper(str) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).catch(function () {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+    }
+
+    function copyMainResult() {
+      const val = inpTo.value.trim();
+      if (!val) return;
+      const toUnit = getUnitObj(activeCat, selTo.value);
+      const full = val + (toUnit ? " " + toUnit.sym : "");
+      copyTextHelper(full);
+      showToast("Copied: " + full);
+
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "tool_action", {
+          tool_slug: "unit-converter",
+          action: "copy_result",
+          category: activeCat
+        });
+      }
+    }
+
+    // Boot
+    renderCategoryGrid();
+    selectCategory("length");
+  </script>
+</body>
+</html>
