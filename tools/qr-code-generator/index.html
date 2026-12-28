@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Static QR Code Generator (No Expiry, No Sign-Up, SVG &amp; PNG) | PrintsJob</title>
+  <meta name="description" content="Create permanent static QR codes locally in your browser with zero expiry, zero sign-up, and zero watermarks. Supports URL, WiFi, vCard, WhatsApp, UPI payment, Email, SMS, custom logos, live scannability score, and print-ready Vector SVG or HD PNG downloads." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111317" />
+  <link rel="canonical" href="https://printsjob.com/tools/qr-code-generator/" />
+
+  <!-- Root Favicons & Web Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" data-custom-favicon="true" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-custom-favicon="true" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" data-custom-favicon="true" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PrintsJob" />
+  <meta property="og:title" content="Free Permanent Static QR Code Generator (SVG, PNG &amp; Logo) | PrintsJob" />
+  <meta property="og:description" content="Generate non-expiring static QR codes for links, WiFi, vCards, WhatsApp, and UPI payments locally in your browser. Download clean Vector SVG or HD PNG with zero watermarks." />
+  <meta property="og:url" content="https://printsjob.com/tools/qr-code-generator/" />
+  <meta property="og:image" content="https://printsjob.com/android-chrome-512x512.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Zero-Flash Dark Mode Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+  <link rel="stylesheet" href="/static/tool-kit.css" />
+
+  <style>
+    /* 2-Column Generator Workspace */
+    .qr-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 26px;
+    }
+    @media (max-width: 960px) {
+      .qr-workspace { grid-template-columns: 1fr; }
+    }
+
+    .qr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .qr-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .qr-section-head h2 {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Template Selector Tabs */
+    .qr-type-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 600px) {
+      .qr-type-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .qr-type-btn {
+      padding: 9px 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+    .qr-type-btn:hover { border-color: var(--accent); color: var(--text); }
+    .qr-type-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    /* Form Fields */
+    .qr-form-group {
+      display: none;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .qr-form-group.active { display: block; }
+
+    .qr-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .qr-grid-2 { grid-template-columns: 1fr; }
+    }
+    .qr-field { margin-bottom: 12px; }
+    .qr-field:last-child { margin-bottom: 0; }
+    .qr-field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .qr-helper {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin: 5px 0 0;
+      line-height: 1.45;
+    }
+    .qr-check-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 8px;
+      cursor: pointer;
+    }
+    .qr-check-row input { accent-color: var(--accent); width: 15px; height: 15px; }
+
+    /* Design Customization Area */
+    .qr-design-block {
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .qr-design-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+    .qr-color-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .qr-color-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .qr-color-box input[type="color"] {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 1px;
+      background: transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .qr-color-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .qr-color-label { font-size: 0.74rem; font-weight: 700; color: var(--text); }
+    .qr-color-hex { font-size: 0.72rem; color: var(--muted); font-family: ui-monospace, monospace; }
+
+    .qr-style-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .qr-style-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qr-style-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .qr-slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .qr-range {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .qr-logo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .qr-mini-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qr-mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .qr-mini-btn.danger:hover { border-color: #ef4444; color: #ef4444; }
+
+    /* Right Sticky Preview Panel */
+    .qr-preview-col {
+      position: sticky;
+      top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (max-width: 960px) {
+      .qr-preview-col { position: static; }
+    }
+
+    .qr-scan-badge-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .qr-scan-status {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .qr-scan-status.good {
+      background: rgba(34, 197, 94, 0.14);
+      color: #16a34a;
+    }
+    [data-theme="dark"] .qr-scan-status.good { color: #4ade80; }
+    .qr-scan-status.warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #d97706;
+    }
+    [data-theme="dark"] .qr-scan-status.warn { color: #fbbf24; }
+    .qr-scan-status.bad {
+      background: rgba(239, 68, 68, 0.14);
+      color: #ef4444;
+    }
+
+    .qr-stage {
+      background: repeating-conic-gradient(var(--surface-soft) 0% 25%, var(--bg) 0% 50%) 50% / 16px 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+      margin-bottom: 14px;
+    }
+    #qrPreviewCanvas {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+      display: block;
+    }
+    .qr-empty-msg {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .qr-warning-note {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 9px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .qr-dl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .qr-dl-grid .tool-btn {
+      padding: 11px 10px;
+      font-size: 0.84rem;
+    }
+    .qr-dl-secondary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .qr-dl-secondary .tool-btn {
+      padding: 9px 10px;
+      font-size: 0.79rem;
+    }
+
+    /* Direct Static Payload Verifier Box */
+    .qr-payload-box {
+      margin-top: 14px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .qr-payload-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .qr-payload-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--text);
+      word-break: break-all;
+      max-height: 76px;
+      overflow-y: auto;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .qr-static-guarantee {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 12px 0 0;
+      text-align: center;
+    }
+
+    /* Reference Tables inside SEO Article */
+    .qr-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .qr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 520px;
+    }
+    .qr-table th,
+    .qr-table td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .qr-table th { background: var(--surface-soft); color: var(--text); font-weight: 700; }
+    .qr-table td { color: var(--muted); }
+    .qr-table tr:last-child td { border-bottom: none; }
+    .qr-table td:first-child { color: var(--text); font-weight: 600; }
+  </style>
+
+  <!-- WebApplication + HowTo + BreadcrumbList + FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PrintsJob Static QR Code Generator",
+        "url": "https://printsjob.com/tools/qr-code-generator/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "100% static non-expiring QR codes encoded directly inside your browser with zero tracking redirects",
+          "8 templates: Website URL, WiFi Network, vCard 3.0 Business Card, WhatsApp, UPI Payment, Email, Phone/SMS, and Plain Text",
+          "True Vector SVG export for infinite print scaling plus High-Res PNG (up to 2048px) and JPG downloads",
+          "Zero forced watermarks with optional custom bottom caption text",
+          "Custom module shapes (Square, Rounded, Dots), custom colors, quiet-zone margin slider, and center logo embedding",
+          "Automatic Error Correction upgrade to Level H (30%) when a logo is uploaded",
+          "Live WCAG contrast ratio and scannability checker plus raw static payload verifier"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free browser-local static QR code generator that never expires. Create print-ready Vector SVG and HD PNG QR codes for URLs, WiFi, vCards, WhatsApp, UPI payments, Email, SMS, and Text with optional logo embedding and zero watermarks."
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Create a Permanent Static QR Code Without Expiry or Sign-Up",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Choose a QR code template",
+            "text": "Select URL, WiFi, vCard, WhatsApp, UPI Payment, Email, Phone/SMS, or Plain Text and enter your information. Everything stays locally inside your browser."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Customize colors, style, and optional logo",
+            "text": "Pick high-contrast foreground and background colors, choose Square, Rounded, or Dot modules, optionally add a center logo or custom caption, and verify the live Scannability Score."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Download Vector SVG or HD PNG",
+            "text": "Download a print-ready Vector SVG for menus, flyers, and signs, or a high-resolution PNG or JPG for digital sharing. Verify the static payload directly in the preview panel."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://printsjob.com/" },
+          { "@type": "ListItem", "position": 2, "name": "All Utility Tools", "item": "https://printsjob.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "QR Code Generator", "item": "https://printsjob.com/tools/qr-code-generator/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will QR codes made on PrintsJob ever expire after 14 days?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. PrintsJob generates 100% static QR codes where your exact URL, WiFi credentials, vCard, or UPI link is encoded directly inside the square pattern with no tracking redirect server. Your printed QR code will continue scanning forever even if PrintsJob went offline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I download SVG or PNG for printing flyers, business cards, or standees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download Vector SVG for print projects, business cards, packaging, and large banners because SVG scales to any physical size with razor-sharp edges. Use High-Res PNG (1024px or 2048px) for websites, presentations, documents, and social sharing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it safe to enter my WiFi password or UPI ID here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The QR matrix is generated entirely inside your browser memory using client-side JavaScript. Your WiFi password, phone number, vCard contact info, and UPI ID are never sent to any server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does PrintsJob automatically switch Error Correction to Level H when I add a logo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Placing a logo in the center covers QR data modules. Level H error correction builds 30% Reed-Solomon redundancy into the matrix so phone cameras reliably reconstruct the covered center area without scan failures."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Universal UPI Payment QR code work across Google Pay, PhonePe, and Paytm?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The UPI template encodes the official NPCI upi://pay URI containing your UPI ID (pa), payee name (pn), currency (INR), and optional fixed amount (am) and note (tn). Leave Amount blank so customers can type any amount, or fill it in to pre-fill a fixed bill."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the minimum print size for reliable QR code scanning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For close-up items like business cards or table tents, print your QR code at least 2 cm x 2 cm (0.8 in x 0.8 in) with a clean light border (quiet zone). For posters scanned from farther away, follow the 10:1 distance-to-size rule: 10 cm wide per 1 meter of scanning distance."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/tools/">All Utility Tools</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">QR Code Generator</span>
+    </nav>
+
+    <div class="tool-hero">
+      <span class="pill"><span class="pill-dot"></span> 100% Static &amp; Browser-Local - Never Expires, Zero Redirects, Free Vector SVG</span>
+      <h1>Free Static QR Code Generator</h1>
+      <p class="tool-lead">
+        Create permanent QR codes for URLs, WiFi networks, vCard business cards, WhatsApp chats, UPI payments, emails, and SMS right inside your browser. Download crisp Vector SVG or HD PNG with optional center logo, live contrast check, and zero watermarks.
+      </p>
+    </div>
+
+    <div class="qr-workspace">
+      <!-- Left Column: Template Forms & Customization -->
+      <section class="qr-card" aria-label="QR code content and styling">
+        <div class="qr-section-head">
+          <h2>1. Choose QR Code Type</h2>
+        </div>
+
+        <div class="qr-type-grid" role="tablist" aria-label="QR code templates">
+          <button type="button" class="qr-type-btn active" data-tab="url" onclick="switchTab('url', this)">Website URL</button>
+          <button type="button" class="qr-type-btn" data-tab="wifi" onclick="switchTab('wifi', this)">WiFi Login</button>
+          <button type="button" class="qr-type-btn" data-tab="vcard" onclick="switchTab('vcard', this)">vCard Contact</button>
+          <button type="button" class="qr-type-btn" data-tab="whatsapp" onclick="switchTab('whatsapp', this)">WhatsApp</button>
+          <button type="button" class="qr-type-btn" data-tab="upi" onclick="switchTab('upi', this)">UPI Payment</button>
+          <button type="button" class="qr-type-btn" data-tab="email" onclick="switchTab('email', this)">Email</button>
+          <button type="button" class="qr-type-btn" data-tab="phone" onclick="switchTab('phone', this)">Phone / SMS</button>
+          <button type="button" class="qr-type-btn" data-tab="text" onclick="switchTab('text', this)">Plain Text</button>
+        </div>
+
+        <!-- Tab 1: Website URL -->
+        <div id="tab-url" class="qr-form-group active">
+          <div class="qr-field">
+            <label for="inpUrl">Website URL (Encoded directly - no redirect shortener)</label>
+            <input type="url" id="inpUrl" class="tool-input" value="https://printsjob.com" placeholder="https://yourwebsite.com" oninput="scheduleRender()" />
+          </div>
+        </div>
+
+        <!-- Tab 2: WiFi Network -->
+        <div id="tab-wifi" class="qr-form-group">
+          <div class="qr-grid-2">
+            <div class="qr-field">
+              <label for="inpWifiSsid">WiFi Network Name (SSID)</label>
+              <input type="text" id="inpWifiSsid" class="tool-input" placeholder="e.g. Guest_WiFi_5G" oninput="scheduleRender()" />
+            </div>
+            <div class="qr-field">
+              <label for="inpWifiPass">WiFi Password</label>
+              <input type="text" id="inpWifiPass" class="tool-input" placeholder="Leave blank if open" oninput="scheduleRender()" />
+            </div>
+          </div>
+          <div class="qr-grid-2" style="margin-top:10px;align-items:center;">
+            <div class="qr-field" style="margin-bottom:0;">
+              <label for="inpWifiType">Encryption</label>
+              <select id="inpWifiType" class="tool-select" onchange="scheduleRender()">
+                <option value="WPA">WPA / WPA2 / WPA3</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">None (Open Network)</option>
+              </select>
+            </div>
+            <div>
+              <label class="qr-check-row">
+                <input type="checkbox" id="inpWifiHidden" onchange="scheduleRender()" />
+                <span>Hidden SSID network</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: vCard 3.0 Contact -->
+        <div id="tab-vcard" class="qr-form-group">
+          <div class="qr-grid-2">
+            <div class="qr-field">
+              <label for="vcFirst">First Name</label>
+              <input type="text" id="vcFirst" class="tool-input" placeholder="Aarav" oninput="scheduleRender()" />
+            </div>
+            <div class="qr-field">
+              <label for="vcLast">Last Name</label>
+              <input type="text" id="vcLast" class="tool-input" placeholder="Sharma" oninput="scheduleRender()" />
+            </div>
+            <div class="qr-field">
+              <label for="vcOrg">Company / Organization</label>
+              <input type="text" id="vcOrg" class="tool-input" placeholder="Acme Studio" oninput="scheduleRender()" />
+            </div>
+            <div class="qr-field">
+              <label for="vcTitle">Job Title</label>
+              <input type="text" id="vcTitle" class="tool-input" placeholder="Product Designer" oninput="scheduleRender()" />
+            </div>
+            <div class="qr-field">
+              <label for="vcPhone">Mobile / Phone</label>
+              <input type="tel" id="vcPhone" class="tool-input" placeholder="+1 555 234 5678" oninput="scheduleRender()" />
+            </div>
+            <div class="qr-field">
+              <label for="vcEmail">Email</label>
+              <input type="email" id="vcEmail" class="tool-input" placeholder="name@company.com" oninput="scheduleRender()" />
+            </div>
+          </div>
+          <div class="qr-grid-2" style="margin-top:10px;">
+            <div class="qr-field">
+              <label for="vcUrl">Website / LinkedIn (Optional)</label>
+              <input type="url" id="vcUrl" class="tool-input" placeholder="https://example.com" oninput="scheduleRender()" />
+            </div>
+            <div class="qr-field">
+              <label for="vcCity">City / Address (Optional)</label>
+              <input type="text" id="vcCity" class="tool-input" placeholder="New Delhi, India" oninput="scheduleRender()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: WhatsApp -->
+        <div id="tab-whatsapp" class="qr-form-group">
+          <div class="qr-field">
+            <label for="waPhone">WhatsApp Number (With Country Code, no + or spaces needed)</label>
+            <input type="tel" id="waPhone" class="tool-input" placeholder="e.g. 919876543210 or 15552345678" oninput="scheduleRender()" />
+          </div>
+          <div class="qr-field">
+            <label for="waMsg">Pre-filled Chat Message (Optional)</label>
+            <textarea id="waMsg" class="tool-textarea" style="min-height:85px;" placeholder="Hi, I would like to inquire about your services." oninput="scheduleRender()"></textarea>
+          </div>
+        </div>
+
+        <!-- Tab 5: Universal UPI Payment (India) -->
+        <div id="tab-upi" class="qr-form-group">
+          <div class="qr-grid-2">
+            <div class="qr-field">
+              <label for="upiPa">UPI ID / VPA (Mandatory)</label>
+              <input type="text" id="upiPa" class="tool-input" placeholder="e.g. shopname@okaxis" oninput="scheduleRender()" />
+            </div>
+            <div class="qr-field">
+              <label for="upiPn">Payee / Shop Name</label>
+              <input type="text" id="upiPn" class="tool-input" placeholder="e.g. Sharma Book Store" oninput="scheduleRender()" />
+            </div>
+            <div class="qr-field">
+              <label for="upiAm">Fixed Amount in INR (Optional)</label>
+              <input type="number" id="upiAm" class="tool-input" min="1" step="0.01" placeholder="Leave blank for open amount" oninput="scheduleRender()" />
+            </div>
+            <div class="qr-field">
+              <label for="upiTn">Transaction Note (Optional)</label>
+              <input type="text" id="upiTn" class="tool-input" placeholder="e.g. Invoice #104" oninput="scheduleRender()" />
+            </div>
+          </div>
+          <p class="qr-helper">Generates a standard NPCI <code>upi://pay?</code> link compatible with Google Pay, PhonePe, Paytm, and BHIM. Always scan and test with Rs 1 before printing.</p>
+        </div>
+
+        <!-- Tab 6: Email -->
+        <div id="tab-email" class="qr-form-group">
+          <div class="qr-grid-2">
+            <div class="qr-field">
+              <label for="inpEmailTo">Recipient Email Address</label>
+              <input type="email" id="inpEmailTo" class="tool-input" placeholder="hello@example.com" oninput="scheduleRender()" />
+            </div>
+            <div class="qr-field">
+              <label for="inpEmailSub">Subject Line (Optional)</label>
+              <input type="text" id="inpEmailSub" class="tool-input" placeholder="Project Inquiry" oninput="scheduleRender()" />
+            </div>
+          </div>
+          <div class="qr-field" style="margin-top:10px;">
+            <label for="inpEmailBody">Message Body (Optional)</label>
+            <textarea id="inpEmailBody" class="tool-textarea" style="min-height:85px;" placeholder="Hello, I found your contact via your QR code..." oninput="scheduleRender()"></textarea>
+          </div>
+        </div>
+
+        <!-- Tab 7: Phone / SMS -->
+        <div id="tab-phone" class="qr-form-group">
+          <div class="qr-grid-2">
+            <div class="qr-field">
+              <label for="phoneMode">Action Type</label>
+              <select id="phoneMode" class="tool-select" onchange="toggleSmsBody(); scheduleRender();">
+                <option value="tel">Direct Phone Call (tel:)</option>
+                <option value="sms">Pre-filled SMS Text (SMSTO:)</option>
+              </select>
+            </div>
+            <div class="qr-field">
+              <label for="inpPhone">Phone Number</label>
+              <input type="tel" id="inpPhone" class="tool-input" placeholder="+1 555 234 5678" oninput="scheduleRender()" />
+            </div>
+          </div>
+          <div class="qr-field" id="smsMsgWrap" style="display:none;margin-top:10px;">
+            <label for="inpSmsBody">SMS Message (Optional)</label>
+            <textarea id="inpSmsBody" class="tool-textarea" style="min-height:80px;" placeholder="Hi, please send me the details." oninput="scheduleRender()"></textarea>
+          </div>
+        </div>
+
+        <!-- Tab 8: Plain Text -->
+        <div id="tab-text" class="qr-form-group">
+          <div class="qr-field">
+            <label for="inpText">Plain Text Content</label>
+            <textarea id="inpText" class="tool-textarea" style="min-height:110px;" placeholder="Enter a note, serial number, coupon code, or offline instructions..." oninput="scheduleRender()"></textarea>
+          </div>
+        </div>
+
+        <!-- 2. Design & Colors -->
+        <div class="qr-design-block">
+          <div class="qr-section-head">
+            <h2>2. Colors &amp; Pattern Style</h2>
+          </div>
+
+          <div class="qr-color-pair" style="margin-bottom:12px;">
+            <div class="qr-color-box">
+              <input type="color" id="colorDark" value="#111317" oninput="onColorChange()" />
+              <div class="qr-color-meta">
+                <span class="qr-color-label">Foreground (Dots)</span>
+                <span class="qr-color-hex" id="hexDark">#111317</span>
+              </div>
+            </div>
+            <div class="qr-color-box">
+              <input type="color" id="colorLight" value="#ffffff" oninput="onColorChange()" />
+              <div class="qr-color-meta">
+                <span class="qr-color-label">Background</span>
+                <span class="qr-color-hex" id="hexLight">#FFFFFF</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="qr-grid-2">
+            <div>
+              <label class="qr-slider-head" style="margin-bottom:6px;">Module Shape</label>
+              <div class="qr-style-row" role="group" aria-label="Module shape">
+                <button type="button" class="qr-style-btn active" data-dot="square" onclick="setDotStyle('square', this)">Square</button>
+                <button type="button" class="qr-style-btn" data-dot="rounded" onclick="setDotStyle('rounded', this)">Rounded</button>
+                <button type="button" class="qr-style-btn" data-dot="dots" onclick="setDotStyle('dots', this)">Dots</button>
+              </div>
+            </div>
+            <div>
+              <label class="qr-slider-head" style="margin-bottom:6px;">Corner Finder Eyes</label>
+              <div class="qr-style-row" style="grid-template-columns:1fr 1fr;" role="group" aria-label="Corner eye style">
+                <button type="button" class="qr-style-btn active" data-eye="square" onclick="setEyeStyle('square', this)">Square</button>
+                <button type="button" class="qr-style-btn" data-eye="rounded" onclick="setEyeStyle('rounded', this)">Rounded</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Optional Center Logo & Custom Caption -->
+        <div class="qr-design-block">
+          <div class="qr-section-head">
+            <h2>3. Optional Center Logo &amp; Caption</h2>
+          </div>
+
+          <div class="qr-logo-row">
+            <input type="file" id="logoUpload" accept="image/png, image/jpeg, image/webp, image/svg+xml" style="display:none;" onchange="handleLogoUpload(event)" />
+            <button type="button" class="qr-mini-btn" onclick="document.getElementById('logoUpload').click()">+ Upload Center Logo</button>
+            <button type="button" class="qr-mini-btn danger" id="btnRemoveLogo" style="display:none;" onclick="removeLogo()">Remove Logo</button>
+            <span id="logoNameLabel" style="font-size:0.76rem;color:var(--muted);font-weight:600;">No logo (cleanest scan)</span>
+          </div>
+
+          <div id="logoSizeWrap" style="display:none;margin-bottom:12px;">
+            <div class="qr-slider-head">
+              <span>Logo Size (Auto-upgrades Error Correction to High 30%)</span>
+              <span id="valLogoSize" style="color:var(--accent);">20%</span>
+            </div>
+            <input type="range" id="logoSizeSlider" class="qr-range" min="14" max="26" step="1" value="20" oninput="document.getElementById('valLogoSize').textContent = this.value + '%'; scheduleRender();" />
+          </div>
+
+          <div class="qr-field">
+            <label for="inpCaption">Optional Bottom Caption (Leave blank for zero text / zero watermark)</label>
+            <input type="text" id="inpCaption" class="tool-input" maxlength="32" placeholder="e.g. SCAN ME, JOIN FREE WIFI, or PAY VIA UPI" oninput="scheduleRender()" />
+          </div>
+        </div>
+
+        <!-- 4. Technical Print Settings -->
+        <div class="qr-design-block">
+          <div class="qr-section-head">
+            <h2>4. Print Resolution, Margin &amp; Error Correction</h2>
+          </div>
+
+          <div class="qr-grid-2">
+            <div class="qr-field">
+              <label for="eccSelect">Error Correction Level</label>
+              <select id="eccSelect" class="tool-select" onchange="scheduleRender()">
+                <option value="L">Level L (7% - Lowest Density)</option>
+                <option value="M" selected>Level M (15% - Standard)</option>
+                <option value="Q">Level Q (25% - High Durability)</option>
+                <option value="H">Level H (30% - Best for Logos/Print)</option>
+              </select>
+            </div>
+            <div class="qr-field">
+              <label for="sizeSelect">PNG / JPG Export Size</label>
+              <select id="sizeSelect" class="tool-select">
+                <option value="512">512 x 512 px (Web / Email)</option>
+                <option value="1024" selected>1024 x 1024 px (High-Res HD)</option>
+                <option value="2048">2048 x 2048 px (Ultra Print HD)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:10px;">
+            <div class="qr-slider-head">
+              <span>Quiet Zone Border (Recommended: 4 modules)</span>
+              <span id="valMargin" style="color:var(--accent);">4 modules</span>
+            </div>
+            <input type="range" id="marginSlider" class="qr-range" min="2" max="6" step="1" value="4" oninput="document.getElementById('valMargin').textContent = this.value + ' modules'; scheduleRender();" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Sticky Live Preview & Export -->
+      <aside class="qr-preview-col" aria-label="Live QR code preview and download">
+        <section class="qr-card">
+          <div class="qr-scan-badge-bar">
+            <span>Scannability &amp; Contrast</span>
+            <span class="qr-scan-status good" id="scanStatusBadge">Excellent (18.6:1)</span>
+          </div>
+
+          <div id="contrastWarning" class="qr-warning-note"></div>
+
+          <div class="qr-stage">
+            <canvas id="qrPreviewCanvas" width="320" height="320" aria-label="Generated static QR code"></canvas>
+            <div id="qrEmptyMsg" class="qr-empty-msg" style="display:none;">
+              Enter your link, WiFi name, contact, or payment details on the left to generate a permanent static QR code.
+            </div>
+          </div>
+
+          <div class="qr-dl-grid">
+            <button type="button" class="tool-btn tool-btn-primary" onclick="downloadSvg()">Download Vector SVG</button>
+            <button type="button" class="tool-btn tool-btn-primary" onclick="downloadRaster('png')">Download HD PNG</button>
+          </div>
+          <div class="qr-dl-secondary">
+            <button type="button" class="tool-btn tool-btn-outline" onclick="downloadRaster('jpeg')">Download JPG</button>
+            <button type="button" class="tool-btn tool-btn-outline" id="btnCopyQr" onclick="copyPngToClipboard()">Copy PNG</button>
+          </div>
+
+          <!-- Raw Encoded Payload Proof -->
+          <div class="qr-payload-box">
+            <div class="qr-payload-head">
+              <span>Direct Static Payload (Zero Redirects)</span>
+              <span id="qrVersionLabel">v1 - 21x21</span>
+            </div>
+            <pre class="qr-payload-code" id="payloadPreview">https://printsjob.com</pre>
+          </div>
+
+          <p class="qr-static-guarantee">
+            Data is baked directly into the pattern with no third-party short link. Even if this website goes offline, your printed QR codes scan forever.
+          </p>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Related Tools Strip -->
+    <section class="tool-related" aria-label="Related Web and Image Tools">
+      <h2>Related Utility Tools</h2>
+      <div class="tool-related-grid">
+        <a class="tool-related-link" href="/tools/url-encode-decode/"><span>URL Encode &amp; Decode</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/image-converter/"><span>Image Converter (SVG/PNG/ICO)</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/resize-image/"><span>Resize Image (DPI &amp; Print)</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/unit-converter/"><span>Unit Converter</span><span>&rarr;</span></a>
+      </div>
+    </section>
+
+    <!-- SEO & GEO Guide -->
+    <article class="tool-content-card">
+      <h2>Why "Free" QR Codes Expire (and Why Static QR Codes Work Forever)</h2>
+      <p>
+        Many online QR generators advertise "free QR codes" but secretly encode a tracked redirect URL pointing to their own servers (a dynamic QR code). Two weeks later, after you have already printed business cards, restaurant menus, or product boxes, their server disables the redirect and demands a monthly subscription to turn your link back on.
+      </p>
+      <p>
+        PrintsJob creates <strong>100% Static QR Codes</strong> inside your browser. Your exact website address, WiFi credentials, vCard business card, WhatsApp link, or UPI payment string is written directly into the matrix with zero intermediary server. Check the <strong>Direct Static Payload</strong> readout under your preview at any time to confirm your exact data is embedded cleanly.
+      </p>
+
+      <div class="qr-table-wrap">
+        <table class="qr-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>PrintsJob Static QR Generator</th>
+              <th>Trial-Trap Dynamic QR Sites</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Expiration Date</td>
+              <td>Never expires (works offline &amp; forever)</td>
+              <td>Often deactivates after 7 to 14 days without payment</td>
+            </tr>
+            <tr>
+              <td>Scan Limit</td>
+              <td>Unlimited scans forever</td>
+              <td>Frequently throttled or paused on free plans</td>
+            </tr>
+            <tr>
+              <td>Vector SVG Print Export</td>
+              <td>100% free (infinite sharp scaling)</td>
+              <td>Usually locked behind paid Pro subscriptions</td>
+            </tr>
+            <tr>
+              <td>Watermarks &amp; Account</td>
+              <td>Zero watermarks, zero sign-up</td>
+              <td>Requires account registration or adds branding</td>
+            </tr>
+            <tr>
+              <td>Data Privacy</td>
+              <td>Generated 100% locally in your browser</td>
+              <td>Logs WiFi passwords, contacts, and links on remote servers</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>QR Code Print Size &amp; Scanning Distance Guide</h2>
+      <p>
+        A reliable rule of thumb for printed signage is the <strong>10:1 distance-to-width ratio</strong>: divide the expected scanning distance by 10 to find the minimum printed QR width, while keeping at least 4 modules of clean light quiet-zone margin around all four sides.
+      </p>
+      <div class="qr-table-wrap">
+        <table class="qr-table">
+          <thead>
+            <tr>
+              <th>Print Placement</th>
+              <th>Typical Scan Distance</th>
+              <th>Minimum Printed QR Size</th>
+              <th>Best Export Format</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Business Card / Product Label</td>
+              <td>15 to 25 cm (6 to 10 in)</td>
+              <td>2.0 x 2.0 cm (0.8 x 0.8 in)</td>
+              <td>Vector SVG (or 1024px PNG)</td>
+            </tr>
+            <tr>
+              <td>Restaurant Menu / Shop UPI Standee</td>
+              <td>30 to 50 cm (12 to 20 in)</td>
+              <td>4.0 to 5.0 cm (1.6 to 2.0 in)</td>
+              <td>Vector SVG (Matte finish)</td>
+            </tr>
+            <tr>
+              <td>A4 Flyer / Storefront Window Poster</td>
+              <td>1 meter (3.3 ft)</td>
+              <td>10 x 10 cm (4 x 4 in)</td>
+              <td>Vector SVG</td>
+            </tr>
+            <tr>
+              <td>Event Banner / Conference Slide</td>
+              <td>3 meters (10 ft)</td>
+              <td>30 x 30 cm (12 x 12 in)</td>
+              <td>Vector SVG or 2048px PNG</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Will QR codes made on PrintsJob ever expire after 14 days?</h3>
+      <p>No. PrintsJob encodes your exact text or link directly inside the static QR matrix with no third-party redirect server. Your codes have unlimited scans and keep working permanently.</p>
+
+      <h3>Should I download SVG or PNG for printing flyers, business cards, or standees?</h3>
+      <p>Download <strong>Vector SVG</strong> for any print job, designer handoff (Illustrator, Figma, CorelDRAW, Canva), or large banner because SVG stays razor-sharp at any magnification. Use <strong>HD PNG (1024px or 2048px)</strong> for websites, presentations, documents, and messaging apps.</p>
+
+      <h3>Is it safe to enter my WiFi password or UPI ID here?</h3>
+      <p>Yes. Every QR code is calculated locally inside your web browser memory. Your WiFi password, contact card details, and UPI VPA never leave your phone or computer.</p>
+
+      <h3>Why does PrintsJob automatically switch Error Correction to Level H when I add a logo?</h3>
+      <p>Center logos physically cover modules inside the QR matrix. Level H error correction builds 30% Reed-Solomon recovery data into the pattern so smartphone cameras decode the code reliably even with a brand logo in the middle.</p>
+
+      <h3>How does the Universal UPI Payment QR code work across Google Pay, PhonePe, and Paytm?</h3>
+      <p>The UPI tab formats your VPA into the official NPCI <code>upi://pay?</code> standard. Leave the Amount field blank for a counter standee where customers type the bill themselves, or enter a fixed price for invoices, event passes, or tuition fees. Always verify your printed QR with a test payment of Rs 1 first.</p>
+
+      <h3>Why does the tool warn about inverted colors or low contrast?</h3>
+      <p>Standard QR scanners expect dark modules against a bright background with strong contrast (at least 4.5:1). Light-colored dots on a dark background or pastel-on-white combinations often look nice on a bright monitor but fail to scan under dim restaurant or store lighting.</p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
+  <script>
+    // Ensure full UTF-8 byte encoding (accents, Hindi, symbols, emojis)
+    if (window.qrcode) {
+      if (window.qrcode.stringToBytesFuncs && window.qrcode.stringToBytesFuncs["UTF-8"]) {
+        window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs["UTF-8"];
+      } else if (typeof TextEncoder !== "undefined") {
+        window.qrcode.stringToBytes = function (s) {
+          return Array.from(new TextEncoder().encode(s));
+        };
+      }
+    }
+
+    const previewCanvas = document.getElementById("qrPreviewCanvas");
+    const qrEmptyMsg = document.getElementById("qrEmptyMsg");
+    const scanStatusBadge = document.getElementById("scanStatusBadge");
+    const contrastWarning = document.getElementById("contrastWarning");
+    const payloadPreview = document.getElementById("payloadPreview");
+    const qrVersionLabel = document.getElementById("qrVersionLabel");
+
+    const colorDarkInput = document.getElementById("colorDark");
+    const colorLightInput = document.getElementById("colorLight");
+    const hexDarkEl = document.getElementById("hexDark");
+    const hexLightEl = document.getElementById("hexLight");
+    const eccSelect = document.getElementById("eccSelect");
+    const sizeSelect = document.getElementById("sizeSelect");
+    const marginSlider = document.getElementById("marginSlider");
+    const logoSizeSlider = document.getElementById("logoSizeSlider");
+    const inpCaption = document.getElementById("inpCaption");
+
+    let currentTab = "url";
+    let dotStyle = "square";   // square | rounded | dots
+    let eyeStyle = "square";   // square | rounded
+    let logoImgObj = null;
+    let logoDataUrl = "";
+    let lastQrMatrix = null;
+    let lastPayload = "";
+    let renderTimer = null;
+
+    /* ============================================================
+       TAB SWITCHING & PAYLOAD BUILDERS
+       ============================================================ */
+    function switchTab(tabId, btnEl) {
+      currentTab = tabId;
+      document.querySelectorAll(".qr-type-btn").forEach(function (b) { b.classList.remove("active"); });
+      if (btnEl) btnEl.classList.add("active");
+      document.querySelectorAll(".qr-form-group").forEach(function (g) { g.classList.remove("active"); });
+      const activeGroup = document.getElementById("tab-" + tabId);
+      if (activeGroup) activeGroup.classList.add("active");
+      scheduleRender();
+    }
+
+    function toggleSmsBody() {
+      const mode = document.getElementById("phoneMode").value;
+      document.getElementById("smsMsgWrap").style.display = mode === "sms" ? "block" : "none";
+    }
+
+    function escapeWifiField(str) {
+      return String(str || "").replace(/([\\;,:"])/g, "\\$1");
+    }
+
+    function compilePayload() {
+      if (currentTab === "url") {
+        let u = document.getElementById("inpUrl").value.trim();
+        if (!u) return "";
+        if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(u)) u = "https://" + u;
+        return u;
+      }
+
+      if (currentTab === "wifi") {
+        const ssid = document.getElementById("inpWifiSsid").value.trim();
+        if (!ssid) return "";
+        const pass = document.getElementById("inpWifiPass").value;
+        const enc = document.getElementById("inpWifiType").value;
+        const hidden = document.getElementById("inpWifiHidden").checked;
+        let str = "WIFI:T:" + enc + ";S:" + escapeWifiField(ssid) + ";";
+        if (enc !== "nopass" && pass) str += "P:" + escapeWifiField(pass) + ";";
+        if (hidden) str += "H:true;";
+        str += ";";
+        return str;
+      }
+
+      if (currentTab === "vcard") {
+        const fn = document.getElementById("vcFirst").value.trim();
+        const ln = document.getElementById("vcLast").value.trim();
+        const org = document.getElementById("vcOrg").value.trim();
+        const title = document.getElementById("vcTitle").value.trim();
+        const phone = document.getElementById("vcPhone").value.trim();
+        const email = document.getElementById("vcEmail").value.trim();
+        const url = document.getElementById("vcUrl").value.trim();
+        const city = document.getElementById("vcCity").value.trim();
+
+        if (!fn && !ln && !org && !phone && !email) return "";
+        const fullName = [fn, ln].filter(Boolean).join(" ") || org;
+        const lines = [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          "N:" + ln + ";" + fn + ";;;",
+          "FN:" + fullName
+        ];
+        if (org) lines.push("ORG:" + org);
+        if (title) lines.push("TITLE:" + title);
+        if (phone) lines.push("TEL;TYPE=CELL:" + phone);
+        if (email) lines.push("EMAIL:" + email);
+        if (url) lines.push("URL:" + (/^https?:\/\//i.test(url) ? url : "https://" + url));
+        if (city) lines.push("ADR:;;" + city + ";;;;");
+        lines.push("END:VCARD");
+        return lines.join("\n");
+      }
+
+      if (currentTab === "whatsapp") {
+        const digits = document.getElementById("waPhone").value.replace(/\D/g, "");
+        if (!digits) return "";
+        const msg = document.getElementById("waMsg").value.trim();
+        return "https://wa.me/" + digits + (msg ? "?text=" + encodeURIComponent(msg) : "");
+      }
+
+      if (currentTab === "upi") {
+        const pa = document.getElementById("upiPa").value.trim();
+        if (!pa) return "";
+        const pn = document.getElementById("upiPn").value.trim();
+        const amRaw = document.getElementById("upiAm").value.trim();
+        const tn = document.getElementById("upiTn").value.trim();
+        const params = ["pa=" + encodeURIComponent(pa)];
+        if (pn) params.push("pn=" + encodeURIComponent(pn));
+        if (amRaw && parseFloat(amRaw) > 0) {
+          params.push("am=" + encodeURIComponent(parseFloat(amRaw).toFixed(2)));
+        }
+        params.push("cu=INR");
+        if (tn) params.push("tn=" + encodeURIComponent(tn));
+        return "upi://pay?" + params.join("&");
+      }
+
+      if (currentTab === "email") {
+        const to = document.getElementById("inpEmailTo").value.trim();
+        if (!to) return "";
+        const sub = document.getElementById("inpEmailSub").value.trim();
+        const body = document.getElementById("inpEmailBody").value;
+        const params = [];
+        if (sub) params.push("subject=" + encodeURIComponent(sub));
+        if (body) params.push("body=" + encodeURIComponent(body));
+        return "mailto:" + to + (params.length ? "?" + params.join("&") : "");
+      }
+
+      if (currentTab === "phone") {
+        const num = document.getElementById("inpPhone").value.trim();
+        if (!num) return "";
+        const mode = document.getElementById("phoneMode").value;
+        if (mode === "sms") {
+          const sms = document.getElementById("inpSmsBody").value;
+          return "SMSTO:" + num + ":" + sms;
+        }
+        return "tel:" + num.replace(/\s+/g, "");
+      }
+
+      if (currentTab === "text") {
+        return document.getElementById("inpText").value.trim();
+      }
+
+      return "";
+    }
+
+    /* ============================================================
+       WCAG LUMINANCE CONTRAST & SCANNABILITY CHECKER
+       ============================================================ */
+    function hexToRgb(hex) {
+      const clean = (hex || "#000000").replace("#", "");
+      return {
+        r: parseInt(clean.slice(0, 2), 16) || 0,
+        g: parseInt(clean.slice(2, 4), 16) || 0,
+        b: parseInt(clean.slice(4, 6), 16) || 0
+      };
+    }
+
+    function relativeLuminance(rgb) {
+      const vals = [rgb.r, rgb.g, rgb.b].map(function (c) {
+        const v = c / 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * vals[0] + 0.7152 * vals[1] + 0.0722 * vals[2];
+    }
+
+    function evaluateScannability(darkHex, lightHex, moduleCount) {
+      const lumFg = relativeLuminance(hexToRgb(darkHex));
+      const lumBg = relativeLuminance(hexToRgb(lightHex));
+      const ratio = (Math.max(lumFg, lumBg) + 0.05) / (Math.min(lumFg, lumBg) + 0.05);
+      const inverted = lumFg > lumBg;
+
+      const warnings = [];
+      let level = "good";
+      let badgeText = "Excellent (" + ratio.toFixed(1) + ":1)";
+
+      if (inverted) {
+        level = "bad";
+        badgeText = "Inverted Colors";
+        warnings.push("Light dots on a dark background fail on many older phone cameras. Keep the QR code dark on a bright background.");
+      } else if (ratio < 4.0) {
+        level = "bad";
+        badgeText = "Low Contrast (" + ratio.toFixed(1) + ":1)";
+        warnings.push("Contrast ratio is below 4.0:1. Darken the QR color or brighten the background for reliable scanning.");
+      } else if (ratio < 7.0) {
+        level = "warn";
+        badgeText = "Good (" + ratio.toFixed(1) + ":1)";
+        warnings.push("Contrast is readable, though darker foreground colors scan faster in dim lighting.");
+      }
+
+      if (moduleCount && moduleCount > 57) {
+        if (level === "good") {
+          level = "warn";
+          badgeText = "Dense Matrix";
+        }
+        warnings.push("Dense QR code (" + moduleCount + "x" + moduleCount + " modules). Print larger or shorten text/URL for faster camera lock.");
+      }
+
+      scanStatusBadge.className = "qr-scan-status " + level;
+      scanStatusBadge.textContent = badgeText;
+
+      if (warnings.length) {
+        contrastWarning.textContent = warnings.join(" ");
+        contrastWarning.style.display = "block";
+      } else {
+        contrastWarning.style.display = "none";
+      }
+    }
+
+    /* ============================================================
+       DESIGN CONTROLS & LOGO HANDLER
+       ============================================================ */
+    function onColorChange() {
+      hexDarkEl.textContent = colorDarkInput.value.toUpperCase();
+      hexLightEl.textContent = colorLightInput.value.toUpperCase();
+      scheduleRender();
+    }
+
+    function setDotStyle(style, btnEl) {
+      dotStyle = style;
+      document.querySelectorAll("[data-dot]").forEach(function (b) { b.classList.remove("active"); });
+      if (btnEl) btnEl.classList.add("active");
+      scheduleRender();
+    }
+
+    function setEyeStyle(style, btnEl) {
+      eyeStyle = style;
+      document.querySelectorAll("[data-eye]").forEach(function (b) { b.classList.remove("active"); });
+      if (btnEl) btnEl.classList.add("active");
+      scheduleRender();
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          logoImgObj = img;
+          logoDataUrl = ev.target.result;
+          document.getElementById("logoNameLabel").textContent = file.name;
+          document.getElementById("btnRemoveLogo").style.display = "inline-flex";
+          document.getElementById("logoSizeWrap").style.display = "block";
+          // Auto-upgrade ECC to H (30%) so covered center modules always remain scannable
+          eccSelect.value = "H";
+          scheduleRender();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function removeLogo() {
+      logoImgObj = null;
+      logoDataUrl = "";
+      document.getElementById("logoNameLabel").textContent = "No logo (cleanest scan)";
+      document.getElementById("btnRemoveLogo").style.display = "none";
+      document.getElementById("logoSizeWrap").style.display = "none";
+      scheduleRender();
+    }
+
+    /* ============================================================
+       MATRIX BUILDER + CUSTOM CANVAS & VECTOR SVG RENDERERS
+       ============================================================ */
+    function isFinderModule(r, c, n) {
+      return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
+    }
+
+    function isInsideLogoZone(r, c, n, logoRatio) {
+      if (!logoImgObj) return false;
+      const half = (n * logoRatio) / 2 + 0.55;
+      const center = (n - 1) / 2;
+      return Math.abs(r - center) <= half && Math.abs(c - center) <= half;
+    }
+
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function renderQrToCanvas(targetCanvas, qr, totalSize) {
+      const n = qr.getModuleCount();
+      const marginModules = parseInt(marginSlider.value, 10) || 4;
+      const fg = colorDarkInput.value;
+      const bg = colorLightInput.value;
+      const caption = inpCaption.value.trim();
+      const logoPct = (parseInt(logoSizeSlider.value, 10) || 20) / 100;
+
+      const captionBand = caption ? Math.round(totalSize * 0.13) : 0;
+      targetCanvas.width = totalSize;
+      targetCanvas.height = totalSize + captionBand;
+
+      const ctx = targetCanvas.getContext("2d");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, targetCanvas.width, targetCanvas.height);
+
+      const cell = totalSize / (n + marginModules * 2);
+      const offset = marginModules * cell;
+
+      // 1. Draw the 3 Finder Eyes cleanly
+      const eyes = [
+        [0, 0],
+        [0, n - 7],
+        [n - 7, 0]
+      ];
+      eyes.forEach(function (pos) {
+        const ex = offset + pos[1] * cell;
+        const ey = offset + pos[0] * cell;
+        const outerSize = 7 * cell;
+        const innerCut = 5 * cell;
+        const centerDot = 3 * cell;
+
+        if (eyeStyle === "rounded") {
+          ctx.fillStyle = fg;
+          drawRoundedRectPath(ctx, ex, ey, outerSize, outerSize, cell * 1.9);
+          ctx.fill();
+
+          ctx.fillStyle = bg;
+          drawRoundedRectPath(ctx, ex + cell, ey + cell, innerCut, innerCut, cell * 1.25);
+          ctx.fill();
+
+          ctx.fillStyle = fg;
+          drawRoundedRectPath(ctx, ex + cell * 2, ey + cell * 2, centerDot, centerDot, cell * 0.85);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = fg;
+          ctx.fillRect(ex, ey, outerSize, outerSize);
+          ctx.fillStyle = bg;
+          ctx.fillRect(ex + cell, ey + cell, innerCut, innerCut);
+          ctx.fillStyle = fg;
+          ctx.fillRect(ex + cell * 2, ey + cell * 2, centerDot, centerDot);
+        }
+      });
+
+      // 2. Draw Data Modules
+      ctx.fillStyle = fg;
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (!qr.isDark(r, c)) continue;
+          if (isFinderModule(r, c, n)) continue;
+          if (isInsideLogoZone(r, c, n, logoPct)) continue;
+
+          const x = offset + c * cell;
+          const y = offset + r * cell;
+
+          if (dotStyle === "dots") {
+            ctx.beginPath();
+            ctx.arc(x + cell / 2, y + cell / 2, cell * 0.43, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (dotStyle === "rounded") {
+            const pad = cell * 0.06;
+            drawRoundedRectPath(ctx, x + pad, y + pad, cell - pad * 2, cell - pad * 2, cell * 0.34);
+            ctx.fill();
+          } else {
+            // Slight 0.35px overlap avoids hairline subpixel gaps on HiDPI displays
+            ctx.fillRect(x, y, cell + 0.35, cell + 0.35);
+          }
+        }
+      }
+
+      // 3. Draw Optional Center Logo Badge
+      if (logoImgObj) {
+        const qrDrawArea = n * cell;
+        const boxSize = qrDrawArea * logoPct;
+        const pad = boxSize * 0.12;
+        const bx = (totalSize - boxSize) / 2;
+        const by = (totalSize - boxSize) / 2;
+
+        ctx.fillStyle = bg;
+        drawRoundedRectPath(ctx, bx - pad, by - pad, boxSize + pad * 2, boxSize + pad * 2, boxSize * 0.18);
+        ctx.fill();
+
+        const ratio = Math.min(boxSize / logoImgObj.width, boxSize / logoImgObj.height);
+        const lw = logoImgObj.width * ratio;
+        const lh = logoImgObj.height * ratio;
+        ctx.drawImage(logoImgObj, (totalSize - lw) / 2, (totalSize - lh) / 2, lw, lh);
+      }
+
+      // 4. Optional User Caption (Zero Forced Watermark)
+      if (caption) {
+        const fontPx = Math.max(14, Math.round(captionBand * 0.46));
+        ctx.fillStyle = fg;
+        ctx.font = '800 ' + fontPx + 'px "Plus Jakarta Sans", "Inter", Arial, sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(caption, totalSize / 2, totalSize + captionBand * 0.42);
+      }
+    }
+
+    function escapeXml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildVectorSvgString(qr) {
+      const n = qr.getModuleCount();
+      const margin = parseInt(marginSlider.value, 10) || 4;
+      const fg = colorDarkInput.value;
+      const bg = colorLightInput.value;
+      const caption = inpCaption.value.trim();
+      const logoPct = (parseInt(logoSizeSlider.value, 10) || 20) / 100;
+
+      const cell = 10;
+      const totalW = (n + margin * 2) * cell;
+      const captionBand = caption ? Math.round(totalW * 0.13) : 0;
+      const totalH = totalW + captionBand;
+      const off = margin * cell;
+
+      const parts = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + totalW + " " + totalH + '" width="' + totalW + '" height="' + totalH + '" shape-rendering="geometricPrecision">',
+        '<rect width="100%" height="100%" fill="' + escapeXml(bg) + '" />'
+      ];
+
+      // Finder Eyes
+      const eyes = [[0, 0], [0, n - 7], [n - 7, 0]];
+      eyes.forEach(function (pos) {
+        const ex = off + pos[1] * cell;
+        const ey = off + pos[0] * cell;
+        const rxOut = eyeStyle === "rounded" ? (cell * 1.9).toFixed(1) : "0";
+        const rxMid = eyeStyle === "rounded" ? (cell * 1.25).toFixed(1) : "0";
+        const rxIn = eyeStyle === "rounded" ? (cell * 0.85).toFixed(1) : "0";
+        parts.push('<rect x="' + ex + '" y="' + ey + '" width="' + (7 * cell) + '" height="' + (7 * cell) + '" rx="' + rxOut + '" fill="' + escapeXml(fg) + '" />');
+        parts.push('<rect x="' + (ex + cell) + '" y="' + (ey + cell) + '" width="' + (5 * cell) + '" height="' + (5 * cell) + '" rx="' + rxMid + '" fill="' + escapeXml(bg) + '" />');
+        parts.push('<rect x="' + (ex + cell * 2) + '" y="' + (ey + cell * 2) + '" width="' + (3 * cell) + '" height="' + (3 * cell) + '" rx="' + rxIn + '" fill="' + escapeXml(fg) + '" />');
+      });
+
+      // Modules
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (!qr.isDark(r, c)) continue;
+          if (isFinderModule(r, c, n)) continue;
+          if (isInsideLogoZone(r, c, n, logoPct)) continue;
+
+          const x = off + c * cell;
+          const y = off + r * cell;
+          if (dotStyle === "dots") {
+            parts.push('<circle cx="' + (x + cell / 2) + '" cy="' + (y + cell / 2) + '" r="' + (cell * 0.43).toFixed(2) + '" fill="' + escapeXml(fg) + '" />');
+          } else if (dotStyle === "rounded") {
+            const pad = cell * 0.06;
+            const s = (cell - pad * 2).toFixed(2);
+            parts.push('<rect x="' + (x + pad).toFixed(2) + '" y="' + (y + pad).toFixed(2) + '" width="' + s + '" height="' + s + '" rx="' + (cell * 0.34).toFixed(2) + '" fill="' + escapeXml(fg) + '" />');
+          } else {
+            parts.push('<rect x="' + x + '" y="' + y + '" width="' + cell + '" height="' + cell + '" fill="' + escapeXml(fg) + '" />');
+          }
+        }
+      }
+
+      // Optional Logo Embedded Inside SVG
+      if (logoImgObj && logoDataUrl) {
+        const qrDraw = n * cell;
+        const box = qrDraw * logoPct;
+        const pad = box * 0.12;
+        const bx = (totalW - box) / 2;
+        const by = (totalW - box) / 2;
+        parts.push('<rect x="' + (bx - pad).toFixed(1) + '" y="' + (by - pad).toFixed(1) + '" width="' + (box + pad * 2).toFixed(1) + '" height="' + (box + pad * 2).toFixed(1) + '" rx="' + (box * 0.18).toFixed(1) + '" fill="' + escapeXml(bg) + '" />');
+        parts.push('<image href="' + logoDataUrl + '" x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + box.toFixed(1) + '" height="' + box.toFixed(1) + '" preserveAspectRatio="xMidYMid meet" />');
+      }
+
+      // Optional Caption
+      if (caption) {
+        const fontPx = Math.round(captionBand * 0.46);
+        parts.push('<text x="' + (totalW / 2) + '" y="' + Math.round(totalW + captionBand * 0.46) + '" text-anchor="middle" dominant-baseline="middle" fill="' + escapeXml(fg) + '" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="' + fontPx + '">' + escapeXml(caption) + "</text>");
+      }
+
+      parts.push("</svg>");
+      return parts.join("\n");
+    }
+
+    function scheduleRender() {
+      clearTimeout(renderTimer);
+      renderTimer = setTimeout(renderQrLive, 120);
+    }
+
+    function renderQrLive() {
+      const data = compilePayload();
+      lastPayload = data;
+
+      if (!data) {
+        lastQrMatrix = null;
+        previewCanvas.style.display = "none";
+        qrEmptyMsg.style.display = "block";
+        payloadPreview.textContent = "(empty)";
+        qrVersionLabel.textContent = "Waiting";
+        evaluateScannability(colorDarkInput.value, colorLightInput.value, 0);
+        return;
+      }
+
+      try {
+        const ecc = eccSelect.value || "M";
+        const qr = window.qrcode(0, ecc);
+        qr.addData(data, "Byte");
+        qr.make();
+
+        lastQrMatrix = qr;
+        const modules = qr.getModuleCount();
+        const versionNum = Math.round((modules - 17) / 4);
+
+        previewCanvas.style.display = "block";
+        qrEmptyMsg.style.display = "none";
+        renderQrToCanvas(previewCanvas, qr, 520);
+
+        payloadPreview.textContent = data;
+        qrVersionLabel.textContent = "v" + versionNum + " (" + modules + "x" + modules + ")";
+        evaluateScannability(colorDarkInput.value, colorLightInput.value, modules);
+      } catch (err) {
+        console.error(err);
+        lastQrMatrix = null;
+        previewCanvas.style.display = "none";
+        qrEmptyMsg.style.display = "block";
+        qrEmptyMsg.textContent = "Content is too long for QR Error Correction " + eccSelect.value + ". Shorten the text or switch Error Correction to Level L or M.";
+      }
+    }
+
+    /* ============================================================
+       DOWNLOADS (VECTOR SVG, HD PNG, JPG & CLIPBOARD COPY)
+       ============================================================ */
+    function downloadSvg() {
+      if (!lastQrMatrix) {
+        alert("Enter your QR code details first.");
+        return;
+      }
+      const svgText = buildVectorSvgString(lastQrMatrix);
+      const blob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+      triggerDownload(blob, "PrintsJob_QR_" + currentTab.toUpperCase() + ".svg");
+      trackQrDownload("svg");
+    }
+
+    function downloadRaster(fmt) {
+      if (!lastQrMatrix) {
+        alert("Enter your QR code details first.");
+        return;
+      }
+      const exportSize = parseInt(sizeSelect.value, 10) || 1024;
+      const exportCanvas = document.createElement("canvas");
+      renderQrToCanvas(exportCanvas, lastQrMatrix, exportSize);
+
+      const mime = fmt === "jpeg" ? "image/jpeg" : "image/png";
+      const ext = fmt === "jpeg" ? "jpg" : "png";
+      exportCanvas.toBlob(function (blob) {
+        if (!blob) return;
+        triggerDownload(blob, "PrintsJob_QR_" + currentTab.toUpperCase() + "_" + exportSize + "px." + ext);
+        trackQrDownload(ext);
+      }, mime, 0.96);
+    }
+
+    async function copyPngToClipboard() {
+      if (!lastQrMatrix) {
+        alert("Enter your QR code details first.");
+        return;
+      }
+      if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
+        alert("Clipboard image copy is not supported in this browser. Click Download HD PNG instead.");
+        return;
+      }
+      const exportCanvas = document.createElement("canvas");
+      renderQrToCanvas(exportCanvas, lastQrMatrix, 1024);
+      exportCanvas.toBlob(async function (blob) {
+        if (!blob) return;
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          const btn = document.getElementById("btnCopyQr");
+          const orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = orig; }, 1600);
+          trackQrDownload("copy_png");
+        } catch (err) {
+          alert("Could not copy image to clipboard. Click Download HD PNG instead.");
+        }
+      }, "image/png");
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    }
+
+    function trackQrDownload(format) {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "tool_action", {
+          tool_slug: "qr-code-generator",
+          qr_type: currentTab,
+          format: format
+        });
+      }
+    }
+
+    // Initial render
+    renderQrLive();
+  </script>
+</body>
+</html>
