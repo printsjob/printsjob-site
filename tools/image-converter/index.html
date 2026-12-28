@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Image Converter Online (HEIC, AVIF, WebP, PNG, JPG, ICO) | PrintsJob</title>
+  <meta name="description" content="Convert images locally in your browser with zero server uploads and no daily credit limits. Batch convert HEIC, AVIF, WebP, PNG, JPG, SVG, and BMP to WebP, JPG, PNG, multi-size ICO, or BMP with custom quality and ZIP export." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111317" />
+  <link rel="canonical" href="https://printsjob.com/tools/image-converter/" />
+
+  <!-- Root Favicons & Web Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" data-custom-favicon="true" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-custom-favicon="true" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" data-custom-favicon="true" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PrintsJob" />
+  <meta property="og:title" content="Free Browser-Local Image Converter (HEIC, AVIF, WebP, PNG, JPG, ICO) | PrintsJob" />
+  <meta property="og:description" content="Convert single or batch images between HEIC, AVIF, WebP, PNG, JPG, SVG, BMP, and multi-size ICO directly in your browser. Zero uploads, zero credit caps." />
+  <meta property="og:url" content="https://printsjob.com/tools/image-converter/" />
+  <meta property="og:image" content="https://printsjob.com/android-chrome-512x512.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Zero-Flash Dark Mode Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+  <link rel="stylesheet" href="/static/tool-kit.css" />
+
+  <style>
+    .cv-quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+    .cv-quick-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+    .cv-quick-chip:hover,
+    .cv-quick-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .cv-upload-box {
+      min-height: 235px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+    .cv-upload-cta {
+      max-width: 240px;
+      margin-top: 14px;
+      pointer-events: none;
+    }
+    .cv-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .cv-trust-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    #imageUpload { display: none; }
+
+    #cvWorkspace { display: none; }
+
+    .cv-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .cv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cv-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cv-card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 65%;
+    }
+    .cv-stage {
+      background: repeating-conic-gradient(var(--surface-soft) 0% 25%, var(--bg) 0% 50%) 50% / 18px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-height: 320px;
+      max-height: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+    .cv-stage img {
+      max-width: 100%;
+      max-height: 410px;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .cv-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    @media (max-width: 600px) {
+      .cv-stats-grid { grid-template-columns: 1fr; }
+    }
+    .cv-stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .cv-stat-box.ready {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.08);
+    }
+    .cv-stat-box.larger {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .cv-stat-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .cv-stat-val {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .cv-stat-sub {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .cv-stat-box.ready .cv-stat-val { color: #16a34a; }
+    [data-theme="dark"] .cv-stat-box.ready .cv-stat-val { color: #4ade80; }
+    .cv-stat-box.larger .cv-stat-val { color: #d97706; }
+    [data-theme="dark"] .cv-stat-box.larger .cv-stat-val { color: #fbbf24; }
+
+    /* Batch Queue */
+    .cv-batch-card { display: none; }
+    .cv-batch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .cv-batch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.14s ease;
+    }
+    .cv-batch-row.active {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+    .cv-batch-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .cv-batch-thumb {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cv-batch-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .cv-batch-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cv-batch-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .cv-batch-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .cv-fmt-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .cv-row-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cv-row-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .cv-row-btn.del:hover { border-color: #ef4444; color: #ef4444; }
+
+    /* Control Panel */
+    .cv-panel-sticky {
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 960px) {
+      .cv-panel-sticky { position: static; }
+    }
+    .cv-slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .cv-range {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .cv-range-block.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .cv-helper {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin: 6px 0 0;
+      line-height: 1.45;
+    }
+    .cv-bg-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .cv-bg-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cv-bg-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      padding: 0;
+    }
+    .cv-bg-controls input[type="color"] {
+      width: 30px;
+      height: 26px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+      padding: 1px;
+    }
+
+    .cv-ico-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.79rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .cv-ico-sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .cv-ico-sizes label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .cv-ico-sizes input { accent-color: var(--accent); }
+
+    .cv-status-note {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      margin-top: 9px;
+      min-height: 18px;
+    }
+
+    /* Tables in SEO Content */
+    .cv-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .cv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 540px;
+    }
+    .cv-table th,
+    .cv-table td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .cv-table th { background: var(--surface-soft); color: var(--text); font-weight: 700; }
+    .cv-table td { color: var(--muted); }
+    .cv-table tr:last-child td { border-bottom: none; }
+    .cv-table td:first-child { color: var(--text); font-weight: 600; }
+  </style>
+
+  <!-- WebApplication + HowTo + BreadcrumbList + FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PrintsJob Browser-Local Image Converter",
+        "url": "https://printsjob.com/tools/image-converter/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "100% browser-local image format conversion with zero server uploads and zero daily credit caps",
+          "Supports HEIC, HEIF, AVIF, WebP, PNG, JPG, SVG, GIF, and BMP inputs",
+          "Exports WebP, JPG, PNG, multi-size ICO favicons (16, 32, 48, 256px), 24-bit BMP, and AVIF where supported",
+          "Custom background fill color when converting transparent PNG or SVG images to JPG or BMP",
+          "Adjustable export quality and physical dimension scaling",
+          "Unlimited batch conversion with per-file downloads and single ZIP archive export"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free client-side image converter supporting HEIC, AVIF, WebP, PNG, JPG, SVG, BMP, and multi-size ICO favicons with batch ZIP export directly inside your browser."
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Convert HEIC, AVIF, WebP, PNG, or JPG Images Locally Without Uploading",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Drop one or multiple image files",
+            "text": "Select or drag HEIC, AVIF, WebP, PNG, JPG, SVG, or BMP images into the drop zone. Files stay in local browser memory with zero server uploads."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Choose target format and quality",
+            "text": "Select WebP, JPG, PNG, multi-size ICO, BMP, or AVIF. Adjust export quality, optional scale percentage, and background fill color for transparent graphics."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Download converted file or batch ZIP",
+            "text": "Enter an optional custom filename for a single image, or click Download All (ZIP) to save an entire batch of converted images in one click."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://printsjob.com/" },
+          { "@type": "ListItem", "position": 2, "name": "All Utility Tools", "item": "https://printsjob.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Image Converter", "item": "https://printsjob.com/tools/image-converter/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I convert iPhone HEIC photos to JPG or PNG without uploading them to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. When you drop a .heic or .heif file, PrintsJob loads an in-browser HEIC decoder on demand and converts the image locally inside your device memory. Your iPhone photos are never uploaded to external servers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can I view AVIF images in my browser but need to convert them to JPG or PNG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Modern browsers support viewing AVIF images, but many desktop photo editors, office apps, and upload portals still reject .avif files. Converting AVIF to JPG or PNG ensures universal compatibility across Windows, macOS, mobile galleries, and online forms."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the PNG or SVG to ICO converter work for website favicons?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Selecting ICO packs crisp PNG icons at your chosen sizes (16x16, 32x32, 48x48, and optional 256x256 px) into a single valid Windows and browser .ico file while preserving transparent backgrounds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to transparent backgrounds when converting PNG or WebP to JPG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JPG does not support transparency, so basic converters often turn transparent pixels solid black. PrintsJob fills transparent areas with clean white by default, and lets you pick black or any custom hex color before exporting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a daily conversion credit limit like CloudConvert?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Because all format decoding and encoding runs locally inside your own browser, there are no 10-per-day conversion limits, no queues, no account prompts, and no watermarks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert multiple different image formats together in one batch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can drop a mix of HEIC, AVIF, WebP, PNG, and JPG files at the same time, choose one target output format, and download all converted files together in a single ZIP archive."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/tools/">All Utility Tools</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Image Converter</span>
+    </nav>
+
+    <div class="tool-hero">
+      <span class="pill"><span class="pill-dot"></span> 100% Browser-Local - Zero Uploads, Zero Daily Credits &amp; Batch ZIP</span>
+      <h1>Universal Image Converter</h1>
+      <p class="tool-lead">
+        Convert HEIC, AVIF, WebP, PNG, JPG, SVG, GIF, and BMP images locally inside your browser. Export to WebP, JPG, PNG, multi-size ICO favicons, or 24-bit BMP with custom transparency fill, scaling, and unlimited free batch ZIP export.
+      </p>
+    </div>
+
+    <!-- Quick Intent Format Presets -->
+    <div class="cv-quick-bar" aria-label="Popular conversion shortcuts">
+      <button type="button" class="cv-quick-chip active" onclick="applyQuickTarget('image/webp', 85, this)">Any &rarr; WebP</button>
+      <button type="button" class="cv-quick-chip" onclick="applyQuickTarget('image/jpeg', 90, this)">HEIC / AVIF / WebP &rarr; JPG</button>
+      <button type="button" class="cv-quick-chip" onclick="applyQuickTarget('image/png', 100, this)">WebP / SVG / JPG &rarr; PNG</button>
+      <button type="button" class="cv-quick-chip" onclick="applyQuickTarget('image/x-icon', 100, this)">PNG / SVG &rarr; Multi-Size ICO</button>
+      <button type="button" class="cv-quick-chip" onclick="applyQuickTarget('image/bmp', 100, this)">Any &rarr; 24-bit BMP</button>
+    </div>
+
+    <!-- Step 1: Drop Zone -->
+    <section class="tool-dropzone cv-upload-box" id="dropZone" onclick="document.getElementById('imageUpload').click()" aria-label="Select images to convert">
+      <div class="tool-placeholder-icon">&#128260;</div>
+      <div class="tool-placeholder-title">Drop one or multiple images to convert</div>
+      <div class="tool-placeholder-sub">Supports iPhone HEIC/HEIF, AVIF, WebP, PNG, JPG, SVG, GIF, and BMP. Nothing is uploaded to any server.</div>
+      <div class="tool-btn tool-btn-primary cv-upload-cta">Select Image(s)</div>
+      <div class="cv-trust-row">
+        <span class="cv-trust-chip">Zero Server Uploads</span>
+        <span class="cv-trust-chip">iPhone HEIC + AVIF Ready</span>
+        <span class="cv-trust-chip">Multi-Size .ICO Favicons</span>
+        <span class="cv-trust-chip">Unlimited Batch ZIP</span>
+      </div>
+      <input type="file" id="imageUpload" accept="image/*,.heic,.heif,.avif,.svg,.webp,.bmp" multiple />
+    </section>
+
+    <!-- Step 2: Interactive Workspace -->
+    <div class="tool-workspace" id="cvWorkspace">
+      <!-- Left Column: Preview & Batch Queue -->
+      <div class="cv-left-col">
+        <section class="cv-card" aria-label="Converted image preview">
+          <div class="cv-card-head">
+            <h2 class="cv-card-title" id="activeFileName">image.png</h2>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="tool-btn tool-btn-outline" style="width:auto;padding:6px 12px;font-size:0.78rem;" onclick="document.getElementById('imageUpload').click()">+ Add More</button>
+              <button type="button" class="tool-btn tool-btn-ghost" style="width:auto;padding:6px 12px;font-size:0.78rem;" onclick="resetTool()">Clear All</button>
+            </div>
+          </div>
+
+          <div class="cv-stage">
+            <img id="imagePreview" alt="Converted image preview" />
+          </div>
+
+          <div class="cv-stats-grid">
+            <div class="cv-stat-box">
+              <span class="cv-stat-label">Original File</span>
+              <span class="cv-stat-val" id="statOriginal">PNG | 0 KB</span>
+              <span class="cv-stat-sub" id="dimOriginal">0 x 0 px</span>
+            </div>
+            <div class="cv-stat-box ready" id="newStatBox">
+              <span class="cv-stat-label">Converted Output</span>
+              <span class="cv-stat-val" id="statNew">WEBP | 0 KB</span>
+              <span class="cv-stat-sub" id="dimNew">0 x 0 px</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Batch Queue (Visible for 2+ files) -->
+        <section class="cv-card cv-batch-card" id="batchCard" aria-label="Batch conversion queue">
+          <div class="cv-card-head">
+            <h2 class="cv-card-title" id="batchHeading">Batch Queue (0 Images)</h2>
+            <span style="font-size:0.78rem;font-weight:700;color:var(--muted);" id="batchSummary">Click any file to preview</span>
+          </div>
+          <div class="cv-batch-list" id="batchList"></div>
+        </section>
+      </div>
+
+      <!-- Right Column: Conversion Controls -->
+      <aside class="tool-panel cv-panel-sticky" aria-label="Image conversion settings">
+        <div class="tool-control-group">
+          <label class="tool-label" for="exportFormat">1. Target Output Format</label>
+          <select id="exportFormat" class="tool-select" onchange="onFormatChange()">
+            <option value="image/webp">WebP (Best Size + Transparency)</option>
+            <option value="image/jpeg">JPG / JPEG (Universal Photos &amp; Portals)</option>
+            <option value="image/png">PNG (Lossless + Alpha Transparency)</option>
+            <option value="image/x-icon">ICO (Multi-Size Website Favicon)</option>
+            <option value="image/bmp">BMP (Uncompressed 24-bit Bitmap)</option>
+            <option value="image/avif" id="avifOption" disabled>AVIF (Checking browser encoder...)</option>
+          </select>
+
+          <div class="cv-range-block" id="qualityBlock" style="margin-top:14px;">
+            <div class="cv-slider-head">
+              <span>Output Quality</span>
+              <span id="valQuality" style="color:var(--accent);">85%</span>
+            </div>
+            <input type="range" id="qualitySlider" class="cv-range" min="15" max="100" step="1" value="85" oninput="onSliderChange()" />
+            <p class="cv-helper" id="qualityHelper">Applies to lossy formats (WebP, JPG, AVIF). Lossless PNG, ICO, and BMP ignore quality compression.</p>
+          </div>
+
+          <!-- Background Fill Color for JPG / BMP -->
+          <div class="cv-bg-row" id="bgFillRow" style="display:none;">
+            <span>Transparent Area Fill</span>
+            <div class="cv-bg-controls">
+              <button type="button" class="cv-bg-swatch" style="background:#ffffff;" title="White" onclick="setBgFill('#ffffff')"></button>
+              <button type="button" class="cv-bg-swatch" style="background:#000000;" title="Black" onclick="setBgFill('#000000')"></button>
+              <input type="color" id="bgFillColor" value="#ffffff" title="Pick custom background color" oninput="onControlsChanged()" />
+            </div>
+          </div>
+
+          <!-- Multi-Size ICO Selector -->
+          <div class="cv-ico-box" id="icoOptionsBox">
+            <strong>Multi-Size ICO Layers:</strong> Centers your logo cleanly inside square PNG frames packed into one `.ico` file.
+            <div class="cv-ico-sizes">
+              <label><input type="checkbox" class="ico-size-cb" value="16" checked onchange="onControlsChanged()" /> 16px</label>
+              <label><input type="checkbox" class="ico-size-cb" value="32" checked onchange="onControlsChanged()" /> 32px</label>
+              <label><input type="checkbox" class="ico-size-cb" value="48" checked onchange="onControlsChanged()" /> 48px</label>
+              <label><input type="checkbox" class="ico-size-cb" value="256" onchange="onControlsChanged()" /> 256px</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-control-group" id="scaleGroup">
+          <span class="tool-label">2. Optional Dimension Scaling</span>
+          <div class="cv-slider-head">
+            <span>Output Scale</span>
+            <span id="valScale" style="color:var(--accent);">100%</span>
+          </div>
+          <input type="range" id="scaleSlider" class="cv-range" min="10" max="200" step="5" value="100" oninput="onSliderChange()" />
+          <p class="cv-helper">Leave at 100% for original pixels, scale down large photos to cut file size, or upscale crisp SVGs up to 200%.</p>
+        </div>
+
+        <div class="tool-control-group">
+          <div id="singleNameWrap" style="margin-bottom:12px;">
+            <label class="tool-label" for="exportFileName">3. Output File Name</label>
+            <input type="text" id="exportFileName" class="tool-input" placeholder="Custom filename (optional)" autocomplete="off" />
+          </div>
+
+          <button type="button" class="tool-btn tool-btn-primary" id="downloadBtn" onclick="executeDownload()">Download Converted Image</button>
+          <div id="statusNote" class="cv-status-note"></div>
+
+          <div id="progressContainer" class="tool-progress">
+            <div id="progressText" class="tool-progress-text">Converting files locally...</div>
+            <div class="tool-progress-track">
+              <div class="tool-progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related Tools Strip -->
+    <section class="tool-related" aria-label="Related Image Tools">
+      <h2>Related Image &amp; PDF Tools</h2>
+      <div class="tool-related-grid">
+        <a class="tool-related-link" href="/tools/compress-image/"><span>Compress Image (Target KB)</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/resize-image/"><span>Resize Image (px, cm &amp; DPI)</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/image-editor/"><span>Image Editor</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/image-to-pdf/"><span>Image to PDF</span><span>&rarr;</span></a>
+      </div>
+    </section>
+
+    <!-- SEO & AI-Citation Content -->
+    <article class="tool-content-card">
+      <h2>How to Convert Images Between Formats Locally in Seconds</h2>
+      <ol>
+        <li><strong>Drop your photos or logos:</strong> Drag one or multiple HEIC, AVIF, WebP, PNG, JPG, SVG, GIF, or BMP files into the workspace. Every file stays strictly inside your device memory.</li>
+        <li><strong>Pick your output format:</strong> Choose <strong>WebP</strong> for fast websites, <strong>JPG</strong> for universal viewing and upload forms, <strong>PNG</strong> for crisp lossless transparency, <strong>ICO</strong> for multi-size website favicons, or <strong>BMP</strong> for uncompressed bitmaps.</li>
+        <li><strong>Adjust quality or background fill and export:</strong> Fine-tune quality or scaling if needed, pick a custom background fill color when converting transparent logos to JPG, and download a single file or a full batch ZIP immediately.</li>
+      </ol>
+
+      <h2>Why Use a Browser-Local Converter Instead of Cloud Upload Sites</h2>
+      <div class="cv-table-wrap">
+        <table class="cv-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>PrintsJob Image Converter</th>
+              <th>Typical Cloud Converters (CloudConvert / Convertio)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Daily Conversion Limit</td>
+              <td>Unlimited (zero credit counters)</td>
+              <td>Often limited to 10 credits/day or metered free tiers</td>
+            </tr>
+            <tr>
+              <td>File Privacy</td>
+              <td>100% browser-local (zero server uploads)</td>
+              <td>Uploads files to remote servers (stored 8 to 24 hours)</td>
+            </tr>
+            <tr>
+              <td>Upload &amp; Queue Wait</td>
+              <td>Zero upload time (runs at local CPU speed)</td>
+              <td>Depends on upload bandwidth and server queues</td>
+            </tr>
+            <tr>
+              <td>iPhone HEIC &amp; AVIF Support</td>
+              <td>Local browser HEIC + AVIF decoding included</td>
+              <td>Server-side conversion deducted from daily quota</td>
+            </tr>
+            <tr>
+              <td>Multi-Size Favicon (.ico)</td>
+              <td>Generates 16/32/48/256px PNG-in-ICO locally</td>
+              <td>Often outputs a single flat resolution only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Which Image Format Should You Choose?</h2>
+      <div class="cv-table-wrap">
+        <table class="cv-table">
+          <thead>
+            <tr>
+              <th>Output Format</th>
+              <th>Transparency</th>
+              <th>Best Used For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>WebP</td>
+              <td>Yes</td>
+              <td>Websites, blogs, and e-commerce (25 to 35% smaller than JPG with sharp detail)</td>
+            </tr>
+            <tr>
+              <td>JPG / JPEG</td>
+              <td>No (custom fill color)</td>
+              <td>Photos, email attachments, visa/exam upload portals, and older image viewers</td>
+            </tr>
+            <tr>
+              <td>PNG</td>
+              <td>Yes (Lossless)</td>
+              <td>Logos, UI screenshots, crisp text graphics, and images requiring zero compression artifacts</td>
+            </tr>
+            <tr>
+              <td>ICO</td>
+              <td>Yes (Multi-size)</td>
+              <td>Website <code>/favicon.ico</code> files and Windows desktop shortcut icons (16, 32, 48, 256px)</td>
+            </tr>
+            <tr>
+              <td>BMP</td>
+              <td>No (24-bit RGB)</td>
+              <td>Legacy Windows software, hardware displays, and raw uncompressed bitmap workflows</td>
+            </tr>
+            <tr>
+              <td>AVIF</td>
+              <td>Yes</td>
+              <td>Next-generation web delivery with ultra-small sizes (enabled automatically in supported browsers)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Can I convert iPhone HEIC photos to JPG or PNG without uploading them?</h3>
+      <p>Yes. When you select a <code>.heic</code> or <code>.heif</code> photo from an iPhone or iPad, PrintsJob loads a local browser decoder on demand and converts your photo directly in device memory without uploading anything to external servers.</p>
+
+      <h3>Why can I see AVIF images in Chrome, yet need to convert them to JPG or PNG?</h3>
+      <p>While modern web browsers decode AVIF natively, many older photo viewers, messaging apps, PowerPoint versions, and government upload forms still reject <code>.avif</code> files. Converting AVIF to JPG or PNG fixes compatibility instantly.</p>
+
+      <h3>How does the PNG or SVG to ICO converter create website favicons?</h3>
+      <p>Selecting <strong>ICO</strong> renders square PNG layers at your checked resolutions (16x16, 32x32, 48x48, and optional 256x256 px) centered cleanly without stretching and writes a spec-compliant multi-resolution binary <code>.ico</code> file with full alpha transparency.</p>
+
+      <h3>What happens to transparent backgrounds when converting PNG or WebP to JPG?</h3>
+      <p>Because JPG does not support transparency, basic tools often turn transparent pixels solid black. PrintsJob fills transparent regions with crisp white automatically and lets you switch to black or any custom hex color using the background fill selector.</p>
+
+      <h3>Is there a daily conversion credit limit like CloudConvert?</h3>
+      <p>No. Because every conversion runs locally on your own device rather than paid cloud servers, you can convert unlimited single or batch images with zero daily credit limits and zero sign-ups.</p>
+
+      <h3>Can I convert multiple different formats together in one batch?</h3>
+      <p>Yes. Drop a mix of HEIC, AVIF, WebP, PNG, SVG, and JPG files together, pick one output format, and click <strong>Download All (ZIP)</strong> to save the entire batch cleanly in one archive.</p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <script>
+    const dropZone = document.getElementById("dropZone");
+    const imageUpload = document.getElementById("imageUpload");
+    const cvWorkspace = document.getElementById("cvWorkspace");
+    const activeFileNameEl = document.getElementById("activeFileName");
+    const imagePreview = document.getElementById("imagePreview");
+
+    const statOriginal = document.getElementById("statOriginal");
+    const dimOriginal = document.getElementById("dimOriginal");
+    const statNew = document.getElementById("statNew");
+    const dimNew = document.getElementById("dimNew");
+    const newStatBox = document.getElementById("newStatBox");
+
+    const batchCard = document.getElementById("batchCard");
+    const batchHeading = document.getElementById("batchHeading");
+    const batchSummary = document.getElementById("batchSummary");
+    const batchList = document.getElementById("batchList");
+
+    const exportFormatSelect = document.getElementById("exportFormat");
+    const avifOption = document.getElementById("avifOption");
+    const qualityBlock = document.getElementById("qualityBlock");
+    const qualitySlider = document.getElementById("qualitySlider");
+    const valQuality = document.getElementById("valQuality");
+    const bgFillRow = document.getElementById("bgFillRow");
+    const bgFillColor = document.getElementById("bgFillColor");
+    const icoOptionsBox = document.getElementById("icoOptionsBox");
+    const scaleGroup = document.getElementById("scaleGroup");
+    const scaleSlider = document.getElementById("scaleSlider");
+    const valScale = document.getElementById("valScale");
+    const singleNameWrap = document.getElementById("singleNameWrap");
+    const exportFileName = document.getElementById("exportFileName");
+
+    const downloadBtn = document.getElementById("downloadBtn");
+    const statusNote = document.getElementById("statusNote");
+    const progressContainer = document.getElementById("progressContainer");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    let itemsQueue = [];
+    let activeIndex = 0;
+    let convertTimer = null;
+    let convertRunId = 0;
+    let heicLoaderPromise = null;
+    let userPickedFormat = false;
+
+    /* ============================================================
+       DETECT NATIVE AVIF ENCODING SUPPORT IN CURRENT BROWSER
+       ============================================================ */
+    (function detectAvifEncode() {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 2;
+        c.height = 2;
+        c.toBlob(function (blob) {
+          if (blob && blob.type === "image/avif") {
+            avifOption.disabled = false;
+            avifOption.textContent = "AVIF (Next-Gen Ultra-Small)";
+          } else {
+            avifOption.disabled = true;
+            avifOption.textContent = "AVIF (Decode supported; encode unavailable in this browser)";
+          }
+        }, "image/avif", 0.8);
+      } catch (e) {
+        avifOption.disabled = true;
+        avifOption.textContent = "AVIF (Encode unavailable in this browser)";
+      }
+    })();
+
+    /* ============================================================
+       ON-DEMAND LAZY LOADER FOR IPHONE HEIC / HEIF DECODING
+       ============================================================ */
+    function loadHeic2Any() {
+      if (typeof window.heic2any === "function") return Promise.resolve(window.heic2any);
+      if (heicLoaderPromise) return heicLoaderPromise;
+
+      heicLoaderPromise = new Promise(function (resolve, reject) {
+        const script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
+        script.onload = function () {
+          if (typeof window.heic2any === "function") resolve(window.heic2any);
+          else reject(new Error("HEIC decoder did not initialize."));
+        };
+        script.onerror = function () {
+          heicLoaderPromise = null;
+          reject(new Error("Could not load HEIC decoder script. Check your internet connection."));
+        };
+        document.head.appendChild(script);
+      });
+      return heicLoaderPromise;
+    }
+
+    function isHeicFile(file) {
+      const name = (file.name || "").toLowerCase();
+      const type = (file.type || "").toLowerCase();
+      return type === "image/heic" || type === "image/heif" || /\.heic$|\.heif$/i.test(name);
+    }
+
+    function isSvgFile(file) {
+      const name = (file.name || "").toLowerCase();
+      const type = (file.type || "").toLowerCase();
+      return type === "image/svg+xml" || /\.svg$/i.test(name);
+    }
+
+    /* ============================================================
+       SPEC-COMPLIANT MULTI-SIZE .ICO ENCODER (PNG-IN-ICO)
+       ============================================================ */
+    function encodeMultiSizeIco(entries) {
+      const count = entries.length;
+      const header = new Uint8Array(6);
+      const hv = new DataView(header.buffer);
+      hv.setUint16(0, 0, true);     // Reserved = 0
+      hv.setUint16(2, 1, true);     // Type = 1 (.ICO)
+      hv.setUint16(4, count, true); // Number of images
+
+      const dir = new Uint8Array(count * 16);
+      const dv = new DataView(dir.buffer);
+      let offset = 6 + count * 16;
+
+      entries.forEach(function (entry, i) {
+        const b = i * 16;
+        const dim = entry.size >= 256 ? 0 : entry.size;
+        dv.setUint8(b + 0, dim);
+        dv.setUint8(b + 1, dim);
+        dv.setUint8(b + 2, 0);
+        dv.setUint8(b + 3, 0);
+        dv.setUint16(b + 4, 1, true);
+        dv.setUint16(b + 6, 32, true);
+        dv.setUint32(b + 8, entry.png.length, true);
+        dv.setUint32(b + 12, offset, true);
+        offset += entry.png.length;
+      });
+
+      const parts = [header, dir].concat(entries.map(function (e) { return e.png; }));
+      return new Blob(parts, { type: "image/x-icon" });
+    }
+
+    async function renderMultiSizeIcoBlob(img, sizes) {
+      const validSizes = sizes.length ? sizes : [16, 32, 48];
+      const entries = [];
+      let previewBlob = null;
+
+      for (let i = 0; i < validSizes.length; i++) {
+        const size = validSizes[i];
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+
+        // Center image proportionally inside square icon frame without stretching
+        const srcW = img.naturalWidth || img.width;
+        const srcH = img.naturalHeight || img.height;
+        const ratio = Math.min(size / srcW, size / srcH);
+        const drawW = Math.max(1, Math.round(srcW * ratio));
+        const drawH = Math.max(1, Math.round(srcH * ratio));
+        const dx = Math.round((size - drawW) / 2);
+        const dy = Math.round((size - drawH) / 2);
+        ctx.drawImage(img, dx, dy, drawW, drawH);
+
+        const pngBlob = await canvasToBlobAsync(canvas, "image/png");
+        if (i === validSizes.length - 1) previewBlob = pngBlob;
+        const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
+        entries.push({ size: size, png: pngBytes });
+      }
+
+      return {
+        blob: encodeMultiSizeIco(entries),
+        previewBlob: previewBlob
+      };
+    }
+
+    /* ============================================================
+       SPEC-COMPLIANT 24-BIT UNCOMPRESSED .BMP ENCODER
+       ============================================================ */
+    function encodeCanvasToBmpBlob(canvas) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const ctx = canvas.getContext("2d");
+      const rgba = ctx.getImageData(0, 0, w, h).data;
+
+      const rowStride = (w * 3 + 3) & ~3;
+      const pixelDataSize = rowStride * h;
+      const fileSize = 54 + pixelDataSize;
+      const buf = new ArrayBuffer(fileSize);
+      const dv = new DataView(buf);
+      const bytes = new Uint8Array(buf);
+
+      // BITMAPFILEHEADER (14 bytes)
+      bytes[0] = 0x42; // 'B'
+      bytes[1] = 0x4d; // 'M'
+      dv.setUint32(2, fileSize, true);
+      dv.setUint32(6, 0, true);
+      dv.setUint32(10, 54, true);
+
+      // BITMAPINFOHEADER (40 bytes)
+      dv.setUint32(14, 40, true);
+      dv.setInt32(18, w, true);
+      dv.setInt32(22, h, true);
+      dv.setUint16(26, 1, true);
+      dv.setUint16(28, 24, true);
+      dv.setUint32(30, 0, true);
+      dv.setUint32(34, pixelDataSize, true);
+      dv.setInt32(38, 2835, true); // 72 DPI
+      dv.setInt32(42, 2835, true);
+      dv.setUint32(46, 0, true);
+      dv.setUint32(50, 0, true);
+
+      // Bottom-up BGR pixel rows
+      let dstRow = 54;
+      for (let y = h - 1; y >= 0; y--) {
+        let p = dstRow;
+        const srcRowStart = y * w * 4;
+        for (let x = 0; x < w; x++) {
+          const s = srcRowStart + x * 4;
+          bytes[p++] = rgba[s + 2]; // B
+          bytes[p++] = rgba[s + 1]; // G
+          bytes[p++] = rgba[s];     // R
+        }
+        dstRow += rowStride;
+      }
+
+      return new Blob([buf], { type: "image/bmp" });
+    }
+
+    function canvasToBlobAsync(canvas, mime, quality) {
+      return new Promise(function (resolve) {
+        canvas.toBlob(function (blob) { resolve(blob); }, mime, quality);
+      });
+    }
+
+    /* ============================================================
+       IMAGE DECODING (STANDARD + SVG + LAZY HEIC)
+       ============================================================ */
+    function loadImageFromUrl(url) {
+      return new Promise(function (resolve, reject) {
+        const img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    async function decodeSvgFile(file) {
+      let svgText = await file.text();
+      // Ensure SVG has explicit dimensions if missing so canvas does not render at 0px
+      if (!/<svg[^>]*\bwidth=/i.test(svgText)) {
+        const vbMatch = /viewBox\s*=\s*["']\s*[\d.-]+\s+[\d.-]+\s+([\d.]+)\s+([\d.]+)\s*["']/i.exec(svgText);
+        const w = vbMatch ? Math.max(256, Math.round(parseFloat(vbMatch[1]))) : 1024;
+        const h = vbMatch ? Math.max(256, Math.round(parseFloat(vbMatch[2]))) : 1024;
+        svgText = svgText.replace(/<svg/i, '<svg width="' + w + '" height="' + h + '"');
+      }
+      const svgBlob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(svgBlob);
+      const img = await loadImageFromUrl(url);
+      return { img: img, url: url, origExtLabel: "SVG" };
+    }
+
+    async function decodeAnyFile(file) {
+      if (isSvgFile(file)) {
+        return await decodeSvgFile(file);
+      }
+
+      if (isHeicFile(file)) {
+        // First try native browser decode (supported in some Safari versions), else lazy-load heic2any
+        const rawUrl = URL.createObjectURL(file);
+        try {
+          const nativeImg = await loadImageFromUrl(rawUrl);
+          return { img: nativeImg, url: rawUrl, origExtLabel: "HEIC" };
+        } catch (e) {
+          URL.revokeObjectURL(rawUrl);
+          statusNote.textContent = "Loading local HEIC decoder for " + file.name + "...";
+          const heic2anyFn = await loadHeic2Any();
+          const result = await heic2anyFn({ blob: file, toType: "image/png" });
+          const pngBlob = Array.isArray(result) ? result[0] : result;
+          const decodedUrl = URL.createObjectURL(pngBlob);
+          const img = await loadImageFromUrl(decodedUrl);
+          return { img: img, url: decodedUrl, origExtLabel: "HEIC" };
+        }
+      }
+
+      const url = URL.createObjectURL(file);
+      try {
+        const img = await loadImageFromUrl(url);
+        let label = "IMG";
+        if (file.type && file.type.indexOf("/") > -1) {
+          label = file.type.split("/")[1].toUpperCase();
+        } else {
+          const m = /\.([a-z0-9]+)$/i.exec(file.name);
+          if (m) label = m[1].toUpperCase();
+        }
+        if (label === "JPEG") label = "JPG";
+        if (label === "X-ICON" || label === "VND.MICROSOFT.ICON") label = "ICO";
+        return { img: img, url: url, origExtLabel: label };
+      } catch (err) {
+        URL.revokeObjectURL(url);
+        throw err;
+      }
+    }
+
+    /* ============================================================
+       DRAG-AND-DROP & QUEUE MANAGEMENT
+       ============================================================ */
+    dropZone.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+    dropZone.addEventListener("dragleave", function () {
+      dropZone.classList.remove("dragover");
+    });
+    dropZone.addEventListener("drop", function (e) {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    });
+    imageUpload.addEventListener("change", function (e) {
+      if (e.target.files.length) handleFiles(e.target.files);
+      imageUpload.value = "";
+    });
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList);
+      if (!files.length) return;
+
+      const wasEmpty = itemsQueue.length === 0;
+      let addedCount = 0;
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        try {
+          const decoded = await decodeAnyFile(file);
+          itemsQueue.push({
+            id: "cv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+            name: file.name,
+            baseName: file.name.replace(/\.[^/.]+$/, "") || "image",
+            origSize: file.size,
+            origExtLabel: decoded.origExtLabel,
+            width: decoded.img.naturalWidth || decoded.img.width,
+            height: decoded.img.naturalHeight || decoded.img.height,
+            img: decoded.img,
+            srcUrl: decoded.url,
+            outBlob: null,
+            outPreviewUrl: null,
+            outWidth: decoded.img.naturalWidth || decoded.img.width,
+            outHeight: decoded.img.naturalHeight || decoded.img.height,
+            outFormat: exportFormatSelect.value
+          });
+          addedCount++;
+        } catch (err) {
+          console.error("Failed to load file:", file.name, err);
+          alert("Could not decode " + file.name + ". Make sure it is a valid HEIC, AVIF, WebP, PNG, JPG, SVG, GIF, or BMP image.");
+        }
+      }
+
+      if (!addedCount && !itemsQueue.length) return;
+
+      if (wasEmpty && itemsQueue.length) {
+        activeIndex = 0;
+        const first = itemsQueue[0];
+        exportFileName.value = first.baseName + "_converted";
+
+        // Smart default target format unless the user already clicked a quick chip
+        if (!userPickedFormat) {
+          if (first.origExtLabel === "WEBP" || first.origExtLabel === "HEIC" || first.origExtLabel === "AVIF") {
+            exportFormatSelect.value = "image/jpeg";
+          } else {
+            exportFormatSelect.value = "image/webp";
+          }
+        }
+
+        dropZone.style.display = "none";
+        cvWorkspace.style.display = "grid";
+      }
+
+      updateFormatPanelVisibility();
+      updateDownloadUI();
+      await reconvertAllItems();
+    }
+
+    /* ============================================================
+       CONVERSION PIPELINE
+       ============================================================ */
+    function getSelectedIcoSizes() {
+      const checked = Array.from(document.querySelectorAll(".ico-size-cb:checked"))
+        .map(function (cb) { return parseInt(cb.value, 10); })
+        .sort(function (a, b) { return a - b; });
+      return checked.length ? checked : [16, 32, 48];
+    }
+
+    async function convertSingleItem(item) {
+      const format = exportFormatSelect.value;
+      const quality = (parseInt(qualitySlider.value, 10) || 85) / 100;
+      const scale = (parseInt(scaleSlider.value, 10) || 100) / 100;
+
+      if (item.outPreviewUrl) {
+        URL.revokeObjectURL(item.outPreviewUrl);
+        item.outPreviewUrl = null;
+      }
+
+      if (format === "image/x-icon") {
+        const sizes = getSelectedIcoSizes();
+        const icoRes = await renderMultiSizeIcoBlob(item.img, sizes);
+        item.outBlob = icoRes.blob;
+        item.outPreviewUrl = URL.createObjectURL(icoRes.previewBlob);
+        item.outWidth = sizes[sizes.length - 1];
+        item.outHeight = sizes[sizes.length - 1];
+        item.outFormat = format;
+        item.icoLabel = sizes.map(function (s) { return s + "px"; }).join(", ");
+        return;
+      }
+
+      const outW = Math.max(1, Math.min(12000, Math.round(item.width * scale)));
+      const outH = Math.max(1, Math.min(12000, Math.round(item.height * scale)));
+      const canvas = document.createElement("canvas");
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      if (format === "image/jpeg" || format === "image/bmp") {
+        ctx.fillStyle = bgFillColor.value || "#ffffff";
+        ctx.fillRect(0, 0, outW, outH);
+      }
+
+      ctx.drawImage(item.img, 0, 0, outW, outH);
+
+      let outBlob = null;
+      if (format === "image/bmp") {
+        outBlob = encodeCanvasToBmpBlob(canvas);
+      } else if (format === "image/png") {
+        outBlob = await canvasToBlobAsync(canvas, "image/png");
+      } else {
+        outBlob = await canvasToBlobAsync(canvas, format, quality);
+      }
+
+      item.outBlob = outBlob;
+      item.outPreviewUrl = URL.createObjectURL(outBlob);
+      item.outWidth = outW;
+      item.outHeight = outH;
+      item.outFormat = format;
+    }
+
+    async function reconvertAllItems() {
+      if (!itemsQueue.length) return;
+      const runId = ++convertRunId;
+      statusNote.textContent = "Converting locally...";
+
+      await convertSingleItem(itemsQueue[activeIndex]);
+      if (runId !== convertRunId) return;
+      renderActivePreview();
+
+      for (let i = 0; i < itemsQueue.length; i++) {
+        if (i === activeIndex) continue;
+        if (runId !== convertRunId) return;
+        await new Promise(function (r) { setTimeout(r, 8); });
+        await convertSingleItem(itemsQueue[i]);
+      }
+
+      if (runId !== convertRunId) return;
+      renderBatchQueue();
+      renderActivePreview();
+      statusNote.textContent = "Ready locally (zero uploads)";
+    }
+
+    /* ============================================================
+       UI UPDATES & CONTROLS
+       ============================================================ */
+    function renderActivePreview() {
+      if (!itemsQueue.length) return;
+      const item = itemsQueue[activeIndex];
+      activeFileNameEl.textContent = item.name;
+      if (item.outPreviewUrl) imagePreview.src = item.outPreviewUrl;
+
+      statOriginal.textContent = item.origExtLabel + " | " + formatBytes(item.origSize);
+      dimOriginal.textContent = item.width + " x " + item.height + " px";
+
+      if (item.outBlob) {
+        const outLabel = getShortFormat(item.outFormat);
+        const newSize = item.outBlob.size;
+        let diffText = "";
+        if (newSize < item.origSize) {
+          const pct = Math.round(((item.origSize - newSize) / item.origSize) * 100);
+          diffText = " (-" + pct + "%)";
+          newStatBox.className = "cv-stat-box ready";
+        } else {
+          newStatBox.className = "cv-stat-box larger";
+        }
+
+        statNew.textContent = outLabel + " | " + formatBytes(newSize) + diffText;
+        if (item.outFormat === "image/x-icon") {
+          dimNew.textContent = "Multi-size ICO (" + (item.icoLabel || "16, 32, 48px") + ")";
+        } else {
+          dimNew.textContent = item.outWidth + " x " + item.outHeight + " px";
+        }
+      }
+    }
+
+    function renderBatchQueue() {
+      if (itemsQueue.length <= 1) {
+        batchCard.style.display = "none";
+        return;
+      }
+      batchCard.style.display = "block";
+      batchHeading.textContent = "Batch Queue (" + itemsQueue.length + " Images)";
+      batchList.innerHTML = "";
+
+      let totalOutBytes = 0;
+      itemsQueue.forEach(function (item, idx) {
+        totalOutBytes += item.outBlob ? item.outBlob.size : 0;
+
+        const row = document.createElement("div");
+        row.className = "cv-batch-row" + (idx === activeIndex ? " active" : "");
+
+        const left = document.createElement("div");
+        left.className = "cv-batch-left";
+
+        const thumb = document.createElement("img");
+        thumb.className = "cv-batch-thumb";
+        thumb.src = item.srcUrl;
+        thumb.alt = item.name;
+
+        const info = document.createElement("div");
+        info.className = "cv-batch-info";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "cv-batch-name";
+        nameEl.textContent = item.name;
+
+        const metaEl = document.createElement("span");
+        metaEl.className = "cv-batch-meta";
+        const outSz = item.outBlob ? formatBytes(item.outBlob.size) : "...";
+        metaEl.textContent = item.origExtLabel + " (" + formatBytes(item.origSize) + ") -> " + getShortFormat(item.outFormat) + " (" + outSz + ")";
+
+        info.appendChild(nameEl);
+        info.appendChild(metaEl);
+        left.appendChild(thumb);
+        left.appendChild(info);
+
+        const actions = document.createElement("div");
+        actions.className = "cv-batch-actions";
+
+        const fmtPill = document.createElement("span");
+        fmtPill.className = "cv-fmt-pill";
+        fmtPill.textContent = getShortFormat(item.outFormat);
+
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.className = "cv-row-btn";
+        saveBtn.textContent = "Save";
+        saveBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          downloadSingleItem(item, false);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "cv-row-btn del";
+        delBtn.title = "Remove";
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          removeQueueItem(idx);
+        });
+
+        actions.appendChild(fmtPill);
+        actions.appendChild(saveBtn);
+        actions.appendChild(delBtn);
+
+        row.addEventListener("click", function () {
+          activeIndex = idx;
+          renderBatchQueue();
+          renderActivePreview();
+        });
+
+        row.appendChild(left);
+        row.appendChild(actions);
+        batchList.appendChild(row);
+      });
+
+      batchSummary.textContent = "Total Output: " + formatBytes(totalOutBytes);
+    }
+
+    function removeQueueItem(idx) {
+      const removed = itemsQueue.splice(idx, 1)[0];
+      if (removed) {
+        if (removed.srcUrl) URL.revokeObjectURL(removed.srcUrl);
+        if (removed.outPreviewUrl) URL.revokeObjectURL(removed.outPreviewUrl);
+      }
+      if (!itemsQueue.length) {
+        resetTool();
+        return;
+      }
+      if (activeIndex >= itemsQueue.length) activeIndex = itemsQueue.length - 1;
+      updateDownloadUI();
+      renderBatchQueue();
+      renderActivePreview();
+    }
+
+    function updateFormatPanelVisibility() {
+      const fmt = exportFormatSelect.value;
+      const isLossy = fmt === "image/webp" || fmt === "image/jpeg" || fmt === "image/avif";
+      const isOpaque = fmt === "image/jpeg" || fmt === "image/bmp";
+      const isIco = fmt === "image/x-icon";
+
+      qualityBlock.classList.toggle("disabled", !isLossy);
+      bgFillRow.style.display = isOpaque ? "flex" : "none";
+      icoOptionsBox.style.display = isIco ? "block" : "none";
+      scaleGroup.style.display = isIco ? "none" : "block";
+    }
+
+    function updateDownloadUI() {
+      if (itemsQueue.length > 1) {
+        singleNameWrap.style.display = "none";
+        downloadBtn.textContent = "Download All " + itemsQueue.length + " Files (ZIP)";
+      } else {
+        singleNameWrap.style.display = "block";
+        downloadBtn.textContent = "Download Converted Image";
+      }
+    }
+
+    function applyQuickTarget(mime, qualityVal, btnEl) {
+      userPickedFormat = true;
+      document.querySelectorAll(".cv-quick-chip").forEach(function (c) { c.classList.remove("active"); });
+      if (btnEl) btnEl.classList.add("active");
+      exportFormatSelect.value = mime;
+      qualitySlider.value = String(qualityVal);
+      valQuality.textContent = qualityVal + "%";
+      updateFormatPanelVisibility();
+      if (itemsQueue.length) onControlsChanged();
+    }
+
+    function onFormatChange() {
+      userPickedFormat = true;
+      updateFormatPanelVisibility();
+      onControlsChanged();
+    }
+
+    function setBgFill(hex) {
+      bgFillColor.value = hex;
+      onControlsChanged();
+    }
+
+    function onSliderChange() {
+      valQuality.textContent = qualitySlider.value + "%";
+      valScale.textContent = scaleSlider.value + "%";
+      onControlsChanged();
+    }
+
+    function onControlsChanged() {
+      clearTimeout(convertTimer);
+      convertTimer = setTimeout(reconvertAllItems, 100);
+    }
+
+    function getExt(mime) {
+      if (mime === "image/jpeg") return "jpg";
+      if (mime === "image/png") return "png";
+      if (mime === "image/webp") return "webp";
+      if (mime === "image/x-icon") return "ico";
+      if (mime === "image/bmp") return "bmp";
+      if (mime === "image/avif") return "avif";
+      return "png";
+    }
+
+    function getShortFormat(mime) {
+      return getExt(mime).toUpperCase();
+    }
+
+    function downloadSingleItem(item, useCustomName) {
+      if (!item || !item.outBlob) return;
+      const ext = getExt(item.outFormat);
+      let base = item.baseName + "_converted";
+      if (useCustomName) {
+        const typed = exportFileName.value.trim().replace(/\.[a-z0-9]+$/i, "");
+        if (typed) base = typed;
+      }
+      triggerDownload(item.outBlob, base + "." + ext);
+    }
+
+    async function executeDownload() {
+      if (!itemsQueue.length) return;
+      const ext = getExt(exportFormatSelect.value);
+
+      if (itemsQueue.length === 1) {
+        const item = itemsQueue[0];
+        if (!item.outBlob) await convertSingleItem(item);
+        downloadSingleItem(item, true);
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "tool_action", {
+            tool_slug: "image-converter",
+            action: "convert_single",
+            from_format: item.origExtLabel.toLowerCase(),
+            to_format: ext
+          });
+        }
+        return;
+      }
+
+      downloadBtn.style.display = "none";
+      progressContainer.style.display = "block";
+      progressFill.style.width = "15%";
+      progressText.textContent = "Packaging converted files...";
+
+      try {
+        const zip = new window.JSZip();
+        const usedNames = {};
+
+        for (let i = 0; i < itemsQueue.length; i++) {
+          const item = itemsQueue[i];
+          if (!item.outBlob) await convertSingleItem(item);
+          const pct = Math.round(15 + ((i + 1) / itemsQueue.length) * 70);
+          progressFill.style.width = pct + "%";
+          progressText.textContent = "Adding file " + (i + 1) + " of " + itemsQueue.length + "...";
+
+          let fname = item.baseName + "." + ext;
+          if (usedNames[fname]) {
+            usedNames[fname]++;
+            fname = item.baseName + "_" + usedNames[fname] + "." + ext;
+          } else {
+            usedNames[fname] = 1;
+          }
+          zip.file(fname, item.outBlob);
+        }
+
+        progressFill.style.width = "92%";
+        progressText.textContent = "Building ZIP archive...";
+        const zipBlob = await zip.generateAsync({ type: "blob" });
+        progressFill.style.width = "100%";
+        progressText.textContent = "Download Ready!";
+        triggerDownload(zipBlob, "PrintsJob_Converted_" + ext.toUpperCase() + ".zip");
+
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "tool_action", {
+            tool_slug: "image-converter",
+            action: "convert_batch_zip",
+            image_count: itemsQueue.length,
+            to_format: ext
+          });
+        }
+
+        setTimeout(function () {
+          progressContainer.style.display = "none";
+          downloadBtn.style.display = "inline-flex";
+          progressFill.style.width = "0%";
+        }, 1200);
+      } catch (err) {
+        console.error(err);
+        alert("Could not build the ZIP file. You can still save each converted image individually.");
+        progressContainer.style.display = "none";
+        downloadBtn.style.display = "inline-flex";
+        progressFill.style.width = "0%";
+      }
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    }
+
+    function resetTool() {
+      convertRunId++;
+      itemsQueue.forEach(function (item) {
+        if (item.srcUrl) URL.revokeObjectURL(item.srcUrl);
+        if (item.outPreviewUrl) URL.revokeObjectURL(item.outPreviewUrl);
+      });
+      itemsQueue = [];
+      activeIndex = 0;
+      userPickedFormat = false;
+      cvWorkspace.style.display = "none";
+      dropZone.style.display = "flex";
+      batchCard.style.display = "none";
+      batchList.innerHTML = "";
+      imageUpload.value = "";
+      exportFileName.value = "";
+      scaleSlider.value = "100";
+      valScale.textContent = "100%";
+      qualitySlider.value = "85";
+      valQuality.textContent = "85%";
+      statusNote.textContent = "";
+      updateFormatPanelVisibility();
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return "0 KB";
+      const k = 1024;
+      const sizes = ["Bytes", "KB", "MB"];
+      const i = Math.min(sizes.length - 1, Math.floor(Math.log(bytes) / Math.log(k)));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+    }
+
+    updateFormatPanelVisibility();
+  </script>
+</body>
+</html>
