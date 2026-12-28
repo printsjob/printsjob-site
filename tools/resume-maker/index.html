@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free ATS Resume Builder (No Sign-Up, No Paywall, Pure-Text PDF) | PrintsJob</title>
+  <meta name="description" content="Build a clean, single-column ATS-friendly resume in minutes with zero sign-up, zero watermarks, and zero paywalls. Includes Harvard &amp; Tech templates, A4 &amp; US Letter sizing, auto-save, JSON backup, and instant pure-text PDF export." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111317" />
+  <link rel="canonical" href="https://printsjob.com/tools/resume-maker/" />
+
+  <!-- Root Favicons & Web Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" data-custom-favicon="true" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-custom-favicon="true" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" data-custom-favicon="true" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PrintsJob" />
+  <meta property="og:title" content="Free ATS Resume Builder - No Sign-Up, No Paywall | PrintsJob" />
+  <meta property="og:description" content="Create an ATS-compliant, single-column resume locally in your browser. 5 clean templates, A4 &amp; US Letter support, live ATS checklist, and unlimited free PDF exports." />
+  <meta property="og:url" content="https://printsjob.com/tools/resume-maker/" />
+  <meta property="og:image" content="https://printsjob.com/android-chrome-512x512.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Zero-Flash Dark Mode Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+  <link rel="stylesheet" href="/static/tool-kit.css" />
+
+  <style id="dynamicPageStyle">
+    @page { size: A4; margin: 16mm; }
+  </style>
+
+  <style>
+    /* Wider container for comfortable side-by-side editing + live preview */
+    .rm-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Utility Action Bar */
+    .rm-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .rm-toolbar-left,
+    .rm-toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .rm-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+    }
+    .rm-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+    }
+    .rm-status-pill.dirty .rm-status-dot { background: #f59e0b; }
+
+    .rm-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .rm-mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .rm-mini-btn.danger:hover { border-color: #ef4444; color: #ef4444; }
+    .rm-mini-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .rm-mini-btn.primary:hover { opacity: 0.92; color: #ffffff; }
+
+    /* Mobile Edit / Preview Switcher */
+    .rm-mobile-tabs {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      position: sticky;
+      top: 68px;
+      z-index: 30;
+      background: var(--bg);
+      padding: 8px 0;
+      margin-bottom: 12px;
+    }
+    .rm-mobile-tab {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rm-mobile-tab.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    /* Main Split Workspace */
+    .rm-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+
+    /* Left Column: Editor */
+    .rm-editor-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .rm-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .rm-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rm-card-head h2 {
+      font-size: 0.98rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rm-card-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .rm-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .rm-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .rm-field { margin-bottom: 12px; }
+    .rm-field:last-child { margin-bottom: 0; }
+    .rm-field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .rm-field input,
+    .rm-field select,
+    .rm-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      transition: border-color 0.15s ease;
+    }
+    .rm-field input:focus,
+    .rm-field select:focus,
+    .rm-field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .rm-field textarea { resize: vertical; min-height: 82px; }
+    .rm-hint {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+
+    /* Color Swatches */
+    .rm-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .rm-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .rm-swatch:hover { transform: scale(1.1); }
+    .rm-swatch.active {
+      box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+    }
+
+    /* ATS Readiness Meter */
+    .rm-ats-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .rm-ats-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .rm-ats-score { color: var(--accent); font-size: 1rem; }
+    .rm-ats-bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .rm-ats-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .rm-ats-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .rm-check-chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+    }
+    .rm-check-chip.pass {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #16a34a;
+      background: rgba(34, 197, 94, 0.08);
+    }
+    [data-theme="dark"] .rm-check-chip.pass { color: #4ade80; }
+
+    /* Section Order Manager */
+    .rm-section-order {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .rm-sec-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .rm-sec-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rm-sec-left input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+    .rm-sec-btns {
+      display: flex;
+      gap: 4px;
+    }
+    .rm-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rm-icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .rm-icon-btn.del:hover { border-color: #ef4444; color: #ef4444; }
+
+    /* Dynamic Entry Cards (Experience, Projects, Education) */
+    .rm-entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .rm-entry {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .rm-entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .rm-entry-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Action Verb Helper Chips */
+    .rm-verb-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .rm-verb-chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .rm-verb-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Export Box Inside Form */
+    .rm-export-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .rm-print-tip {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 10px 0 0;
+      line-height: 1.5;
+    }
+
+    /* Right Column: Sticky Live Preview */
+    .rm-preview-col {
+      position: sticky;
+      top: 78px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .rm-preview-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .rm-page-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+    .rm-page-badge.warn {
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #d97706;
+    }
+    [data-theme="dark"] .rm-page-badge.warn { color: #fbbf24; }
+
+    .rm-preview-stage {
+      background: #1f2430;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 14px;
+      max-height: calc(100vh - 155px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .rm-sheet-scaler {
+      position: relative;
+      transform-origin: top center;
+    }
+
+    /* ============================================================
+       PURE-TEXT ATS RESUME SHEET (ALWAYS WHITE, PRINT-READY)
+       ============================================================ */
+    .resume-sheet {
+      --cv-accent: #111111;
+      --cv-font-size: 10.5pt;
+      --cv-line-height: 1.4;
+      --cv-pad: 16.5mm;
+      background: #ffffff;
+      color: #111111;
+      width: 210mm;
+      min-height: 297mm;
+      padding: var(--cv-pad);
+      box-sizing: border-box;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+      font-size: var(--cv-font-size);
+      line-height: var(--cv-line-height);
+      text-align: left;
+      -webkit-font-smoothing: antialiased;
+    }
+    .resume-sheet.paper-letter {
+      width: 215.9mm;
+      min-height: 279.4mm;
+    }
+    .resume-sheet * { box-sizing: border-box; }
+
+    .cv-header {
+      text-align: center;
+      margin-bottom: 12pt;
+    }
+    .cv-name {
+      font-size: 21pt;
+      font-weight: 700;
+      color: var(--cv-accent);
+      line-height: 1.15;
+      margin: 0 0 3pt;
+      letter-spacing: 0.02em;
+    }
+    .cv-headline {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #374151;
+      margin: 0 0 5pt;
+    }
+    .cv-contact {
+      font-size: 9.3pt;
+      color: #333333;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4pt 8pt;
+      line-height: 1.35;
+    }
+    .cv-contact a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .cv-sep { color: #888888; }
+
+    .cv-section {
+      margin-top: 11pt;
+    }
+    .cv-section-title {
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cv-accent);
+      border-bottom: 1pt solid var(--cv-accent);
+      padding-bottom: 2.5pt;
+      margin: 0 0 6pt;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .cv-item {
+      margin-bottom: 8pt;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .cv-item:last-child { margin-bottom: 0; }
+    .cv-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10pt;
+      font-weight: 700;
+      color: #111111;
+      font-size: 10.4pt;
+    }
+    .cv-item-date {
+      font-weight: 600;
+      font-size: 9.4pt;
+      color: #333333;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cv-item-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10pt;
+      font-style: italic;
+      font-size: 9.6pt;
+      color: #333333;
+      margin-bottom: 3pt;
+    }
+    .cv-item-link {
+      font-style: normal;
+      font-size: 9pt;
+      color: var(--cv-accent);
+      text-decoration: none;
+    }
+    .cv-body {
+      margin: 0;
+      color: #1a1a1a;
+    }
+    .cv-body p {
+      margin: 0 0 3.5pt;
+    }
+    .cv-body p:last-child { margin-bottom: 0; }
+    .cv-body ul {
+      margin: 2.5pt 0 0;
+      padding-left: 14pt;
+      list-style-type: disc;
+    }
+    .cv-body li {
+      margin-bottom: 2.8pt;
+      padding-left: 1pt;
+    }
+    .cv-body li:last-child { margin-bottom: 0; }
+    .cv-skill-row {
+      margin-bottom: 3pt;
+    }
+    .cv-skill-row:last-child { margin-bottom: 0; }
+
+    /* ---- 5 ATS-SAFE TEMPLATES ---- */
+    /* 1. Harvard / Ivy League */
+    .tpl-harvard { font-family: "Times New Roman", Georgia, Times, serif; }
+    .tpl-harvard .cv-name { font-size: 22pt; text-transform: uppercase; letter-spacing: 0.04em; }
+    .tpl-harvard .cv-section-title { font-variant: small-caps; letter-spacing: 0.06em; }
+
+    /* 2. Jake's Tech / Engineering (Overleaf-Inspired Compact) */
+    .tpl-tech { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; }
+    .tpl-tech .cv-header { margin-bottom: 9pt; }
+    .tpl-tech .cv-name { font-size: 20pt; letter-spacing: -0.01em; }
+    .tpl-tech .cv-section { margin-top: 9pt; }
+    .tpl-tech .cv-section-title { font-size: 10.6pt; border-bottom: 0.9pt solid var(--cv-accent); padding-bottom: 2pt; margin-bottom: 5pt; }
+    .tpl-tech .cv-item { margin-bottom: 6.5pt; }
+
+    /* 3. Modern Corporate */
+    .tpl-modern { font-family: "Inter", "Segoe UI", Arial, sans-serif; }
+    .tpl-modern .cv-header { text-align: left; border-bottom: 2pt solid var(--cv-accent); padding-bottom: 9pt; margin-bottom: 12pt; }
+    .tpl-modern .cv-contact { justify-content: flex-start; }
+    .tpl-modern .cv-name { font-size: 22pt; letter-spacing: -0.02em; }
+    .tpl-modern .cv-section-title { font-size: 11pt; border-bottom: 1pt solid #d1d5db; padding-bottom: 3pt; }
+
+    /* 4. Executive Serif */
+    .tpl-executive { font-family: Georgia, "Times New Roman", serif; }
+    .tpl-executive .cv-header { border-top: 2pt solid var(--cv-accent); border-bottom: 1pt solid var(--cv-accent); padding: 10pt 0; margin-bottom: 12pt; }
+    .tpl-executive .cv-section-title { text-align: center; border-bottom: none; padding-bottom: 2pt; }
+    .tpl-executive .cv-section-title::after {
+      content: "";
+      display: block;
+      width: 34pt;
+      height: 1.5pt;
+      background: var(--cv-accent);
+      margin: 3pt auto 0;
+    }
+
+    /* 5. Minimalist Accent */
+    .tpl-minimal { font-family: "Inter", Verdana, Arial, sans-serif; }
+    .tpl-minimal .cv-header { text-align: left; margin-bottom: 12pt; }
+    .tpl-minimal .cv-contact { justify-content: flex-start; }
+    .tpl-minimal .cv-section-title {
+      border-bottom: none;
+      border-left: 3.5pt solid var(--cv-accent);
+      padding: 1pt 0 1pt 7pt;
+      background: #f8fafc;
+    }
+
+    /* Toast Notice */
+    .rm-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 250;
+    }
+    .rm-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Comparison Table Inside Article */
+    .rm-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .rm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 520px;
+    }
+    .rm-table th,
+    .rm-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .rm-table th { background: var(--surface-soft); color: var(--text); font-weight: 700; }
+    .rm-table td { color: var(--muted); }
+    .rm-table tr:last-child td { border-bottom: none; }
+    .rm-table td:nth-child(2) { color: var(--text); font-weight: 600; }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 1080px) {
+      .rm-mobile-tabs { display: grid; }
+      .rm-workspace { grid-template-columns: 1fr; }
+      .rm-preview-col { position: static; }
+      .rm-preview-stage { max-height: none; }
+      .rm-workspace[data-mobile-view="edit"] .rm-preview-col { display: none; }
+      .rm-workspace[data-mobile-view="preview"] .rm-editor-col { display: none; }
+    }
+
+    /* ============================================================
+       BULLETPROOF NATIVE VECTOR PDF PRINT ENGINE (MULTI-PAGE SAFE)
+       ============================================================ */
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #111111 !important;
+        overflow: visible !important;
+        height: auto !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #site-header-slot,
+      #site-footer-slot,
+      #pjSiteHeader,
+      .site-footer,
+      .tool-breadcrumb,
+      .tool-hero,
+      .rm-toolbar,
+      .rm-mobile-tabs,
+      .rm-editor-col,
+      .rm-preview-bar,
+      .tool-related,
+      .tool-content-card,
+      .rm-toast {
+        display: none !important;
+      }
+      .rm-shell,
+      .tool-page,
+      .rm-workspace,
+      .rm-preview-col,
+      .rm-preview-stage,
+      .rm-sheet-scaler {
+        display: block !important;
+        position: static !important;
+        max-width: none !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        transform: none !important;
+      }
+      .resume-sheet,
+      .resume-sheet.paper-letter {
+        width: 100% !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+
+  <!-- WebApplication + HowTo + BreadcrumbList + FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PrintsJob Free ATS Resume Builder",
+        "url": "https://printsjob.com/tools/resume-maker/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "100% free ATS resume builder with zero sign-up, zero paywall, and zero watermarks",
+          "5 single-column ATS templates including Harvard Classic and Tech Engineering",
+          "A4 and US Letter page sizes with safe 0.5 to 0.85 inch margin presets",
+          "Pure selectable text PDF export that parses cleanly on Workday, Taleo, and Greenhouse",
+          "Automatic local browser saving plus portable JSON export and import",
+          "Accidental tab-close protection warning before leaving an edited draft",
+          "Section reordering, categorized skills formatting, and live ATS readiness checklist"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free browser-local ATS resume builder with 5 single-column templates, A4 and US Letter formatting, section reordering, auto-save, JSON backup, and unlimited pure-text PDF downloads."
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Build and Download an ATS-Friendly Resume PDF for Free",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Pick an ATS template and paper size",
+            "text": "Select a single-column template such as Harvard Classic or Tech Engineering, and choose A4 for international jobs or US Letter for United States and Canada applications."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Enter your details and achievement bullets",
+            "text": "Fill in contact info, work experience, projects, education, and skills. Start achievement lines with hyphens to create clean bullets and wrap key numbers in double asterisks to bold metrics."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Check the live ATS checklist and export PDF",
+            "text": "Review the live preview and ATS readiness indicators, then click Download PDF Resume and choose Save as PDF in the print dialog for a pure selectable text PDF."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://printsjob.com/" },
+          { "@type": "ListItem", "position": 2, "name": "All Utility Tools", "item": "https://printsjob.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "ATS Resume Maker", "item": "https://printsjob.com/tools/resume-maker/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this ATS resume builder really free without a paywall at download?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PrintsJob never asks for a credit card, free trial, or account sign-up to download your resume. All 5 templates, layout controls, JSON backups, and unlimited PDF exports are completely free with no watermarks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my personal details uploaded or stored on your servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your resume is built locally inside your browser. Drafts auto-save only to your device localStorage, and you can export a portable JSON file to back up or move your resume between devices."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does PrintsJob use native Save as PDF instead of image-based PDF libraries?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Image-based PDF scripts turn your resume into flat screenshots that applicant tracking systems cannot read. Native browser PDF export creates a crisp, lightweight pure-text PDF where every word is selectable and links stay clickable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I choose A4 or US Letter paper size?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose US Letter (8.5 x 11 inches) when applying to jobs in the United States or Canada. Choose A4 (210 x 297 mm) for India, the United Kingdom, Europe, Australia, and most other countries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I remove the date and URL from the top and bottom of the exported PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When the browser print dialog opens after clicking Download PDF Resume, expand More Settings and uncheck Headers and footers. Also keep Background graphics checked if you use the Minimalist template."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I accidentally close the browser tab while filling out my resume?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Two safety layers protect your work. First, the browser shows a Leave or Cancel warning whenever you have unexported edits. Second, your draft auto-saves locally on your device so reopening the page restores your resume automatically."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="rm-shell tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/tools/">All Utility Tools</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">ATS Resume Maker</span>
+    </nav>
+
+    <div class="tool-hero">
+      <span class="pill"><span class="pill-dot"></span> 100% Free &amp; Browser-Local - Zero Sign-Up, Zero Paywall, Pure-Text PDF</span>
+      <h1>Free ATS Resume Builder</h1>
+      <p class="tool-lead">
+        Create a clean, single-column resume that parses cleanly on Workday, Taleo, Greenhouse, and Lever. Customize fonts, margins, A4 or US Letter sizing, and section order with auto-save, accidental tab-close protection, and instant watermark-free PDF export.
+      </p>
+    </div>
+
+    <!-- Top Action Bar -->
+    <div class="rm-toolbar" role="region" aria-label="Resume tools and backup actions">
+      <div class="rm-toolbar-left">
+        <span class="rm-status-pill" id="saveStatusPill">
+          <span class="rm-status-dot"></span>
+          <span id="saveStatusText">Auto-save ready (local browser)</span>
+        </span>
+      </div>
+      <div class="rm-toolbar-right">
+        <button type="button" class="rm-mini-btn" onclick="loadSampleResume()">Load Sample Resume</button>
+        <button type="button" class="rm-mini-btn" onclick="exportJsonBackup()">Export JSON</button>
+        <button type="button" class="rm-mini-btn" onclick="document.getElementById('jsonImportInput').click()">Import JSON</button>
+        <input type="file" id="jsonImportInput" accept="application/json,.json" style="display:none;" onchange="importJsonBackup(event)" />
+        <button type="button" class="rm-mini-btn danger" onclick="resetAllData()">Reset</button>
+        <button type="button" class="rm-mini-btn primary" onclick="downloadPdfResume()">Download PDF</button>
+      </div>
+    </div>
+
+    <!-- Mobile Sticky Switcher -->
+    <div class="rm-mobile-tabs" role="tablist" aria-label="Editor and preview switch">
+      <button type="button" class="rm-mobile-tab active" id="tabEditBtn" onclick="setMobileView('edit')">Edit Details</button>
+      <button type="button" class="rm-mobile-tab" id="tabPreviewBtn" onclick="setMobileView('preview')">Live Preview</button>
+    </div>
+
+    <div class="rm-workspace" id="rmWorkspace" data-mobile-view="edit">
+      <!-- LEFT COLUMN: EDITOR -->
+      <div class="rm-editor-col" id="mainForm">
+
+        <!-- Live ATS Readiness Card -->
+        <section class="rm-card" aria-label="Live ATS Readiness Checker">
+          <div class="rm-ats-box">
+            <div class="rm-ats-top">
+              <span>ATS Structure &amp; Completeness Check</span>
+              <span class="rm-ats-score" id="atsScoreText">0 / 100</span>
+            </div>
+            <div class="rm-ats-bar"><div class="rm-ats-fill" id="atsScoreFill"></div></div>
+            <div class="rm-ats-checks" id="atsChecksList"></div>
+          </div>
+        </section>
+
+        <!-- Design & Layout Controls -->
+        <section class="rm-card" aria-label="Template and formatting settings">
+          <div class="rm-card-head">
+            <h2>1. Template &amp; Page Formatting</h2>
+            <span class="rm-card-sub">Single-column ATS safe</span>
+          </div>
+
+          <div class="rm-grid-2">
+            <div class="rm-field">
+              <label for="cfgTemplate">Resume Template</label>
+              <select id="cfgTemplate" onchange="handleStyleChange()">
+                <option value="tpl-harvard">1. Harvard / Ivy League (Classic Serif)</option>
+                <option value="tpl-tech">2. Tech / Engineering (Compact Sans)</option>
+                <option value="tpl-modern">3. Modern Corporate (Left Header)</option>
+                <option value="tpl-executive">4. Executive Serif (Senior Roles)</option>
+                <option value="tpl-minimal">5. Minimalist Clean (Accent Bar)</option>
+              </select>
+            </div>
+
+            <div class="rm-field">
+              <label for="cfgPaper">Paper Size</label>
+              <select id="cfgPaper" onchange="handleStyleChange()">
+                <option value="a4">A4 (210 x 297 mm - India / UK / Global)</option>
+                <option value="letter">US Letter (8.5 x 11 in - US / Canada)</option>
+              </select>
+            </div>
+
+            <div class="rm-field">
+              <label for="cfgMargin">Page Margins (All 4 Sides)</label>
+              <select id="cfgMargin" onchange="handleStyleChange()">
+                <option value="12.7">Compact (0.5 in - Fit 1 Page)</option>
+                <option value="16.5" selected>Standard (0.65 in - Recommended)</option>
+                <option value="21.6">Wide (0.85 in - Generous Space)</option>
+              </select>
+            </div>
+
+            <div class="rm-field">
+              <label for="cfgFontSize"><span>Body Font Size</span> <span id="fontSizeVal">10.5pt</span></label>
+              <input type="range" id="cfgFontSize" min="9.5" max="12" step="0.5" value="10.5" oninput="handleStyleChange()" />
+            </div>
+
+            <div class="rm-field">
+              <label for="cfgLineHeight">Line Spacing</label>
+              <select id="cfgLineHeight" onchange="handleStyleChange()">
+                <option value="1.25">Compact (1.25)</option>
+                <option value="1.4" selected>Balanced (1.40)</option>
+                <option value="1.55">Relaxed (1.55)</option>
+              </select>
+            </div>
+
+            <div class="rm-field">
+              <label>Accent Color</label>
+              <div class="rm-swatches" id="accentSwatches">
+                <button type="button" class="rm-swatch active" data-color="#111111" style="background:#111111;" title="Classic Black" onclick="setAccent('#111111', this)"></button>
+                <button type="button" class="rm-swatch" data-color="#1e3a8a" style="background:#1e3a8a;" title="Executive Navy" onclick="setAccent('#1e3a8a', this)"></button>
+                <button type="button" class="rm-swatch" data-color="#334155" style="background:#334155;" title="Slate Charcoal" onclick="setAccent('#334155', this)"></button>
+                <button type="button" class="rm-swatch" data-color="#14532d" style="background:#14532d;" title="Forest Green" onclick="setAccent('#14532d', this)"></button>
+                <button type="button" class="rm-swatch" data-color="#7f1d1d" style="background:#7f1d1d;" title="Deep Burgundy" onclick="setAccent('#7f1d1d', this)"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section Order & Visibility -->
+        <section class="rm-card" aria-label="Section order and visibility">
+          <div class="rm-card-head">
+            <h2>2. Section Order &amp; Visibility</h2>
+            <span class="rm-card-sub">Freshers: move Education up</span>
+          </div>
+          <div class="rm-section-order" id="sectionOrderList"></div>
+        </section>
+
+        <!-- Personal Information -->
+        <section class="rm-card" aria-label="Personal information">
+          <div class="rm-card-head">
+            <h2>3. Personal &amp; Contact Information</h2>
+            <span class="rm-card-sub">Body text (never hidden in header)</span>
+          </div>
+          <div class="rm-grid-2">
+            <div class="rm-field">
+              <label for="inp-name">Full Name</label>
+              <input type="text" id="inp-name" placeholder="e.g. Aarav Sharma" />
+            </div>
+            <div class="rm-field">
+              <label for="inp-headline">Target Job Title (Optional)</label>
+              <input type="text" id="inp-headline" placeholder="e.g. Full-Stack Software Engineer" />
+            </div>
+            <div class="rm-field">
+              <label for="inp-email">Email Address</label>
+              <input type="email" id="inp-email" placeholder="aarav.sharma@email.com" />
+            </div>
+            <div class="rm-field">
+              <label for="inp-phone">Phone Number</label>
+              <input type="text" id="inp-phone" placeholder="+1 (555) 234-5678" />
+            </div>
+            <div class="rm-field">
+              <label for="inp-location">Location (City, State/Country)</label>
+              <input type="text" id="inp-location" placeholder="Austin, TX" />
+            </div>
+            <div class="rm-field">
+              <label for="inp-linkedin">LinkedIn URL</label>
+              <input type="text" id="inp-linkedin" placeholder="linkedin.com/in/aaravsharma" />
+            </div>
+          </div>
+          <div class="rm-field" style="margin-top:12px;">
+            <label for="inp-portfolio">GitHub / Portfolio URL (Optional)</label>
+            <input type="text" id="inp-portfolio" placeholder="github.com/aaravsharma" />
+          </div>
+        </section>
+
+        <!-- Professional Summary -->
+        <section class="rm-card" aria-label="Professional summary">
+          <div class="rm-card-head">
+            <h2>4. Professional Summary</h2>
+            <span class="rm-card-sub">2 to 4 crisp lines</span>
+          </div>
+          <div class="rm-field">
+            <label for="inp-summary">Summary</label>
+            <textarea id="inp-summary" rows="3" placeholder="Results-focused Software Engineer with 3+ years of experience building scalable web apps. Reduced API latency by **38%** and led migrations serving 250k+ monthly users."></textarea>
+            <span class="rm-hint">Tip: Wrap key achievements in <code>**double asterisks**</code> to bold metrics cleanly.</span>
+          </div>
+        </section>
+
+        <!-- Work Experience -->
+        <section class="rm-card" aria-label="Work experience">
+          <div class="rm-card-head">
+            <h2>5. Work Experience</h2>
+            <span class="rm-card-sub">Start lines with - for bullets</span>
+          </div>
+          <div class="rm-verb-bar" aria-label="Click to copy strong action verbs">
+            <span style="font-size:0.74rem;color:var(--muted);font-weight:700;align-self:center;margin-right:2px;">Action verbs:</span>
+            <button type="button" class="rm-verb-chip" onclick="copyVerb('Built')">Built</button>
+            <button type="button" class="rm-verb-chip" onclick="copyVerb('Architected')">Architected</button>
+            <button type="button" class="rm-verb-chip" onclick="copyVerb('Reduced')">Reduced</button>
+            <button type="button" class="rm-verb-chip" onclick="copyVerb('Automated')">Automated</button>
+            <button type="button" class="rm-verb-chip" onclick="copyVerb('Led')">Led</button>
+            <button type="button" class="rm-verb-chip" onclick="copyVerb('Increased')">Increased</button>
+            <button type="button" class="rm-verb-chip" onclick="copyVerb('Optimized')">Optimized</button>
+            <button type="button" class="rm-verb-chip" onclick="copyVerb('Delivered')">Delivered</button>
+          </div>
+          <div class="rm-entry-list" id="expWrapper"></div>
+          <button type="button" class="tool-btn tool-btn-outline" onclick="addExperienceEntry()">+ Add Work Experience</button>
+        </section>
+
+        <!-- Projects -->
+        <section class="rm-card" aria-label="Projects and portfolio">
+          <div class="rm-card-head">
+            <h2>6. Projects</h2>
+            <span class="rm-card-sub">High impact for tech &amp; freshers</span>
+          </div>
+          <div class="rm-entry-list" id="projWrapper"></div>
+          <button type="button" class="tool-btn tool-btn-outline" onclick="addProjectEntry()">+ Add Project</button>
+        </section>
+
+        <!-- Education -->
+        <section class="rm-card" aria-label="Education">
+          <div class="rm-card-head">
+            <h2>7. Education</h2>
+            <span class="rm-card-sub">Degrees, GPA &amp; coursework</span>
+          </div>
+          <div class="rm-entry-list" id="eduWrapper"></div>
+          <button type="button" class="tool-btn tool-btn-outline" onclick="addEducationEntry()">+ Add Education</button>
+        </section>
+
+        <!-- Core Skills -->
+        <section class="rm-card" aria-label="Core skills">
+          <div class="rm-card-head">
+            <h2>8. Skills</h2>
+            <span class="rm-card-sub">Plain or categorized lines</span>
+          </div>
+          <div class="rm-field">
+            <label for="inp-skills">Technical &amp; Domain Skills</label>
+            <textarea id="inp-skills" rows="4" placeholder="Languages: Python, JavaScript, TypeScript, SQL&#10;Frameworks: React, Node.js, FastAPI, Tailwind CSS&#10;Tools &amp; Cloud: Git, Docker, AWS, Cloudflare Workers, PostgreSQL"></textarea>
+            <span class="rm-hint">Put <code>Category: item 1, item 2</code> on separate lines to bold each category automatically, or paste a simple comma-separated list.</span>
+          </div>
+        </section>
+
+        <!-- Certifications / Custom Section -->
+        <section class="rm-card" aria-label="Certifications or custom section">
+          <div class="rm-card-head">
+            <h2>9. Certifications / Custom Section</h2>
+            <span class="rm-card-sub">Awards, Languages, Publications</span>
+          </div>
+          <div class="rm-field">
+            <label for="inp-custom-title">Section Heading</label>
+            <input type="text" id="inp-custom-title" placeholder="e.g. Certifications &amp; Awards" />
+          </div>
+          <div class="rm-field">
+            <label for="inp-custom-desc">Section Details</label>
+            <textarea id="inp-custom-desc" rows="3" placeholder="- AWS Certified Solutions Architect (Associate)&#10;- Google Analytics 4 Certification&#10;- Languages: English (Fluent), Hindi (Native)"></textarea>
+          </div>
+        </section>
+
+        <!-- Export Box -->
+        <section class="rm-card" aria-label="Download PDF resume">
+          <div class="rm-export-box">
+            <button type="button" class="tool-btn tool-btn-primary" onclick="downloadPdfResume()">Download Pure-Text PDF Resume</button>
+            <p class="rm-print-tip">
+              <strong>2-Second Print Tip:</strong> In the print popup, set Destination to <strong>Save as PDF</strong>, open <strong>More settings</strong>, and uncheck <strong>Headers and footers</strong> so no browser date or URL appears on your resume.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: STICKY LIVE PREVIEW -->
+      <aside class="rm-preview-col" aria-label="Live ATS resume preview">
+        <div class="rm-preview-bar">
+          <span id="previewMeta">Live Preview (A4 - Standard Margins)</span>
+          <span class="rm-page-badge" id="pageCountBadge">~1 Page</span>
+        </div>
+        <div class="rm-preview-stage" id="previewStage">
+          <div class="rm-sheet-scaler" id="sheetScaler">
+            <div class="resume-sheet tpl-harvard" id="resume-document">
+              <div class="cv-header">
+                <div class="cv-name" id="out-name">YOUR NAME</div>
+                <div class="cv-headline" id="out-headline" style="display:none;"></div>
+                <div class="cv-contact" id="out-contact">
+                  <span>your.email@example.com</span>
+                  <span class="cv-sep">|</span>
+                  <span>+1 (555) 000-0000</span>
+                  <span class="cv-sep">|</span>
+                  <span>City, Country</span>
+                </div>
+              </div>
+              <div id="cvDynamicSections"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related Tools Strip -->
+    <section class="tool-related" aria-label="Related Document Tools">
+      <h2>Related Career &amp; PDF Tools</h2>
+      <div class="tool-related-grid">
+        <a class="tool-related-link" href="/tools/merge-pdf/"><span>Merge PDF</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/split-pdf/"><span>Split PDF</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/image-to-pdf/"><span>Image to PDF</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/word-counter/"><span>Word Counter</span><span>&rarr;</span></a>
+      </div>
+    </section>
+
+    <!-- SEO & GEO Guide Content -->
+    <article class="tool-content-card">
+      <h2>How to Build an ATS-Friendly Resume That Passes Screening</h2>
+      <p>
+        Applicant Tracking Systems (ATS) such as Workday, Taleo, Greenhouse, and iCIMS extract plain text from your resume before recruiters filter candidates by role, skills, and dates. Two-column sidebars, skill progress bars, photos, and image-exported PDFs frequently scramble reading order or drop contact details completely. PrintsJob generates a strict single-column, selectable pure-text PDF so both software parsers and hiring managers read every line accurately.
+      </p>
+
+      <h2>2026-2027 ATS Resume Formatting Standards (Built Into This Tool)</h2>
+      <div class="rm-table-wrap">
+        <table class="rm-table">
+          <thead>
+            <tr>
+              <th>Formatting Element</th>
+              <th>PrintsJob ATS-Safe Default</th>
+              <th>What to Avoid</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Page Layout</td>
+              <td>Strict single-column reading flow</td>
+              <td>Two-column sidebars, tables, floating text boxes</td>
+            </tr>
+            <tr>
+              <td>Margins (All 4 Sides)</td>
+              <td>0.5 in to 0.85 in (default 0.65 in)</td>
+              <td>Margins under 0.5 in (causes print/OCR clipping)</td>
+            </tr>
+            <tr>
+              <td>Body Font Size</td>
+              <td>10pt to 12pt (default 10.5pt)</td>
+              <td>Below 9pt text or decorative display fonts</td>
+            </tr>
+            <tr>
+              <td>Paper Dimensions</td>
+              <td>US Letter (US/Canada) or A4 (India/UK/Global)</td>
+              <td>Mismatched sheet scaling that breaks onto blank pages</td>
+            </tr>
+            <tr>
+              <td>File Output Type</td>
+              <td>Pure selectable text PDF (native vector engine)</td>
+              <td>Flat image PDFs, screenshots, or heavy Canva graphics</td>
+            </tr>
+            <tr>
+              <td>Section Headings</td>
+              <td>Standard names (Work Experience, Education, Skills)</td>
+              <td>Vague creative titles ("My Story", "Toolkit")</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Why Job Seekers Pick PrintsJob Over Paywalled Builders</h2>
+      <div class="rm-table-wrap">
+        <table class="rm-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>PrintsJob Resume Maker</th>
+              <th>Typical Paid Resume Builders</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Download Cost</td>
+              <td>100% Free Forever (Zero Paywall)</td>
+              <td>Often locks PDF behind a paid trial after editing</td>
+            </tr>
+            <tr>
+              <td>Account Required</td>
+              <td>None (Start &amp; export instantly)</td>
+              <td>Requires email sign-up before download</td>
+            </tr>
+            <tr>
+              <td>Data Privacy</td>
+              <td>100% local in browser + portable JSON backup</td>
+              <td>Stored on third-party servers</td>
+            </tr>
+            <tr>
+              <td>Accidental Close Safety</td>
+              <td>Leave/Cancel warning + automatic local draft save</td>
+              <td>Lost edits if session expires without login</td>
+            </tr>
+            <tr>
+              <td>Watermark &amp; Limits</td>
+              <td>Zero watermarks, unlimited edits &amp; exports</td>
+              <td>Watermarked or limited to plain .txt on free tier</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Practical Tips for Writing Higher-Converting Resume Bullets</h2>
+      <ul>
+        <li><strong>Lead with Action + Impact + Metric:</strong> Replace passive phrases like "Responsible for managing reports" with measurable outcomes such as "Automated weekly SQL reporting, cutting manual prep time by <strong>6 hours per week</strong>."</li>
+        <li><strong>Order sections around your strongest proof:</strong> Fresh graduates and career switchers should move <strong>Education</strong> and <strong>Projects</strong> above Work Experience using the Section Order controls. Experienced candidates should lead with Summary and Work Experience.</li>
+        <li><strong>Group technical skills by category:</strong> Formatting skills as <code>Languages: Python, SQL</code> and <code>Cloud: AWS, Docker</code> helps recruiters scan your stack in under 5 seconds.</li>
+        <li><strong>Save a master JSON copy:</strong> Click <strong>Export JSON</strong> after finishing your base resume so you can reload it later and tailor keywords for each job description in under two minutes.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Is this ATS resume builder really free without a paywall at download?</h3>
+      <p>Yes. There is no credit card screen, no trial auto-renewal, no watermark, and no account sign-up wall. Every template, layout control, JSON export, and PDF download is completely free.</p>
+
+      <h3>Are my personal details uploaded or stored on your servers?</h3>
+      <p>No. Everything runs locally inside your browser. Your resume draft auto-saves only in your own browser storage, and your name, phone number, email, and job history are never sent to external servers.</p>
+
+      <h3>Why does PrintsJob use native Save as PDF instead of image-based PDF libraries?</h3>
+      <p>Canvas-based PDF libraries convert your document into pictures, making text unselectable and unreadable to ATS software. Native browser PDF export outputs pure vector text with crisp fonts and clickable LinkedIn, GitHub, and portfolio links.</p>
+
+      <h3>Should I choose A4 or US Letter paper size?</h3>
+      <p>Pick <strong>US Letter (8.5 x 11 in)</strong> for applications in the United States and Canada. Pick <strong>A4 (210 x 297 mm)</strong> for India, the United Kingdom, Europe, Australia, and other international employers.</p>
+
+      <h3>How do I remove the date and URL from the top and bottom of the exported PDF?</h3>
+      <p>In the browser Print dialog after clicking <strong>Download PDF</strong>, click <strong>More settings</strong> and uncheck <strong>Headers and footers</strong>. Keep <strong>Background graphics</strong> enabled if you use the Minimalist template.</p>
+
+      <h3>What happens if I accidentally close the browser tab while filling out my resume?</h3>
+      <p>Two safeguards protect your progress. First, as soon as you have unexported edits, your browser displays a native <strong>Leave or Cancel</strong> warning before closing or refreshing the tab. Second, your draft auto-saves continuously in local browser storage so reopening the page restores your fields automatically.</p>
+    </article>
+  </main>
+
+  <div id="rmToast" class="rm-toast" role="status" aria-live="polite"></div>
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+
+  <script>
+    const DRAFT_STORAGE_KEY = "pj_resume_builder_draft_v2";
+    const DEFAULT_SECTIONS = [
+      { id: "summary", label: "Professional Summary", visible: true },
+      { id: "experience", label: "Work Experience", visible: true },
+      { id: "projects", label: "Projects", visible: true },
+      { id: "education", label: "Education", visible: true },
+      { id: "skills", label: "Skills", visible: true },
+      { id: "custom", label: "Certifications / Custom", visible: true }
+    ];
+
+    const ACTION_VERBS = [
+      "built","developed","architected","designed","engineered","led","managed","spearheaded",
+      "reduced","increased","improved","optimized","automated","launched","delivered","scaled",
+      "implemented","migrated","streamlined","analyzed","created","drove","coordinated","mentored",
+      "resolved","accelerated","generated","saved","maintained","collaborated","established","executed"
+    ];
+
+    let sectionOrder = JSON.parse(JSON.stringify(DEFAULT_SECTIONS));
+    let currentAccent = "#111111";
+    let hasUnsavedChanges = false;
+    let isHydrating = false;
+    let toastTimer = null;
+
+    /* ============================================================
+       ACCIDENTAL TAB CLOSE / RELOAD PROTECTION (LEAVE / CANCEL)
+       ============================================================ */
+    window.addEventListener("beforeunload", function (e) {
+      if (!hasUnsavedChanges) return;
+      e.preventDefault();
+      e.returnValue = "";
+    });
+
+    function markDirty(dirty) {
+      hasUnsavedChanges = Boolean(dirty);
+      const pill = document.getElementById("saveStatusPill");
+      const text = document.getElementById("saveStatusText");
+      if (!pill || !text) return;
+      if (hasUnsavedChanges) {
+        pill.classList.add("dirty");
+        text.textContent = "Auto-saved locally - Tab-close guard active";
+      } else {
+        pill.classList.remove("dirty");
+        text.textContent = "All changes exported - Auto-save active";
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("rmToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.classList.remove("show");
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatInlineBold(escapedText) {
+      return escapedText.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    }
+
+    function formatRichTextToHtml(rawText) {
+      if (!rawText || !rawText.trim()) return "";
+      const lines = rawText.split(/\r?\n/);
+      let html = "";
+      let inList = false;
+
+      lines.forEach(function (line) {
+        const trimmed = line.trim();
+        if (!trimmed) return;
+        const isBullet = /^[-*•]\s*/.test(trimmed);
+        if (isBullet) {
+          if (!inList) {
+            html += "<ul>";
+            inList = true;
+          }
+          const cleanLine = trimmed.replace(/^[-*•]\s*/, "");
+          html += "<li>" + formatInlineBold(escapeHtml(cleanLine)) + "</li>";
+        } else {
+          if (inList) {
+            html += "</ul>";
+            inList = false;
+          }
+          html += "<p>" + formatInlineBold(escapeHtml(trimmed)) + "</p>";
+        }
+      });
+
+      if (inList) html += "</ul>";
+      return html;
+    }
+
+    function formatSkillsToHtml(rawText) {
+      if (!rawText || !rawText.trim()) return "";
+      const lines = rawText.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      const hasCategories = lines.some(function (l) { return /^[^:]{2,32}:\s*.+/.test(l); });
+
+      if (hasCategories) {
+        return lines.map(function (line) {
+          const idx = line.indexOf(":");
+          if (idx > 0 && idx < 35) {
+            const cat = escapeHtml(line.slice(0, idx).trim());
+            const vals = formatInlineBold(escapeHtml(line.slice(idx + 1).trim()));
+            return '<div class="cv-skill-row"><strong>' + cat + ':</strong> ' + vals + "</div>";
+          }
+          return '<div class="cv-skill-row">' + formatInlineBold(escapeHtml(line)) + "</div>";
+        }).join("");
+      }
+
+      return "<p>" + formatInlineBold(escapeHtml(lines.join(", "))) + "</p>";
+    }
+
+    function normalizeUrl(raw) {
+      const clean = (raw || "").trim();
+      if (!clean) return { href: "", label: "" };
+      const label = clean.replace(/^https?:\/\//i, "").replace(/\/$/, "");
+      const href = /^https?:\/\//i.test(clean) ? clean : "https://" + clean;
+      return { href: href, label: label };
+    }
+
+    /* ============================================================
+       SECTION ORDER MANAGER
+       ============================================================ */
+    function renderSectionOrderUI() {
+      const list = document.getElementById("sectionOrderList");
+      list.innerHTML = "";
+
+      sectionOrder.forEach(function (sec, idx) {
+        const row = document.createElement("div");
+        row.className = "rm-sec-row";
+
+        const left = document.createElement("label");
+        left.className = "rm-sec-left";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = sec.visible;
+        cb.addEventListener("change", function () {
+          sectionOrder[idx].visible = cb.checked;
+          onUserEdit();
+        });
+        const span = document.createElement("span");
+        span.textContent = sec.label;
+        left.appendChild(cb);
+        left.appendChild(span);
+
+        const btns = document.createElement("div");
+        btns.className = "rm-sec-btns";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "rm-icon-btn";
+        upBtn.title = "Move section up";
+        upBtn.textContent = "↑";
+        upBtn.disabled = idx === 0;
+        upBtn.addEventListener("click", function () {
+          moveSection(idx, -1);
+        });
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "rm-icon-btn";
+        downBtn.title = "Move section down";
+        downBtn.textContent = "↓";
+        downBtn.disabled = idx === sectionOrder.length - 1;
+        downBtn.addEventListener("click", function () {
+          moveSection(idx, 1);
+        });
+
+        btns.appendChild(upBtn);
+        btns.appendChild(downBtn);
+        row.appendChild(left);
+        row.appendChild(btns);
+        list.appendChild(row);
+      });
+    }
+
+    function moveSection(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= sectionOrder.length) return;
+      const temp = sectionOrder[index];
+      sectionOrder[index] = sectionOrder[target];
+      sectionOrder[target] = temp;
+      renderSectionOrderUI();
+      onUserEdit();
+    }
+
+    /* ============================================================
+       DYNAMIC ENTRIES (EXPERIENCE, PROJECTS, EDUCATION)
+       ============================================================ */
+    function moveEntryCard(cardEl, delta) {
+      const parent = cardEl.parentElement;
+      if (!parent) return;
+      if (delta < 0 && cardEl.previousElementSibling) {
+        parent.insertBefore(cardEl, cardEl.previousElementSibling);
+        refreshEntryNumbers(parent);
+        onUserEdit();
+      } else if (delta > 0 && cardEl.nextElementSibling) {
+        parent.insertBefore(cardEl.nextElementSibling, cardEl);
+        refreshEntryNumbers(parent);
+        onUserEdit();
+      }
+    }
+
+    function refreshEntryNumbers(wrapper) {
+      const labelPrefix = wrapper.id === "expWrapper" ? "Role #" : wrapper.id === "projWrapper" ? "Project #" : "Education #";
+      wrapper.querySelectorAll(".rm-entry").forEach(function (card, idx) {
+        const title = card.querySelector(".rm-entry-title");
+        if (title) title.textContent = labelPrefix + (idx + 1);
+      });
+    }
+
+    function createEntryHeader(labelText, card, wrapper) {
+      const head = document.createElement("div");
+      head.className = "rm-entry-head";
+
+      const title = document.createElement("span");
+      title.className = "rm-entry-title";
+      title.textContent = labelText;
+
+      const btns = document.createElement("div");
+      btns.className = "rm-sec-btns";
+
+      const up = document.createElement("button");
+      up.type = "button";
+      up.className = "rm-icon-btn";
+      up.title = "Move up";
+      up.textContent = "↑";
+      up.addEventListener("click", function () { moveEntryCard(card, -1); });
+
+      const down = document.createElement("button");
+      down.type = "button";
+      down.className = "rm-icon-btn";
+      down.title = "Move down";
+      down.textContent = "↓";
+      down.addEventListener("click", function () { moveEntryCard(card, 1); });
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "rm-icon-btn del";
+      del.title = "Remove entry";
+      del.textContent = "×";
+      del.addEventListener("click", function () {
+        card.remove();
+        refreshEntryNumbers(wrapper);
+        onUserEdit();
+      });
+
+      btns.appendChild(up);
+      btns.appendChild(down);
+      btns.appendChild(del);
+      head.appendChild(title);
+      head.appendChild(btns);
+      return head;
+    }
+
+    function addExperienceEntry(data) {
+      const d = data || {};
+      const wrapper = document.getElementById("expWrapper");
+      const card = document.createElement("div");
+      card.className = "rm-entry exp-block";
+
+      card.appendChild(createEntryHeader("Role #" + (wrapper.children.length + 1), card, wrapper));
+
+      const body = document.createElement("div");
+      body.innerHTML =
+        '<div class="rm-grid-2">' +
+          '<div class="rm-field"><label>Job Title</label><input type="text" class="exp-title" placeholder="e.g. Senior Software Engineer" /></div>' +
+          '<div class="rm-field"><label>Duration</label><input type="text" class="exp-date" placeholder="e.g. Jan 2024 - Present" /></div>' +
+          '<div class="rm-field"><label>Company</label><input type="text" class="exp-company" placeholder="e.g. Acme Technologies" /></div>' +
+          '<div class="rm-field"><label>Location</label><input type="text" class="exp-loc" placeholder="e.g. Remote / Bengaluru" /></div>' +
+        '</div>' +
+        '<div class="rm-field" style="margin-top:10px;">' +
+          '<label>Achievements &amp; Responsibilities</label>' +
+          '<textarea class="exp-desc" rows="4" placeholder="- Built automated billing workflow that cut processing time by **42%**&#10;- Mentored 3 junior engineers and improved test coverage from 55% to 89%"></textarea>' +
+        '</div>';
+
+      body.querySelector(".exp-title").value = d.title || "";
+      body.querySelector(".exp-date").value = d.date || "";
+      body.querySelector(".exp-company").value = d.company || "";
+      body.querySelector(".exp-loc").value = d.location || "";
+      body.querySelector(".exp-desc").value = d.desc || "";
+
+      card.appendChild(body);
+      wrapper.appendChild(card);
+      if (!isHydrating) onUserEdit();
+    }
+
+    function addProjectEntry(data) {
+      const d = data || {};
+      const wrapper = document.getElementById("projWrapper");
+      const card = document.createElement("div");
+      card.className = "rm-entry proj-block";
+
+      card.appendChild(createEntryHeader("Project #" + (wrapper.children.length + 1), card, wrapper));
+
+      const body = document.createElement("div");
+      body.innerHTML =
+        '<div class="rm-grid-2">' +
+          '<div class="rm-field"><label>Project Title</label><input type="text" class="proj-title" placeholder="e.g. Cloud Invoice Tracker" /></div>' +
+          '<div class="rm-field"><label>Technologies Used</label><input type="text" class="proj-tech" placeholder="e.g. React, Node.js, PostgreSQL" /></div>' +
+        '</div>' +
+        '<div class="rm-field" style="margin-top:10px;">' +
+          '<label>Live URL or GitHub Link (Optional)</label>' +
+          '<input type="text" class="proj-link" placeholder="e.g. github.com/username/invoice-tracker" />' +
+        '</div>' +
+        '<div class="rm-field">' +
+          '<label>Key Highlights</label>' +
+          '<textarea class="proj-desc" rows="3" placeholder="- Built real-time invoice parser serving **1,200+ active users** with zero server latency"></textarea>' +
+        '</div>';
+
+      body.querySelector(".proj-title").value = d.title || "";
+      body.querySelector(".proj-tech").value = d.tech || "";
+      body.querySelector(".proj-link").value = d.link || "";
+      body.querySelector(".proj-desc").value = d.desc || "";
+
+      card.appendChild(body);
+      wrapper.appendChild(card);
+      if (!isHydrating) onUserEdit();
+    }
+
+    function addEducationEntry(data) {
+      const d = data || {};
+      const wrapper = document.getElementById("eduWrapper");
+      const card = document.createElement("div");
+      card.className = "rm-entry edu-block";
+
+      card.appendChild(createEntryHeader("Education #" + (wrapper.children.length + 1), card, wrapper));
+
+      const body = document.createElement("div");
+      body.innerHTML =
+        '<div class="rm-grid-2">' +
+          '<div class="rm-field"><label>Degree / Program</label><input type="text" class="edu-degree" placeholder="e.g. B.Tech in Computer Science" /></div>' +
+          '<div class="rm-field"><label>Graduation Date</label><input type="text" class="edu-year" placeholder="e.g. May 2024" /></div>' +
+          '<div class="rm-field"><label>University / Institution</label><input type="text" class="edu-uni" placeholder="e.g. State Technical University" /></div>' +
+          '<div class="rm-field"><label>GPA / Percentage (Optional)</label><input type="text" class="edu-grade" placeholder="e.g. 3.8 / 4.0 GPA" /></div>' +
+        '</div>' +
+        '<div class="rm-field" style="margin-top:10px;">' +
+          '<label>Relevant Coursework / Honors (Optional)</label>' +
+          '<textarea class="edu-notes" rows="2" placeholder="Relevant Coursework: Data Structures, Distributed Systems, Machine Learning"></textarea>' +
+        '</div>';
+
+      body.querySelector(".edu-degree").value = d.degree || "";
+      body.querySelector(".edu-year").value = d.year || "";
+      body.querySelector(".edu-uni").value = d.uni || "";
+      body.querySelector(".edu-grade").value = d.grade || "";
+      body.querySelector(".edu-notes").value = d.notes || "";
+
+      card.appendChild(body);
+      wrapper.appendChild(card);
+      if (!isHydrating) onUserEdit();
+    }
+
+    /* ============================================================
+       COLLECT / APPLY FULL RESUME STATE
+       ============================================================ */
+    function collectState() {
+      const getVal = function (id) {
+        const el = document.getElementById(id);
+        return el ? el.value : "";
+      };
+
+      const experiences = Array.from(document.querySelectorAll(".exp-block")).map(function (b) {
+        return {
+          title: b.querySelector(".exp-title").value,
+          date: b.querySelector(".exp-date").value,
+          company: b.querySelector(".exp-company").value,
+          location: b.querySelector(".exp-loc").value,
+          desc: b.querySelector(".exp-desc").value
+        };
+      });
+
+      const projects = Array.from(document.querySelectorAll(".proj-block")).map(function (b) {
+        return {
+          title: b.querySelector(".proj-title").value,
+          tech: b.querySelector(".proj-tech").value,
+          link: b.querySelector(".proj-link").value,
+          desc: b.querySelector(".proj-desc").value
+        };
+      });
+
+      const education = Array.from(document.querySelectorAll(".edu-block")).map(function (b) {
+        return {
+          degree: b.querySelector(".edu-degree").value,
+          year: b.querySelector(".edu-year").value,
+          uni: b.querySelector(".edu-uni").value,
+          grade: b.querySelector(".edu-grade").value,
+          notes: b.querySelector(".edu-notes").value
+        };
+      });
+
+      return {
+        version: 2,
+        config: {
+          template: getVal("cfgTemplate"),
+          paper: getVal("cfgPaper"),
+          margin: getVal("cfgMargin"),
+          fontSize: getVal("cfgFontSize"),
+          lineHeight: getVal("cfgLineHeight"),
+          accent: currentAccent
+        },
+        sectionOrder: sectionOrder,
+        personal: {
+          name: getVal("inp-name"),
+          headline: getVal("inp-headline"),
+          email: getVal("inp-email"),
+          phone: getVal("inp-phone"),
+          location: getVal("inp-location"),
+          linkedin: getVal("inp-linkedin"),
+          portfolio: getVal("inp-portfolio")
+        },
+        summary: getVal("inp-summary"),
+        experiences: experiences,
+        projects: projects,
+        education: education,
+        skills: getVal("inp-skills"),
+        custom: {
+          title: getVal("inp-custom-title"),
+          desc: getVal("inp-custom-desc")
+        }
+      };
+    }
+
+    function hasMeaningfulContent(state) {
+      const p = state.personal || {};
+      if ((p.name || "").trim() || (p.email || "").trim() || (p.phone || "").trim()) return true;
+      if ((state.summary || "").trim() || (state.skills || "").trim()) return true;
+      if ((state.custom && (state.custom.title || state.custom.desc) || "").trim()) return true;
+      const anyExp = (state.experiences || []).some(function (e) {
+        return (e.title || e.company || e.desc || "").trim() !== "";
+      });
+      const anyProj = (state.projects || []).some(function (pr) {
+        return (pr.title || pr.desc || "").trim() !== "";
+      });
+      const anyEdu = (state.education || []).some(function (ed) {
+        return (ed.degree || ed.uni || "").trim() !== "";
+      });
+      return anyExp || anyProj || anyEdu;
+    }
+
+    function hydrateState(state) {
+      isHydrating = true;
+      const cfg = state.config || {};
+      if (cfg.template) document.getElementById("cfgTemplate").value = cfg.template;
+      if (cfg.paper) document.getElementById("cfgPaper").value = cfg.paper;
+      if (cfg.margin) document.getElementById("cfgMargin").value = String(cfg.margin);
+      if (cfg.fontSize) document.getElementById("cfgFontSize").value = String(cfg.fontSize);
+      if (cfg.lineHeight) document.getElementById("cfgLineHeight").value = String(cfg.lineHeight);
+      if (cfg.accent) {
+        currentAccent = cfg.accent;
+        document.querySelectorAll(".rm-swatch").forEach(function (sw) {
+          sw.classList.toggle("active", sw.dataset.color === currentAccent);
+        });
+      }
+
+      if (Array.isArray(state.sectionOrder) && state.sectionOrder.length === DEFAULT_SECTIONS.length) {
+        sectionOrder = state.sectionOrder;
+      } else {
+        sectionOrder = JSON.parse(JSON.stringify(DEFAULT_SECTIONS));
+      }
+      renderSectionOrderUI();
+
+      const p = state.personal || {};
+      document.getElementById("inp-name").value = p.name || "";
+      document.getElementById("inp-headline").value = p.headline || "";
+      document.getElementById("inp-email").value = p.email || "";
+      document.getElementById("inp-phone").value = p.phone || "";
+      document.getElementById("inp-location").value = p.location || "";
+      document.getElementById("inp-linkedin").value = p.linkedin || "";
+      document.getElementById("inp-portfolio").value = p.portfolio || "";
+      document.getElementById("inp-summary").value = state.summary || "";
+      document.getElementById("inp-skills").value = state.skills || "";
+      document.getElementById("inp-custom-title").value = (state.custom && state.custom.title) || "";
+      document.getElementById("inp-custom-desc").value = (state.custom && state.custom.desc) || "";
+
+      document.getElementById("expWrapper").innerHTML = "";
+      const exps = Array.isArray(state.experiences) && state.experiences.length ? state.experiences : [{}];
+      exps.forEach(addExperienceEntry);
+
+      document.getElementById("projWrapper").innerHTML = "";
+      const projs = Array.isArray(state.projects) && state.projects.length ? state.projects : [{}];
+      projs.forEach(addProjectEntry);
+
+      document.getElementById("eduWrapper").innerHTML = "";
+      const edus = Array.isArray(state.education) && state.education.length ? state.education : [{}];
+      edus.forEach(addEducationEntry);
+
+      isHydrating = false;
+      applyStylesToSheet();
+      updatePreview();
+    }
+
+    /* ============================================================
+       STYLE, PREVIEW, ATS SCORE & PAGE FIT RENDERING
+       ============================================================ */
+    function setAccent(hex, btnEl) {
+      currentAccent = hex;
+      document.querySelectorAll(".rm-swatch").forEach(function (sw) {
+        sw.classList.remove("active");
+      });
+      if (btnEl) btnEl.classList.add("active");
+      handleStyleChange();
+    }
+
+    function applyStylesToSheet() {
+      const sheet = document.getElementById("resume-document");
+      const tpl = document.getElementById("cfgTemplate").value;
+      const paper = document.getElementById("cfgPaper").value;
+      const marginMm = document.getElementById("cfgMargin").value;
+      const fontSize = document.getElementById("cfgFontSize").value;
+      const lineHeight = document.getElementById("cfgLineHeight").value;
+
+      document.getElementById("fontSizeVal").textContent = fontSize + "pt";
+      sheet.className = "resume-sheet " + tpl + (paper === "letter" ? " paper-letter" : "");
+      sheet.style.setProperty("--cv-accent", currentAccent);
+      sheet.style.setProperty("--cv-pad", marginMm + "mm");
+      sheet.style.setProperty("--cv-font-size", fontSize + "pt");
+      sheet.style.setProperty("--cv-line-height", lineHeight);
+
+      const pageRule = paper === "letter" ? "letter" : "A4";
+      document.getElementById("dynamicPageStyle").textContent =
+        "@page { size: " + pageRule + "; margin: " + marginMm + "mm; }";
+
+      const marginLabel = marginMm === "12.7" ? "Compact" : marginMm === "21.6" ? "Wide" : "Standard";
+      document.getElementById("previewMeta").textContent =
+        "Live Preview (" + (paper === "letter" ? "US Letter" : "A4") + " - " + marginLabel + " Margins)";
+    }
+
+    function handleStyleChange() {
+      applyStylesToSheet();
+      fitPreviewToPanel();
+      if (!isHydrating) onUserEdit();
+    }
+
+    function updatePreview() {
+      const state = collectState();
+      const p = state.personal;
+
+      document.getElementById("out-name").textContent = p.name.trim() || "YOUR NAME";
+
+      const headlineEl = document.getElementById("out-headline");
+      if (p.headline.trim()) {
+        headlineEl.textContent = p.headline.trim();
+        headlineEl.style.display = "block";
+      } else {
+        headlineEl.style.display = "none";
+      }
+
+      const contactParts = [];
+      if (p.email.trim()) {
+        const cleanEmail = escapeHtml(p.email.trim());
+        contactParts.push('<a href="mailto:' + cleanEmail + '">' + cleanEmail + "</a>");
+      }
+      if (p.phone.trim()) contactParts.push("<span>" + escapeHtml(p.phone.trim()) + "</span>");
+      if (p.location.trim()) contactParts.push("<span>" + escapeHtml(p.location.trim()) + "</span>");
+      if (p.linkedin.trim()) {
+        const u = normalizeUrl(p.linkedin);
+        contactParts.push('<a href="' + escapeHtml(u.href) + '" target="_blank" rel="noopener">' + escapeHtml(u.label) + "</a>");
+      }
+      if (p.portfolio.trim()) {
+        const u = normalizeUrl(p.portfolio);
+        contactParts.push('<a href="' + escapeHtml(u.href) + '" target="_blank" rel="noopener">' + escapeHtml(u.label) + "</a>");
+      }
+
+      const contactEl = document.getElementById("out-contact");
+      if (contactParts.length) {
+        contactEl.innerHTML = contactParts.join('<span class="cv-sep">|</span>');
+      } else {
+        contactEl.innerHTML = '<span>your.email@example.com</span><span class="cv-sep">|</span><span>+1 (555) 000-0000</span><span class="cv-sep">|</span><span>City, Country</span>';
+      }
+
+      const container = document.getElementById("cvDynamicSections");
+      const sectionsHtml = [];
+
+      sectionOrder.forEach(function (sec) {
+        if (!sec.visible) return;
+
+        if (sec.id === "summary" && state.summary.trim()) {
+          sectionsHtml.push(
+            '<div class="cv-section">' +
+              '<div class="cv-section-title">Professional Summary</div>' +
+              '<div class="cv-body">' + formatRichTextToHtml(state.summary) + "</div>" +
+            "</div>"
+          );
+        }
+
+        if (sec.id === "experience") {
+          const validExps = state.experiences.filter(function (e) {
+            return (e.title || e.company || e.date || e.desc || "").trim() !== "";
+          });
+          if (validExps.length) {
+            const items = validExps.map(function (e) {
+              const compLoc = [e.company.trim(), e.location.trim()].filter(Boolean).join(" - ");
+              return (
+                '<div class="cv-item">' +
+                  '<div class="cv-item-top"><span>' + escapeHtml(e.title.trim() || "Job Title") + '</span><span class="cv-item-date">' + escapeHtml(e.date.trim()) + "</span></div>" +
+                  (compLoc ? '<div class="cv-item-sub"><span>' + escapeHtml(compLoc) + "</span></div>" : "") +
+                  (e.desc.trim() ? '<div class="cv-body">' + formatRichTextToHtml(e.desc) + "</div>" : "") +
+                "</div>"
+              );
+            }).join("");
+            sectionsHtml.push(
+              '<div class="cv-section">' +
+                '<div class="cv-section-title">Work Experience</div>' +
+                items +
+              "</div>"
+            );
+          }
+        }
+
+        if (sec.id === "projects") {
+          const validProjs = state.projects.filter(function (pr) {
+            return (pr.title || pr.tech || pr.link || pr.desc || "").trim() !== "";
+          });
+          if (validProjs.length) {
+            const items = validProjs.map(function (pr) {
+              const linkObj = normalizeUrl(pr.link);
+              const techHtml = pr.tech.trim() ? ' <span style="font-weight:400;color:#444;">| ' + escapeHtml(pr.tech.trim()) + "</span>" : "";
+              const linkHtml = linkObj.label
+                ? '<a class="cv-item-link" href="' + escapeHtml(linkObj.href) + '" target="_blank" rel="noopener">' + escapeHtml(linkObj.label) + "</a>"
+                : "";
+              return (
+                '<div class="cv-item">' +
+                  '<div class="cv-item-top"><span>' + escapeHtml(pr.title.trim() || "Project Title") + techHtml + "</span>" + linkHtml + "</div>" +
+                  (pr.desc.trim() ? '<div class="cv-body">' + formatRichTextToHtml(pr.desc) + "</div>" : "") +
+                "</div>"
+              );
+            }).join("");
+            sectionsHtml.push(
+              '<div class="cv-section">' +
+                '<div class="cv-section-title">Projects</div>' +
+                items +
+              "</div>"
+            );
+          }
+        }
+
+        if (sec.id === "education") {
+          const validEdus = state.education.filter(function (ed) {
+            return (ed.degree || ed.uni || ed.year || ed.grade || ed.notes || "").trim() !== "";
+          });
+          if (validEdus.length) {
+            const items = validEdus.map(function (ed) {
+              return (
+                '<div class="cv-item">' +
+                  '<div class="cv-item-top"><span>' + escapeHtml(ed.uni.trim() || "University / College") + '</span><span class="cv-item-date">' + escapeHtml(ed.year.trim()) + "</span></div>" +
+                  '<div class="cv-item-sub"><span>' + escapeHtml(ed.degree.trim() || "Degree") + "</span><span>" + escapeHtml(ed.grade.trim()) + "</span></div>" +
+                  (ed.notes.trim() ? '<div class="cv-body">' + formatRichTextToHtml(ed.notes) + "</div>" : "") +
+                "</div>"
+              );
+            }).join("");
+            sectionsHtml.push(
+              '<div class="cv-section">' +
+                '<div class="cv-section-title">Education</div>' +
+                items +
+              "</div>"
+            );
+          }
+        }
+
+        if (sec.id === "skills" && state.skills.trim()) {
+          sectionsHtml.push(
+            '<div class="cv-section">' +
+              '<div class="cv-section-title">Skills</div>' +
+              '<div class="cv-body">' + formatSkillsToHtml(state.skills) + "</div>" +
+            "</div>"
+          );
+        }
+
+        if (sec.id === "custom" && (state.custom.title.trim() || state.custom.desc.trim())) {
+          sectionsHtml.push(
+            '<div class="cv-section">' +
+              '<div class="cv-section-title">' + escapeHtml(state.custom.title.trim() || "Certifications") + "</div>" +
+              '<div class="cv-body">' + formatRichTextToHtml(state.custom.desc) + "</div>" +
+            "</div>"
+          );
+        }
+      });
+
+      if (!sectionsHtml.length) {
+        container.innerHTML =
+          '<div class="cv-section"><div class="cv-section-title">Preview Ready</div>' +
+          '<div class="cv-body"><p>Start typing on the left or click <strong>Load Sample Resume</strong> above to see a complete ATS-ready layout immediately.</p></div></div>';
+      } else {
+        container.innerHTML = sectionsHtml.join("");
+      }
+
+      updateAtsChecklist(state);
+      fitPreviewToPanel();
+    }
+
+    function updateAtsChecklist(state) {
+      const p = state.personal;
+      const allBulletsText = []
+        .concat(state.experiences.map(function (e) { return e.desc || ""; }))
+        .concat(state.projects.map(function (pr) { return pr.desc || ""; }))
+        .join("\n");
+
+      const hasContact = Boolean(p.name.trim() && p.email.trim() && (p.phone.trim() || p.location.trim()));
+      const hasLink = Boolean(p.linkedin.trim() || p.portfolio.trim());
+      const hasSummary = state.summary.trim().length >= 40;
+      const hasExperienceOrProj = state.experiences.some(function (e) { return e.title.trim() && e.desc.trim(); }) ||
+        state.projects.some(function (pr) { return pr.title.trim() && pr.desc.trim(); });
+      const hasEducation = state.education.some(function (ed) { return ed.degree.trim() && ed.uni.trim(); });
+      const hasSkills = state.skills.trim().length >= 12;
+      const lowerText = allBulletsText.toLowerCase();
+      const hasActionVerbs = ACTION_VERBS.some(function (v) {
+        return new RegExp("\\b" + v + "\\b").test(lowerText);
+      });
+      const hasMetrics = /\d+\s*(%|x|\+|k|m|\$|hrs|hours|days|users|clients|months|years)/i.test(allBulletsText) ||
+        /\$\s*\d+/.test(allBulletsText);
+
+      const checks = [
+        { label: "Contact Info", pts: 15, pass: hasContact },
+        { label: "LinkedIn / Portfolio", pts: 10, pass: hasLink },
+        { label: "Summary", pts: 10, pass: hasSummary },
+        { label: "Experience / Projects", pts: 20, pass: hasExperienceOrProj },
+        { label: "Action Verbs", pts: 15, pass: hasActionVerbs },
+        { label: "Quantified Metrics", pts: 15, pass: hasMetrics },
+        { label: "Education", pts: 8, pass: hasEducation },
+        { label: "Skills", pts: 7, pass: hasSkills }
+      ];
+
+      let score = 0;
+      const html = checks.map(function (c) {
+        if (c.pass) score += c.pts;
+        return '<span class="rm-check-chip' + (c.pass ? " pass" : "") + '">' + (c.pass ? "✓ " : "• ") + c.label + "</span>";
+      }).join("");
+
+      document.getElementById("atsScoreText").textContent = score + " / 100";
+      document.getElementById("atsScoreFill").style.width = score + "%";
+      document.getElementById("atsChecksList").innerHTML = html;
+    }
+
+    function fitPreviewToPanel() {
+      const stage = document.getElementById("previewStage");
+      const scaler = document.getElementById("sheetScaler");
+      const sheet = document.getElementById("resume-document");
+      if (!stage || !scaler || !sheet) return;
+
+      const availableW = Math.max(260, stage.clientWidth - 28);
+      const naturalW = sheet.offsetWidth || 794;
+      const naturalH = sheet.scrollHeight || 1123;
+      const scale = Math.min(1, availableW / naturalW);
+
+      scaler.style.width = naturalW + "px";
+      scaler.style.transform = "scale(" + scale + ")";
+      scaler.style.height = Math.ceil(naturalH * scale) + "px";
+
+      const paper = document.getElementById("cfgPaper").value;
+      const singlePagePx = paper === "letter" ? 1056 : 1123;
+      const estPages = Math.max(1, Math.ceil((naturalH - 12) / singlePagePx));
+      const badge = document.getElementById("pageCountBadge");
+      badge.textContent = estPages === 1 ? "~1 Page (Fits cleanly)" : "~" + estPages + " Pages";
+      badge.classList.toggle("warn", estPages > 2);
+    }
+
+    /* ============================================================
+       AUTO-SAVE, JSON BACKUP, SAMPLE & PDF EXPORT
+       ============================================================ */
+    function saveDraftToLocal(state) {
+      try {
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function onUserEdit() {
+      const state = collectState();
+      updatePreview();
+      saveDraftToLocal(state);
+      markDirty(hasMeaningfulContent(state));
+    }
+
+    function copyVerb(verb) {
+      const text = "- " + verb + " ";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast('Copied "' + text.trim() + '" to clipboard');
+        }).catch(function () {});
+      } else {
+        showToast('Use "' + text.trim() + '" to start a bullet');
+      }
+    }
+
+    function setMobileView(view) {
+      const ws = document.getElementById("rmWorkspace");
+      ws.setAttribute("data-mobile-view", view);
+      document.getElementById("tabEditBtn").classList.toggle("active", view === "edit");
+      document.getElementById("tabPreviewBtn").classList.toggle("active", view === "preview");
+      if (view === "preview") {
+        setTimeout(fitPreviewToPanel, 30);
+      }
+    }
+
+    function downloadPdfResume() {
+      const state = collectState();
+      const rawName = (state.personal.name || "Professional").trim();
+      const safeFileName = rawName.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "") + "_Resume";
+      const originalTitle = document.title;
+
+      document.title = safeFileName;
+      window.print();
+
+      setTimeout(function () {
+        document.title = originalTitle;
+      }, 1000);
+
+      markDirty(false);
+
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "tool_action", {
+          tool_slug: "resume-maker",
+          action: "download_pdf",
+          template: state.config.template,
+          paper: state.config.paper
+        });
+      }
+    }
+
+    function exportJsonBackup() {
+      const state = collectState();
+      const rawName = (state.personal.name || "PrintsJob").trim().replace(/[^a-zA-Z0-9]+/g, "_");
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = rawName + "_Resume_Backup.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      markDirty(false);
+      showToast("JSON backup downloaded");
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== "object" || !parsed.personal) {
+            throw new Error("Invalid resume JSON format.");
+          }
+          hydrateState(parsed);
+          saveDraftToLocal(collectState());
+          markDirty(false);
+          showToast("Resume backup restored");
+        } catch (err) {
+          alert("Could not import that file. Please select a valid PrintsJob Resume JSON backup.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function loadSampleResume() {
+      if (hasMeaningfulContent(collectState()) && !confirm("Replace current fields with a sample ATS resume?")) {
+        return;
+      }
+      const sample = {
+        version: 2,
+        config: {
+          template: "tpl-tech",
+          paper: document.getElementById("cfgPaper").value,
+          margin: "16.5",
+          fontSize: "10.5",
+          lineHeight: "1.4",
+          accent: "#1e3a8a"
+        },
+        sectionOrder: JSON.parse(JSON.stringify(DEFAULT_SECTIONS)),
+        personal: {
+          name: "Aarav Sharma",
+          headline: "Full-Stack Software Engineer",
+          email: "aarav.sharma@example.com",
+          phone: "+1 (555) 234-5678",
+          location: "Austin, TX",
+          linkedin: "linkedin.com/in/aaravsharma",
+          portfolio: "github.com/aaravsharma"
+        },
+        summary: "Full-Stack Software Engineer with 3+ years of experience building fast, reliable web applications in TypeScript, Python, and PostgreSQL. Reduced checkout latency by **38%** and delivered cloud migrations serving **250k+ monthly users**.",
+        experiences: [
+          {
+            title: "Software Engineer",
+            company: "Northstar Cloud Systems",
+            location: "Austin, TX",
+            date: "Jun 2024 - Present",
+            desc: "- Architected a browser-side document processing pipeline that cut AWS compute bills by **$2,400/month**\n- Reduced median API response time from 410ms to **145ms** by indexing hot PostgreSQL queries and adding Redis caching\n- Led code reviews for 4 engineers and lifted automated test coverage from 58% to **91%**"
+          },
+          {
+            title: "Junior Web Developer",
+            company: "Brightline Digital",
+            location: "Remote",
+            date: "Jul 2022 - May 2024",
+            desc: "- Built 14 responsive customer portal workflows in React and Node.js used by **35,000+ active customers**\n- Automated weekly analytics exports using Python scripts, saving the operations team **8 hours per week**"
+          }
+        ],
+        projects: [
+          {
+            title: "LocalPDF Toolkit",
+            tech: "JavaScript, WebAssembly, Cloudflare Workers",
+            link: "github.com/aaravsharma/localpdf",
+            desc: "- Built a privacy-first browser PDF merger and splitter processing **10,000+ documents** with zero server uploads"
+          }
+        ],
+        education: [
+          {
+            degree: "B.S. in Computer Science",
+            uni: "University of Texas at Austin",
+            year: "May 2022",
+            grade: "3.82 / 4.0 GPA",
+            notes: "Relevant Coursework: Data Structures, Database Systems, Distributed Computing"
+          }
+        ],
+        skills: "Languages: TypeScript, JavaScript, Python, SQL, HTML/CSS\nFrameworks: React, Next.js, Node.js, FastAPI\nInfrastructure: PostgreSQL, Redis, Docker, AWS, Cloudflare Workers, Git",
+        custom: {
+          title: "Certifications",
+          desc: "- AWS Certified Developer - Associate (2025)\n- Languages: English (Fluent), Hindi (Native)"
+        }
+      };
+
+      hydrateState(sample);
+      saveDraftToLocal(sample);
+      markDirty(true);
+      showToast("Sample ATS resume loaded");
+    }
+
+    function resetAllData() {
+      if (hasMeaningfulContent(collectState()) && !confirm("Clear all resume fields and remove your saved local draft?")) {
+        return;
+      }
+      try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (e) {}
+      hydrateState({
+        version: 2,
+        config: {
+          template: "tpl-harvard",
+          paper: "a4",
+          margin: "16.5",
+          fontSize: "10.5",
+          lineHeight: "1.4",
+          accent: "#111111"
+        },
+        sectionOrder: JSON.parse(JSON.stringify(DEFAULT_SECTIONS)),
+        personal: {},
+        summary: "",
+        experiences: [{}],
+        projects: [{}],
+        education: [{}],
+        skills: "",
+        custom: {}
+      });
+      markDirty(false);
+      showToast("Resume cleared");
+    }
+
+    /* ============================================================
+       INIT & EVENT LISTENERS
+       ============================================================ */
+    document.getElementById("mainForm").addEventListener("input", function (e) {
+      if (e.target.id === "cfgFontSize") return;
+      onUserEdit();
+    });
+
+    window.addEventListener("resize", fitPreviewToPanel);
+
+    (function initResumeMaker() {
+      let restored = null;
+      try {
+        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (raw) restored = JSON.parse(raw);
+      } catch (e) {}
+
+      if (restored && typeof restored === "object" && restored.personal) {
+        hydrateState(restored);
+        markDirty(hasMeaningfulContent(restored));
+      } else {
+        hydrateState({
+          version: 2,
+          config: {
+            template: "tpl-harvard",
+            paper: "a4",
+            margin: "16.5",
+            fontSize: "10.5",
+            lineHeight: "1.4",
+            accent: "#111111"
+          },
+          sectionOrder: JSON.parse(JSON.stringify(DEFAULT_SECTIONS)),
+          personal: {},
+          summary: "",
+          experiences: [{}],
+          projects: [{}],
+          education: [{}],
+          skills: "",
+          custom: {}
+        });
+        markDirty(false);
+      }
+    })();
+  </script>
+</body>
+</html>
