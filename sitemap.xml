@@ -3,10 +3,14 @@
   <!-- Homepage -->
   <url>
     <loc>https://printsjob.com/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
-  <!-- 12 Energy & Backup Power Calculators -->
+  <!-- Energy Calculators Hub & 12 Calculators -->
+  <url>
+    <loc>https://printsjob.com/calculators/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
   <url>
     <loc>https://printsjob.com/calculators/space-heater-electricity-cost/</loc>
     <lastmod>2026-12-26</lastmod>
@@ -56,62 +60,62 @@
     <lastmod>2026-12-26</lastmod>
   </url>
 
-  <!-- Utility Tools Directory & 13 Browser Tools -->
+  <!-- Utility Tools Hub & 13 Browser-Local Tools -->
   <url>
     <loc>https://printsjob.com/tools/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://printsjob.com/url-encode-decode/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://printsjob.com/tools/compress-pdf/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://printsjob.com/resume-maker/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://printsjob.com/tools/merge-pdf/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://printsjob.com/merge-pdf/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://printsjob.com/tools/split-pdf/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://printsjob.com/split-pdf/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://printsjob.com/tools/image-to-pdf/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://printsjob.com/image-to-pdf/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://printsjob.com/tools/resume-maker/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://printsjob.com/resize-image/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://printsjob.com/tools/resize-image/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://printsjob.com/compress-image/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://printsjob.com/tools/compress-image/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://printsjob.com/image-converter/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://printsjob.com/tools/image-converter/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://printsjob.com/image-editor/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://printsjob.com/tools/image-editor/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://printsjob.com/word-counter/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://printsjob.com/tools/url-encode-decode/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://printsjob.com/text-compare/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://printsjob.com/tools/word-counter/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://printsjob.com/qr-code-generator/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://printsjob.com/tools/qr-code-generator/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://printsjob.com/unit-converter/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://printsjob.com/tools/unit-converter/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 
   <!-- Company & Legal Pages -->
@@ -129,10 +133,6 @@
   </url>
   <url>
     <loc>https://printsjob.com/terms-of-use/</loc>
-    <lastmod>2026-12-26</lastmod>
-  </url>
-  <url>
-    <loc>https://printsjob.com/calculators/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>
