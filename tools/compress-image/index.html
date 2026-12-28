@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compress Image Online Free (No Upload, Target KB, PNG/JPG/WebP) | PrintsJob</title>
+  <meta name="description" content="Compress JPG, PNG, and WebP images locally in your browser with zero server uploads and no 5 MB file caps. Shrink transparent PNGs with color quantization, set exact target KB (20KB, 50KB, 100KB, 200KB), compare before/after live, and batch download ZIP." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111317" />
+  <link rel="canonical" href="https://printsjob.com/tools/compress-image/" />
+
+  <!-- Root Favicons & Web Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" data-custom-favicon="true" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-custom-favicon="true" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" data-custom-favicon="true" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PrintsJob" />
+  <meta property="og:title" content="Free Browser-Local Image Compressor (JPG, PNG, WebP &amp; Exact KB) | PrintsJob" />
+  <meta property="og:description" content="Shrink images up to 80% locally in your browser with no 5 MB limit, no upload queue, live before/after slider, real PNG quantization, and exact KB target sizing." />
+  <meta property="og:url" content="https://printsjob.com/tools/compress-image/" />
+  <meta property="og:image" content="https://printsjob.com/android-chrome-512x512.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Zero-Flash Dark Mode Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+  <link rel="stylesheet" href="/static/tool-kit.css" />
+
+  <style>
+    .cm-upload-box {
+      min-height: 235px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+    .cm-upload-cta {
+      max-width: 240px;
+      margin-top: 14px;
+      pointer-events: none;
+    }
+    .cm-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .cm-trust-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    #imageUpload { display: none; }
+
+    #cmWorkspace { display: none; }
+
+    .cm-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .cm-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cm-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cm-card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 65%;
+    }
+
+    /* Interactive Before / After Comparison Stage */
+    .cm-compare-stage {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: repeating-conic-gradient(var(--surface-soft) 0% 25%, var(--bg) 0% 50%) 50% / 18px 18px;
+      overflow: hidden;
+      user-select: none;
+    }
+    @media (max-width: 640px) {
+      .cm-compare-stage { height: 290px; }
+    }
+    .cm-compare-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 12px;
+      pointer-events: none;
+    }
+    #imgAfter {
+      clip-path: inset(0 0 0 50%);
+    }
+    .cm-divider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      transform: translateX(-1px);
+      z-index: 4;
+    }
+    .cm-divider-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .cm-compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 6;
+    }
+    .cm-stage-pill {
+      position: absolute;
+      top: 10px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      pointer-events: none;
+      z-index: 3;
+      backdrop-filter: blur(4px);
+    }
+    .cm-stage-pill.left { left: 10px; }
+    .cm-stage-pill.right { right: 10px; }
+
+    /* Live Metrics Strip */
+    .cm-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 680px) {
+      .cm-stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .cm-stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 10px;
+      text-align: center;
+    }
+    .cm-stat-box.saved {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.08);
+    }
+    .cm-stat-box.warn {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .cm-stat-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .cm-stat-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .cm-stat-box.saved .cm-stat-val { color: #16a34a; }
+    [data-theme="dark"] .cm-stat-box.saved .cm-stat-val { color: #4ade80; }
+    .cm-stat-box.warn .cm-stat-val { color: #d97706; }
+    [data-theme="dark"] .cm-stat-box.warn .cm-stat-val { color: #fbbf24; }
+
+    /* Batch Queue */
+    .cm-batch-card { display: none; }
+    .cm-batch-summary {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #16a34a;
+    }
+    [data-theme="dark"] .cm-batch-summary { color: #4ade80; }
+    .cm-batch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .cm-batch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.14s ease;
+    }
+    .cm-batch-row.active {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+    .cm-batch-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .cm-batch-thumb {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cm-batch-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .cm-batch-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cm-batch-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .cm-batch-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .cm-badge-pct {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      color: #16a34a;
+    }
+    [data-theme="dark"] .cm-badge-pct { color: #4ade80; }
+    .cm-row-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cm-row-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .cm-row-btn.del:hover { border-color: #ef4444; color: #ef4444; }
+
+    /* Right Control Panel */
+    .cm-panel-sticky {
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 960px) {
+      .cm-panel-sticky { position: static; }
+    }
+
+    .cm-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .cm-mode-btn {
+      padding: 9px 8px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+    .cm-mode-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .cm-slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .cm-range {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .cm-preset-chips {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin: 8px 0 10px;
+    }
+    .cm-kb-chip {
+      padding: 6px 3px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cm-kb-chip:hover,
+    .cm-kb-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .cm-kb-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .cm-kb-unit {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .cm-toggle-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.79rem;
+      color: var(--text);
+      margin-top: 10px;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .cm-toggle-row input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .cm-helper {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin: 6px 0 0;
+      line-height: 1.45;
+    }
+    .cm-status-note {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      margin-top: 9px;
+      min-height: 18px;
+    }
+
+    /* Tables in SEO Content */
+    .cm-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .cm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 520px;
+    }
+    .cm-table th,
+    .cm-table td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .cm-table th { background: var(--surface-soft); color: var(--text); font-weight: 700; }
+    .cm-table td { color: var(--muted); }
+    .cm-table tr:last-child td { border-bottom: none; }
+    .cm-table td:first-child { color: var(--text); font-weight: 600; }
+  </style>
+
+  <!-- WebApplication + HowTo + BreadcrumbList + FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PrintsJob Browser-Local Image Compressor",
+        "url": "https://printsjob.com/tools/compress-image/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "100% browser-local image compression with zero server uploads and no 5 MB cap",
+          "Real lossy PNG color quantization via UPNG.js while preserving full transparency",
+          "Interactive Before and After split-screen quality comparison slider",
+          "Target Max File Size (KB) binary search with 20 KB, 50 KB, 100 KB, 200 KB, and 500 KB presets",
+          "Optional smart dimension downscaling to hit strict portal KB targets",
+          "Unlimited batch compression with per-file savings stats and single ZIP download"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free client-side image compressor for JPG, PNG, and WebP files with real PNG palette quantization, target KB sizing, interactive before/after preview, and batch ZIP export directly in your browser."
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Compress an Image to an Exact KB Size Online Without Uploading",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Add one or multiple images",
+            "text": "Drop JPG, PNG, or WebP photos into the workspace or click Select Images. Files stay locally in browser memory with no 5 MB size cap."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Pick Manual Quality or Target Size (KB)",
+            "text": "Use the Manual Quality slider for visual tuning or switch to Target Size (KB), click a preset like 50 KB or 100 KB, and inspect clarity with the live Before/After split slider."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Download compressed image or batch ZIP",
+            "text": "Click Download Compressed Image for a single file or Download All (ZIP) when optimizing a batch of images."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://printsjob.com/" },
+          { "@type": "ListItem", "position": 2, "name": "All Utility Tools", "item": "https://printsjob.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Compress Image", "item": "https://printsjob.com/tools/compress-image/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I compress images over 5 MB without uploading them to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PrintsJob runs entirely inside your web browser with no 5 MB file limit and no 20-image session cap. Large smartphone photos, scans, and high-resolution screenshots are compressed locally on your own device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does PrintsJob shrink PNG files while keeping a transparent background?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard browser canvas exports cannot compress PNGs effectively. PrintsJob uses UPNG.js palette color quantization locally in your browser to reduce redundant color data by 60 to 80 percent while keeping alpha transparency crisp."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I compress a photo to exactly under 50 KB or 20 KB for an online form?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upload your image, set Output Format to JPG (or Keep Original for JPGs), switch to the Target Size (KB) tab, enter 50 or 20, and keep Auto-scale dimensions enabled if your original photo is very large. Click Apply Target KB to lock in the sharpest quality under that limit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does compressing an image remove EXIF metadata like GPS location?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Re-encoding the image through the browser canvas automatically strips hidden EXIF camera serial numbers and GPS coordinates while keeping your photo oriented upright."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which format gives the smallest file size for websites: JPG, PNG, or WebP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "WebP typically produces files 25 to 35 percent smaller than equivalent JPGs and much smaller than PNGs while supporting transparency. Use WebP for websites and blogs, JPG for government and exam portals, and quantized PNG when transparent PNG output is strictly required."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I compress multiple photos at once and download a ZIP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Drop or select as many images as you want together. PrintsJob compresses every image locally, displays per-file savings, and lets you download files individually or all at once in a single ZIP archive."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/tools/">All Utility Tools</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Compress Image</span>
+    </nav>
+
+    <div class="tool-hero">
+      <span class="pill"><span class="pill-dot"></span> 100% Browser-Local - Zero Uploads, No 5 MB Limit &amp; Real PNG Quantization</span>
+      <h1>Compress Image Online Free</h1>
+      <p class="tool-lead">
+        Shrink JPG, transparent PNG, and WebP photos by up to 80% directly inside your browser. Inspect clarity with the live Before/After split slider, hit exact KB targets like 20 KB, 50 KB, or 100 KB, and batch export to ZIP with zero uploads.
+      </p>
+    </div>
+
+    <!-- Step 1: Drop Zone -->
+    <section class="tool-dropzone cm-upload-box" id="dropZone" onclick="document.getElementById('imageUpload').click()" aria-label="Image upload drop zone">
+      <div class="tool-placeholder-icon">&#128444;</div>
+      <div class="tool-placeholder-title">Drop one or multiple images to compress</div>
+      <div class="tool-placeholder-sub">Supports JPG, transparent PNG (real palette quantization), and WebP. No 5 MB file limit and no upload queue.</div>
+      <div class="tool-btn tool-btn-primary cm-upload-cta">Select Image(s)</div>
+      <div class="cm-trust-row">
+        <span class="cm-trust-chip">Zero Server Uploads</span>
+        <span class="cm-trust-chip">Real PNG Quantization</span>
+        <span class="cm-trust-chip">Exact Target KB (20-500 KB)</span>
+        <span class="cm-trust-chip">Unlimited Batch ZIP</span>
+      </div>
+      <input type="file" id="imageUpload" accept="image/png, image/jpeg, image/webp, image/bmp" multiple />
+    </section>
+
+    <!-- Step 2: Interactive Workspace -->
+    <div class="tool-workspace" id="cmWorkspace">
+      <!-- Left Column: Before/After Stage + Batch Queue -->
+      <div class="cm-left-col">
+        <section class="cm-card" aria-label="Before and after live comparison">
+          <div class="cm-card-head">
+            <h2 class="cm-card-title" id="activeFileName">image.jpg</h2>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="tool-btn tool-btn-outline" style="width:auto;padding:6px 12px;font-size:0.78rem;" onclick="document.getElementById('imageUpload').click()">+ Add More</button>
+              <button type="button" class="tool-btn tool-btn-ghost" style="width:auto;padding:6px 12px;font-size:0.78rem;" onclick="resetTool()">Clear All</button>
+            </div>
+          </div>
+
+          <div class="cm-compare-stage" id="compareStage">
+            <span class="cm-stage-pill left" id="pillBefore">Original</span>
+            <span class="cm-stage-pill right" id="pillAfter">Compressed</span>
+            <img id="imgBefore" class="cm-compare-img" alt="Original image" />
+            <img id="imgAfter" class="cm-compare-img" alt="Compressed image preview" />
+            <div class="cm-divider-line" id="dividerLine"></div>
+            <div class="cm-divider-knob" id="dividerKnob">&harr;</div>
+            <input type="range" id="compareSlider" class="cm-compare-range" min="0" max="100" value="50" aria-label="Drag to compare original and compressed image" oninput="updateSplitPosition(this.value)" />
+          </div>
+
+          <div class="cm-stats-grid">
+            <div class="cm-stat-box">
+              <span class="cm-stat-label">Dimensions</span>
+              <span class="cm-stat-val" id="statRes">0 x 0</span>
+            </div>
+            <div class="cm-stat-box">
+              <span class="cm-stat-label">Original Size</span>
+              <span class="cm-stat-val" id="statOriginal">0 KB</span>
+            </div>
+            <div class="cm-stat-box">
+              <span class="cm-stat-label">Compressed</span>
+              <span class="cm-stat-val" id="statNew">0 KB</span>
+            </div>
+            <div class="cm-stat-box saved" id="savedStatBox">
+              <span class="cm-stat-label">Space Saved</span>
+              <span class="cm-stat-val" id="statSaved">0%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Batch Queue (Visible when 2+ images are loaded) -->
+        <section class="cm-card cm-batch-card" id="batchCard" aria-label="Batch image compression queue">
+          <div class="cm-card-head">
+            <h2 class="cm-card-title" id="batchHeading">Batch Queue (0 Images)</h2>
+            <span class="cm-batch-summary" id="batchTotalSavings">Total Saved: 0 KB</span>
+          </div>
+          <div class="cm-batch-list" id="batchList"></div>
+        </section>
+      </div>
+
+      <!-- Right Column: Compression Settings -->
+      <aside class="tool-panel cm-panel-sticky" aria-label="Compression controls">
+        <div class="tool-control-group">
+          <label class="tool-label" for="outputFormat">1. Output Format</label>
+          <select id="outputFormat" class="tool-select" onchange="onSettingsChanged()">
+            <option value="keep">Keep Original Format (Smart Auto)</option>
+            <option value="image/webp">WebP (Smallest for Websites + Alpha)</option>
+            <option value="image/jpeg">JPG (Best for Exam &amp; Visa Portals)</option>
+            <option value="image/png">PNG (Quantized Lossy + Transparency)</option>
+          </select>
+
+          <label class="tool-label" for="maxWidthSelect" style="margin-top:12px;">Max Width Cap (Optional)</label>
+          <select id="maxWidthSelect" class="tool-select" onchange="onSettingsChanged()">
+            <option value="0">Keep Original Resolution</option>
+            <option value="2560">Max 2560 px (4K / Retina Web)</option>
+            <option value="1920">Max 1920 px (Full HD / Blog Hero)</option>
+            <option value="1280">Max 1280 px (Standard Web / Email)</option>
+            <option value="800">Max 800 px (Thumbnails / Fast Upload)</option>
+          </select>
+        </div>
+
+        <div class="tool-control-group">
+          <span class="tool-label">2. Compression Mode</span>
+          <div class="cm-mode-tabs" role="tablist">
+            <button type="button" class="cm-mode-btn active" id="tabManualBtn" onclick="switchMode('manual')">Quality Slider</button>
+            <button type="button" class="cm-mode-btn" id="tabTargetBtn" onclick="switchMode('target')">Target Size (KB)</button>
+          </div>
+
+          <!-- Manual Quality Mode -->
+          <div id="modeManualPanel">
+            <div class="cm-slider-head">
+              <span id="qualityTitleLabel">Compression Quality</span>
+              <span id="valQuality" style="color:var(--accent);">75%</span>
+            </div>
+            <input type="range" id="qualitySlider" class="cm-range" min="10" max="100" step="1" value="75" oninput="onSliderInput()" />
+            <p class="cm-helper" id="manualHelper">
+              70% to 82% gives the best balance of crisp detail and small file size. For PNGs, lower values reduce the color palette (up to 256 colors) while keeping transparency.
+            </p>
+          </div>
+
+          <!-- Target KB Mode -->
+          <div id="modeTargetPanel" style="display:none;">
+            <p class="cm-helper" style="margin-top:0;margin-bottom:8px;">Pick a common portal limit or type any exact KB cap:</p>
+            <div class="cm-preset-chips">
+              <button type="button" class="cm-kb-chip" onclick="setTargetPreset(20, this)">20 KB</button>
+              <button type="button" class="cm-kb-chip active" onclick="setTargetPreset(50, this)">50 KB</button>
+              <button type="button" class="cm-kb-chip" onclick="setTargetPreset(100, this)">100 KB</button>
+              <button type="button" class="cm-kb-chip" onclick="setTargetPreset(200, this)">200 KB</button>
+              <button type="button" class="cm-kb-chip" onclick="setTargetPreset(500, this)">500 KB</button>
+            </div>
+            <div class="cm-kb-row">
+              <input type="number" id="targetKB" class="tool-input" min="5" value="50" placeholder="e.g. 50" />
+              <span class="cm-kb-unit">KB</span>
+            </div>
+            <label class="cm-toggle-row">
+              <input type="checkbox" id="autoScaleFallback" checked onchange="onSettingsChanged()" />
+              <span>Auto-scale dimensions down slightly if quality alone cannot reach the KB target</span>
+            </label>
+            <button type="button" class="tool-btn tool-btn-outline" style="margin-top:10px;" onclick="onSettingsChanged(true)">Apply Target KB</button>
+          </div>
+        </div>
+
+        <div class="tool-control-group">
+          <span class="tool-label">3. Download Optimized Files</span>
+          <button type="button" class="tool-btn tool-btn-primary" id="downloadBtn" onclick="executeDownload()">Download Compressed Image</button>
+          <div id="statusNote" class="cm-status-note"></div>
+
+          <div id="progressContainer" class="tool-progress">
+            <div id="progressText" class="tool-progress-text">Optimizing batch locally...</div>
+            <div class="tool-progress-track">
+              <div class="tool-progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related Tools Strip -->
+    <section class="tool-related" aria-label="Related Image Tools">
+      <h2>Related Image &amp; PDF Tools</h2>
+      <div class="tool-related-grid">
+        <a class="tool-related-link" href="/tools/resize-image/"><span>Resize Image (px, DPI &amp; KB)</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/image-converter/"><span>Image Converter</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/image-editor/"><span>Image Editor</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/image-to-pdf/"><span>Image to PDF</span><span>&rarr;</span></a>
+      </div>
+    </section>
+
+    <!-- SEO & AI-Citation Content -->
+    <article class="tool-content-card">
+      <h2>How to Compress Images Without Losing Visible Quality</h2>
+      <ol>
+        <li><strong>Drop one or multiple photos:</strong> Drag JPG, transparent PNG, or WebP files into the box above. Every byte stays in local browser memory with zero server uploads and no 5 MB cap.</li>
+        <li><strong>Pick Quality Slider or Target Size (KB):</strong> For web graphics and blog posts, drag the Quality slider between <code>70%</code> and <code>82%</code> and inspect edges with the live Before/After split divider. For strict government, exam, or visa portals, switch to <strong>Target Size (KB)</strong> and tap <code>20 KB</code>, <code>50 KB</code>, <code>100 KB</code>, or <code>200 KB</code>.</li>
+        <li><strong>Export single or batch ZIP:</strong> Download your optimized photo immediately, or download an entire folder of compressed images packaged inside one ZIP file.</li>
+      </ol>
+
+      <h2>Why PrintsJob Beats Cloud Image Compressors</h2>
+      <div class="cm-table-wrap">
+        <table class="cm-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>PrintsJob Image Compressor</th>
+              <th>Typical Cloud Compressors (e.g. TinyPNG Free)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>File Size Limit</td>
+              <td>Unlimited (device memory only)</td>
+              <td>Often capped at 5 MB per file on free tiers</td>
+            </tr>
+            <tr>
+              <td>Batch Image Limit</td>
+              <td>Unlimited free batch + ZIP export</td>
+              <td>Commonly capped at 20 files per session</td>
+            </tr>
+            <tr>
+              <td>Privacy &amp; Uploads</td>
+              <td>100% browser-local (zero uploads)</td>
+              <td>Uploads photos to remote processing servers</td>
+            </tr>
+            <tr>
+              <td>Transparent PNG Shrinking</td>
+              <td>Real k-means palette quantization (UPNG.js)</td>
+              <td>Server-side quantization (limited conversions free)</td>
+            </tr>
+            <tr>
+              <td>Exact Target KB Mode</td>
+              <td>Built-in binary search + smart scale fallback</td>
+              <td>Usually not available in basic compressors</td>
+            </tr>
+            <tr>
+              <td>Before / After Preview</td>
+              <td>Live interactive split slider on every image</td>
+              <td>Limited or static after download</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Recommended Target Image Sizes for Web, Email &amp; Online Forms</h2>
+      <div class="cm-table-wrap">
+        <table class="cm-table">
+          <thead>
+            <tr>
+              <th>Use Case</th>
+              <th>Recommended Format</th>
+              <th>Target File Size</th>
+              <th>Suggested Settings</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Exam / Job Portal Signature</td>
+              <td>JPG</td>
+              <td>10 KB to 20 KB</td>
+              <td>Target Size: 20 KB + Auto-scale enabled</td>
+            </tr>
+            <tr>
+              <td>IBPS / SBI / SSC Passport Photo</td>
+              <td>JPG</td>
+              <td>20 KB to 50 KB</td>
+              <td>Target Size: 50 KB (use Resize Image if exact pixels needed)</td>
+            </tr>
+            <tr>
+              <td>US Visa / DS-160 Digital Photo</td>
+              <td>JPG</td>
+              <td>Under 240 KB</td>
+              <td>Target Size: 200 KB to 240 KB</td>
+            </tr>
+            <tr>
+              <td>Blog Hero &amp; E-Commerce Product Images</td>
+              <td>WebP</td>
+              <td>60 KB to 150 KB</td>
+              <td>Quality 75% to 82%, Max Width 1280px or 1920px</td>
+            </tr>
+            <tr>
+              <td>Transparent Logos &amp; UI Screenshots</td>
+              <td>PNG or WebP</td>
+              <td>25 KB to 120 KB</td>
+              <td>Quantized PNG (Quality 70% to 85%) or WebP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Can I compress images over 5 MB without uploading them to a server?</h3>
+      <p>Yes. Because PrintsJob runs inside your own web browser rather than a metered cloud server, there is no 5 MB per-file cap and no 20-image session wall. Even large 15 MB DSLR or smartphone photos compress locally in seconds.</p>
+
+      <h3>How does PrintsJob shrink PNG files while keeping a transparent background?</h3>
+      <p>Normal browser canvas tools ignore quality sliders for PNG files. PrintsJob integrates <strong>UPNG.js</strong> palette quantization locally in your browser, reducing millions of imperceptible color shades into an optimized indexed palette while preserving full alpha transparency.</p>
+
+      <h3>How do I compress a photo to under 50 KB or 20 KB for an online form?</h3>
+      <p>Select JPG as the output format, open the <strong>Target Size (KB)</strong> tab, click <strong>50 KB</strong> or <strong>20 KB</strong>, and leave <strong>Auto-scale dimensions</strong> checked. PrintsJob runs a binary search to find the sharpest quality under your exact byte ceiling, and only scales dimensions gently if your original camera photo is too large to fit at full resolution.</p>
+
+      <h3>Does compressing an image remove EXIF metadata like GPS location?</h3>
+      <p>Yes. Re-encoding through browser canvas automatically strips hidden EXIF camera data, timestamps, and GPS location tags while keeping your image oriented upright.</p>
+
+      <h3>Which format gives the smallest file size for websites: JPG, PNG, or WebP?</h3>
+      <p><strong>WebP</strong> is the smallest all-around web format, typically cutting another 25% to 35% off compressed JPGs while also supporting transparent backgrounds. Choose <strong>JPG</strong> for government and exam portals, and <strong>Quantized PNG</strong> whenever a platform specifically requires a `.png` file with transparency.</p>
+
+      <h3>Can I compress multiple photos at once and download a ZIP?</h3>
+      <p>Yes. Drop or select multiple photos together. Every file optimizes locally with individual size savings shown in the queue, and clicking <strong>Download All (ZIP)</strong> saves the full batch in one archive.</p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/upng-js@2.1.0/UPNG.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <script>
+    const dropZone = document.getElementById("dropZone");
+    const imageUpload = document.getElementById("imageUpload");
+    const cmWorkspace = document.getElementById("cmWorkspace");
+    const activeFileNameEl = document.getElementById("activeFileName");
+
+    const imgBefore = document.getElementById("imgBefore");
+    const imgAfter = document.getElementById("imgAfter");
+    const pillBefore = document.getElementById("pillBefore");
+    const pillAfter = document.getElementById("pillAfter");
+    const dividerLine = document.getElementById("dividerLine");
+    const dividerKnob = document.getElementById("dividerKnob");
+    const compareSlider = document.getElementById("compareSlider");
+
+    const statRes = document.getElementById("statRes");
+    const statOriginal = document.getElementById("statOriginal");
+    const statNew = document.getElementById("statNew");
+    const statSaved = document.getElementById("statSaved");
+    const savedStatBox = document.getElementById("savedStatBox");
+
+    const batchCard = document.getElementById("batchCard");
+    const batchHeading = document.getElementById("batchHeading");
+    const batchTotalSavings = document.getElementById("batchTotalSavings");
+    const batchList = document.getElementById("batchList");
+
+    const outputFormatSelect = document.getElementById("outputFormat");
+    const maxWidthSelect = document.getElementById("maxWidthSelect");
+    const qualitySlider = document.getElementById("qualitySlider");
+    const valQuality = document.getElementById("valQuality");
+    const targetKBInput = document.getElementById("targetKB");
+    const autoScaleFallback = document.getElementById("autoScaleFallback");
+
+    const downloadBtn = document.getElementById("downloadBtn");
+    const statusNote = document.getElementById("statusNote");
+    const progressContainer = document.getElementById("progressContainer");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    let itemsQueue = [];
+    let activeIndex = 0;
+    let activeMode = "manual"; // "manual" | "target"
+    let settingsTimer = null;
+    let processRunId = 0;
+
+    /* ============================================================
+       BEFORE / AFTER SPLIT SLIDER
+       ============================================================ */
+    function updateSplitPosition(val) {
+      const pct = Math.max(0, Math.min(100, Number(val)));
+      imgAfter.style.clipPath = "inset(0 0 0 " + pct + "%)";
+      dividerLine.style.left = pct + "%";
+      dividerKnob.style.left = pct + "%";
+    }
+
+    /* ============================================================
+       FILE INPUT & DRAG-DROP
+       ============================================================ */
+    dropZone.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+    dropZone.addEventListener("dragleave", function () {
+      dropZone.classList.remove("dragover");
+    });
+    dropZone.addEventListener("drop", function (e) {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    });
+    imageUpload.addEventListener("change", function (e) {
+      if (e.target.files.length) handleFiles(e.target.files);
+      imageUpload.value = "";
+    });
+
+    function decodeImageFile(file) {
+      return new Promise(function (resolve, reject) {
+        const origUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function () {
+          let nativeMime = "image/jpeg";
+          if (file.type === "image/png") nativeMime = "image/png";
+          else if (file.type === "image/webp") nativeMime = "image/webp";
+
+          resolve({
+            id: "cm_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+            file: file,
+            name: file.name,
+            baseName: file.name.replace(/\.[^/.]+$/, "") || "image",
+            origSize: file.size,
+            origMime: nativeMime,
+            width: img.naturalWidth || img.width,
+            height: img.naturalHeight || img.height,
+            img: img,
+            origUrl: origUrl,
+            outBlob: null,
+            outUrl: null,
+            outWidth: img.naturalWidth || img.width,
+            outHeight: img.naturalHeight || img.height,
+            outMime: nativeMime,
+            note: ""
+          });
+        };
+        img.onerror = function (err) {
+          URL.revokeObjectURL(origUrl);
+          reject(err);
+        };
+        img.src = origUrl;
+      });
+    }
+
+    async function handleFiles(fileList) {
+      const validFiles = Array.from(fileList).filter(function (f) {
+        return f.type.indexOf("image/") === 0;
+      });
+      if (!validFiles.length) {
+        alert("Please select valid JPG, PNG, or WebP images.");
+        return;
+      }
+
+      const wasEmpty = itemsQueue.length === 0;
+      for (let i = 0; i < validFiles.length; i++) {
+        try {
+          const item = await decodeImageFile(validFiles[i]);
+          itemsQueue.push(item);
+        } catch (err) {
+          console.error("Skipped unreadable image:", validFiles[i].name, err);
+        }
+      }
+
+      if (!itemsQueue.length) return;
+
+      if (wasEmpty) {
+        activeIndex = 0;
+        dropZone.style.display = "none";
+        cmWorkspace.style.display = "grid";
+        updateSplitPosition(50);
+      }
+
+      updateDownloadLabel();
+      await recompressAllItems();
+    }
+
+    /* ============================================================
+       CORE COMPRESSION ENGINE (JPG, WEBP & UPNG QUANTIZED PNG)
+       ============================================================ */
+    function resolveTargetMime(item) {
+      const chosen = outputFormatSelect.value;
+      return chosen === "keep" ? item.origMime : chosen;
+    }
+
+    function drawScaledCanvas(img, targetW, targetH, mime) {
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(targetW));
+      canvas.height = Math.max(1, Math.round(targetH));
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      if (mime === "image/jpeg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return canvas;
+    }
+
+    function canvasToBlobAsync(canvas, mime, quality) {
+      return new Promise(function (resolve) {
+        canvas.toBlob(function (blob) { resolve(blob); }, mime, quality);
+      });
+    }
+
+    async function encodeCanvas(canvas, mime, qualityFloat) {
+      if (mime === "image/png") {
+        // Real lossy palette quantization via UPNG.js (0 = lossless, 16..256 = quantized colors)
+        if (window.UPNG && typeof window.UPNG.encode === "function") {
+          try {
+            const ctx = canvas.getContext("2d");
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const rgbaBuf = imgData.data.buffer.slice(
+              imgData.data.byteOffset,
+              imgData.data.byteOffset + imgData.data.byteLength
+            );
+            let cnum = 0;
+            if (qualityFloat < 0.99) {
+              // Map 0.10..0.98 smoothly to 16..256 quantized colors
+              cnum = Math.max(16, Math.min(256, Math.round(16 + ((qualityFloat - 0.1) / 0.88) * 240)));
+            }
+            const pngBuf = window.UPNG.encode([rgbaBuf], canvas.width, canvas.height, cnum);
+            return new Blob([pngBuf], { type: "image/png" });
+          } catch (err) {
+            console.warn("UPNG fallback to native canvas PNG:", err);
+          }
+        }
+        return await canvasToBlobAsync(canvas, "image/png");
+      }
+
+      return await canvasToBlobAsync(canvas, mime, Math.max(0.05, Math.min(1, qualityFloat)));
+    }
+
+    async function compressSingleItem(item) {
+      const mime = resolveTargetMime(item);
+      const maxWidthCap = parseInt(maxWidthSelect.value, 10) || 0;
+
+      let baseW = item.width;
+      let baseH = item.height;
+      if (maxWidthCap > 0 && baseW > maxWidthCap) {
+        const ratio = maxWidthCap / baseW;
+        baseW = maxWidthCap;
+        baseH = Math.max(1, Math.round(baseH * ratio));
+      }
+
+      let outBlob = null;
+      let outW = baseW;
+      let outH = baseH;
+      let note = "";
+
+      if (activeMode === "manual") {
+        const q = (parseInt(qualitySlider.value, 10) || 75) / 100;
+        const canvas = drawScaledCanvas(item.img, baseW, baseH, mime);
+        outBlob = await encodeCanvas(canvas, mime, q);
+        if (mime === "image/png") {
+          const cnum = q >= 0.99 ? "Lossless" : Math.max(16, Math.min(256, Math.round(16 + ((q - 0.1) / 0.88) * 240))) + " colors";
+          note = "PNG quantized locally (" + cnum + ")";
+        } else {
+          note = getFormatShort(mime) + " compressed at " + Math.round(q * 100) + "% quality";
+        }
+      } else {
+        // Target Size (KB) binary search + optional gentle scale fallback
+        const targetKB = Math.max(5, parseFloat(targetKBInput.value) || 50);
+        const targetBytes = Math.round(targetKB * 1024);
+        const allowScale = autoScaleFallback.checked;
+
+        let scaleFactor = 1.0;
+        let foundBlob = null;
+        let usedQ = 0.75;
+
+        for (let scalePass = 0; scalePass < (allowScale ? 6 : 1); scalePass++) {
+          outW = Math.max(60, Math.round(baseW * scaleFactor));
+          outH = Math.max(60, Math.round(baseH * scaleFactor));
+          const canvas = drawScaledCanvas(item.img, outW, outH, mime);
+
+          // First check minimum quality at this resolution
+          const minQ = mime === "image/png" ? 0.12 : 0.08;
+          const minBlob = await encodeCanvas(canvas, mime, minQ);
+
+          if (minBlob.size > targetBytes) {
+            foundBlob = minBlob;
+            usedQ = minQ;
+            if (!allowScale) break;
+            // Shrink dimensions proportionally toward target
+            const shrinkRatio = Math.max(0.5, Math.min(0.82, Math.sqrt(targetBytes / minBlob.size) * 0.95));
+            scaleFactor *= shrinkRatio;
+            continue;
+          }
+
+          // Binary search for highest visual quality <= targetBytes
+          let low = minQ;
+          let high = mime === "image/png" ? 0.96 : 0.96;
+          let best = minBlob;
+          let bestQ = minQ;
+
+          for (let iter = 0; iter < 7; iter++) {
+            const mid = (low + high) / 2;
+            const candidate = await encodeCanvas(canvas, mime, mid);
+            if (candidate.size <= targetBytes) {
+              best = candidate;
+              bestQ = mid;
+              low = mid + 0.02;
+            } else {
+              high = mid - 0.02;
+            }
+          }
+
+          foundBlob = best;
+          usedQ = bestQ;
+          break;
+        }
+
+        outBlob = foundBlob;
+        if (outBlob.size <= targetBytes) {
+          note = "Fitted under " + targetKB + " KB (" + Math.round(usedQ * 100) + "% quality" + (scaleFactor < 0.99 ? ", scaled to " + outW + "x" + outH : "") + ")";
+        } else {
+          note = "Reached lowest size (" + formatBytes(outBlob.size) + "). Enable Auto-scale or switch to JPG/WebP for smaller KB.";
+        }
+      }
+
+      if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+      item.outBlob = outBlob;
+      item.outUrl = URL.createObjectURL(outBlob);
+      item.outWidth = outW;
+      item.outHeight = outH;
+      item.outMime = mime;
+      item.note = note;
+    }
+
+    async function recompressAllItems() {
+      if (!itemsQueue.length) return;
+      const runId = ++processRunId;
+      statusNote.textContent = "Optimizing locally...";
+
+      // Always process the active preview image first for instant visual response
+      await compressSingleItem(itemsQueue[activeIndex]);
+      if (runId !== processRunId) return;
+      renderActiveItemUI();
+
+      // Then process remaining batch items smoothly
+      for (let i = 0; i < itemsQueue.length; i++) {
+        if (i === activeIndex) continue;
+        if (runId !== processRunId) return;
+        await new Promise(function (r) { setTimeout(r, 8); });
+        await compressSingleItem(itemsQueue[i]);
+      }
+
+      if (runId !== processRunId) return;
+      renderBatchQueueUI();
+      renderActiveItemUI();
+    }
+
+    /* ============================================================
+       UI RENDERING
+       ============================================================ */
+    function renderActiveItemUI() {
+      if (!itemsQueue.length) return;
+      const item = itemsQueue[activeIndex];
+      activeFileNameEl.textContent = item.name;
+      imgBefore.src = item.origUrl;
+      if (item.outUrl) imgAfter.src = item.outUrl;
+
+      statRes.textContent = item.outWidth + " x " + item.outHeight;
+      statOriginal.textContent = formatBytes(item.origSize);
+      pillBefore.textContent = "Original (" + formatBytes(item.origSize) + ")";
+
+      if (item.outBlob) {
+        const newSize = item.outBlob.size;
+        statNew.textContent = formatBytes(newSize);
+        pillAfter.textContent = getFormatShort(item.outMime) + " (" + formatBytes(newSize) + ")";
+
+        if (newSize < item.origSize) {
+          const pct = Math.round(((item.origSize - newSize) / item.origSize) * 100);
+          statSaved.textContent = "-" + pct + "%";
+          savedStatBox.className = "cm-stat-box saved";
+        } else {
+          const inc = Math.round(((newSize - item.origSize) / item.origSize) * 100);
+          statSaved.textContent = "+" + inc + "%";
+          savedStatBox.className = "cm-stat-box warn";
+        }
+        statusNote.textContent = item.note;
+      }
+    }
+
+    function renderBatchQueueUI() {
+      if (itemsQueue.length <= 1) {
+        batchCard.style.display = "none";
+        return;
+      }
+      batchCard.style.display = "block";
+      batchHeading.textContent = "Batch Queue (" + itemsQueue.length + " Images)";
+      batchList.innerHTML = "";
+
+      let sumOrig = 0;
+      let sumOut = 0;
+
+      itemsQueue.forEach(function (item, idx) {
+        sumOrig += item.origSize;
+        sumOut += item.outBlob ? item.outBlob.size : item.origSize;
+
+        const row = document.createElement("div");
+        row.className = "cm-batch-row" + (idx === activeIndex ? " active" : "");
+
+        const left = document.createElement("div");
+        left.className = "cm-batch-left";
+
+        const thumb = document.createElement("img");
+        thumb.className = "cm-batch-thumb";
+        thumb.src = item.origUrl;
+        thumb.alt = item.name;
+
+        const info = document.createElement("div");
+        info.className = "cm-batch-info";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "cm-batch-name";
+        nameEl.textContent = item.name;
+
+        const metaEl = document.createElement("span");
+        metaEl.className = "cm-batch-meta";
+        const outText = item.outBlob ? formatBytes(item.outBlob.size) : "...";
+        metaEl.textContent = formatBytes(item.origSize) + " -> " + outText + " (" + getFormatShort(item.outMime) + ")";
+
+        info.appendChild(nameEl);
+        info.appendChild(metaEl);
+        left.appendChild(thumb);
+        left.appendChild(info);
+
+        const actions = document.createElement("div");
+        actions.className = "cm-batch-actions";
+
+        if (item.outBlob && item.outBlob.size < item.origSize) {
+          const pct = Math.round(((item.origSize - item.outBlob.size) / item.origSize) * 100);
+          const badge = document.createElement("span");
+          badge.className = "cm-badge-pct";
+          badge.textContent = "-" + pct + "%";
+          actions.appendChild(badge);
+        }
+
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "cm-row-btn";
+        dlBtn.textContent = "Save";
+        dlBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          downloadSingleItem(item);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "cm-row-btn del";
+        delBtn.title = "Remove";
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          removeQueueItem(idx);
+        });
+
+        actions.appendChild(dlBtn);
+        actions.appendChild(delBtn);
+
+        row.addEventListener("click", function () {
+          activeIndex = idx;
+          renderBatchQueueUI();
+          renderActiveItemUI();
+        });
+
+        row.appendChild(left);
+        row.appendChild(actions);
+        batchList.appendChild(row);
+      });
+
+      const savedBytes = Math.max(0, sumOrig - sumOut);
+      const savedPct = sumOrig > 0 ? Math.round((savedBytes / sumOrig) * 100) : 0;
+      batchTotalSavings.textContent = "Total Saved: " + formatBytes(savedBytes) + " (-" + savedPct + "%)";
+    }
+
+    function removeQueueItem(idx) {
+      const removed = itemsQueue.splice(idx, 1)[0];
+      if (removed) {
+        if (removed.origUrl) URL.revokeObjectURL(removed.origUrl);
+        if (removed.outUrl) URL.revokeObjectURL(removed.outUrl);
+      }
+      if (!itemsQueue.length) {
+        resetTool();
+        return;
+      }
+      if (activeIndex >= itemsQueue.length) activeIndex = itemsQueue.length - 1;
+      updateDownloadLabel();
+      renderBatchQueueUI();
+      renderActiveItemUI();
+    }
+
+    /* ============================================================
+       CONTROLS & DOWNLOADS
+       ============================================================ */
+    function switchMode(mode) {
+      activeMode = mode;
+      document.getElementById("tabManualBtn").classList.toggle("active", mode === "manual");
+      document.getElementById("tabTargetBtn").classList.toggle("active", mode === "target");
+      document.getElementById("modeManualPanel").style.display = mode === "manual" ? "block" : "none";
+      document.getElementById("modeTargetPanel").style.display = mode === "target" ? "block" : "none";
+      onSettingsChanged(true);
+    }
+
+    function onSliderInput() {
+      valQuality.textContent = qualitySlider.value + "%";
+      onSettingsChanged(false);
+    }
+
+    function setTargetPreset(kb, btnEl) {
+      targetKBInput.value = String(kb);
+      document.querySelectorAll(".cm-kb-chip").forEach(function (c) { c.classList.remove("active"); });
+      if (btnEl) btnEl.classList.add("active");
+      onSettingsChanged(true);
+    }
+
+    function onSettingsChanged(immediate) {
+      clearTimeout(settingsTimer);
+      if (immediate) {
+        recompressAllItems();
+      } else {
+        settingsTimer = setTimeout(recompressAllItems, 110);
+      }
+    }
+
+    function updateDownloadLabel() {
+      if (itemsQueue.length > 1) {
+        downloadBtn.textContent = "Download All " + itemsQueue.length + " Images (ZIP)";
+      } else {
+        downloadBtn.textContent = "Download Compressed Image";
+      }
+    }
+
+    function getExtForMime(mime) {
+      if (mime === "image/png") return "png";
+      if (mime === "image/webp") return "webp";
+      return "jpg";
+    }
+
+    function getFormatShort(mime) {
+      if (mime === "image/png") return "PNG";
+      if (mime === "image/webp") return "WebP";
+      return "JPG";
+    }
+
+    function downloadSingleItem(item) {
+      if (!item || !item.outBlob) return;
+      const ext = getExtForMime(item.outMime);
+      triggerDownload(item.outBlob, item.baseName + "_compressed." + ext);
+    }
+
+    async function executeDownload() {
+      if (!itemsQueue.length) return;
+
+      if (itemsQueue.length === 1) {
+        const item = itemsQueue[0];
+        if (!item.outBlob) await compressSingleItem(item);
+        downloadSingleItem(item);
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "tool_action", {
+            tool_slug: "compress-image",
+            action: "download_single",
+            mode: activeMode,
+            format: getExtForMime(item.outMime)
+          });
+        }
+        return;
+      }
+
+      downloadBtn.style.display = "none";
+      progressContainer.style.display = "block";
+      progressFill.style.width = "15%";
+      progressText.textContent = "Preparing ZIP archive...";
+
+      try {
+        const zip = new window.JSZip();
+        const usedNames = {};
+
+        for (let i = 0; i < itemsQueue.length; i++) {
+          const item = itemsQueue[i];
+          if (!item.outBlob) await compressSingleItem(item);
+          const pct = Math.round(15 + ((i + 1) / itemsQueue.length) * 70);
+          progressFill.style.width = pct + "%";
+          progressText.textContent = "Adding image " + (i + 1) + " of " + itemsQueue.length + "...";
+
+          const ext = getExtForMime(item.outMime);
+          let fname = item.baseName + "_compressed." + ext;
+          if (usedNames[fname]) {
+            usedNames[fname]++;
+            fname = item.baseName + "_" + usedNames[fname] + "_compressed." + ext;
+          } else {
+            usedNames[fname] = 1;
+          }
+          zip.file(fname, item.outBlob);
+        }
+
+        progressFill.style.width = "92%";
+        progressText.textContent = "Generating ZIP file...";
+        const zipBlob = await zip.generateAsync({ type: "blob" });
+        progressFill.style.width = "100%";
+        progressText.textContent = "Download Ready!";
+        triggerDownload(zipBlob, "PrintsJob_Compressed_Images.zip");
+
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "tool_action", {
+            tool_slug: "compress-image",
+            action: "download_batch_zip",
+            image_count: itemsQueue.length,
+            mode: activeMode
+          });
+        }
+
+        setTimeout(function () {
+          progressContainer.style.display = "none";
+          downloadBtn.style.display = "inline-flex";
+          progressFill.style.width = "0%";
+        }, 1200);
+      } catch (err) {
+        console.error(err);
+        alert("Could not build the ZIP file. Try downloading images individually.");
+        progressContainer.style.display = "none";
+        downloadBtn.style.display = "inline-flex";
+        progressFill.style.width = "0%";
+      }
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    }
+
+    function resetTool() {
+      processRunId++;
+      itemsQueue.forEach(function (item) {
+        if (item.origUrl) URL.revokeObjectURL(item.origUrl);
+        if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+      });
+      itemsQueue = [];
+      activeIndex = 0;
+      cmWorkspace.style.display = "none";
+      dropZone.style.display = "flex";
+      batchCard.style.display = "none";
+      batchList.innerHTML = "";
+      imageUpload.value = "";
+      statusNote.textContent = "";
+      qualitySlider.value = "75";
+      valQuality.textContent = "75%";
+      compareSlider.value = "50";
+      updateSplitPosition(50);
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return "0 KB";
+      const k = 1024;
+      const sizes = ["Bytes", "KB", "MB"];
+      const i = Math.min(sizes.length - 1, Math.floor(Math.log(bytes) / Math.log(k)));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+    }
+  </script>
+</body>
+</html>
