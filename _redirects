@@ -1,4 +1,39 @@
-# Static rules FIRST (both non-slash and trailing-slash, pointing to /tools/ with slash)
+# ==========================================================
+# 1. STATIC RULES FIRST (All 13 Utility Tools -> /tools/)
+# Both non-slash and trailing-slash for 1-hop 301 redirects
+# ==========================================================
+/compress-pdf /tools/compress-pdf/ 301
+/compress-pdf/ /tools/compress-pdf/ 301
+/merge-pdf /tools/merge-pdf/ 301
+/merge-pdf/ /tools/merge-pdf/ 301
+/split-pdf /tools/split-pdf/ 301
+/split-pdf/ /tools/split-pdf/ 301
+/image-to-pdf /tools/image-to-pdf/ 301
+/image-to-pdf/ /tools/image-to-pdf/ 301
+/resume-maker /tools/resume-maker/ 301
+/resume-maker/ /tools/resume-maker/ 301
+/resize-image /tools/resize-image/ 301
+/resize-image/ /tools/resize-image/ 301
+/compress-image /tools/compress-image/ 301
+/compress-image/ /tools/compress-image/ 301
+/image-converter /tools/image-converter/ 301
+/image-converter/ /tools/image-converter/ 301
+/jpg-to-png /tools/image-converter/ 301
+/jpg-to-png/ /tools/image-converter/ 301
+/image-editor /tools/image-editor/ 301
+/image-editor/ /tools/image-editor/ 301
+/url-encode-decode /tools/url-encode-decode/ 301
+/url-encode-decode/ /tools/url-encode-decode/ 301
+/word-counter /tools/word-counter/ 301
+/word-counter/ /tools/word-counter/ 301
+/qr-code-generator /tools/qr-code-generator/ 301
+/qr-code-generator/ /tools/qr-code-generator/ 301
+/unit-converter /tools/unit-converter/ 301
+/unit-converter/ /tools/unit-converter/ 301
+
+# ==========================================================
+# 2. LEGACY RETIRED PAGES (Static 301 Rules)
+# ==========================================================
 /tutorials /tools/ 301
 /tutorials/ /tools/ 301
 /academy /tools/ 301
@@ -32,6 +67,8 @@
 /text-to-speech /tools/ 301
 /text-to-speech/ /tools/ 301
 
-# Dynamic wildcard (*) rules ALWAYS at the bottom
+# ==========================================================
+# 3. DYNAMIC WILDCARD (*) RULES ALWAYS AT THE BOTTOM
+# ==========================================================
 /typing-hub/* /tools/ 301
 /blog/* / 301
