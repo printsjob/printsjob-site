@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Online Image Editor (No Sign-Up, No Watermark, Layers &amp; Crop) | PrintsJob</title>
+  <meta name="description" content="Edit photos and screenshots locally in your browser with zero uploads, zero sign-up, and zero watermarks. Crop, add text in 15 fonts, draw arrows, redact or blur sensitive info, mask photos inside shapes, adjust filters, and export to WebP, PNG, or JPG." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111317" />
+  <link rel="canonical" href="https://printsjob.com/tools/image-editor/" />
+
+  <!-- Root Favicons & Web Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" data-custom-favicon="true" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-custom-favicon="true" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" data-custom-favicon="true" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PrintsJob" />
+  <meta property="og:title" content="Free Browser-Local Image Editor (Layers, Crop, Text, Redact &amp; Filters) | PrintsJob" />
+  <meta property="og:description" content="Paste a screenshot or drop any photo to crop, annotate, blur, add Google Fonts text, mask images in shapes, and export watermark-free WebP, PNG, or JPG locally." />
+  <meta property="og:url" content="https://printsjob.com/tools/image-editor/" />
+  <meta property="og:image" content="https://printsjob.com/android-chrome-512x512.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Zero-Flash Dark Mode Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Caveat:wght@400;700&family=Cinzel:wght@400;700&family=Comic+Neue:wght@400;700&family=Dancing+Script:wght@400;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;700;900&family=Oswald:wght@400;700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;1,400&family=Plus+Jakarta+Sans:wght@700;800&family=Poppins:wght@400;600;800&family=Righteous&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+  <link rel="stylesheet" href="/static/tool-kit.css" />
+
+  <style>
+    .ed-shell {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Workspace Bar */
+    .ed-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ed-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .ed-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+    .ed-chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ed-chip-btn.active {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .ed-chip-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .ed-chip-btn.primary:hover { opacity: 0.92; color: #ffffff; }
+    .ed-chip-btn.danger:hover { border-color: #ef4444; color: #ef4444; }
+    .ed-chip-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .ed-dim-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+    }
+
+    /* Main Editor Grid */
+    .ed-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 395px;
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 1060px) {
+      .ed-workspace { grid-template-columns: 1fr; }
+    }
+
+    /* Canvas Stage */
+    .ed-stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+    .ed-crop-banner {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .ed-stage {
+      position: relative;
+      min-height: 540px;
+      border-radius: 12px;
+      border: 2px dashed var(--border);
+      background: repeating-conic-gradient(var(--surface-soft) 0% 25%, var(--bg) 0% 50%) 50% / 20px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+    .ed-stage.dragover {
+      border-color: var(--accent);
+    }
+    .ed-stage.has-canvas {
+      border-style: solid;
+      border-width: 1px;
+    }
+    @media (max-width: 680px) {
+      .ed-stage { min-height: 360px; padding: 10px; }
+    }
+
+    .ed-empty-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 5;
+      background: var(--surface);
+    }
+    .ed-empty-icon { font-size: 2.5rem; margin-bottom: 10px; line-height: 1; }
+    .ed-empty-title { font-size: 1.2rem; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .ed-empty-sub { font-size: 0.88rem; color: var(--muted); max-width: 480px; margin-bottom: 16px; line-height: 1.5; }
+    .ed-blank-presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 14px;
+    }
+    .ed-canvas-host {
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.25);
+      line-height: 0;
+    }
+
+    /* Right Controls Sidebar */
+    .ed-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      max-height: 820px;
+      overflow-y: auto;
+    }
+    @media (max-width: 1060px) {
+      .ed-panel { max-height: none; }
+    }
+
+    .ed-section {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ed-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .ed-section-title {
+      font-size: 0.77rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0 0 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ed-section-title.accent { color: var(--accent); }
+
+    .ed-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ed-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .ed-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+    .ed-tool-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+    .ed-tool-btn span.ic { font-size: 1.05rem; line-height: 1; }
+    .ed-tool-btn:hover,
+    .ed-tool-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .ed-dynamic-box {
+      display: none;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .ed-mini-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .ed-color-input {
+      width: 100%;
+      height: 36px;
+      padding: 2px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .ed-range {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .ed-slider-row { margin-bottom: 10px; }
+    .ed-slider-row:last-child { margin-bottom: 0; }
+
+    .ed-fmt-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      margin: 10px 0;
+    }
+    .ed-fmt-btn {
+      padding: 7px 4px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ed-fmt-btn.active,
+    .ed-fmt-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .ed-check-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .ed-check-row input { accent-color: var(--accent); width: 15px; height: 15px; }
+
+    /* Layers List */
+    .ed-layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 175px;
+      overflow-y: auto;
+    }
+    .ed-layer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ed-layer-item.active {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+      color: var(--accent);
+    }
+    .ed-layer-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      min-width: 0;
+    }
+    .ed-layer-btns {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .ed-mini-ic {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .ed-mini-ic:hover { border-color: var(--accent); color: var(--accent); }
+
+    .ed-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 250;
+    }
+    .ed-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* SEO Comparison & Shortcut Tables */
+    .ed-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .ed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 520px;
+    }
+    .ed-table th,
+    .ed-table td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .ed-table th { background: var(--surface-soft); color: var(--text); font-weight: 700; }
+    .ed-table td { color: var(--muted); }
+    .ed-table tr:last-child td { border-bottom: none; }
+    .ed-table td:first-child { color: var(--text); font-weight: 600; }
+  </style>
+
+  <!-- WebApplication + HowTo + BreadcrumbList + FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PrintsJob Browser-Local Image Editor",
+        "url": "https://printsjob.com/tools/image-editor/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "100% browser-local photo and screenshot editor with zero uploads, zero sign-up, and zero watermarks",
+          "Instant Ctrl+V clipboard screenshot paste, drag-and-drop upload, and social blank canvas presets",
+          "Non-destructive visual crop, 90-degree rotate, flip, and exact canvas resize",
+          "15 Google Fonts text editor with outline stroke, drop shadow, and background highlight pills",
+          "Screenshot annotation toolkit with arrows, redaction bars, freehand drawing, and tiled watermarks",
+          "Canva-style image masks inside shapes with zoom and X/Y pan sliders",
+          "Photo adjustments for brightness, contrast, saturation, blur, pixelate, grayscale, and sepia",
+          "Interactive layer management, undo/redo history, and 1x or 2x Retina WebP, PNG, and JPG export"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free client-side online image editor with layers, non-destructive crop, 15 Google Fonts, screenshot arrows and redaction, shape image masks, photo filters, and watermark-free WebP, PNG, and JPG exports."
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Edit a Photo or Screenshot Online Without Uploading or Signing Up",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Open an image, paste a screenshot, or pick a blank preset",
+            "text": "Drop a JPG, PNG, or WebP file into the canvas, press Ctrl+V to paste a screenshot directly from your clipboard, or choose a blank social media artboard."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Crop, annotate, style text, or apply filters",
+            "text": "Use visual Crop, add styled text in 15 Google Fonts, insert arrows or redaction bars, drop photos inside shape masks, draw freehand, or adjust brightness, contrast, blur, and pixelate."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Export watermark-free WebP, PNG, or JPG",
+            "text": "Select your output format, quality, and 1x or 2x resolution multiplier, then click Download or Copy Image to Clipboard."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://printsjob.com/" },
+          { "@type": "ListItem", "position": 2, "name": "All Utility Tools", "item": "https://printsjob.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Image Editor", "item": "https://printsjob.com/tools/image-editor/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this online image editor add watermarks or enforce daily save limits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. PrintsJob has zero daily save limits, zero account walls, and zero watermarks on any WebP, PNG, or JPG download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my photos or screenshots uploaded to a server while editing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every canvas layer, filter, crop, and export runs locally inside your web browser memory. Your private screenshots, ID photos, and designs never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I paste a screenshot directly from my clipboard to annotate or redact it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Press Ctrl+V (or Cmd+V on Mac) anywhere on the page to open a copied screenshot immediately, then add arrows, text labels, solid redaction bars, or pixelate/blur filters to hide private data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I put a photo inside a circle or square frame?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Add a Circle, Square, or Triangle from the Add Elements panel, select the shape, click Insert Image Mask, and pick a photo. You can then fine-tune the framing using the Zoom and Move X/Y sliders."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which export format should I pick: WebP, PNG, or JPG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose PNG when you need a transparent background or crisp UI text, WebP for lightweight website graphics and blogs, and JPG for everyday photos and universal compatibility."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I crop a canvas without losing my editable text and overlay layers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Clicking Crop Canvas lets you drag a selection box and trim the artboard non-destructively while keeping all text, shapes, and image layers individually editable."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="ed-shell tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/tools/">All Utility Tools</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Image Editor</span>
+    </nav>
+
+    <div class="tool-hero">
+      <span class="pill"><span class="pill-dot"></span> 100% Browser-Local - Zero Uploads, Zero Daily Save Caps &amp; Zero Watermarks</span>
+      <h1>Free Online Image Editor</h1>
+      <p class="tool-lead">
+        Drop a photo, press <code>Ctrl + V</code> to paste a screenshot, or start from a blank preset. Crop non-destructively, style text in 15 Google Fonts, draw arrows or redaction bars, mask photos inside shapes, apply filters, and export clean WebP, PNG, or JPG files.
+      </p>
+    </div>
+
+    <!-- Top Quick Bar -->
+    <div class="ed-topbar" role="toolbar" aria-label="Editor quick actions">
+      <div class="ed-bar-group">
+        <button type="button" class="ed-chip-btn" onclick="document.getElementById('imgUpload').click()">Open Image</button>
+        <button type="button" class="ed-chip-btn" id="btnUndo" onclick="undoEdit()" disabled title="Ctrl+Z">Undo</button>
+        <button type="button" class="ed-chip-btn" id="btnRedo" onclick="redoEdit()" disabled title="Ctrl+Y">Redo</button>
+        <button type="button" class="ed-chip-btn" id="btnCropMode" onclick="startCropMode()" disabled>Crop Canvas</button>
+        <button type="button" class="ed-chip-btn" id="btnDrawMode" onclick="toggleDrawMode()" disabled>Freehand Draw</button>
+        <button type="button" class="ed-chip-btn" id="btnRotate90" onclick="rotateCanvas90()" disabled>Rotate 90&deg;</button>
+      </div>
+      <div class="ed-bar-group">
+        <span class="ed-dim-badge" id="canvasDimBadge">No canvas loaded</span>
+        <button type="button" class="ed-chip-btn" id="btnCopyImg" onclick="copyCanvasToClipboard()" disabled>Copy Image</button>
+        <button type="button" class="ed-chip-btn danger" id="btnResetAll" onclick="clearTool()" disabled>Reset</button>
+      </div>
+    </div>
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="imgUpload" accept="image/png, image/jpeg, image/webp, image/gif, image/bmp" style="display:none;" />
+    <input type="file" id="overlayUpload" accept="image/png, image/jpeg, image/webp, image/svg+xml" multiple style="display:none;" />
+    <input type="file" id="shapeFillUpload" accept="image/png, image/jpeg, image/webp" style="display:none;" />
+
+    <!-- Main 2-Column Workspace -->
+    <div class="ed-workspace">
+      <!-- Left: Canvas Stage -->
+      <section class="ed-stage-card" aria-label="Image canvas workspace">
+        <div class="ed-crop-banner" id="cropBanner">
+          <span>Drag or resize the crop frame on the canvas, then apply.</span>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="ed-chip-btn primary" onclick="applyCrop()">Apply Crop</button>
+            <button type="button" class="ed-chip-btn" onclick="cancelCrop()">Cancel</button>
+          </div>
+        </div>
+
+        <div class="ed-stage" id="canvasWrapper">
+          <div class="ed-empty-state" id="placeholderState">
+            <div class="ed-empty-icon">&#127912;</div>
+            <div class="ed-empty-title">Drop an image or press Ctrl + V to paste a screenshot</div>
+            <div class="ed-empty-sub">Your canvas fits your photo automatically with full resolution. Edit layers privately in browser memory with zero uploads.</div>
+            <button type="button" class="tool-btn tool-btn-primary" style="max-width:240px;" onclick="document.getElementById('imgUpload').click()">Choose Photo / Screenshot</button>
+
+            <div class="ed-blank-presets">
+              <button type="button" class="ed-chip-btn" onclick="createBlankCanvas(1080, 1080, '#ffffff')">Blank 1080x1080 (Insta)</button>
+              <button type="button" class="ed-chip-btn" onclick="createBlankCanvas(1280, 720, '#111317')">Blank 1280x720 (YouTube)</button>
+              <button type="button" class="ed-chip-btn" onclick="createBlankCanvas(1200, 630, '#ffffff')">Blank 1200x630 (OG Card)</button>
+              <button type="button" class="ed-chip-btn" onclick="createBlankCanvas(1080, 1920, '#111317')">Blank 1080x1920 (Story)</button>
+            </div>
+          </div>
+
+          <div class="ed-canvas-host" id="canvasHost" style="display:none;">
+            <canvas id="mainCanvas"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Contextual Properties & Tools Panel -->
+      <aside class="ed-panel" aria-label="Editor tools and layer settings">
+
+        <!-- Contextual: Freehand Draw Controls -->
+        <div class="ed-dynamic-box" id="drawControls">
+          <div class="ed-section-title accent">
+            <span>Freehand Brush / Highlighter</span>
+            <button type="button" class="ed-mini-ic" onclick="toggleDrawMode(false)">Done</button>
+          </div>
+          <div class="ed-grid-2" style="margin-bottom:10px;">
+            <div>
+              <span class="ed-mini-label">Brush Color</span>
+              <input type="color" id="brushColor" class="ed-color-input" value="#ef4444" oninput="updateBrushSettings()" />
+            </div>
+            <div>
+              <span class="ed-mini-label"><span>Brush Size</span> <span id="valBrushSize">6px</span></span>
+              <input type="range" id="brushSize" class="ed-range" min="1" max="80" value="6" oninput="updateBrushSettings()" />
+            </div>
+          </div>
+          <div class="ed-slider-row">
+            <span class="ed-mini-label"><span>Opacity (Lower = Highlighter)</span> <span id="valBrushAlpha">100%</span></span>
+            <input type="range" id="brushAlpha" class="ed-range" min="15" max="100" value="100" oninput="updateBrushSettings()" />
+          </div>
+        </div>
+
+        <!-- Contextual: Text Controls -->
+        <div class="ed-dynamic-box" id="textControls">
+          <div class="ed-section-title accent">Text Formatting</div>
+          <div class="ed-grid-2" style="margin-bottom:8px;">
+            <div>
+              <span class="ed-mini-label">Text Color</span>
+              <input type="color" id="textColor" class="ed-color-input" value="#ffffff" oninput="updateObjectProperty('fill', this.value)" />
+            </div>
+            <div>
+              <span class="ed-mini-label">Font Family</span>
+              <select id="textFont" class="tool-select" style="padding:8px 10px;font-size:0.84rem;" onchange="updateFontFamily(this.value)">
+                <option value="Montserrat">Montserrat</option>
+                <option value="Inter">Inter</option>
+                <option value="Poppins">Poppins</option>
+                <option value="Roboto">Roboto</option>
+                <option value="Anton">Anton (Impactful)</option>
+                <option value="Bebas Neue">Bebas Neue</option>
+                <option value="Oswald">Oswald</option>
+                <option value="Playfair Display">Playfair Display</option>
+                <option value="Cinzel">Cinzel</option>
+                <option value="Righteous">Righteous</option>
+                <option value="Pacifico">Pacifico</option>
+                <option value="Dancing Script">Dancing Script</option>
+                <option value="Caveat">Caveat (Handwriting)</option>
+                <option value="Permanent Marker">Permanent Marker</option>
+                <option value="Comic Neue">Comic Neue</option>
+                <option value="Arial">Arial</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ed-fmt-row">
+            <button type="button" class="ed-fmt-btn" id="btnBold" onclick="toggleTextFormat('fontWeight', 'bold', 'normal')">B</button>
+            <button type="button" class="ed-fmt-btn" id="btnItalic" onclick="toggleTextFormat('fontStyle', 'italic', 'normal')"><i>I</i></button>
+            <button type="button" class="ed-fmt-btn" id="btnUnderline" onclick="toggleTextBool('underline')"><u>U</u></button>
+            <button type="button" class="ed-fmt-btn" onclick="updateObjectProperty('textAlign', 'left')" title="Align Left">L</button>
+            <button type="button" class="ed-fmt-btn" onclick="updateObjectProperty('textAlign', 'center')" title="Align Center">C</button>
+            <button type="button" class="ed-fmt-btn" onclick="updateObjectProperty('textAlign', 'right')" title="Align Right">R</button>
+          </div>
+
+          <div class="ed-slider-row">
+            <span class="ed-mini-label"><span>Font Size</span> <span id="valFontSize">56</span></span>
+            <input type="range" id="textSize" class="ed-range" min="12" max="280" value="56" oninput="updateObjectProperty('fontSize', parseInt(this.value, 10)); document.getElementById('valFontSize').textContent = this.value;" />
+          </div>
+
+          <div class="ed-grid-2" style="margin-bottom:10px;">
+            <div>
+              <span class="ed-mini-label">Outline Color</span>
+              <input type="color" id="textStrokeColor" class="ed-color-input" value="#000000" oninput="updateTextStroke()" />
+            </div>
+            <div>
+              <span class="ed-mini-label"><span>Outline Width</span> <span id="valStrokeWidth">0px</span></span>
+              <input type="range" id="textStrokeWidth" class="ed-range" min="0" max="12" step="0.5" value="0" oninput="updateTextStroke()" />
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+            <label class="ed-check-row">
+              <input type="checkbox" id="textShadowToggle" onchange="toggleTextShadow()" />
+              <span>Drop Shadow</span>
+            </label>
+            <label class="ed-check-row">
+              <input type="checkbox" id="textBgToggle" onchange="toggleTextBg()" />
+              <span>Highlight Pill</span>
+            </label>
+            <input type="color" id="textBgColor" value="#111317" style="width:28px;height:24px;border:1px solid var(--border);border-radius:5px;padding:1px;cursor:pointer;" title="Text highlight color" oninput="toggleTextBg()" />
+          </div>
+        </div>
+
+        <!-- Contextual: Shape & Canva Image Mask Controls -->
+        <div class="ed-dynamic-box" id="shapeControls">
+          <div class="ed-section-title accent">Shape Fill &amp; Image Frame</div>
+          <div class="ed-grid-2" style="margin-bottom:10px;align-items:end;">
+            <div>
+              <span class="ed-mini-label">Fill / Arrow Color</span>
+              <input type="color" id="shapeColor" class="ed-color-input" value="#ef4444" oninput="updateShapeColor(this.value)" />
+            </div>
+            <div id="shapeMaskWrap">
+              <span class="ed-mini-label">Photo Mask</span>
+              <button type="button" class="tool-btn tool-btn-outline" style="padding:8px 10px;font-size:0.78rem;" onclick="document.getElementById('shapeFillUpload').click()">Insert Photo</button>
+            </div>
+          </div>
+
+          <!-- Pan & Zoom for Masked Photo Inside Shape -->
+          <div id="patternPanControls" style="display:none;padding-top:10px;border-top:1px dashed var(--border);">
+            <div class="ed-section-title" style="margin-bottom:8px;">Adjust Photo Inside Frame</div>
+            <div class="ed-slider-row">
+              <span class="ed-mini-label"><span>Zoom Photo</span> <span id="valPatternZoom">100%</span></span>
+              <input type="range" id="patternZoom" class="ed-range" min="50" max="300" value="100" oninput="updatePatternPan()" onchange="saveHistory()" />
+            </div>
+            <div class="ed-slider-row">
+              <span class="ed-mini-label"><span>Move Horizontal (X)</span></span>
+              <input type="range" id="panX" class="ed-range" min="-800" max="800" value="0" oninput="updatePatternPan()" onchange="saveHistory()" />
+            </div>
+            <div class="ed-slider-row">
+              <span class="ed-mini-label"><span>Move Vertical (Y)</span></span>
+              <input type="range" id="panY" class="ed-range" min="-800" max="800" value="0" oninput="updatePatternPan()" onchange="saveHistory()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual: Image Filters & Blur/Pixelate Controls -->
+        <div class="ed-dynamic-box" id="imageControls">
+          <div class="ed-section-title accent">
+            <span>Photo Adjustments &amp; Filters</span>
+            <button type="button" class="ed-mini-ic" onclick="resetImageFilters()">Reset</button>
+          </div>
+          <div class="ed-slider-row">
+            <span class="ed-mini-label"><span>Brightness</span> <span id="valBright">0%</span></span>
+            <input type="range" id="imgBrightness" class="ed-range" min="-0.6" max="0.6" step="0.03" value="0" oninput="applyAllImageFilters()" onchange="saveHistory()" />
+          </div>
+          <div class="ed-slider-row">
+            <span class="ed-mini-label"><span>Contrast</span> <span id="valContrast">0%</span></span>
+            <input type="range" id="imgContrast" class="ed-range" min="-0.6" max="0.6" step="0.03" value="0" oninput="applyAllImageFilters()" onchange="saveHistory()" />
+          </div>
+          <div class="ed-slider-row">
+            <span class="ed-mini-label"><span>Saturation</span> <span id="valSat">0%</span></span>
+            <input type="range" id="imgSaturation" class="ed-range" min="-1" max="1" step="0.05" value="0" oninput="applyAllImageFilters()" onchange="saveHistory()" />
+          </div>
+          <div class="ed-slider-row">
+            <span class="ed-mini-label"><span>Blur</span> <span id="valBlur">0%</span></span>
+            <input type="range" id="imgBlur" class="ed-range" min="0" max="0.6" step="0.02" value="0" oninput="applyAllImageFilters()" onchange="saveHistory()" />
+          </div>
+          <div class="ed-slider-row">
+            <span class="ed-mini-label"><span>Pixelate (Privacy)</span> <span id="valPixel">Off</span></span>
+            <input type="range" id="imgPixelate" class="ed-range" min="0" max="24" step="2" value="0" oninput="applyAllImageFilters()" onchange="saveHistory()" />
+          </div>
+          <div style="display:flex;gap:14px;margin-top:8px;">
+            <label class="ed-check-row"><input type="checkbox" id="chkGrayscale" onchange="applyAllImageFilters(); saveHistory();" /> Grayscale</label>
+            <label class="ed-check-row"><input type="checkbox" id="chkSepia" onchange="applyAllImageFilters(); saveHistory();" /> Sepia</label>
+          </div>
+        </div>
+
+        <!-- Contextual: Selected Object Controls -->
+        <div class="ed-dynamic-box" id="objectControls">
+          <div class="ed-section-title accent">Selected Layer</div>
+          <div class="ed-slider-row">
+            <span class="ed-mini-label"><span>Opacity</span> <span id="valOpacity">100%</span></span>
+            <input type="range" id="objOpacity" class="ed-range" min="5" max="100" value="100" oninput="updateObjectProperty('opacity', this.value / 100); document.getElementById('valOpacity').textContent = this.value + '%';" onchange="saveHistory()" />
+          </div>
+          <div class="ed-grid-4" style="margin-bottom:8px;">
+            <button type="button" class="ed-tool-btn" onclick="moveLayer('up')"><span class="ic">&uarr;</span>Up</button>
+            <button type="button" class="ed-tool-btn" onclick="moveLayer('down')"><span class="ic">&darr;</span>Down</button>
+            <button type="button" class="ed-tool-btn" onclick="toggleFlip('flipX')"><span class="ic">&harr;</span>Flip X</button>
+            <button type="button" class="ed-tool-btn" onclick="toggleFlip('flipY')"><span class="ic">&#8597;</span>Flip Y</button>
+          </div>
+          <div class="ed-grid-3">
+            <button type="button" class="ed-chip-btn" id="btnLock" onclick="toggleLock()">Lock</button>
+            <button type="button" class="ed-chip-btn" onclick="duplicateElement()">Duplicate</button>
+            <button type="button" class="ed-chip-btn danger" onclick="deleteSelectedObject()">Delete</button>
+          </div>
+        </div>
+
+        <!-- 1. Add Elements -->
+        <div class="ed-section">
+          <div class="ed-section-title">1. Add Elements &amp; Annotations</div>
+          <div class="ed-grid-3">
+            <button type="button" class="ed-tool-btn" onclick="addText()"><span class="ic">T</span>Add Text</button>
+            <button type="button" class="ed-tool-btn" onclick="document.getElementById('overlayUpload').click()"><span class="ic">&#128444;</span>Overlay</button>
+            <button type="button" class="ed-tool-btn" onclick="addArrow()"><span class="ic">&#8599;</span>Arrow</button>
+            <button type="button" class="ed-tool-btn" onclick="addShape('rect')"><span class="ic">&#9632;</span>Square</button>
+            <button type="button" class="ed-tool-btn" onclick="addShape('circle')"><span class="ic">&#9679;</span>Circle</button>
+            <button type="button" class="ed-tool-btn" onclick="addShape('triangle')"><span class="ic">&#9650;</span>Triangle</button>
+            <button type="button" class="ed-tool-btn" onclick="addRedactBar()"><span class="ic">&#9644;</span>Redact Bar</button>
+            <button type="button" class="ed-tool-btn" onclick="toggleDrawMode()"><span class="ic">&#9998;</span>Draw</button>
+            <button type="button" class="ed-tool-btn" onclick="applyTiledWatermark()"><span class="ic">&#169;</span>Watermark</button>
+          </div>
+        </div>
+
+        <!-- 2. Interactive Layer Stack -->
+        <div class="ed-section" id="layersSection" style="display:none;">
+          <div class="ed-section-title">
+            <span>2. Layers</span>
+            <span id="layerCountLabel">0</span>
+          </div>
+          <div class="ed-layer-list" id="layerList"></div>
+        </div>
+
+        <!-- 3. Canvas Size & Background -->
+        <div class="ed-section" id="resizeGroup" style="display:none;">
+          <div class="ed-section-title">3. Canvas Size (px)</div>
+          <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:8px;">
+            <input type="number" id="resizeW" class="tool-input" placeholder="Width" min="10" />
+            <span style="color:var(--muted);font-weight:700;">x</span>
+            <input type="number" id="resizeH" class="tool-input" placeholder="Height" min="10" />
+          </div>
+          <button type="button" class="tool-btn tool-btn-outline" style="padding:9px 12px;font-size:0.82rem;" onclick="applyResize()">Apply Canvas Dimensions</button>
+        </div>
+
+        <!-- 4. Export Design -->
+        <div class="ed-section" id="exportContainer" style="display:none;">
+          <div class="ed-section-title">4. Export Final Image</div>
+          <input type="text" id="exportFileName" class="tool-input" placeholder="Filename (e.g. PrintsJob_Design)" autocomplete="off" style="margin-bottom:10px;" />
+
+          <div class="ed-grid-2" style="margin-bottom:10px;">
+            <div>
+              <span class="ed-mini-label">Format</span>
+              <select id="exportFormat" class="tool-select" style="padding:8px 10px;font-size:0.84rem;" onchange="onExportFormatChange()">
+                <option value="png">PNG (Transparent)</option>
+                <option value="webp">WebP (Smallest Web)</option>
+                <option value="jpeg">JPG (Standard Photo)</option>
+              </select>
+            </div>
+            <div>
+              <span class="ed-mini-label">Scale Multiplier</span>
+              <select id="exportScale" class="tool-select" style="padding:8px 10px;font-size:0.84rem;">
+                <option value="1">1x (Exact Pixels)</option>
+                <option value="2">2x (Retina HD)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ed-slider-row" id="exportQualityWrap" style="display:none;margin-bottom:12px;">
+            <span class="ed-mini-label"><span>Export Quality</span> <span id="valExportQuality">92%</span></span>
+            <input type="range" id="exportQuality" class="ed-range" min="40" max="100" value="92" oninput="document.getElementById('valExportQuality').textContent = this.value + '%';" />
+          </div>
+
+          <button type="button" class="tool-btn tool-btn-primary" onclick="executeDownload()">Download Watermark-Free Image</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related Tools Strip -->
+    <section class="tool-related" aria-label="Related Image Tools">
+      <h2>Related Image &amp; PDF Tools</h2>
+      <div class="tool-related-grid">
+        <a class="tool-related-link" href="/tools/compress-image/"><span>Compress Image (Target KB)</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/resize-image/"><span>Resize Image (px, cm &amp; DPI)</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/image-converter/"><span>Image Converter (HEIC/WebP/ICO)</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/image-to-pdf/"><span>Image to PDF</span><span>&rarr;</span></a>
+      </div>
+    </section>
+
+    <!-- SEO & GEO Content -->
+    <article class="tool-content-card">
+      <h2>A Fast, Private Online Photo &amp; Screenshot Editor With Zero Limits</h2>
+      <p>
+        Most online photo editors force an unwanted trade-off: simple tools cap how many images you can save per day or stamp watermarks across free downloads, while heavy web clones clutter the screen with ads and dense Photoshop menus. PrintsJob gives you the exact everyday editing stack you need: instant clipboard screenshot paste, non-destructive visual cropping, styled text in 15 Google Fonts, arrows, redaction bars, photo masks inside shapes, filters, and crisp watermark-free WebP, PNG, and JPG exports running 100% locally in your browser.
+      </p>
+
+      <h2>How PrintsJob Compares to Popular Online Image Editors</h2>
+      <div class="ed-table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>PrintsJob Image Editor</th>
+              <th>Pixlr / Fotor / Canva Free</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Account / Sign-Up Required</td>
+              <td>None (Start editing immediately)</td>
+              <td>Account required to save or export</td>
+            </tr>
+            <tr>
+              <td>Daily Save Limits &amp; Watermarks</td>
+              <td>Unlimited saves, zero watermarks</td>
+              <td>Daily save caps (Pixlr) or watermarks (Fotor)</td>
+            </tr>
+            <tr>
+              <td>File Privacy</td>
+              <td>100% browser-local (zero server uploads)</td>
+              <td>Uploads designs and photos to cloud accounts</td>
+            </tr>
+            <tr>
+              <td>Clipboard Paste (Ctrl + V)</td>
+              <td>Instant screenshot paste &amp; annotation</td>
+              <td>Often requires project creation first</td>
+            </tr>
+            <tr>
+              <td>Screenshot Redact &amp; Pixelate</td>
+              <td>Built-in 1-click Redact Bar, Blur &amp; Pixelate</td>
+              <td>Often scattered across separate tools</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Keyboard Shortcuts for Faster Editing</h2>
+      <div class="ed-table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Shortcut</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Ctrl + V</code> / <code>Cmd + V</code></td>
+              <td>Paste a copied screenshot directly as your canvas or as a new overlay layer</td>
+            </tr>
+            <tr>
+              <td><code>Ctrl + Z</code> / <code>Cmd + Z</code></td>
+              <td>Undo last edit</td>
+            </tr>
+            <tr>
+              <td><code>Ctrl + Y</code> / <code>Cmd + Shift + Z</code></td>
+              <td>Redo edit</td>
+            </tr>
+            <tr>
+              <td><code>Ctrl + D</code> / <code>Cmd + D</code></td>
+              <td>Duplicate the currently selected layer</td>
+            </tr>
+            <tr>
+              <td><code>Delete</code> or <code>Backspace</code></td>
+              <td>Delete the selected layer (when not typing inside text)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Does this online image editor add watermarks or enforce daily save limits?</h3>
+      <p>No. PrintsJob runs entirely inside your own web browser with zero daily export limits, zero account prompts, and zero watermarks on WebP, PNG, or JPG downloads.</p>
+
+      <h3>Are my photos or screenshots uploaded to a server while editing?</h3>
+      <p>No. Every layer, filter, crop, and download happens locally inside your device memory. Personal photos, ID scans, and internal work screenshots never leave your browser.</p>
+
+      <h3>Can I paste a screenshot directly from my clipboard to annotate or redact it?</h3>
+      <p>Yes. Copy any screenshot and press <strong>Ctrl + V</strong> (or <strong>Cmd + V</strong> on Mac) on this page. It opens immediately so you can drop arrows, text labels, solid redaction bars, or pixelation filters and click <strong>Copy Image</strong> to paste the finished graphic straight into Slack, email, or docs.</p>
+
+      <h3>How do I put a photo inside a circle or square frame?</h3>
+      <p>Add a <strong>Circle</strong>, <strong>Square</strong>, or <strong>Triangle</strong> from the Add Elements grid, select the shape, click <strong>Insert Photo</strong>, and choose an image. Use the Zoom and Move X/Y sliders to frame faces or logos cleanly inside the mask.</p>
+
+      <h3>Which export format should I pick: WebP, PNG, or JPG?</h3>
+      <p>Use <strong>PNG</strong> for transparent backgrounds and ultra-sharp text or logos, <strong>WebP</strong> for fast-loading blog and e-commerce graphics, and <strong>JPG</strong> for standard photographs and universal compatibility.</p>
+
+      <h3>Can I crop a canvas without losing my editable text and overlay layers?</h3>
+      <p>Yes. Click <strong>Crop Canvas</strong> in the top toolbar, adjust the red selection box over the area you want to keep, and click <strong>Apply Crop</strong>. Your artboard trims cleanly while every text box, shape, and overlay stays editable.</p>
+    </article>
+  </main>
+
+  <div id="edToast" class="ed-toast" role="status" aria-live="polite"></div>
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+
+  <script>
+    const CUSTOM_PROPS = [
+      "selectable", "evented", "cornerColor", "borderColor", "transparentCorners",
+      "lockMovementX", "lockMovementY", "lockRotation", "lockScalingX", "lockScalingY",
+      "hasControls", "filters", "isMainBackground", "baseScale", "panX", "panY",
+      "patternZoom", "customName", "isArrowGroup", "isRedactBar"
+    ];
+
+    const canvas = new fabric.Canvas("mainCanvas", {
+      preserveObjectStacking: true,
+      backgroundColor: "transparent"
+    });
+
+    const canvasWrapper = document.getElementById("canvasWrapper");
+    const canvasHost = document.getElementById("canvasHost");
+    const placeholderState = document.getElementById("placeholderState");
+    const canvasDimBadge = document.getElementById("canvasDimBadge");
+    const cropBanner = document.getElementById("cropBanner");
+
+    let historyStack = [];
+    let historyIndex = -1;
+    let isHistoryProcessing = false;
+    let hasUnsavedEdits = false;
+    let lastActiveText = null;
+    let activeCropRect = null;
+    let toastTimer = null;
+
+    /* ============================================================
+       TAB-CLOSE GUARD & TOAST HELPER
+       ============================================================ */
+    window.addEventListener("beforeunload", function (e) {
+      if (!hasUnsavedEdits) return;
+      e.preventDefault();
+      e.returnValue = "";
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById("edToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+    }
+
+    function setToolbarActive(enabled) {
+      ["btnCropMode", "btnDrawMode", "btnRotate90", "btnCopyImg", "btnResetAll"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.disabled = !enabled;
+      });
+      document.getElementById("layersSection").style.display = enabled ? "block" : "none";
+      document.getElementById("resizeGroup").style.display = enabled ? "block" : "none";
+      document.getElementById("exportContainer").style.display = enabled ? "block" : "none";
+      canvasWrapper.classList.toggle("has-canvas", enabled);
+    }
+
+    /* ============================================================
+       PIXEL-ACCURATE RESPONSIVE CANVAS SCALING (CSS-ONLY VIEW)
+       ============================================================ */
+    function fitCanvasToScreen() {
+      const realW = canvas.getWidth();
+      const realH = canvas.getHeight();
+      if (!realW || !realH) return;
+
+      const availW = Math.max(240, canvasWrapper.clientWidth - 36);
+      const availH = Math.max(320, Math.min(680, window.innerHeight * 0.68));
+      const scale = Math.min(availW / realW, availH / realH, 1);
+
+      const cssW = Math.max(120, Math.round(realW * scale));
+      const cssH = Math.max(120, Math.round(realH * scale));
+
+      canvas.setDimensions({ width: cssW + "px", height: cssH + "px" }, { cssOnly: true });
+      canvas.calcOffset();
+      canvasDimBadge.textContent = Math.round(realW) + " x " + Math.round(realH) + " px";
+      document.getElementById("resizeW").value = Math.round(realW);
+      document.getElementById("resizeH").value = Math.round(realH);
+    }
+
+    window.addEventListener("resize", fitCanvasToScreen);
+
+    function initCanvasSize(w, h, bg) {
+      cancelCrop();
+      toggleDrawMode(false);
+      canvas.clear();
+      canvas.backgroundColor = bg || "transparent";
+      canvas.setDimensions({ width: w, height: h }, { backstoreOnly: true });
+      historyStack = [];
+      historyIndex = -1;
+      hideDynamicMenus();
+      placeholderState.style.display = "none";
+      canvasHost.style.display = "block";
+      setToolbarActive(true);
+      fitCanvasToScreen();
+    }
+
+    function createBlankCanvas(w, h, bg) {
+      initCanvasSize(w, h, bg);
+      canvas.renderAll();
+      saveHistory();
+      hasUnsavedEdits = true;
+      showToast("Blank " + w + "x" + h + " canvas ready");
+    }
+
+    /* ============================================================
+       OPEN IMAGE, DRAG-DROP & CTRL+V CLIPBOARD PASTE
+       ============================================================ */
+    function loadBaseImageFromDataUrl(dataUrl, label) {
+      fabric.Image.fromURL(dataUrl, function (img) {
+        if (!img || !img.width) {
+          alert("Could not load that image.");
+          return;
+        }
+        initCanvasSize(img.width, img.height, "transparent");
+        img.set({
+          originX: "center",
+          originY: "center",
+          left: img.width / 2,
+          top: img.height / 2,
+          selectable: true,
+          evented: true,
+          cornerColor: "#ef4444",
+          borderColor: "#ef4444",
+          transparentCorners: false,
+          isMainBackground: true,
+          customName: label || "Background Image"
+        });
+        canvas.add(img);
+        canvas.setActiveObject(img);
+        canvas.renderAll();
+        saveHistory();
+        hasUnsavedEdits = true;
+      });
+    }
+
+    function addOverlayFromDataUrl(dataUrl, label) {
+      fabric.Image.fromURL(dataUrl, function (img) {
+        if (!img || !img.width) return;
+        const targetW = Math.min(img.width, canvas.getWidth() * 0.45);
+        img.scaleToWidth(Math.max(80, targetW));
+        img.set({
+          left: canvas.getWidth() / 2,
+          top: canvas.getHeight() / 2,
+          originX: "center",
+          originY: "center",
+          cornerColor: "#ef4444",
+          borderColor: "#ef4444",
+          transparentCorners: false,
+          customName: label || "Overlay Image"
+        });
+        canvas.add(img);
+        canvas.setActiveObject(img);
+        canvas.renderAll();
+        saveHistory();
+      });
+    }
+
+    function readImageFile(file, asOverlay) {
+      if (!file || file.type.indexOf("image/") !== 0) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        if (asOverlay && canvas.getWidth() > 0) {
+          addOverlayFromDataUrl(ev.target.result, file.name);
+        } else {
+          const base = (file.name || "PrintsJob_Design").replace(/\.[^/.]+$/, "");
+          document.getElementById("exportFileName").value = base + "_edited";
+          loadBaseImageFromDataUrl(ev.target.result, file.name);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("imgUpload").addEventListener("change", function (e) {
+      if (e.target.files && e.target.files[0]) readImageFile(e.target.files[0], false);
+      e.target.value = "";
+    });
+
+    document.getElementById("overlayUpload").addEventListener("change", function (e) {
+      if (!canvas.getWidth()) {
+        if (e.target.files && e.target.files[0]) readImageFile(e.target.files[0], false);
+      } else {
+        Array.from(e.target.files || []).forEach(function (f) { readImageFile(f, true); });
+      }
+      e.target.value = "";
+    });
+
+    canvasWrapper.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      canvasWrapper.classList.add("dragover");
+    });
+    canvasWrapper.addEventListener("dragleave", function () {
+      canvasWrapper.classList.remove("dragover");
+    });
+    canvasWrapper.addEventListener("drop", function (e) {
+      e.preventDefault();
+      canvasWrapper.classList.remove("dragover");
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (!files || !files.length) return;
+      if (canvas.getWidth() === 0) {
+        readImageFile(files[0], false);
+        for (let i = 1; i < files.length; i++) readImageFile(files[i], true);
+      } else {
+        Array.from(files).forEach(function (f) { readImageFile(f, true); });
+      }
+    });
+
+    window.addEventListener("paste", function (e) {
+      const activeTag = document.activeElement && document.activeElement.tagName;
+      if (activeTag === "INPUT" || activeTag === "TEXTAREA") return;
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type && items[i].type.indexOf("image/") === 0) {
+          const blob = items[i].getAsFile();
+          if (blob) {
+            readImageFile(blob, canvas.getWidth() > 0);
+            showToast(canvas.getWidth() > 0 ? "Screenshot pasted as overlay layer" : "Screenshot pasted from clipboard");
+          }
+          break;
+        }
+      }
+    });
+
+    /* ============================================================
+       NON-DESTRUCTIVE VISUAL CROP & 90-DEGREE ROTATE
+       ============================================================ */
+    function startCropMode() {
+      if (!canvas.getWidth() || activeCropRect) return;
+      toggleDrawMode(false);
+      canvas.discardActiveObject();
+      hideDynamicMenus();
+
+      const w = canvas.getWidth();
+      const h = canvas.getHeight();
+      const padX = Math.round(w * 0.1);
+      const padY = Math.round(h * 0.1);
+
+      activeCropRect = new fabric.Rect({
+        left: padX,
+        top: padY,
+        width: Math.max(40, w - padX * 2),
+        height: Math.max(40, h - padY * 2),
+        fill: "rgba(239, 68, 68, 0.12)",
+        stroke: "#ef4444",
+        strokeWidth: Math.max(2, Math.round(Math.max(w, h) / 350)),
+        strokeDashArray: [10, 6],
+        cornerColor: "#ef4444",
+        borderColor: "#ef4444",
+        transparentCorners: false,
+        lockRotation: true,
+        hasRotatingPoint: false,
+        isCropRect: true
+      });
+
+      canvas.add(activeCropRect);
+      canvas.setActiveObject(activeCropRect);
+      canvas.renderAll();
+      cropBanner.style.display = "flex";
+    }
+
+    function cancelCrop() {
+      if (activeCropRect) {
+        canvas.remove(activeCropRect);
+        activeCropRect = null;
+        canvas.renderAll();
+      }
+      cropBanner.style.display = "none";
+    }
+
+    function applyCrop() {
+      if (!activeCropRect) return;
+      const rawLeft = Math.max(0, Math.round(activeCropRect.left));
+      const rawTop = Math.max(0, Math.round(activeCropRect.top));
+      const rawW = Math.round(activeCropRect.getScaledWidth());
+      const rawH = Math.round(activeCropRect.getScaledHeight());
+
+      const cropW = Math.max(20, Math.min(canvas.getWidth() - rawLeft, rawW));
+      const cropH = Math.max(20, Math.min(canvas.getHeight() - rawTop, rawH));
+
+      canvas.remove(activeCropRect);
+      activeCropRect = null;
+      cropBanner.style.display = "none";
+
+      canvas.getObjects().forEach(function (obj) {
+        obj.set({
+          left: obj.left - rawLeft,
+          top: obj.top - rawTop
+        });
+        obj.setCoords();
+      });
+
+      canvas.setDimensions({ width: cropW, height: cropH }, { backstoreOnly: true });
+      fitCanvasToScreen();
+      canvas.renderAll();
+      saveHistory();
+      showToast("Cropped to " + cropW + " x " + cropH + " px");
+    }
+
+    function rotateCanvas90() {
+      if (!canvas.getWidth()) return;
+      cancelCrop();
+      toggleDrawMode(false);
+
+      const oldW = canvas.getWidth();
+      const oldH = canvas.getHeight();
+      const newW = oldH;
+      const newH = oldW;
+
+      canvas.getObjects().forEach(function (obj) {
+        const center = obj.getCenterPoint();
+        const nextCenterX = oldH - center.y;
+        const nextCenterY = center.x;
+        obj.set({
+          angle: ((obj.angle || 0) + 90) % 360
+        });
+        obj.setPositionByOrigin(new fabric.Point(nextCenterX, nextCenterY), "center", "center");
+        obj.setCoords();
+      });
+
+      canvas.setDimensions({ width: newW, height: newH }, { backstoreOnly: true });
+      fitCanvasToScreen();
+      canvas.renderAll();
+      saveHistory();
+      showToast("Rotated 90° clockwise");
+    }
+
+    function applyResize() {
+      const w = parseInt(document.getElementById("resizeW").value, 10);
+      const h = parseInt(document.getElementById("resizeH").value, 10);
+      if (!w || !h || w < 10 || h < 10) return;
+
+      cancelCrop();
+      const oldW = canvas.getWidth();
+      const oldH = canvas.getHeight();
+
+      canvas.setDimensions({ width: w, height: h }, { backstoreOnly: true });
+
+      const mainImg = canvas.getObjects().find(function (o) { return o.isMainBackground; });
+      if (mainImg) {
+        const coverScale = Math.max(w / mainImg.width, h / mainImg.height);
+        mainImg.set({
+          scaleX: coverScale,
+          scaleY: coverScale,
+          originX: "center",
+          originY: "center",
+          left: w / 2,
+          top: h / 2
+        });
+        mainImg.setCoords();
+      }
+
+      const dx = (w - oldW) / 2;
+      const dy = (h - oldH) / 2;
+      canvas.getObjects().forEach(function (obj) {
+        if (!obj.isMainBackground) {
+          obj.set({ left: obj.left + dx, top: obj.top + dy });
+          obj.setCoords();
+        }
+      });
+
+      fitCanvasToScreen();
+      canvas.renderAll();
+      saveHistory();
+      showToast("Canvas resized to " + w + " x " + h + " px");
+    }
+
+    /* ============================================================
+       FREEHAND DRAW / HIGHLIGHTER BRUSH
+       ============================================================ */
+    function hexToRgba(hex, alpha) {
+      const clean = (hex || "#ef4444").replace("#", "");
+      const r = parseInt(clean.slice(0, 2), 16) || 0;
+      const g = parseInt(clean.slice(2, 4), 16) || 0;
+      const b = parseInt(clean.slice(4, 6), 16) || 0;
+      return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+    }
+
+    function updateBrushSettings() {
+      const color = document.getElementById("brushColor").value;
+      const size = parseInt(document.getElementById("brushSize").value, 10) || 6;
+      const alpha = (parseInt(document.getElementById("brushAlpha").value, 10) || 100) / 100;
+      document.getElementById("valBrushSize").textContent = size + "px";
+      document.getElementById("valBrushAlpha").textContent = Math.round(alpha * 100) + "%";
+
+      if (canvas.freeDrawingBrush) {
+        canvas.freeDrawingBrush.color = hexToRgba(color, alpha);
+        canvas.freeDrawingBrush.width = size;
+      }
+    }
+
+    function toggleDrawMode(forceState) {
+      if (!canvas.getWidth()) {
+        if (forceState !== false) alert("Open an image or create a blank canvas first.");
+        return;
+      }
+      const next = typeof forceState === "boolean" ? forceState : !canvas.isDrawingMode;
+      if (next) cancelCrop();
+      canvas.isDrawingMode = next;
+      document.getElementById("btnDrawMode").classList.toggle("active", next);
+      document.getElementById("drawControls").style.display = next ? "block" : "none";
+      if (next) {
+        canvas.discardActiveObject();
+        hideDynamicMenus(true);
+        canvas.freeDrawingBrush = new fabric.PencilBrush(canvas);
+        updateBrushSettings();
+        canvas.renderAll();
+      }
+    }
+
+    canvas.on("path:created", function (ev) {
+      if (ev && ev.path) {
+        ev.path.set({
+          cornerColor: "#ef4444",
+          borderColor: "#ef4444",
+          transparentCorners: false,
+          customName: "Brush Stroke"
+        });
+        saveHistory();
+      }
+    });
+
+    /* ============================================================
+       ADD ELEMENTS (TEXT, SHAPES, ARROW, REDACT BAR, WATERMARK)
+       ============================================================ */
+    function ensureCanvasReady() {
+      if (canvas.getWidth() > 0) return true;
+      createBlankCanvas(1080, 1080, "#ffffff");
+      return true;
+    }
+
+    function addText() {
+      ensureCanvasReady();
+      toggleDrawMode(false);
+      cancelCrop();
+
+      const size = Math.max(36, Math.round(canvas.getWidth() * 0.055));
+      const text = new fabric.IText("Double-click to edit", {
+        left: canvas.getWidth() / 2,
+        top: canvas.getHeight() / 2,
+        originX: "center",
+        originY: "center",
+        fontFamily: "Montserrat",
+        fill: canvas.backgroundColor === "#ffffff" ? "#111317" : "#ffffff",
+        fontSize: size,
+        fontWeight: "bold",
+        cornerColor: "#ef4444",
+        borderColor: "#ef4444",
+        transparentCorners: false,
+        customName: "Text Layer"
+      });
+      canvas.add(text);
+      canvas.setActiveObject(text);
+      canvas.renderAll();
+      saveHistory();
+    }
+
+    function addShape(type) {
+      ensureCanvasReady();
+      toggleDrawMode(false);
+      cancelCrop();
+
+      const size = Math.max(90, Math.round(canvas.getWidth() * 0.22));
+      const cfg = {
+        left: canvas.getWidth() / 2,
+        top: canvas.getHeight() / 2,
+        originX: "center",
+        originY: "center",
+        fill: "#ef4444",
+        cornerColor: "#ef4444",
+        borderColor: "#ef4444",
+        transparentCorners: false
+      };
+
+      let shape = null;
+      if (type === "rect") shape = new fabric.Rect(Object.assign({}, cfg, { width: size, height: size, rx: 10, ry: 10, customName: "Square / Frame" }));
+      if (type === "circle") shape = new fabric.Circle(Object.assign({}, cfg, { radius: size / 2, customName: "Circle / Frame" }));
+      if (type === "triangle") shape = new fabric.Triangle(Object.assign({}, cfg, { width: size, height: size, customName: "Triangle / Frame" }));
+
+      if (shape) {
+        canvas.add(shape);
+        canvas.setActiveObject(shape);
+        canvas.renderAll();
+        saveHistory();
+      }
+    }
+
+    function addArrow() {
+      ensureCanvasReady();
+      toggleDrawMode(false);
+      cancelCrop();
+
+      const len = Math.max(120, Math.round(canvas.getWidth() * 0.22));
+      const thickness = Math.max(6, Math.round(len * 0.06));
+      const headSize = Math.max(22, Math.round(len * 0.18));
+
+      const shaft = new fabric.Rect({
+        left: 0,
+        top: 0,
+        width: len - headSize * 0.6,
+        height: thickness,
+        fill: "#ef4444",
+        originX: "left",
+        originY: "center"
+      });
+
+      const head = new fabric.Triangle({
+        left: len - headSize * 0.6,
+        top: 0,
+        width: headSize,
+        height: headSize,
+        fill: "#ef4444",
+        angle: 90,
+        originX: "center",
+        originY: "center"
+      });
+
+      const arrow = new fabric.Group([shaft, head], {
+        left: canvas.getWidth() / 2,
+        top: canvas.getHeight() / 2,
+        originX: "center",
+        originY: "center",
+        angle: -35,
+        cornerColor: "#ef4444",
+        borderColor: "#ef4444",
+        transparentCorners: false,
+        isArrowGroup: true,
+        customName: "Arrow Callout"
+      });
+
+      canvas.add(arrow);
+      canvas.setActiveObject(arrow);
+      canvas.renderAll();
+      saveHistory();
+    }
+
+    function addRedactBar() {
+      ensureCanvasReady();
+      toggleDrawMode(false);
+      cancelCrop();
+
+      const bar = new fabric.Rect({
+        left: canvas.getWidth() / 2,
+        top: canvas.getHeight() / 2,
+        originX: "center",
+        originY: "center",
+        width: Math.max(160, Math.round(canvas.getWidth() * 0.3)),
+        height: Math.max(32, Math.round(canvas.getHeight() * 0.06)),
+        fill: "#000000",
+        cornerColor: "#ef4444",
+        borderColor: "#ef4444",
+        transparentCorners: false,
+        isRedactBar: true,
+        customName: "Redact Bar"
+      });
+
+      canvas.add(bar);
+      canvas.setActiveObject(bar);
+      canvas.renderAll();
+      saveHistory();
+    }
+
+    function applyTiledWatermark() {
+      ensureCanvasReady();
+      toggleDrawMode(false);
+      cancelCrop();
+
+      const text = prompt("Enter watermark text:", "PrintsJob");
+      if (!text) return;
+
+      const patternCanvas = new fabric.StaticCanvas();
+      const wt = new fabric.Text(text, {
+        fontSize: 26,
+        fontFamily: "Montserrat",
+        fill: "#ffffff",
+        fontWeight: "bold"
+      });
+      patternCanvas.add(wt);
+      patternCanvas.setDimensions({ width: Math.ceil(wt.width + 80), height: Math.ceil(wt.height + 70) });
+      patternCanvas.renderAll();
+
+      const pattern = new fabric.Pattern({
+        source: patternCanvas.getElement(),
+        repeat: "repeat"
+      });
+
+      const tileRect = new fabric.Rect({
+        width: canvas.getWidth() * 2,
+        height: canvas.getHeight() * 2,
+        left: canvas.getWidth() / 2,
+        top: canvas.getHeight() / 2,
+        originX: "center",
+        originY: "center",
+        fill: pattern,
+        opacity: 0.2,
+        angle: -30,
+        selectable: true,
+        evented: true,
+        cornerColor: "#ef4444",
+        borderColor: "#ef4444",
+        transparentCorners: false,
+        customName: "Tiled Watermark"
+      });
+
+      canvas.add(tileRect);
+      canvas.setActiveObject(tileRect);
+      canvas.renderAll();
+      saveHistory();
+    }
+
+    /* ============================================================
+       CONTEXTUAL PROPERTY PANELS
+       ============================================================ */
+    canvas.on("selection:created", handleSelection);
+    canvas.on("selection:updated", handleSelection);
+    canvas.on("selection:cleared", function () {
+      hideDynamicMenus();
+      renderLayerList();
+    });
+
+    function hideDynamicMenus(keepDraw) {
+      document.getElementById("objectControls").style.display = "none";
+      document.getElementById("textControls").style.display = "none";
+      document.getElementById("shapeControls").style.display = "none";
+      document.getElementById("imageControls").style.display = "none";
+      document.getElementById("patternPanControls").style.display = "none";
+      if (!keepDraw) document.getElementById("drawControls").style.display = "none";
+    }
+
+    function handleSelection() {
+      const obj = canvas.getActiveObject();
+      renderLayerList();
+      if (!obj || obj.isCropRect) {
+        hideDynamicMenus(canvas.isDrawingMode);
+        return;
+      }
+
+      hideDynamicMenus(false);
+      document.getElementById("objectControls").style.display = "block";
+      const opPct = Math.round((obj.opacity !== undefined ? obj.opacity : 1) * 100);
+      document.getElementById("objOpacity").value = opPct;
+      document.getElementById("valOpacity").textContent = opPct + "%";
+
+      const lockBtn = document.getElementById("btnLock");
+      lockBtn.textContent = obj.lockMovementX ? "Unlock" : "Lock";
+      lockBtn.classList.toggle("active", Boolean(obj.lockMovementX));
+
+      if (obj.type === "i-text" || obj.type === "textbox") {
+        lastActiveText = obj;
+        document.getElementById("textControls").style.display = "block";
+        const currentFont = (obj.fontFamily || "Montserrat").replace(/['"]/g, "");
+        document.getElementById("textFont").value = currentFont;
+        if (typeof obj.fill === "string") document.getElementById("textColor").value = obj.fill;
+        document.getElementById("textSize").value = Math.round(obj.fontSize || 48);
+        document.getElementById("valFontSize").textContent = Math.round(obj.fontSize || 48);
+        document.getElementById("btnBold").classList.toggle("active", obj.fontWeight === "bold");
+        document.getElementById("btnItalic").classList.toggle("active", obj.fontStyle === "italic");
+        document.getElementById("btnUnderline").classList.toggle("active", Boolean(obj.underline));
+        document.getElementById("textStrokeWidth").value = obj.strokeWidth || 0;
+        document.getElementById("valStrokeWidth").textContent = (obj.strokeWidth || 0) + "px";
+        if (typeof obj.stroke === "string") document.getElementById("textStrokeColor").value = obj.stroke;
+        document.getElementById("textShadowToggle").checked = Boolean(obj.shadow);
+        document.getElementById("textBgToggle").checked = Boolean(obj.textBackgroundColor);
+        if (obj.textBackgroundColor) document.getElementById("textBgColor").value = obj.textBackgroundColor;
+      } else if (obj.isArrowGroup || ["rect", "circle", "triangle", "path"].includes(obj.type)) {
+        document.getElementById("shapeControls").style.display = "block";
+        const canMask = ["rect", "circle", "triangle"].includes(obj.type) && !obj.isRedactBar;
+        document.getElementById("shapeMaskWrap").style.display = canMask ? "block" : "none";
+
+        if (obj.isArrowGroup && obj._objects && obj._objects[0]) {
+          document.getElementById("shapeColor").value = obj._objects[0].fill || "#ef4444";
+        } else if (typeof obj.fill === "string" && obj.fill.charAt(0) === "#") {
+          document.getElementById("shapeColor").value = obj.fill;
+        } else if (obj.type === "path" && typeof obj.stroke === "string" && obj.stroke.charAt(0) === "#") {
+          document.getElementById("shapeColor").value = obj.stroke;
+        }
+
+        if (obj.fill && obj.fill.source) {
+          document.getElementById("patternPanControls").style.display = "block";
+          document.getElementById("panX").value = obj.panX || 0;
+          document.getElementById("panY").value = obj.panY || 0;
+          document.getElementById("patternZoom").value = obj.patternZoom || 100;
+          document.getElementById("valPatternZoom").textContent = (obj.patternZoom || 100) + "%";
+        }
+      } else if (obj.type === "image") {
+        document.getElementById("imageControls").style.display = "block";
+        syncImageFilterSliders(obj);
+      }
+    }
+
+    function updateFontFamily(fontName) {
+      let obj = canvas.getActiveObject() || lastActiveText;
+      if (!obj || !obj.set) return;
+      const clean = fontName.replace(/['"]/g, "");
+      const applyFn = function () {
+        obj.set("fontFamily", clean);
+        obj.initDimensions();
+        obj.setCoords();
+        obj.dirty = true;
+        canvas.renderAll();
+        saveHistory();
+      };
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('bold 24px "' + clean + '"').then(applyFn).catch(applyFn);
+      } else {
+        applyFn();
+      }
+    }
+
+    function updateObjectProperty(prop, val) {
+      let obj = canvas.getActiveObject();
+      if (!obj && lastActiveText && ["fill", "fontSize", "textAlign"].includes(prop)) obj = lastActiveText;
+      if (!obj) return;
+      if (obj.type === "activeSelection") {
+        obj.forEachObject(function (o) { o.set(prop, val); });
+      } else {
+        obj.set(prop, val);
+      }
+      canvas.renderAll();
+    }
+
+    function updateShapeColor(hex) {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      if (obj.isArrowGroup && obj._objects) {
+        obj._objects.forEach(function (part) { part.set("fill", hex); });
+      } else if (obj.type === "path") {
+        obj.set("stroke", hex);
+      } else {
+        obj.set("fill", hex);
+        document.getElementById("patternPanControls").style.display = "none";
+      }
+      obj.dirty = true;
+      canvas.renderAll();
+      saveHistory();
+    }
+
+    function toggleTextFormat(prop, trueVal, falseVal) {
+      let obj = canvas.getActiveObject() || lastActiveText;
+      if (!obj) return;
+      obj.set(prop, obj.get(prop) === trueVal ? falseVal : trueVal);
+      obj.initDimensions();
+      canvas.renderAll();
+      handleSelection();
+      saveHistory();
+    }
+
+    function toggleTextBool(prop) {
+      let obj = canvas.getActiveObject() || lastActiveText;
+      if (!obj) return;
+      obj.set(prop, !obj.get(prop));
+      obj.initDimensions();
+      canvas.renderAll();
+      handleSelection();
+      saveHistory();
+    }
+
+    function updateTextStroke() {
+      let obj = canvas.getActiveObject() || lastActiveText;
+      if (!obj) return;
+      const w = parseFloat(document.getElementById("textStrokeWidth").value) || 0;
+      const c = document.getElementById("textStrokeColor").value;
+      document.getElementById("valStrokeWidth").textContent = w + "px";
+      obj.set({ stroke: w > 0 ? c : null, strokeWidth: w, paintFirst: "stroke" });
+      canvas.renderAll();
+      saveHistory();
+    }
+
+    function toggleTextShadow() {
+      let obj = canvas.getActiveObject() || lastActiveText;
+      if (!obj) return;
+      const on = document.getElementById("textShadowToggle").checked;
+      obj.set("shadow", on ? new fabric.Shadow({ color: "rgba(0,0,0,0.65)", blur: 10, offsetX: 3, offsetY: 3 }) : null);
+      canvas.renderAll();
+      saveHistory();
+    }
+
+    function toggleTextBg() {
+      let obj = canvas.getActiveObject() || lastActiveText;
+      if (!obj) return;
+      const on = document.getElementById("textBgToggle").checked;
+      const c = document.getElementById("textBgColor").value;
+      obj.set("textBackgroundColor", on ? c : "");
+      canvas.renderAll();
+      saveHistory();
+    }
+
+    /* ============================================================
+       CANVA-STYLE SHAPE PHOTO MASK + ZOOM/PAN
+       ============================================================ */
+    document.getElementById("shapeFillUpload").addEventListener("change", function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const obj = canvas.getActiveObject();
+      if (!obj || !["rect", "circle", "triangle"].includes(obj.type)) {
+        alert("Select a Square, Circle, or Triangle shape first.");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const imgEl = new Image();
+        imgEl.onload = function () {
+          const objW = obj.type === "circle" ? obj.radius * 2 : obj.width;
+          const objH = obj.type === "circle" ? obj.radius * 2 : obj.height;
+          const scale = Math.max(objW / imgEl.width, objH / imgEl.height);
+          const offX = (objW - imgEl.width * scale) / 2;
+          const offY = (objH - imgEl.height * scale) / 2;
+
+          const pattern = new fabric.Pattern({
+            source: imgEl,
+            repeat: "no-repeat",
+            patternTransform: [scale, 0, 0, scale, offX, offY]
+          });
+
+          obj.set({
+            baseScale: scale,
+            panX: 0,
+            panY: 0,
+            patternZoom: 100,
+            fill: pattern
+          });
+          obj.dirty = true;
+          document.getElementById("panX").value = 0;
+          document.getElementById("panY").value = 0;
+          document.getElementById("patternZoom").value = 100;
+          document.getElementById("valPatternZoom").textContent = "100%";
+          document.getElementById("patternPanControls").style.display = "block";
+          canvas.renderAll();
+          saveHistory();
+        };
+        imgEl.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    function updatePatternPan() {
+      const obj = canvas.getActiveObject();
+      if (!obj || !obj.fill || !obj.fill.source) return;
+      const px = parseInt(document.getElementById("panX").value, 10) || 0;
+      const py = parseInt(document.getElementById("panY").value, 10) || 0;
+      const zoomPct = parseInt(document.getElementById("patternZoom").value, 10) || 100;
+      document.getElementById("valPatternZoom").textContent = zoomPct + "%";
+
+      const newScale = (obj.baseScale || 1) * (zoomPct / 100);
+      const objW = obj.type === "circle" ? obj.radius * 2 : obj.width;
+      const objH = obj.type === "circle" ? obj.radius * 2 : obj.height;
+      const src = obj.fill.source;
+      const imgW = src.naturalWidth || src.width;
+      const imgH = src.naturalHeight || src.height;
+      const cx = (objW - imgW * newScale) / 2;
+      const cy = (objH - imgH * newScale) / 2;
+
+      const freshPattern = new fabric.Pattern({
+        source: src,
+        repeat: "no-repeat",
+        patternTransform: [newScale, 0, 0, newScale, cx + px, cy + py]
+      });
+      obj.set({ fill: freshPattern, panX: px, panY: py, patternZoom: zoomPct });
+      obj.dirty = true;
+      canvas.renderAll();
+    }
+
+    /* ============================================================
+       PHOTO FILTERS (BRIGHTNESS, CONTRAST, SATURATION, BLUR, PIXELATE)
+       ============================================================ */
+    function syncImageFilterSliders(imgObj) {
+      const filters = imgObj.filters || [];
+      let b = 0, c = 0, s = 0, bl = 0, px = 0, gray = false, sep = false;
+      filters.forEach(function (f) {
+        if (!f) return;
+        if (f.type === "Brightness") b = f.brightness || 0;
+        if (f.type === "Contrast") c = f.contrast || 0;
+        if (f.type === "Saturation") s = f.saturation || 0;
+        if (f.type === "Blur") bl = f.blur || 0;
+        if (f.type === "Pixelate") px = f.blocksize || 0;
+        if (f.type === "Grayscale") gray = true;
+        if (f.type === "Sepia") sep = true;
+      });
+      document.getElementById("imgBrightness").value = b;
+      document.getElementById("valBright").textContent = Math.round(b * 100) + "%";
+      document.getElementById("imgContrast").value = c;
+      document.getElementById("valContrast").textContent = Math.round(c * 100) + "%";
+      document.getElementById("imgSaturation").value = s;
+      document.getElementById("valSat").textContent = Math.round(s * 100) + "%";
+      document.getElementById("imgBlur").value = bl;
+      document.getElementById("valBlur").textContent = Math.round(bl * 100) + "%";
+      document.getElementById("imgPixelate").value = px;
+      document.getElementById("valPixel").textContent = px > 0 ? px + "px" : "Off";
+      document.getElementById("chkGrayscale").checked = gray;
+      document.getElementById("chkSepia").checked = sep;
+    }
+
+    function applyAllImageFilters() {
+      const obj = canvas.getActiveObject();
+      if (!obj || obj.type !== "image") return;
+
+      const b = parseFloat(document.getElementById("imgBrightness").value) || 0;
+      const c = parseFloat(document.getElementById("imgContrast").value) || 0;
+      const s = parseFloat(document.getElementById("imgSaturation").value) || 0;
+      const bl = parseFloat(document.getElementById("imgBlur").value) || 0;
+      const px = parseInt(document.getElementById("imgPixelate").value, 10) || 0;
+      const gray = document.getElementById("chkGrayscale").checked;
+      const sep = document.getElementById("chkSepia").checked;
+
+      document.getElementById("valBright").textContent = Math.round(b * 100) + "%";
+      document.getElementById("valContrast").textContent = Math.round(c * 100) + "%";
+      document.getElementById("valSat").textContent = Math.round(s * 100) + "%";
+      document.getElementById("valBlur").textContent = Math.round(bl * 100) + "%";
+      document.getElementById("valPixel").textContent = px > 0 ? px + "px" : "Off";
+
+      const nextFilters = [];
+      if (b !== 0) nextFilters.push(new fabric.Image.filters.Brightness({ brightness: b }));
+      if (c !== 0) nextFilters.push(new fabric.Image.filters.Contrast({ contrast: c }));
+      if (s !== 0) nextFilters.push(new fabric.Image.filters.Saturation({ saturation: s }));
+      if (bl > 0) nextFilters.push(new fabric.Image.filters.Blur({ blur: bl }));
+      if (px >= 2) nextFilters.push(new fabric.Image.filters.Pixelate({ blocksize: px }));
+      if (gray) nextFilters.push(new fabric.Image.filters.Grayscale());
+      if (sep) nextFilters.push(new fabric.Image.filters.Sepia());
+
+      obj.filters = nextFilters;
+      obj.applyFilters();
+      canvas.renderAll();
+    }
+
+    function resetImageFilters() {
+      const obj = canvas.getActiveObject();
+      if (!obj || obj.type !== "image") return;
+      obj.filters = [];
+      obj.applyFilters();
+      syncImageFilterSliders(obj);
+      canvas.renderAll();
+      saveHistory();
+    }
+
+    /* ============================================================
+       LAYER MANAGEMENT & INTERACTIVE LAYER STACK
+       ============================================================ */
+    function renderLayerList() {
+      const list = document.getElementById("layerList");
+      const objs = canvas.getObjects().filter(function (o) { return !o.isCropRect; });
+      document.getElementById("layerCountLabel").textContent = String(objs.length);
+      list.innerHTML = "";
+
+      const active = canvas.getActiveObject();
+      // Display top-most layer first
+      for (let i = objs.length - 1; i >= 0; i--) {
+        const obj = objs[i];
+        const item = document.createElement("div");
+        item.className = "ed-layer-item" + (active === obj ? " active" : "");
+
+        let label = obj.customName || obj.type;
+        if ((obj.type === "i-text" || obj.type === "textbox") && obj.text) {
+          label = 'Text: "' + obj.text.slice(0, 18) + (obj.text.length > 18 ? "..." : "") + '"';
+        }
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "ed-layer-name";
+        nameEl.textContent = (obj.visible === false ? "[Hidden] " : "") + (obj.lockMovementX ? "[Locked] " : "") + label;
+
+        const btns = document.createElement("div");
+        btns.className = "ed-layer-btns";
+
+        const visBtn = document.createElement("button");
+        visBtn.type = "button";
+        visBtn.className = "ed-mini-ic";
+        visBtn.textContent = obj.visible === false ? "Show" : "Hide";
+        visBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          obj.set("visible", obj.visible === false ? true : false);
+          if (obj.visible === false && canvas.getActiveObject() === obj) canvas.discardActiveObject();
+          canvas.renderAll();
+          renderLayerList();
+          saveHistory();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "ed-mini-ic";
+        delBtn.textContent = "×";
+        delBtn.title = "Delete layer";
+        delBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          canvas.remove(obj);
+          canvas.discardActiveObject();
+          hideDynamicMenus();
+          canvas.renderAll();
+          saveHistory();
+        });
+
+        btns.appendChild(visBtn);
+        btns.appendChild(delBtn);
+        item.appendChild(nameEl);
+        item.appendChild(btns);
+
+        item.addEventListener("click", function () {
+          if (obj.visible === false) return;
+          toggleDrawMode(false);
+          canvas.setActiveObject(obj);
+          canvas.renderAll();
+          handleSelection();
+        });
+
+        list.appendChild(item);
+      }
+    }
+
+    function moveLayer(dir) {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      if (dir === "up") canvas.bringForward(obj);
+      else canvas.sendBackwards(obj);
+      canvas.renderAll();
+      renderLayerList();
+      saveHistory();
+    }
+
+    function toggleFlip(prop) {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      obj.set(prop, !obj[prop]);
+      canvas.renderAll();
+      saveHistory();
+    }
+
+    function toggleLock() {
+      const obj = canvas.getActiveObject();
+      if (!obj) return;
+      const locked = !obj.lockMovementX;
+      obj.set({
+        lockMovementX: locked,
+        lockMovementY: locked,
+        lockRotation: locked,
+        lockScalingX: locked,
+        lockScalingY: locked,
+        hasControls: !locked,
+        borderColor: locked ? "#64748b" : "#ef4444"
+      });
+      canvas.renderAll();
+      handleSelection();
+      saveHistory();
+    }
+
+    function duplicateElement() {
+      const obj = canvas.getActiveObject();
+      if (!obj || obj.isCropRect) return;
+      obj.clone(function (cloned) {
+        canvas.discardActiveObject();
+        cloned.set({
+          left: obj.left + 24,
+          top: obj.top + 24,
+          evented: true,
+          isMainBackground: false
+        });
+        canvas.add(cloned);
+        canvas.setActiveObject(cloned);
+        canvas.renderAll();
+        saveHistory();
+      }, CUSTOM_PROPS);
+    }
+
+    function deleteSelectedObject() {
+      const obj = canvas.getActiveObject();
+      if (obj && !obj.isEditing && !obj.isCropRect) {
+        canvas.remove(obj);
+        canvas.discardActiveObject();
+        hideDynamicMenus();
+        canvas.renderAll();
+        saveHistory();
+      }
+    }
+
+    /* ============================================================
+       HISTORY STACK (UNDO / REDO)
+       ============================================================ */
+    function updateHistoryButtons() {
+      document.getElementById("btnUndo").disabled = historyIndex <= 0;
+      document.getElementById("btnRedo").disabled = historyIndex >= historyStack.length - 1;
+    }
+
+    function saveHistory() {
+      if (isHistoryProcessing || activeCropRect) return;
+      historyStack = historyStack.slice(0, historyIndex + 1);
+      const json = canvas.toJSON(CUSTOM_PROPS);
+      historyStack.push({
+        json: json,
+        w: canvas.getWidth(),
+        h: canvas.getHeight(),
+        bg: canvas.backgroundColor
+      });
+      if (historyStack.length > 35) {
+        historyStack.shift();
+      } else {
+        historyIndex++;
+      }
+      hasUnsavedEdits = true;
+      updateHistoryButtons();
+      renderLayerList();
+    }
+
+    function loadHistory(state) {
+      if (!state) return;
+      isHistoryProcessing = true;
+      cancelCrop();
+      canvas.setDimensions({ width: state.w, height: state.h }, { backstoreOnly: true });
+      canvas.loadFromJSON(state.json, function () {
+        canvas.backgroundColor = state.bg || "transparent";
+        canvas.getObjects().forEach(function (obj) {
+          if (obj.type === "image" && obj.filters && obj.filters.length) {
+            obj.applyFilters();
+          }
+        });
+        canvas.renderAll();
+        fitCanvasToScreen();
+        isHistoryProcessing = false;
+        hideDynamicMenus();
+        updateHistoryButtons();
+        renderLayerList();
+      });
+    }
+
+    function undoEdit() {
+      if (historyIndex > 0) {
+        historyIndex--;
+        loadHistory(historyStack[historyIndex]);
+      }
+    }
+
+    function redoEdit() {
+      if (historyIndex < historyStack.length - 1) {
+        historyIndex++;
+        loadHistory(historyStack[historyIndex]);
+      }
+    }
+
+    canvas.on("object:modified", saveHistory);
+
+    /* ============================================================
+       EXPORT (WEBP / PNG / JPG + 1X/2X + COPY TO CLIPBOARD)
+       ============================================================ */
+    function onExportFormatChange() {
+      const fmt = document.getElementById("exportFormat").value;
+      document.getElementById("exportQualityWrap").style.display = fmt === "png" ? "none" : "block";
+    }
+
+    function renderExportDataUrl(format, quality, multiplier) {
+      cancelCrop();
+      toggleDrawMode(false);
+      canvas.discardActiveObject();
+      hideDynamicMenus();
+
+      const prevBg = canvas.backgroundColor;
+      if (format === "jpeg" && (!prevBg || prevBg === "transparent")) {
+        canvas.backgroundColor = "#ffffff";
+      }
+      canvas.renderAll();
+
+      const dataUrl = canvas.toDataURL({
+        format: format,
+        quality: quality,
+        multiplier: multiplier
+      });
+
+      canvas.backgroundColor = prevBg;
+      canvas.renderAll();
+      return dataUrl;
+    }
+
+    function executeDownload() {
+      if (!canvas.getWidth()) return;
+      const fmt = document.getElementById("exportFormat").value;
+      const mult = parseInt(document.getElementById("exportScale").value, 10) || 1;
+      const quality = (parseInt(document.getElementById("exportQuality").value, 10) || 92) / 100;
+
+      const dataUrl = renderExportDataUrl(fmt, quality, mult);
+      const ext = fmt === "jpeg" ? "jpg" : fmt;
+      let fileName = document.getElementById("exportFileName").value.trim().replace(/\.[a-z0-9]+$/i, "");
+      if (!fileName) fileName = "PrintsJob_Design";
+
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = fileName + "." + ext;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      hasUnsavedEdits = false;
+      showToast("Downloaded " + fileName + "." + ext);
+
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "tool_action", {
+          tool_slug: "image-editor",
+          action: "export_image",
+          format: ext,
+          multiplier: mult
+        });
+      }
+    }
+
+    async function copyCanvasToClipboard() {
+      if (!canvas.getWidth()) return;
+      if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
+        showToast("Clipboard image copy not supported in this browser; use Download.");
+        return;
+      }
+      try {
+        const dataUrl = renderExportDataUrl("png", 1, 1);
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        hasUnsavedEdits = false;
+        showToast("Copied edited image to clipboard");
+      } catch (err) {
+        console.error(err);
+        showToast("Could not copy image; click Download instead.");
+      }
+    }
+
+    function clearTool() {
+      if (hasUnsavedEdits && !confirm("Clear the canvas and discard your current edits?")) return;
+      cancelCrop();
+      toggleDrawMode(false);
+      canvas.clear();
+      canvas.setDimensions({ width: 0, height: 0 }, { backstoreOnly: true });
+      historyStack = [];
+      historyIndex = -1;
+      hasUnsavedEdits = false;
+      hideDynamicMenus();
+      canvasHost.style.display = "none";
+      placeholderState.style.display = "flex";
+      canvasDimBadge.textContent = "No canvas loaded";
+      setToolbarActive(false);
+      updateHistoryButtons();
+      renderLayerList();
+    }
+
+    /* ============================================================
+       KEYBOARD SHORTCUTS
+       ============================================================ */
+    window.addEventListener("keydown", function (e) {
+      const tag = e.target && e.target.tagName;
+      const inField = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target && e.target.isContentEditable);
+      const active = canvas.getActiveObject();
+      if (inField || (active && active.isEditing)) return;
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        if (e.shiftKey) redoEdit();
+        else undoEdit();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+        e.preventDefault();
+        redoEdit();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") {
+        e.preventDefault();
+        duplicateElement();
+      } else if (e.key === "Delete" || e.key === "Backspace") {
+        e.preventDefault();
+        deleteSelectedObject();
+      }
+    });
+  </script>
+</body>
+</html>
