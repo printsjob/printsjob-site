@@ -28,20 +28,20 @@
     { title: "Electric Blanket vs. Space Heater Overnight Cost", url: "/calculators/electric-blanket-vs-space-heater-cost/", tag: "Heating" },
     { title: "Hot Tub & Swim Spa Electricity Cost Calculator", url: "/calculators/hot-tub-electricity-cost/", tag: "Heating" },
     { title: "Refrigerator & Freezer Cost + Blackout Calculator", url: "/calculators/refrigerator-electricity-cost/", tag: "Appliances" },
-    { title: "URL Encoder & Decoder", url: "/url-encode-decode/", tag: "Web Tool" },
-    { title: "Resume Maker", url: "/resume-maker/", tag: "PDF & Docs" },
-    { title: "Merge PDF", url: "/merge-pdf/", tag: "PDF & Docs" },
-    { title: "Split PDF", url: "/split-pdf/", tag: "PDF & Docs" },
-    { title: "Image to PDF", url: "/image-to-pdf/", tag: "PDF & Docs" },
-    { title: "Resize Image", url: "/resize-image/", tag: "Image Tool" },
-    { title: "Compress Image", url: "/compress-image/", tag: "Image Tool" },
-    { title: "Image Converter", url: "/image-converter/", tag: "Image Tool" },
-    { title: "Image Editor", url: "/image-editor/", tag: "Image Tool" },
-    { title: "Word Counter", url: "/word-counter/", tag: "Text Tool" },
-    { title: "Text Compare", url: "/text-compare/", tag: "Text Tool" },
-    { title: "QR Code Generator", url: "/qr-code-generator/", tag: "Web Tool" },
-    { title: "Unit Converter", url: "/unit-converter/", tag: "Web Tool" },
-    { title: "All Utility Tools Directory", url: "/tools/", tag: "Directory" }
+    { title: "Compress PDF (No Upload, Exact Target KB)", url: "/tools/compress-pdf/", tag: "PDF & Docs" },
+    { title: "Merge PDF Files Online", url: "/tools/merge-pdf/", tag: "PDF & Docs" },
+    { title: "Split PDF (Visual, Ranges & Every N Pages)", url: "/tools/split-pdf/", tag: "PDF & Docs" },
+    { title: "Image to PDF Converter", url: "/tools/image-to-pdf/", tag: "PDF & Docs" },
+    { title: "Free ATS Resume Maker", url: "/tools/resume-maker/", tag: "PDF & Docs" },
+    { title: "Resize Image (Pixels, cm, mm, DPI & KB)", url: "/tools/resize-image/", tag: "Image Tool" },
+    { title: "Compress Image (Target KB & PNG Quantizer)", url: "/tools/compress-image/", tag: "Image Tool" },
+    { title: "Image Converter (HEIC, AVIF, WebP, PNG, JPG, ICO)", url: "/tools/image-converter/", tag: "Image Tool" },
+    { title: "Online Image Editor (Layers, Crop & Redact)", url: "/tools/image-editor/", tag: "Image Tool" },
+    { title: "URL Encoder, Decoder & Query Inspector", url: "/tools/url-encode-decode/", tag: "Web Tool" },
+    { title: "Word Counter & SEO Keyword Density Analyzer", url: "/tools/word-counter/", tag: "Text Tool" },
+    { title: "Static QR Code Generator (SVG, PNG, WiFi & UPI)", url: "/tools/qr-code-generator/", tag: "Web Tool" },
+    { title: "Universal Unit Converter (12 NIST Categories)", url: "/tools/unit-converter/", tag: "Web Tool" },
+    { title: "All 13 Utility Tools Directory", url: "/tools/", tag: "Directory" }
   ];
 
   var LOGO_SVG =
@@ -77,7 +77,7 @@
   var path = window.location.pathname || "/";
   var isHome = path === "/" || path === "/index.html";
   var isCalc = path.indexOf("/calculators") === 0;
-  var isTools = path.indexOf("/tools") === 0 || path.indexOf("/url-encode-decode") === 0;
+  var isTools = path.indexOf("/tools") === 0;
   var isAbout = path.indexOf("/about") === 0;
 
   /* 1. Scroll Progress Bar & Cursor Aura */
@@ -102,9 +102,9 @@
             '<span class="brand-text">PrintsJob</span>' +
           '</a>' +
           '<nav class="nav-links" aria-label="Main navigation">' +
-            '<a href="/calculators/" class="' + (isCalc || isHome ? "active" : "") + '">Calculators</a>' +
-            '<a href="/#tools" class="' + (isTools ? "active" : "") + '">Utility Tools</a>' +
-            '<a href="/tools/">All Tools</a>' +
+            '<a href="/" class="' + (isHome ? "active" : "") + '">Home</a>' +
+            '<a href="/calculators/" class="' + (isCalc ? "active" : "") + '">Calculators</a>' +
+            '<a href="/tools/" class="' + (isTools ? "active" : "") + '">Utility Tools</a>' +
             '<a href="/about/" class="' + (isAbout ? "active" : "") + '">About</a>' +
           '</nav>' +
           '<div class="nav-actions">' +
@@ -121,9 +121,10 @@
         '</div>' +
         '<div class="mobile-drawer" id="pjMobileDrawer">' +
           '<a href="/calculators/">All 12 Energy Calculators</a>' +
-          '<a href="/#tools">Utility Tools</a>' +
-          '<a href="/tools/">All Tools Directory</a>' +
-          '<a href="/url-encode-decode/">URL Encoder / Decoder</a>' +
+          '<a href="/tools/">All 13 Utility Tools</a>' +
+          '<a href="/tools/compress-pdf/">Compress PDF</a>' +
+          '<a href="/tools/merge-pdf/">Merge PDF</a>' +
+          '<a href="/tools/resume-maker/">ATS Resume Maker</a>' +
           '<a href="/about/">About &amp; Methodology</a>' +
           '<a href="/contact/">Contact</a>' +
         '</div>' +
@@ -158,12 +159,12 @@
             '<div class="footer-col">' +
               '<h4>Popular Utilities</h4>' +
               '<ul>' +
-                '<li><a href="/tools/">All Utility Tools</a></li>' +
-                '<li><a href="/url-encode-decode/">URL Encoder / Decoder</a></li>' +
-                '<li><a href="/resume-maker/">Resume Maker</a></li>' +
-                '<li><a href="/merge-pdf/">Merge PDF</a></li>' +
-                '<li><a href="/resize-image/">Resize Image</a></li>' +
-                '<li><a href="/compress-image/">Compress Image</a></li>' +
+                '<li><a href="/tools/compress-pdf/">Compress PDF</a></li>' +
+                '<li><a href="/tools/merge-pdf/">Merge PDF</a></li>' +
+                '<li><a href="/tools/split-pdf/">Split PDF</a></li>' +
+                '<li><a href="/tools/resume-maker/">ATS Resume Maker</a></li>' +
+                '<li><a href="/tools/compress-image/">Compress Image</a></li>' +
+                '<li><a href="/tools/">View All 13 Tools &rarr;</a></li>' +
               '</ul>' +
             '</div>' +
             '<div class="footer-col">' +
@@ -195,7 +196,7 @@
     '<div class="cmd-box">' +
       '<div class="cmd-input-wrap">' +
         '<span aria-hidden="true">&#128269;</span>' +
-        '<input type="text" class="cmd-input" id="pjCmdInput" placeholder="Search 12 calculators or 13 utility tools (e.g., solar, EV, CPAP, PDF)..." autocomplete="off" />' +
+        '<input type="text" class="cmd-input" id="pjCmdInput" placeholder="Search 12 calculators or 13 utility tools (e.g., solar, EV, compress PDF, QR)..." autocomplete="off" />' +
         '<button type="button" class="kbd" id="pjCloseSearch" style="cursor:pointer;">ESC</button>' +
       '</div>' +
       '<div class="cmd-list" id="pjCmdList"></div>' +
@@ -315,7 +316,8 @@
     }, { passive: true });
     document.addEventListener("pointerleave", function () { aura.style.opacity = "0"; });
   }
-  /* 11. Auto-Load Universal Calculator Growth Engine on All Individual Calculator Pages */
+
+  /* 10. Auto-Load Universal Calculator Growth Engine on All Individual Calculator Pages */
   if (isCalc && path !== "/calculators/" && path !== "/calculators/index.html") {
     var ck = document.createElement("script");
     ck.src = "/static/calc-kit.js";
@@ -323,7 +325,7 @@
     document.body.appendChild(ck);
   }
 
-  /* 10. Lightweight GA4 Engagement Events (1x Calculator Interaction + Print PDF) */
+  /* 11. Lightweight GA4 Engagement Events (1x Calculator Interaction + Print PDF) */
   var mainEl = document.querySelector("main");
   if (mainEl && (isCalc || isHome)) {
     var calcTracked = false;
