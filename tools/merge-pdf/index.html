@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merge PDF Files Online Free - Combine PDFs in Browser | PrintsJob</title>
+  <meta name="description" content="Combine multiple PDF files into one clean document directly in your browser. Drag and drop to reorder files, set a custom filename, and download with zero uploads." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111317" />
+  <link rel="canonical" href="https://printsjob.com/tools/merge-pdf/" />
+
+  <!-- Root Favicons & Web Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" data-custom-favicon="true" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-custom-favicon="true" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" data-custom-favicon="true" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PrintsJob" />
+  <meta property="og:title" content="Free Secure PDF Merger | PrintsJob" />
+  <meta property="og:description" content="Combine multiple PDF documents into one single file locally in your browser. Drag to reorder and download instantly." />
+  <meta property="og:url" content="https://printsjob.com/tools/merge-pdf/" />
+  <meta property="og:image" content="https://printsjob.com/android-chrome-512x512.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Zero-Flash Dark Mode Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+  <link rel="stylesheet" href="/static/tool-kit.css" />
+
+  <style>
+    .merge-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+    .merge-dropzone {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+    }
+    .merge-drop-btn {
+      max-width: 220px;
+      margin-top: 14px;
+      pointer-events: none;
+    }
+    #pdfUpload { display: none; }
+
+    .file-list-box {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .file-list-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .file-list-head h2 { font-size: 1rem; margin: 0; }
+    .file-list-hint { font-size: 0.8rem; color: var(--muted); }
+
+    #pdfList {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pdf-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .pdf-card:hover { border-color: var(--accent); }
+    .pdf-card.active-drag {
+      transform: scale(1.015);
+      border-color: var(--accent);
+      background: var(--surface-soft);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+    .pdf-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+    .drag-handle {
+      color: var(--muted);
+      cursor: grab;
+      font-size: 1.25rem;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 6px;
+      user-select: none;
+    }
+    .drag-handle:active { cursor: grabbing; }
+    .pdf-order {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 7px;
+      flex-shrink: 0;
+    }
+    .pdf-details {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .pdf-name {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pdf-size {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 2px;
+    }
+    .pdf-remove-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .pdf-remove-btn:hover {
+      color: #ef4444;
+      background: var(--surface-soft);
+    }
+    .tool-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .merge-panel-sticky {
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 960px) {
+      .merge-panel-sticky { position: static; }
+    }
+  </style>
+
+  <!-- WebApplication + BreadcrumbList + FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PrintsJob Merge PDF Tool",
+        "url": "https://printsjob.com/tools/merge-pdf/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free browser-local PDF merger to combine multiple PDF documents into a single file with drag-and-drop reordering and custom filenames."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://printsjob.com/" },
+          { "@type": "ListItem", "position": 2, "name": "All Utility Tools", "item": "https://printsjob.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Merge PDF", "item": "https://printsjob.com/tools/merge-pdf/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my private PDF documents uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Merging happens entirely inside your own web browser using client-side processing. Your ID proofs, mark sheets, invoices, and contracts never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I change the order of PDF files before merging?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Use the drag handle on the left of each file card to move documents up or down. The exported PDF follows the exact order shown in your list."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a daily limit or watermark on merged PDFs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You can combine as many PDF files as your device memory supports with zero watermarks, zero signups, and no daily cap."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/tools/">All Utility Tools</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Merge PDF</span>
+    </nav>
+
+    <div class="tool-hero">
+      <span class="pill"><span class="pill-dot"></span> 100% Browser-Local - Zero Uploads &amp; Zero Watermarks</span>
+      <h1>Merge PDF Files Online</h1>
+      <p class="tool-lead">
+        Combine two or more PDF documents into one clean file directly in your browser. Drag files into the exact order you need, set a custom filename, and export immediately.
+      </p>
+    </div>
+
+    <div class="tool-workspace">
+      <!-- Left: Drop Zone & Reorderable File List -->
+      <div class="merge-left-col">
+        <section class="tool-dropzone merge-dropzone" id="dropZone" onclick="document.getElementById('pdfUpload').click()" aria-label="PDF file upload area">
+          <div class="tool-placeholder-icon">&#128196;</div>
+          <div class="tool-placeholder-title">Drop your PDF files here</div>
+          <div class="tool-placeholder-sub">Add 2 or more PDF files from your phone or computer. Nothing is uploaded.</div>
+          <div class="tool-btn tool-btn-outline merge-drop-btn">+ Select PDF Files</div>
+          <input type="file" id="pdfUpload" accept="application/pdf,.pdf" multiple />
+        </section>
+
+        <section class="file-list-box" id="fileListContainer" aria-label="Selected PDF files list">
+          <div class="file-list-head">
+            <h2>Files to Merge</h2>
+            <span class="file-list-hint">Drag handle (&equiv;) to reorder</span>
+          </div>
+          <div id="pdfList"></div>
+          <button type="button" class="tool-btn tool-btn-ghost" onclick="clearAll()" style="margin-top:14px;">Clear All Files</button>
+        </section>
+      </div>
+
+      <!-- Right: Summary & Export Controls -->
+      <aside class="tool-panel merge-panel-sticky" aria-label="PDF merge controls">
+        <div class="tool-control-group">
+          <span class="tool-label">1. Document Summary</span>
+          <div class="tool-stat-bar">
+            <span>Total Files</span>
+            <strong id="fileCountUI">0</strong>
+          </div>
+          <div class="tool-stat-bar" style="margin-bottom:0;">
+            <span>Estimated Size</span>
+            <strong id="totalSizeUI">0 KB</strong>
+          </div>
+        </div>
+
+        <div class="tool-control-group">
+          <label class="tool-label" for="pdfFileName">2. Export Merged PDF</label>
+          <input type="text" id="pdfFileName" class="tool-input" placeholder="Document name (optional)" autocomplete="off" style="margin-bottom:12px;" />
+          <button type="button" class="tool-btn tool-btn-primary" id="mergeBtn" onclick="executeMerge()" disabled>Merge PDFs Now</button>
+          <p id="mergeHint" style="font-size:0.78rem;color:var(--muted);margin:8px 0 0;text-align:center;">Add at least 2 PDF files to enable merging.</p>
+
+          <div id="progressContainer" class="tool-progress">
+            <div id="progressText" class="tool-progress-text">Stitching PDFs together...</div>
+            <div class="tool-progress-track">
+              <div class="tool-progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related Tools Strip -->
+    <section class="tool-related" aria-label="Related PDF Tools">
+      <h2>Related PDF &amp; Document Tools</h2>
+      <div class="tool-related-grid">
+        <a class="tool-related-link" href="/tools/split-pdf/"><span>Split PDF</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/image-to-pdf/"><span>Image to PDF</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/resume-maker/"><span>ATS Resume Maker</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/compress-image/"><span>Compress Image</span><span>&rarr;</span></a>
+      </div>
+    </section>
+
+    <!-- Guide & FAQ -->
+    <article class="tool-content-card">
+      <h2>How to Combine Multiple PDF Files Into One</h2>
+      <ol>
+        <li><strong>Select your PDFs:</strong> Drop two or more PDF files into the upload box above, or tap <strong>+ Select PDF Files</strong> to pick them from your device.</li>
+        <li><strong>Set the exact page sequence:</strong> Grab the handle (&equiv;) on the left side of any file card and drag it up or down to arrange the merge order.</li>
+        <li><strong>Name and export:</strong> Enter an optional filename and click <strong>Merge PDFs Now</strong>. Your combined document downloads immediately.</li>
+      </ol>
+
+      <h2>Common Uses for This PDF Merger</h2>
+      <ul>
+        <li><strong>Job applications and exam forms:</strong> Combine mark sheets, ID proof, and address proof into one single upload file for government, banking, and university portals.</li>
+        <li><strong>Business and freelance paperwork:</strong> Bundle monthly invoices, signed agreements, and supporting receipts into one clean email attachment.</li>
+        <li><strong>Strict local privacy:</strong> Every page is copied inside your browser memory using client-side JavaScript, keeping sensitive documents completely off external servers.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Are my private PDF documents uploaded to a server?</h3>
+      <p>No. Merging runs completely inside your own web browser. Your personal documents, mark sheets, and financial records never leave your phone or computer.</p>
+
+      <h3>Can I change the order of PDF files before merging?</h3>
+      <p>Yes. Drag any file up or down using the handle icon on the left side of its card. Numbered badges update immediately to show the exact final order.</p>
+
+      <h3>Is there a daily limit or watermark on merged PDFs?</h3>
+      <p>No. There are no watermarks, no account prompts, and no daily file caps.</p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.7/Sortable.min.js"></script>
+
+  <script>
+    const dropZone = document.getElementById("dropZone");
+    const pdfUpload = document.getElementById("pdfUpload");
+    const fileListContainer = document.getElementById("fileListContainer");
+    const pdfList = document.getElementById("pdfList");
+
+    const fileCountUI = document.getElementById("fileCountUI");
+    const totalSizeUI = document.getElementById("totalSizeUI");
+    const mergeBtn = document.getElementById("mergeBtn");
+    const mergeHint = document.getElementById("mergeHint");
+    const pdfFileNameInput = document.getElementById("pdfFileName");
+
+    const progressContainer = document.getElementById("progressContainer");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    let uploadedFilesMap = [];
+
+    new Sortable(pdfList, {
+      animation: 200,
+      handle: ".drag-handle",
+      ghostClass: "active-drag",
+      onEnd: function () {
+        updateOrderBadges();
+      }
+    });
+
+    dropZone.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+    dropZone.addEventListener("dragleave", function () {
+      dropZone.classList.remove("dragover");
+    });
+    dropZone.addEventListener("drop", function (e) {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    });
+
+    pdfUpload.addEventListener("change", function (e) {
+      if (e.target.files.length) handleFiles(e.target.files);
+    });
+
+    function handleFiles(files) {
+      Array.from(files).forEach(function (file) {
+        const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+        if (!isPdf) {
+          alert("Skipped " + file.name + ": Only PDF files are allowed.");
+          return;
+        }
+
+        const fileId = "pdf_" + Date.now() + "_" + Math.random().toString(36).slice(2, 11);
+        uploadedFilesMap.push({
+          id: fileId,
+          file: file,
+          size: file.size
+        });
+
+        createPdfCard(file.name, file.size, fileId);
+      });
+
+      pdfUpload.value = "";
+      updateUI();
+    }
+
+    function createPdfCard(filename, filesize, fileId) {
+      const card = document.createElement("div");
+      card.className = "pdf-card";
+      card.dataset.id = fileId;
+
+      const info = document.createElement("div");
+      info.className = "pdf-info";
+
+      const handle = document.createElement("div");
+      handle.className = "drag-handle";
+      handle.title = "Drag to reorder";
+      handle.innerHTML = "&equiv;";
+
+      const orderBadge = document.createElement("span");
+      orderBadge.className = "pdf-order";
+      orderBadge.textContent = "#" + uploadedFilesMap.length;
+
+      const details = document.createElement("div");
+      details.className = "pdf-details";
+
+      const nameSpan = document.createElement("span");
+      nameSpan.className = "pdf-name";
+      nameSpan.title = filename;
+      nameSpan.textContent = filename;
+
+      const sizeSpan = document.createElement("span");
+      sizeSpan.className = "pdf-size";
+      sizeSpan.textContent = formatBytes(filesize);
+
+      details.appendChild(nameSpan);
+      details.appendChild(sizeSpan);
+
+      info.appendChild(handle);
+      info.appendChild(orderBadge);
+      info.appendChild(details);
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "pdf-remove-btn";
+      removeBtn.title = "Remove File";
+      removeBtn.setAttribute("aria-label", "Remove " + filename);
+      removeBtn.textContent = "×";
+      removeBtn.addEventListener("click", function () {
+        removeFile(fileId, card);
+      });
+
+      card.appendChild(info);
+      card.appendChild(removeBtn);
+      pdfList.appendChild(card);
+    }
+
+    function removeFile(fileId, cardEl) {
+      cardEl.remove();
+      uploadedFilesMap = uploadedFilesMap.filter(function (item) {
+        return item.id !== fileId;
+      });
+      updateUI();
+    }
+
+    function clearAll() {
+      pdfList.innerHTML = "";
+      uploadedFilesMap = [];
+      updateUI();
+    }
+
+    function updateOrderBadges() {
+      const cards = pdfList.querySelectorAll(".pdf-card");
+      cards.forEach(function (card, index) {
+        const badge = card.querySelector(".pdf-order");
+        if (badge) badge.textContent = "#" + (index + 1);
+      });
+    }
+
+    function updateUI() {
+      fileCountUI.textContent = uploadedFilesMap.length;
+
+      const totalBytes = uploadedFilesMap.reduce(function (acc, curr) {
+        return acc + curr.size;
+      }, 0);
+      totalSizeUI.textContent = formatBytes(totalBytes);
+
+      fileListContainer.style.display = uploadedFilesMap.length > 0 ? "block" : "none";
+      updateOrderBadges();
+
+      if (uploadedFilesMap.length >= 2) {
+        mergeBtn.disabled = false;
+        mergeHint.style.display = "none";
+      } else {
+        mergeBtn.disabled = true;
+        mergeHint.style.display = "block";
+      }
+    }
+
+    function formatBytes(bytes) {
+      if (bytes === 0) return "0 Bytes";
+      const k = 1024;
+      const sizes = ["Bytes", "KB", "MB", "GB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+    }
+
+    async function executeMerge() {
+      if (uploadedFilesMap.length < 2) {
+        alert("Please add at least two PDF files to merge.");
+        return;
+      }
+
+      mergeBtn.style.display = "none";
+      progressContainer.style.display = "block";
+      progressFill.style.width = "10%";
+      progressText.textContent = "Initializing Engine...";
+
+      let customName = pdfFileNameInput.value.trim().replace(/\.pdf$/i, "");
+      if (customName === "") customName = "PrintsJob_Merged_Document";
+
+      try {
+        const { PDFDocument } = window.PDFLib;
+        const mergedPdf = await PDFDocument.create();
+        const cardElements = pdfList.querySelectorAll(".pdf-card");
+
+        for (let i = 0; i < cardElements.length; i++) {
+          const percent = Math.round(((i + 1) / cardElements.length) * 80);
+          progressFill.style.width = percent + "%";
+          progressText.textContent = "Stitching File " + (i + 1) + " of " + cardElements.length + "...";
+          await new Promise(function (r) { setTimeout(r, 50); });
+
+          const fileId = cardElements[i].dataset.id;
+          const fileEntry = uploadedFilesMap.find(function (f) { return f.id === fileId; });
+          if (!fileEntry) continue;
+
+          const arrayBuffer = await fileEntry.file.arrayBuffer();
+          const sourcePdf = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
+          const copiedPages = await mergedPdf.copyPages(sourcePdf, sourcePdf.getPageIndices());
+          copiedPages.forEach(function (page) { mergedPdf.addPage(page); });
+        }
+
+        progressText.textContent = "Finalizing Document...";
+        progressFill.style.width = "95%";
+
+        const mergedPdfBytes = await mergedPdf.save();
+
+        progressFill.style.width = "100%";
+        progressText.textContent = "Download Ready!";
+
+        const blob = new Blob([mergedPdfBytes], { type: "application/pdf" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = customName + ".pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "tool_action", {
+            tool_slug: "merge-pdf",
+            action: "merge_pdf",
+            file_count: cardElements.length
+          });
+        }
+
+        setTimeout(function () {
+          progressContainer.style.display = "none";
+          mergeBtn.style.display = "inline-flex";
+          progressFill.style.width = "0%";
+        }, 1400);
+      } catch (error) {
+        alert("Error merging PDFs. One of the files might be heavily corrupted or encrypted.");
+        console.error(error);
+        progressContainer.style.display = "none";
+        mergeBtn.style.display = "inline-flex";
+        progressFill.style.width = "0%";
+      }
+    }
+  </script>
+</body>
+</html>
