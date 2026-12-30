@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compress Image to 20KB Online Free (Signature &amp; Photo JPG, No Upload) | PrintsJob</title>
+  <meta name="description" content="Compress signature or image safely to 20KB (10KB-20KB band) locally in your browser with zero uploads, no ads, and no wait timers. Includes SSC, IBPS, SBI, and PAN presets, white-paper background cleanup, auto-trim margins, and real 200 DPI headers." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111317" />
+  <link rel="canonical" href="https://printsjob.com/tools/compress-image-to-20kb/" />
+
+  <!-- Root Favicons & Web Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" data-custom-favicon="true" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-custom-favicon="true" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" data-custom-favicon="true" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PrintsJob" />
+  <meta property="og:title" content="Compress Image &amp; Signature to 20KB Online Free - No Upload | PrintsJob" />
+  <meta property="og:description" content="Shrink signatures and images cleanly inside the 10KB-20KB limit in your browser. Includes 140x60 px IBPS/SBI and SSC presets, white-paper cleanup, and exact byte verification." />
+  <meta property="og:url" content="https://printsjob.com/tools/compress-image-to-20kb/" />
+  <meta property="og:image" content="https://printsjob.com/android-chrome-512x512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Compress Image &amp; Signature to 20KB Online Free - No Upload | PrintsJob" />
+  <meta name="twitter:description" content="Compress exam signatures and photos safely under 20KB locally in your browser with white-paper cleanup and 10-20KB portal checks." />
+  <meta name="twitter:image" content="https://printsjob.com/android-chrome-512x512.png" />
+
+  <!-- Zero-Flash Dark Mode Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+  <link rel="stylesheet" href="/static/tool-kit.css" />
+
+  <style>
+    .cm-upload-box {
+      min-height: 235px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+    .cm-upload-cta {
+      max-width: 260px;
+      margin-top: 14px;
+      pointer-events: none;
+    }
+    .cm-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .cm-trust-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    #imageUpload { display: none; }
+    #cmWorkspace { display: none; }
+
+    .cm-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .cm-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cm-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cm-card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 65%;
+    }
+
+    /* Interactive Before / After Comparison Stage */
+    .cm-compare-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: repeating-conic-gradient(var(--surface-soft) 0% 25%, var(--bg) 0% 50%) 50% / 18px 18px;
+      overflow: hidden;
+      user-select: none;
+    }
+    @media (max-width: 640px) {
+      .cm-compare-stage { height: 270px; }
+    }
+    .cm-compare-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 16px;
+      pointer-events: none;
+    }
+    #imgAfter {
+      clip-path: inset(0 0 0 50%);
+    }
+    .cm-divider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      transform: translateX(-1px);
+      z-index: 4;
+    }
+    .cm-divider-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .cm-compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 6;
+    }
+    .cm-stage-pill {
+      position: absolute;
+      top: 10px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      pointer-events: none;
+      z-index: 3;
+      backdrop-filter: blur(4px);
+    }
+    .cm-stage-pill.left { left: 10px; }
+    .cm-stage-pill.right { right: 10px; }
+
+    /* Live Metrics Strip */
+    .cm-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 680px) {
+      .cm-stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .cm-stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 10px;
+      text-align: center;
+    }
+    .cm-stat-box.saved {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.08);
+    }
+    .cm-stat-box.warn {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .cm-stat-label {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .cm-stat-val {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .cm-stat-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .cm-stat-box.saved .cm-stat-val { color: #16a34a; }
+    [data-theme="dark"] .cm-stat-box.saved .cm-stat-val { color: #4ade80; }
+    .cm-stat-box.warn .cm-stat-val { color: #d97706; }
+    [data-theme="dark"] .cm-stat-box.warn .cm-stat-val { color: #fbbf24; }
+
+    /* Batch Queue */
+    .cm-batch-card { display: none; }
+    .cm-batch-summary {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #16a34a;
+    }
+    [data-theme="dark"] .cm-batch-summary { color: #4ade80; }
+    .cm-batch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .cm-batch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.14s ease;
+    }
+    .cm-batch-row.active {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+    .cm-batch-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .cm-batch-thumb {
+      width: 46px;
+      height: 36px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cm-batch-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .cm-batch-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cm-batch-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .cm-batch-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .cm-badge-pct {
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      color: #16a34a;
+    }
+    [data-theme="dark"] .cm-badge-pct { color: #4ade80; }
+    .cm-badge-pct.warn {
+      background: rgba(245, 158, 11, 0.14);
+      color: #d97706;
+    }
+    [data-theme="dark"] .cm-badge-pct.warn { color: #fbbf24; }
+    .cm-row-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cm-row-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .cm-row-btn.del:hover { border-color: #ef4444; color: #ef4444; }
+
+    /* Right Control Panel */
+    .cm-panel-sticky {
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 960px) {
+      .cm-panel-sticky { position: static; }
+    }
+
+    .cm-target-banner {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 11px;
+      padding: 13px;
+      margin-bottom: 11px;
+    }
+    .cm-target-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cm-target-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .cm-target-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .cm-kb-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .cm-kb-unit {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 0 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .cm-ceiling-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.42;
+    }
+    .cm-ceiling-note strong { color: var(--text); }
+
+    .cm-preset-chips {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .cm-kb-chip {
+      padding: 6px 3px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cm-kb-chip:hover,
+    .cm-kb-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .cm-toggle-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.79rem;
+      color: var(--text);
+      margin-top: 10px;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .cm-toggle-row input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .cm-helper {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin: 6px 0 0;
+      line-height: 1.44;
+    }
+    .cm-status-note {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      margin-top: 9px;
+      min-height: 18px;
+      line-height: 1.4;
+    }
+
+    /* Reference Cards & Tables */
+    .cm-check-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+    @media (max-width: 720px) {
+      .cm-check-grid { grid-template-columns: 1fr; }
+    }
+    .cm-check-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .cm-check-box strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .cm-check-box p {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .cm-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .cm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 540px;
+    }
+    .cm-table th,
+    .cm-table td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .cm-table th { background: var(--surface-soft); color: var(--text); font-weight: 700; }
+    .cm-table td { color: var(--muted); }
+    .cm-table tr:last-child td { border-bottom: none; }
+    .cm-table td:first-child { color: var(--text); font-weight: 600; }
+  </style>
+
+  <!-- WebApplication + HowTo + BreadcrumbList + FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PrintsJob Compress Image & Signature to 20KB Tool",
+        "url": "https://printsjob.com/tools/compress-image-to-20kb/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "Pre-configured 20 KB target image and signature compression with a safe ~19.3 KB (under 20,000 bytes) portal buffer",
+          "Built-in 10 KB minimum floor guard so SSC, IBPS, and SBI portals never reject small 140x60 px signatures as under 10 KB",
+          "One-click Clean White Paper and Darken Ink filter plus Auto-Trim Blank Margins for phone photos of handwritten signatures",
+          "Official signature presets for IBPS/SBI (140x60 px), SSC (4x2 cm and 6x2 cm), and NSDL PAN (4.5x2 cm) with real 200 DPI JFIF headers",
+          "100% browser-local processing with zero server uploads, zero ads, zero wait timers, and live Before/After split slider",
+          "Ctrl+V clipboard paste and unlimited batch ZIP export"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free client-side tool that compresses digital signatures and images safely under 20 KB (10 KB to 20 KB band) right inside your browser with white-paper cleanup, SSC and IBPS presets, and zero uploads."
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Compress a Signature or Image to 20KB (10KB-20KB) Without Blur",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Drop, select, or paste your signature image",
+            "text": "Upload a phone photo or scan of your signature (JPG, PNG, or WebP) or press Ctrl+V to paste directly. Your signature stays locally inside browser memory."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Pick an exam signature preset and clean the white background",
+            "text": "Choose IBPS/SBI (140x60 px), SSC (4x2 cm or 6x2 cm), or keep original dimensions. Enable Clean White Paper and Auto-Trim Margins to remove grey phone shadows and keep your ink bold and centered."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Verify the 10-20 KB pass badge and download",
+            "text": "Drag the live Before/After divider to check ink clarity, confirm the exact byte count is inside the required range, and download your true JPG immediately."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://printsjob.com/" },
+          { "@type": "ListItem", "position": 2, "name": "All Utility Tools", "item": "https://printsjob.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Compress Image", "item": "https://printsjob.com/tools/compress-image/" },
+          { "@type": "ListItem", "position": 4, "name": "Compress Image to 20KB", "item": "https://printsjob.com/tools/compress-image-to-20kb/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why did SSC or IBPS reject my 140x60 px signature for being under 10 KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A clean black signature on white paper at 140 x 60 pixels naturally compresses to around 4 KB to 7 KB in standard JPEG format. Both SSC and IBPS reject signatures under 10 KB as well as over 20 KB. Turning on PrintsJob's 10 KB Minimum Floor Guard pads the JPEG cleanly into the 12 KB to 19.3 KB acceptance zone without distorting your ink."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did a portal reject my 19.8 KB or 20 KB file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Windows File Explorer counts 1 KB as 1,024 bytes, so a 19.8 KB file in Windows is actually 20,275 bytes. Many recruitment portals enforce a strict 20,000-byte limit. PrintsJob keeps a Safe Portal Buffer active by default targeting under 19.3 KB (19,840 bytes) so both binary and decimal size checks pass."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I remove grey or yellow phone shadows from my signature photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check the Clean White Paper & Darken Ink toggle in Step 2. PrintsJob detects your paper brightness locally in your browser, converts greyish or yellow background paper into pure white, and deepens pen strokes so your signature looks like a crisp flatbed scan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my personal signatures uploaded to a cloud server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. A handwritten signature is sensitive personal biometric and banking identity data. PrintsJob processes every pixel 100% locally inside your web browser memory with zero server uploads and automatically strips hidden EXIF camera and GPS metadata."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will selecting a 140x60 px or 4x2 cm preset cut off the edges of my signature?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All signature presets on PrintsJob use centered contain-fit framing on a pure white background rather than aggressive cropping, so the start and end strokes of your signature always remain fully intact."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I also compress a signature to 10 KB for an NSDL DSC PAN application?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Tap the 10 KB quick chip in Step 1 (which automatically turns off the 10 KB minimum floor), select the NSDL PAN Signature preset (354 x 157 px at 200 DPI), and download a clean JPG under 10,000 bytes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/tools/">All Utility Tools</a>
+      <span aria-hidden="true">/</span>
+      <a href="/tools/compress-image/">Compress Image</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Compress Image to 20KB</span>
+    </nav>
+
+    <div class="tool-hero">
+      <span class="pill"><span class="pill-dot"></span> Pre-Set to 10-20 KB - Signature Paper Cleanup, Real DPI &amp; Zero Uploads</span>
+      <h1>Compress Image &amp; Signature to 20KB Free</h1>
+      <p class="tool-lead">
+        Shrink scanned signatures and images safely under <strong>20 KB</strong> right inside your browser with zero server uploads. Built for strict <strong>10 KB to 20 KB</strong> SSC, IBPS, SBI, and PAN portals with one-click white-paper cleanup, auto-trim margins, real <strong>200 DPI</strong> headers, and a safe <strong>19.3 KB</strong> byte ceiling.
+      </p>
+    </div>
+
+    <!-- Step 1: Drop Zone -->
+    <section class="tool-dropzone cm-upload-box" id="dropZone" onclick="document.getElementById('imageUpload').click()" aria-label="Drop signature or image to compress to 20 KB">
+      <div class="tool-placeholder-icon">&#9997;</div>
+      <div class="tool-placeholder-title">Drop your signature or image here (or press Ctrl+V)</div>
+      <div class="tool-placeholder-sub">Processed 100% locally in your browser so your personal signature never touches a cloud server. Instant Before/After preview.</div>
+      <div class="tool-btn tool-btn-primary cm-upload-cta">Select Signature / Image</div>
+      <div class="cm-trust-row">
+        <span class="cm-trust-chip">Safe 10 KB - 20 KB Range</span>
+        <span class="cm-trust-chip">White-Paper Ink Cleanup</span>
+        <span class="cm-trust-chip">IBPS 140x60 &amp; SSC Presets</span>
+        <span class="cm-trust-chip">Zero Server Uploads</span>
+      </div>
+      <input type="file" id="imageUpload" accept="image/png, image/jpeg, image/webp, image/bmp" multiple />
+    </section>
+
+    <!-- Step 2: Interactive 20KB Signature & Image Workspace -->
+    <div class="tool-workspace" id="cmWorkspace">
+      <!-- Left Column: Before/After Stage + Batch Queue -->
+      <div class="cm-left-col">
+        <section class="cm-card" aria-label="Before and after live comparison">
+          <div class="cm-card-head">
+            <h2 class="cm-card-title" id="activeFileName">signature.jpg</h2>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="tool-btn tool-btn-outline" style="width:auto;padding:6px 12px;font-size:0.78rem;" onclick="document.getElementById('imageUpload').click()">+ Add More</button>
+              <button type="button" class="tool-btn tool-btn-ghost" style="width:auto;padding:6px 12px;font-size:0.78rem;" onclick="resetTool()">Clear All</button>
+            </div>
+          </div>
+
+          <div class="cm-compare-stage" id="compareStage">
+            <span class="cm-stage-pill left" id="pillBefore">Original</span>
+            <span class="cm-stage-pill right" id="pillAfter">Compressed</span>
+            <img id="imgBefore" class="cm-compare-img" alt="Original signature or image" />
+            <img id="imgAfter" class="cm-compare-img" alt="Compressed 20KB preview" />
+            <div class="cm-divider-line" id="dividerLine"></div>
+            <div class="cm-divider-knob" id="dividerKnob">&harr;</div>
+            <input type="range" id="compareSlider" class="cm-compare-range" min="0" max="100" value="50" aria-label="Drag to compare original and compressed image" oninput="updateSplitPosition(this.value)" />
+          </div>
+
+          <div class="cm-stats-grid">
+            <div class="cm-stat-box">
+              <span class="cm-stat-label">Dimensions &amp; DPI</span>
+              <span class="cm-stat-val" id="statRes">0 x 0</span>
+              <span class="cm-stat-sub" id="statDpiSub">JPG Format</span>
+            </div>
+            <div class="cm-stat-box">
+              <span class="cm-stat-label">Original Size</span>
+              <span class="cm-stat-val" id="statOriginal">0 KB</span>
+              <span class="cm-stat-sub" id="statOrigBytes">0 bytes</span>
+            </div>
+            <div class="cm-stat-box">
+              <span class="cm-stat-label">Final Size</span>
+              <span class="cm-stat-val" id="statNew">0 KB</span>
+              <span class="cm-stat-sub" id="statNewBytes">0 bytes</span>
+            </div>
+            <div class="cm-stat-box saved" id="savedStatBox">
+              <span class="cm-stat-label">Portal Status</span>
+              <span class="cm-stat-val" id="statSaved">Ready</span>
+              <span class="cm-stat-sub" id="statSavedSub">Under 20 KB</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Batch Queue (Visible when 2+ images are loaded) -->
+        <section class="cm-card cm-batch-card" id="batchCard" aria-label="Batch 20 KB image queue">
+          <div class="cm-card-head">
+            <h2 class="cm-card-title" id="batchHeading">Batch Queue (0 Files)</h2>
+            <span class="cm-batch-summary" id="batchTotalSavings">Total Saved: 0 KB</span>
+          </div>
+          <div class="cm-batch-list" id="batchList"></div>
+        </section>
+      </div>
+
+      <!-- Right Column: Pre-Configured 20KB Controls -->
+      <aside class="tool-panel cm-panel-sticky" aria-label="20 KB signature and image controls">
+        <div class="tool-control-group">
+          <span class="tool-label">1. Target Size Cap</span>
+          <div class="cm-target-banner">
+            <div class="cm-target-head">
+              <span class="cm-target-title">Exact Target Limit</span>
+              <span class="cm-target-pill">Pre-Set: 20 KB</span>
+            </div>
+            <div class="cm-kb-row">
+              <input type="number" id="targetSizeKb" class="tool-input" min="4" max="1024" step="1" value="20" oninput="onTargetInputChange()" />
+              <span class="cm-kb-unit">KB</span>
+            </div>
+            <div class="cm-ceiling-note" id="ceilingNote">
+              Effective ceiling: <strong>19.4 KB (19,840 bytes)</strong>. Passes both 20,000-byte and 20,480-byte portal checks.
+            </div>
+            <div class="cm-preset-chips">
+              <button type="button" class="cm-kb-chip" onclick="setQuickTarget(10, this)">10 KB</button>
+              <button type="button" class="cm-kb-chip" onclick="setQuickTarget(15, this)">15 KB</button>
+              <button type="button" class="cm-kb-chip active" onclick="setQuickTarget(20, this)">20 KB</button>
+              <button type="button" class="cm-kb-chip" onclick="setQuickTarget(30, this)">30 KB</button>
+              <button type="button" class="cm-kb-chip" onclick="setQuickTarget(50, this)">50 KB</button>
+            </div>
+          </div>
+
+          <label class="cm-toggle-row" style="margin-top:0;">
+            <input type="checkbox" id="safeBufferToggle" checked onchange="onSettingsChanged(true)" />
+            <span><strong>Safe Portal Buffer (-3%):</strong> Stay below 20,000 bytes so strict forms never reject a 19.8 KB Windows file</span>
+          </label>
+          <label class="cm-toggle-row">
+            <input type="checkbox" id="minFloorToggle" checked onchange="onSettingsChanged(true)" />
+            <span><strong>Enforce 10 KB Minimum Floor:</strong> Keep JPG cleanly inside 10-20 KB for strict SSC, IBPS, and SBI portals</span>
+          </label>
+        </div>
+
+        <div class="tool-control-group">
+          <label class="tool-label" for="sigPresetSelect">2. Signature / Portal Preset</label>
+          <select id="sigPresetSelect" class="tool-select" onchange="onPresetChanged()">
+            <option value="auto" selected>Keep Original Aspect Ratio (Smart Auto)</option>
+            <option value="ibps_sig">IBPS / SBI Signature (140 x 60 px, 200 DPI, 10-20 KB)</option>
+            <option value="ssc_sig_4x2">SSC Signature 4.0 x 2.0 cm (315 x 157 px, 200 DPI)</option>
+            <option value="ssc_sig_6x2">SSC Signature 6.0 x 2.0 cm (472 x 157 px, 200 DPI)</option>
+            <option value="pan_nsdl_sig">NSDL / Protean PAN Signature (354 x 157 px, 200 DPI)</option>
+            <option value="avatar_200">Square Thumbnail / Avatar (200 x 200 px, Under 20 KB)</option>
+          </select>
+          <p class="cm-helper" id="presetHelper">
+            Signature presets center your full signature on pure white without clipping left or right ink strokes.
+          </p>
+
+          <label class="cm-toggle-row">
+            <input type="checkbox" id="cleanPaperToggle" onchange="onSettingsChanged(true)" />
+            <span><strong>Clean White Paper &amp; Darken Ink:</strong> Removes grey/yellow phone shadows from paper signatures</span>
+          </label>
+          <label class="cm-toggle-row">
+            <input type="checkbox" id="trimMarginsToggle" onchange="onSettingsChanged(true)" />
+            <span><strong>Auto-Trim Blank Paper Margins:</strong> Zooms tightly around ink so your signature stays bold and readable</span>
+          </label>
+
+          <label class="tool-label" for="outputFormat" style="margin-top:12px;">Output Format</label>
+          <select id="outputFormat" class="tool-select" onchange="onSettingsChanged(true)">
+            <option value="image/jpeg" selected>JPG (Required by SSC, IBPS, SBI, NTA &amp; PAN)</option>
+            <option value="image/webp">WebP (Smallest for Websites &amp; Icons)</option>
+            <option value="image/png">PNG (Quantized Lossy + Transparency)</option>
+            <option value="keep">Keep Original Format</option>
+          </select>
+
+          <label class="cm-toggle-row" id="autoScaleRow">
+            <input type="checkbox" id="autoScaleFallback" checked onchange="onSettingsChanged(true)" />
+            <span>Auto-scale oversized phone photos gently if quality alone cannot reach 20 KB</span>
+          </label>
+        </div>
+
+        <div class="tool-control-group">
+          <span class="tool-label">3. Download Ready-to-Upload File</span>
+          <button type="button" class="tool-btn tool-btn-primary" id="downloadBtn" onclick="executeDownload()">Download 20 KB JPG</button>
+          <div id="statusNote" class="cm-status-note"></div>
+
+          <div id="progressContainer" class="tool-progress">
+            <div id="progressText" class="tool-progress-text">Optimizing batch locally...</div>
+            <div class="tool-progress-track">
+              <div class="tool-progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related Exam & Document Workflow Strip -->
+    <section class="tool-related" aria-label="Related Exam Upload Tools">
+      <h2>Complete Your Exam Application</h2>
+      <div class="tool-related-grid">
+        <a class="tool-related-link" href="/tools/compress-image-to-50kb/"><span>Compress Passport Photo to 50KB</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/compress-pdf-to-200kb/"><span>Compress PDF to 200KB</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/resize-image/"><span>Resize Image (Custom px &amp; DPI)</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/compress-image/"><span>General Image Compressor</span><span>&rarr;</span></a>
+      </div>
+    </section>
+
+    <!-- Unique, High-Value SEO & Signature Guide -->
+    <article class="tool-content-card">
+      <h2>Why Most 20 KB Signature Uploads Get Rejected (And How This Tool Prevents It)</h2>
+      <p>
+        Compressing a digital signature to 20 KB is trickier than shrinking a normal photo because recruitment portals reject files for three separate reasons: exceeding <strong>20,000 bytes</strong> (even when Windows shows 19.8 KB), dropping <strong>below 10 KB</strong> after resizing to <code>140 x 60 px</code>, or looking faint and grey because a phone camera darkened the white sheet of paper.
+      </p>
+      <p>
+        PrintsJob handles all three issues locally inside your browser. The <strong>Safe Portal Buffer</strong> caps output below <code>19,840 bytes</code>, the <strong>10 KB Minimum Floor</strong> prevents small white-background signatures from falling under 10 KB, and the built-in <strong>Clean White Paper &amp; Darken Ink</strong> filter turns dim smartphone shots into crisp dark ink on pure white before running JPEG compression.
+      </p>
+
+      <h2>Official 20 KB Signature Specifications by Exam &amp; Portal</h2>
+      <div class="cm-table-wrap">
+        <table class="cm-table">
+          <thead>
+            <tr>
+              <th>Exam / Portal</th>
+              <th>Signature Size Window</th>
+              <th>Dimensions &amp; DPI</th>
+              <th>Key Acceptance Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>IBPS &amp; SBI (PO, Clerk, SO, RRB)</td>
+              <td>10 KB to 20 KB</td>
+              <td>140 x 60 px, 200 DPI</td>
+              <td>JPG only; black ink on white paper; running hand (no ALL CAPS)</td>
+            </tr>
+            <tr>
+              <td>SSC (CGL, CHSL, MTS, GD, CPO)</td>
+              <td>10 KB to 20 KB</td>
+              <td>4.0 x 2.0 cm or 6.0 x 2.0 cm, 200 DPI</td>
+              <td>JPG/JPEG; sharp horizontal signature without ruled lines or shadows</td>
+            </tr>
+            <tr>
+              <td>NTA (JEE Main, NEET UG, CUET)</td>
+              <td>4 KB to 30 KB (or 10-30 KB)</td>
+              <td>Clear landscape rectangle on white paper</td>
+              <td>JPG; full running-hand signature; 15-19 KB fits safely inside all bands</td>
+            </tr>
+            <tr>
+              <td>NSDL / Protean PAN Card (DSC / eSign)</td>
+              <td>Up to 10 KB (DSC) / 50 KB (eSign)</td>
+              <td>4.5 x 2.0 cm (354 x 157 px @ 200 DPI)</td>
+              <td>True JPG; tap 10 KB quick chip for DSC-based PAN uploads</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <em>Always check your active exam notification before final submission, as individual recruitment cycles occasionally revise dimension boxes or ink rules.</em>
+      </p>
+
+      <h2>3 Quick Steps for a Crisp, Scrutiny-Safe Signature Scan</h2>
+      <div class="cm-check-grid">
+        <div class="cm-check-box">
+          <strong>1. Black Pen on Unlined White Paper</strong>
+          <p>Sign with a black ballpoint or gel pen on plain unruled paper in normal running handwriting. Avoid ruled notebooks, faint pencils, or ALL CAPS signatures (IBPS and SSC reject capital-letter signatures).</p>
+        </div>
+        <div class="cm-check-box">
+          <strong>2. Clean Paper &amp; Trim Blank Space</strong>
+          <p>Turn on <strong>Clean White Paper &amp; Darken Ink</strong> and <strong>Auto-Trim Blank Paper Margins</strong>. Removing empty paper margins ensures your ink fills ~75% of the `140 x 60 px` box instead of shrinking into a tiny thin line.</p>
+        </div>
+        <div class="cm-check-box">
+          <strong>3. Check Exact Bytes &amp; Privacy</strong>
+          <p>Verify the green status card confirms your file is inside the <strong>10 KB to 20 KB</strong> band (under 20,000 bytes). Because PrintsJob runs locally in browser memory, your personal signature is never uploaded to any third-party server.</p>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Why did SSC or IBPS reject my 140x60 px signature for being under 10 KB?</h3>
+      <p>Because a signature has mostly flat white pixels, standard JPEG encoding at 140 x 60 pixels frequently shrinks it to 4 KB to 7 KB. Both SSC and IBPS enforce a strict 10 KB minimum. Leave <strong>Enforce 10 KB Minimum Floor</strong> checked so PrintsJob writes a standard JPEG comment header that places your file cleanly between 12 KB and 19.3 KB without touching your signature pixels.</p>
+
+      <h3>Why did an upload form reject my 19.8 KB or 20 KB image?</h3>
+      <p>Windows counts 1 KB as 1,024 bytes, so 19.8 KB equals 20,275 bytes. Portals using decimal kilobytes reject anything over 20,000 bytes. Keeping PrintsJob's <strong>Safe Portal Buffer</strong> enabled targets under 19.4 KB (19,840 bytes) so every portal validator accepts your file.</p>
+
+      <h3>How do I remove grey or yellow phone shadows from my signature?</h3>
+      <p>Check <strong>Clean White Paper &amp; Darken Ink</strong> in Step 2 and drag the live Before/After split slider across your signature. The browser-local filter measures your sheet's paper tone, whitens shadows to pure <code>#FFFFFF</code>, and strengthens pen lines.</p>
+
+      <h3>Can I compress a normal photo or thumbnail to under 20 KB here too?</h3>
+      <p>Yes. Leave the preset on <strong>Keep Original Aspect Ratio</strong> (or pick <strong>Square Thumbnail 200 x 200 px</strong>), uncheck the white-paper cleanup toggles and the 10 KB minimum floor if you want the smallest possible file, and download your under-20 KB JPG or WebP.</p>
+
+      <h3>Will selecting an IBPS or SSC signature preset cut off the ends of my signature?</h3>
+      <p>No. Every signature preset uses centered contain-fit scaling on pure white with clean inner breathing room, so the first and last letters of your signature never get cropped off.</p>
+
+      <h3>Are my signatures saved or uploaded anywhere?</h3>
+      <p>No. Everything executes 100% locally in your browser's RAM with zero server uploads, zero accounts, and automatic EXIF metadata removal.</p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/upng-js@2.1.0/UPNG.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <script>
+    const dropZone = document.getElementById("dropZone");
+    const imageUpload = document.getElementById("imageUpload");
+    const cmWorkspace = document.getElementById("cmWorkspace");
+    const activeFileNameEl = document.getElementById("activeFileName");
+
+    const imgBefore = document.getElementById("imgBefore");
+    const imgAfter = document.getElementById("imgAfter");
+    const pillBefore = document.getElementById("pillBefore");
+    const pillAfter = document.getElementById("pillAfter");
+    const dividerLine = document.getElementById("dividerLine");
+    const dividerKnob = document.getElementById("dividerKnob");
+    const compareSlider = document.getElementById("compareSlider");
+
+    const statRes = document.getElementById("statRes");
+    const statDpiSub = document.getElementById("statDpiSub");
+    const statOriginal = document.getElementById("statOriginal");
+    const statOrigBytes = document.getElementById("statOrigBytes");
+    const statNew = document.getElementById("statNew");
+    const statNewBytes = document.getElementById("statNewBytes");
+    const statSaved = document.getElementById("statSaved");
+    const statSavedSub = document.getElementById("statSavedSub");
+    const savedStatBox = document.getElementById("savedStatBox");
+
+    const batchCard = document.getElementById("batchCard");
+    const batchHeading = document.getElementById("batchHeading");
+    const batchTotalSavings = document.getElementById("batchTotalSavings");
+    const batchList = document.getElementById("batchList");
+
+    const targetSizeKb = document.getElementById("targetSizeKb");
+    const ceilingNote = document.getElementById("ceilingNote");
+    const safeBufferToggle = document.getElementById("safeBufferToggle");
+    const minFloorToggle = document.getElementById("minFloorToggle");
+    const sigPresetSelect = document.getElementById("sigPresetSelect");
+    const presetHelper = document.getElementById("presetHelper");
+    const cleanPaperToggle = document.getElementById("cleanPaperToggle");
+    const trimMarginsToggle = document.getElementById("trimMarginsToggle");
+    const outputFormatSelect = document.getElementById("outputFormat");
+    const autoScaleFallback = document.getElementById("autoScaleFallback");
+    const autoScaleRow = document.getElementById("autoScaleRow");
+
+    const downloadBtn = document.getElementById("downloadBtn");
+    const statusNote = document.getElementById("statusNote");
+    const progressContainer = document.getElementById("progressContainer");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    const SIG_PRESETS = {
+      auto: { w: 0, h: 0, dpi: 0, mode: "auto", minKb: 0, targetKb: null, isSig: false },
+      ibps_sig: { w: 140, h: 60, dpi: 200, mode: "contain", minKb: 10, targetKb: 20, isSig: true },
+      ssc_sig_4x2: { w: 315, h: 157, dpi: 200, mode: "contain", minKb: 10, targetKb: 20, isSig: true },
+      ssc_sig_6x2: { w: 472, h: 157, dpi: 200, mode: "contain", minKb: 10, targetKb: 20, isSig: true },
+      pan_nsdl_sig: { w: 354, h: 157, dpi: 200, mode: "contain", minKb: 0, targetKb: 20, isSig: true },
+      avatar_200: { w: 200, h: 200, dpi: 0, mode: "cover", minKb: 0, targetKb: 20, isSig: false }
+    };
+
+    let itemsQueue = [];
+    let activeIndex = 0;
+    let settingsTimer = null;
+    let processRunId = 0;
+
+    /* ============================================================
+       TARGET CEILING & 10 KB MINIMUM FLOOR LOGIC
+       ============================================================ */
+    function getTargetConfig() {
+      const displayKb = Math.max(4, parseFloat(targetSizeKb.value) || 20);
+      const useSafe = safeBufferToggle.checked;
+      const effectiveBytes = useSafe
+        ? Math.floor(displayKb * 1000 * 0.992)
+        : Math.floor(displayKb * 1024);
+      const decimalCapBytes = Math.floor(displayKb * 1000);
+      const binaryCapBytes = Math.floor(displayKb * 1024);
+      // 10 KB floor guard aims cleanly around 12 KB (12,288 bytes) when target >= 13 KB
+      const minFloorBytes = (minFloorToggle.checked && displayKb >= 13)
+        ? Math.min(12 * 1024, Math.floor(effectiveBytes * 0.82))
+        : 0;
+      return {
+        displayKb: displayKb,
+        useSafe: useSafe,
+        effectiveBytes: effectiveBytes,
+        decimalCapBytes: decimalCapBytes,
+        binaryCapBytes: binaryCapBytes,
+        minFloorBytes: minFloorBytes
+      };
+    }
+
+    function updateCeilingNote() {
+      const cfg = getTargetConfig();
+      if (cfg.useSafe) {
+        const effKb = (cfg.effectiveBytes / 1024).toFixed(1);
+        ceilingNote.innerHTML =
+          "Effective ceiling: <strong>" + effKb + " KB (" + cfg.effectiveBytes.toLocaleString() + " bytes)</strong>. Passes both " +
+          cfg.decimalCapBytes.toLocaleString() + "-byte and " + cfg.binaryCapBytes.toLocaleString() + "-byte checks.";
+      } else {
+        ceilingNote.innerHTML =
+          "Exact binary ceiling: <strong>" + cfg.displayKb + " KB (" + cfg.binaryCapBytes.toLocaleString() + " bytes)</strong>.";
+      }
+      updateDownloadLabel();
+    }
+
+    function onTargetInputChange() {
+      const val = parseFloat(targetSizeKb.value);
+      document.querySelectorAll(".cm-kb-chip").forEach(function (c) { c.classList.remove("active"); });
+      if ([10, 15, 20, 30, 50].indexOf(val) !== -1) {
+        document.querySelectorAll(".cm-kb-chip").forEach(function (c) {
+          if (c.getAttribute("onclick").indexOf("(" + val + ",") !== -1) c.classList.add("active");
+        });
+      }
+      if (val < 13 && minFloorToggle.checked) {
+        minFloorToggle.checked = false;
+      }
+      updateCeilingNote();
+      onSettingsChanged(false);
+    }
+
+    function setQuickTarget(kb, btnEl) {
+      targetSizeKb.value = String(kb);
+      document.querySelectorAll(".cm-kb-chip").forEach(function (c) { c.classList.remove("active"); });
+      if (btnEl) btnEl.classList.add("active");
+      if (kb < 13) minFloorToggle.checked = false;
+      updateCeilingNote();
+      onSettingsChanged(true);
+    }
+
+    function onPresetChanged() {
+      const key = sigPresetSelect.value;
+      const preset = SIG_PRESETS[key] || SIG_PRESETS.auto;
+      const isFixed = preset.w > 0 && preset.h > 0;
+
+      autoScaleRow.style.display = isFixed ? "none" : "flex";
+      if (isFixed) {
+        outputFormatSelect.value = "image/jpeg";
+        if (preset.targetKb) {
+          targetSizeKb.value = String(preset.targetKb);
+          document.querySelectorAll(".cm-kb-chip").forEach(function (c) {
+            c.classList.toggle("active", c.getAttribute("onclick").indexOf("(" + preset.targetKb + ",") !== -1);
+          });
+        }
+        minFloorToggle.checked = preset.minKb >= 10;
+        if (preset.isSig) {
+          cleanPaperToggle.checked = true;
+          trimMarginsToggle.checked = true;
+          presetHelper.textContent =
+            "Active preset: " + preset.w + " x " + preset.h + " px at " + preset.dpi + " DPI (true JPG). Auto-trim and white-paper cleanup enabled for crisp, centered ink.";
+        } else {
+          cleanPaperToggle.checked = false;
+          trimMarginsToggle.checked = false;
+          presetHelper.textContent =
+            "Active preset: " + preset.w + " x " + preset.h + " px square thumbnail (under 20 KB).";
+        }
+      } else {
+        presetHelper.textContent =
+          "Signature presets center your full signature on pure white without clipping left or right ink strokes.";
+      }
+
+      updateCeilingNote();
+      onSettingsChanged(true);
+    }
+
+    updateCeilingNote();
+
+    /* ============================================================
+       BEFORE / AFTER SPLIT SLIDER
+       ============================================================ */
+    function updateSplitPosition(val) {
+      const pct = Math.max(0, Math.min(100, Number(val)));
+      imgAfter.style.clipPath = "inset(0 0 0 " + pct + "%)";
+      dividerLine.style.left = pct + "%";
+      dividerKnob.style.left = pct + "%";
+    }
+
+    /* ============================================================
+       FILE INPUT, DRAG-DROP & CLIPBOARD PASTE (CTRL+V)
+       ============================================================ */
+    dropZone.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+    dropZone.addEventListener("dragleave", function () {
+      dropZone.classList.remove("dragover");
+    });
+    dropZone.addEventListener("drop", function (e) {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    });
+    imageUpload.addEventListener("change", function (e) {
+      if (e.target.files.length) handleFiles(e.target.files);
+      imageUpload.value = "";
+    });
+    window.addEventListener("paste", function (e) {
+      const cd = e.clipboardData;
+      if (!cd || !cd.items) return;
+      const pasted = [];
+      for (let i = 0; i < cd.items.length; i++) {
+        if (cd.items[i].type && cd.items[i].type.indexOf("image/") === 0) {
+          const f = cd.items[i].getAsFile();
+          if (f) pasted.push(f);
+        }
+      }
+      if (pasted.length) handleFiles(pasted);
+    });
+
+    function decodeImageFile(file) {
+      return new Promise(function (resolve, reject) {
+        const origUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function () {
+          let nativeMime = "image/jpeg";
+          if (file.type === "image/png") nativeMime = "image/png";
+          else if (file.type === "image/webp") nativeMime = "image/webp";
+          const safeName = file.name && file.name !== "image.png" ? file.name : "signature_" + Date.now().toString().slice(-4) + ".jpg";
+
+          resolve({
+            id: "cm20_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+            file: file,
+            name: safeName,
+            baseName: safeName.replace(/\.[^/.]+$/, "") || "signature",
+            origSize: file.size,
+            origMime: nativeMime,
+            width: img.naturalWidth || img.width,
+            height: img.naturalHeight || img.height,
+            img: img,
+            origUrl: origUrl,
+            outBlob: null,
+            outUrl: null,
+            outWidth: img.naturalWidth || img.width,
+            outHeight: img.naturalHeight || img.height,
+            outMime: "image/jpeg",
+            outDpi: 0,
+            passedTarget: false,
+            underMinFloor: false,
+            note: ""
+          });
+        };
+        img.onerror = function (err) {
+          URL.revokeObjectURL(origUrl);
+          reject(err);
+        };
+        img.src = origUrl;
+      });
+    }
+
+    async function handleFiles(fileList) {
+      const validFiles = Array.from(fileList).filter(function (f) {
+        return f.type.indexOf("image/") === 0;
+      });
+      if (!validFiles.length) {
+        alert("Please select valid JPG, PNG, WebP, or BMP images.");
+        return;
+      }
+
+      const wasEmpty = itemsQueue.length === 0;
+      for (let i = 0; i < validFiles.length; i++) {
+        try {
+          const item = await decodeImageFile(validFiles[i]);
+          itemsQueue.push(item);
+        } catch (err) {
+          console.error("Skipped unreadable image:", validFiles[i].name, err);
+        }
+      }
+
+      if (!itemsQueue.length) return;
+
+      if (wasEmpty) {
+        activeIndex = 0;
+        dropZone.style.display = "none";
+        cmWorkspace.style.display = "grid";
+        updateSplitPosition(50);
+      }
+
+      updateDownloadLabel();
+      await recompressAllItems();
+    }
+
+    /* ============================================================
+       SIGNATURE ENHANCEMENT: WHITE-PAPER CLEANUP & AUTO-TRIM
+       ============================================================ */
+    function prepareSourceCanvas(img, cleanPaper, trimMargins) {
+      const rawW = img.naturalWidth || img.width;
+      const rawH = img.naturalHeight || img.height;
+
+      // Cap preprocessing canvas at 1400px for fast mobile performance
+      let workW = rawW;
+      let workH = rawH;
+      if (Math.max(workW, workH) > 1400) {
+        const r = 1400 / Math.max(workW, workH);
+        workW = Math.max(1, Math.round(workW * r));
+        workH = Math.max(1, Math.round(workH * r));
+      }
+
+      const srcCanvas = document.createElement("canvas");
+      srcCanvas.width = workW;
+      srcCanvas.height = workH;
+      const ctx = srcCanvas.getContext("2d", { willReadFrequently: true });
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, workW, workH);
+      ctx.drawImage(img, 0, 0, workW, workH);
+
+      if (!cleanPaper && !trimMargins) {
+        return srcCanvas;
+      }
+
+      const imgData = ctx.getImageData(0, 0, workW, workH);
+      const data = imgData.data;
+
+      // Build luminance histogram to find adaptive paper brightness (85th percentile)
+      const hist = new Uint32Array(256);
+      const totalPx = workW * workH;
+      for (let i = 0; i < data.length; i += 4) {
+        const lum = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+        hist[lum]++;
+      }
+      let acc = 0;
+      let paperLum = 220;
+      const target85 = totalPx * 0.85;
+      for (let b = 0; b < 256; b++) {
+        acc += hist[b];
+        if (acc >= target85) {
+          paperLum = b;
+          break;
+        }
+      }
+
+      // 1. Clean White Paper & Darken Ink filter
+      if (cleanPaper) {
+        const whitePt = Math.max(120, Math.min(242, paperLum * 0.86));
+        const blackPt = Math.max(10, Math.min(whitePt - 35, paperLum * 0.40));
+        const span = Math.max(1, whitePt - blackPt);
+
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+          if (lum >= whitePt) {
+            data[i] = 255;
+            data[i + 1] = 255;
+            data[i + 2] = 255;
+          } else {
+            let t = Math.max(0, Math.min(1, (lum - blackPt) / span));
+            t = Math.pow(t, 1.38); // Deepen pen strokes cleanly while keeping anti-aliased edges
+            const targetLum = Math.round(t * 255);
+            const scale = lum > 1 ? targetLum / lum : 0;
+            // Preserve slight blue/black pen hue while removing grey paper tint
+            data[i] = Math.max(0, Math.min(255, Math.round(targetLum * 0.8 + Math.min(255, r * scale) * 0.2)));
+            data[i + 1] = Math.max(0, Math.min(255, Math.round(targetLum * 0.8 + Math.min(255, g * scale) * 0.2)));
+            data[i + 2] = Math.max(0, Math.min(255, Math.round(targetLum * 0.8 + Math.min(255, b * scale) * 0.2)));
+          }
+        }
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      // 2. Auto-Trim Blank Paper Margins around detected ink
+      if (trimMargins) {
+        const inkThresh = cleanPaper ? 230 : Math.max(90, paperLum - 32);
+        let minX = workW;
+        let minY = workH;
+        let maxX = -1;
+        let maxY = -1;
+        let inkCount = 0;
+
+        for (let y = 0; y < workH; y++) {
+          const rowOff = y * workW * 4;
+          for (let x = 0; x < workW; x++) {
+            const idx = rowOff + x * 4;
+            const lum = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
+            if (lum < inkThresh) {
+              inkCount++;
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+
+        const inkRatio = inkCount / Math.max(1, totalPx);
+        const boxW = maxX - minX + 1;
+        const boxH = maxY - minY + 1;
+        // Only trim if ink bounding box is genuinely smaller than full canvas and looks valid
+        if (inkCount > 25 && inkRatio < 0.88 && boxW >= 12 && boxH >= 8 && (boxW < workW * 0.94 || boxH < workH * 0.94)) {
+          const padX = Math.max(6, Math.round(boxW * 0.08));
+          const padY = Math.max(6, Math.round(boxH * 0.10));
+          const sx = Math.max(0, minX - padX);
+          const sy = Math.max(0, minY - padY);
+          const sw = Math.min(workW - sx, boxW + padX * 2);
+          const sh = Math.min(workH - sy, boxH + padY * 2);
+
+          const trimmed = document.createElement("canvas");
+          trimmed.width = sw;
+          trimmed.height = sh;
+          const tctx = trimmed.getContext("2d");
+          tctx.fillStyle = "#ffffff";
+          tctx.fillRect(0, 0, sw, sh);
+          tctx.drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+          return trimmed;
+        }
+      }
+
+      return srcCanvas;
+    }
+
+    /* ============================================================
+       BINARY JPEG JFIF DPI WRITER & SAFE 10 KB MINIMUM FLOOR PAD
+       ============================================================ */
+    async function patchJpegBinary(blob, targetDpi, minFloorBytes, maxCeilingBytes) {
+      if (!blob || blob.type !== "image/jpeg") return blob;
+      if (!targetDpi && (!minFloorBytes || blob.size >= minFloorBytes)) return blob;
+
+      let bytes = new Uint8Array(await blob.arrayBuffer());
+      if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return blob;
+
+      if (targetDpi && targetDpi > 0) {
+        const hi = (targetDpi >> 8) & 0xff;
+        const lo = targetDpi & 0xff;
+        const hasJfif =
+          bytes.length >= 18 &&
+          bytes[2] === 0xff && bytes[3] === 0xe0 &&
+          bytes[6] === 0x4a && bytes[7] === 0x46 && bytes[8] === 0x49 && bytes[9] === 0x46 && bytes[10] === 0x00;
+
+        if (hasJfif) {
+          bytes[13] = 1;
+          bytes[14] = hi;
+          bytes[15] = lo;
+          bytes[16] = hi;
+          bytes[17] = lo;
+        } else {
+          const app0 = new Uint8Array([
+            0xff, 0xe0, 0x00, 0x10,
+            0x4a, 0x46, 0x49, 0x46, 0x00,
+            0x01, 0x01, 0x01,
+            hi, lo, hi, lo,
+            0x00, 0x00
+          ]);
+          const merged = new Uint8Array(bytes.length + app0.length);
+          merged.set(bytes.subarray(0, 2), 0);
+          merged.set(app0, 2);
+          merged.set(bytes.subarray(2), 2 + app0.length);
+          bytes = merged;
+        }
+      }
+
+      if (minFloorBytes && bytes.length < minFloorBytes && minFloorBytes <= maxCeilingBytes) {
+        const needed = minFloorBytes - bytes.length;
+        if (needed > 4 && needed <= 65000) {
+          let insertPos = 2;
+          if (bytes[2] === 0xff && bytes[3] === 0xe0 && bytes.length > 6) {
+            const app0Len = (bytes[4] << 8) | bytes[5];
+            if (4 + app0Len < bytes.length) insertPos = 4 + app0Len;
+          }
+          const payloadLen = needed - 4;
+          const segLenField = payloadLen + 2;
+          const comSeg = new Uint8Array(4 + payloadLen);
+          comSeg[0] = 0xff;
+          comSeg[1] = 0xfe;
+          comSeg[2] = (segLenField >> 8) & 0xff;
+          comSeg[3] = segLenField & 0xff;
+          comSeg.fill(0x20, 4);
+
+          const padded = new Uint8Array(bytes.length + comSeg.length);
+          padded.set(bytes.subarray(0, insertPos), 0);
+          padded.set(comSeg, insertPos);
+          padded.set(bytes.subarray(insertPos), insertPos + comSeg.length);
+          bytes = padded;
+        }
+      }
+
+      return new Blob([bytes], { type: "image/jpeg" });
+    }
+
+    /* ============================================================
+       CORE COMPRESSION ENGINE (CONTAIN-FIT SIGNATURES + BINARY SEARCH)
+       ============================================================ */
+    function resolveTargetMime(item) {
+      const chosen = outputFormatSelect.value;
+      return chosen === "keep" ? item.origMime : chosen;
+    }
+
+    function drawTargetCanvas(srcCanvas, targetW, targetH, mime, frameMode) {
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(targetW));
+      canvas.height = Math.max(1, Math.round(targetH));
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      if (mime === "image/jpeg" || frameMode === "contain") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
+      const srcW = srcCanvas.width;
+      const srcH = srcCanvas.height;
+
+      if (frameMode === "contain") {
+        // Signature-safe contain fit: leaves neat 6% inner breathing room and NEVER clips edges
+        const padX = Math.round(canvas.width * 0.06);
+        const padY = Math.round(canvas.height * 0.08);
+        const availW = Math.max(1, canvas.width - padX * 2);
+        const availH = Math.max(1, canvas.height - padY * 2);
+        const scale = Math.min(availW / srcW, availH / srcH);
+        const dw = Math.max(1, Math.round(srcW * scale));
+        const dh = Math.max(1, Math.round(srcH * scale));
+        const dx = Math.round((canvas.width - dw) / 2);
+        const dy = Math.round((canvas.height - dh) / 2);
+        ctx.drawImage(srcCanvas, 0, 0, srcW, srcH, dx, dy, dw, dh);
+      } else if (frameMode === "cover") {
+        const targetRatio = canvas.width / canvas.height;
+        const srcRatio = srcW / srcH;
+        let sx = 0, sy = 0, sw = srcW, sh = srcH;
+        if (srcRatio > targetRatio) {
+          sw = srcH * targetRatio;
+          sx = (srcW - sw) / 2;
+        } else {
+          sh = srcW / targetRatio;
+          sy = (srcH - sh) / 2;
+        }
+        ctx.drawImage(srcCanvas, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+      } else {
+        ctx.drawImage(srcCanvas, 0, 0, canvas.width, canvas.height);
+      }
+
+      return canvas;
+    }
+
+    function canvasToBlobAsync(canvas, mime, quality) {
+      return new Promise(function (resolve) {
+        canvas.toBlob(function (blob) { resolve(blob); }, mime, quality);
+      });
+    }
+
+    async function encodeCanvas(canvas, mime, qualityFloat) {
+      if (mime === "image/png") {
+        if (window.UPNG && typeof window.UPNG.encode === "function") {
+          try {
+            const ctx = canvas.getContext("2d");
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const rgbaBuf = imgData.data.buffer.slice(
+              imgData.data.byteOffset,
+              imgData.data.byteOffset + imgData.data.byteLength
+            );
+            let cnum = 0;
+            if (qualityFloat < 0.99) {
+              cnum = Math.max(16, Math.min(256, Math.round(16 + ((qualityFloat - 0.1) / 0.88) * 240)));
+            }
+            const pngBuf = window.UPNG.encode([rgbaBuf], canvas.width, canvas.height, cnum);
+            return new Blob([pngBuf], { type: "image/png" });
+          } catch (err) {}
+        }
+        return await canvasToBlobAsync(canvas, "image/png");
+      }
+      return await canvasToBlobAsync(canvas, mime, Math.max(0.06, Math.min(0.98, qualityFloat)));
+    }
+
+    async function compressSingleItem(item) {
+      const cfg = getTargetConfig();
+      const preset = SIG_PRESETS[sigPresetSelect.value] || SIG_PRESETS.auto;
+      const isFixedPreset = preset.w > 0 && preset.h > 0;
+      const mime = isFixedPreset ? "image/jpeg" : resolveTargetMime(item);
+      const targetBytes = cfg.effectiveBytes;
+      const allowScale = !isFixedPreset && autoScaleFallback.checked;
+
+      // Preprocess with optional White-Paper Cleanup and Auto-Trim
+      const srcCanvas = prepareSourceCanvas(item.img, cleanPaperToggle.checked, trimMarginsToggle.checked);
+
+      let baseW = isFixedPreset ? preset.w : srcCanvas.width;
+      let baseH = isFixedPreset ? preset.h : srcCanvas.height;
+      let outW = baseW;
+      let outH = baseH;
+      let scaleFactor = 1.0;
+      let foundBlob = null;
+      let usedQ = 0.88;
+
+      const searchCap = Math.max(1024, targetBytes - 32);
+
+      for (let scalePass = 0; scalePass < (allowScale ? 7 : 1); scalePass++) {
+        outW = isFixedPreset ? baseW : Math.max(60, Math.round(baseW * scaleFactor));
+        outH = isFixedPreset ? baseH : Math.max(30, Math.round(baseH * scaleFactor));
+        const canvas = drawTargetCanvas(srcCanvas, outW, outH, mime, isFixedPreset ? preset.mode : "auto");
+
+        const minQ = 0.12;
+        const minBlob = await encodeCanvas(canvas, mime, minQ);
+
+        if (minBlob.size > searchCap) {
+          foundBlob = minBlob;
+          usedQ = minQ;
+          if (!allowScale) break;
+          const shrinkRatio = Math.max(0.45, Math.min(0.80, Math.sqrt(searchCap / minBlob.size) * 0.93));
+          scaleFactor *= shrinkRatio;
+          continue;
+        }
+
+        let low = minQ;
+        let high = 0.98;
+        let best = minBlob;
+        let bestQ = minQ;
+
+        for (let iter = 0; iter < 8; iter++) {
+          const mid = (low + high) / 2;
+          const candidate = await encodeCanvas(canvas, mime, mid);
+          if (candidate.size <= searchCap) {
+            best = candidate;
+            bestQ = mid;
+            low = mid + 0.012;
+          } else {
+            high = mid - 0.012;
+          }
+        }
+
+        foundBlob = best;
+        usedQ = bestQ;
+        break;
+      }
+
+      let finalBlob = foundBlob;
+      const dpiWritten = mime === "image/jpeg" ? preset.dpi : 0;
+      if (mime === "image/jpeg") {
+        finalBlob = await patchJpegBinary(foundBlob, dpiWritten, cfg.minFloorBytes, targetBytes);
+      }
+
+      const passedTarget = finalBlob.size <= targetBytes;
+      const underMinFloor = cfg.minFloorBytes > 0 && finalBlob.size < 10 * 1024;
+      let note = "";
+
+      if (passedTarget && !underMinFloor) {
+        note =
+          "Portal ready: " + formatBytes(finalBlob.size) +
+          " (" + Math.round(usedQ * 100) + "% quality" +
+          (dpiWritten ? ", " + dpiWritten + " DPI" : "") +
+          (cleanPaperToggle.checked ? ", paper cleaned" : "") +
+          (!isFixedPreset && scaleFactor < 0.99 ? ", scaled to " + outW + "x" + outH : "") + ")";
+      } else if (underMinFloor) {
+        note = "File is under 10 KB (" + formatBytes(finalBlob.size) + "). Switch format to JPG with the 10 KB minimum floor enabled.";
+      } else {
+        note = "Reached lowest size (" + formatBytes(finalBlob.size) + "). Keep Auto-scale enabled or switch format to JPG.";
+      }
+
+      if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+      item.outBlob = finalBlob;
+      item.outUrl = URL.createObjectURL(finalBlob);
+      item.outWidth = outW;
+      item.outHeight = outH;
+      item.outMime = mime;
+      item.outDpi = dpiWritten;
+      item.passedTarget = passedTarget && !underMinFloor;
+      item.underMinFloor = underMinFloor;
+      item.note = note;
+    }
+
+    async function recompressAllItems() {
+      if (!itemsQueue.length) return;
+      const runId = ++processRunId;
+      statusNote.textContent = "Optimizing locally...";
+
+      await compressSingleItem(itemsQueue[activeIndex]);
+      if (runId !== processRunId) return;
+      renderActiveItemUI();
+
+      for (let i = 0; i < itemsQueue.length; i++) {
+        if (i === activeIndex) continue;
+        if (runId !== processRunId) return;
+        await new Promise(function (r) { setTimeout(r, 8); });
+        await compressSingleItem(itemsQueue[i]);
+      }
+
+      if (runId !== processRunId) return;
+      renderBatchQueueUI();
+      renderActiveItemUI();
+    }
+
+    /* ============================================================
+       UI RENDERING
+       ============================================================ */
+    function renderActiveItemUI() {
+      if (!itemsQueue.length) return;
+      const item = itemsQueue[activeIndex];
+      const cfg = getTargetConfig();
+
+      activeFileNameEl.textContent = item.name;
+      imgBefore.src = item.origUrl;
+      if (item.outUrl) imgAfter.src = item.outUrl;
+
+      statRes.textContent = item.outWidth + " x " + item.outHeight;
+      statDpiSub.textContent = item.outDpi ? item.outDpi + " DPI Header" : getFormatShort(item.outMime) + " Format";
+
+      statOriginal.textContent = formatBytes(item.origSize);
+      statOrigBytes.textContent = item.origSize.toLocaleString() + " bytes";
+      pillBefore.textContent = "Original (" + formatBytes(item.origSize) + ")";
+
+      if (item.outBlob) {
+        const newSize = item.outBlob.size;
+        statNew.textContent = formatBytes(newSize);
+        statNewBytes.textContent = newSize.toLocaleString() + " bytes";
+        pillAfter.textContent = getFormatShort(item.outMime) + " (" + formatBytes(newSize) + ")";
+
+        if (item.passedTarget) {
+          const pct = item.origSize > newSize
+            ? "-" + Math.round(((item.origSize - newSize) / item.origSize) * 100) + "% saved"
+            : "Portal Ready";
+          statSaved.textContent = cfg.minFloorBytes > 0 ? "Passes 10-" + cfg.displayKb + " KB" : "Passes " + cfg.displayKb + " KB";
+          statSavedSub.textContent = pct;
+          savedStatBox.className = "cm-stat-box saved";
+        } else {
+          statSaved.textContent = item.underMinFloor ? "Below 10 KB" : "Over Cap";
+          statSavedSub.textContent = formatBytes(newSize);
+          savedStatBox.className = "cm-stat-box warn";
+        }
+        statusNote.textContent = item.note;
+      }
+    }
+
+    function renderBatchQueueUI() {
+      if (itemsQueue.length <= 1) {
+        batchCard.style.display = "none";
+        return;
+      }
+      batchCard.style.display = "block";
+      batchHeading.textContent = "Batch Queue (" + itemsQueue.length + " Files)";
+      batchList.innerHTML = "";
+
+      let sumOrig = 0;
+      let sumOut = 0;
+      let passCount = 0;
+
+      itemsQueue.forEach(function (item, idx) {
+        sumOrig += item.origSize;
+        sumOut += item.outBlob ? item.outBlob.size : item.origSize;
+        if (item.passedTarget) passCount++;
+
+        const row = document.createElement("div");
+        row.className = "cm-batch-row" + (idx === activeIndex ? " active" : "");
+
+        const left = document.createElement("div");
+        left.className = "cm-batch-left";
+
+        const thumb = document.createElement("img");
+        thumb.className = "cm-batch-thumb";
+        thumb.src = item.outUrl || item.origUrl;
+        thumb.alt = item.name;
+
+        const info = document.createElement("div");
+        info.className = "cm-batch-info";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "cm-batch-name";
+        nameEl.textContent = item.name;
+
+        const metaEl = document.createElement("span");
+        metaEl.className = "cm-batch-meta";
+        const outText = item.outBlob ? formatBytes(item.outBlob.size) : "...";
+        metaEl.textContent = formatBytes(item.origSize) + " -> " + outText + " (" + item.outWidth + "x" + item.outHeight + ")";
+
+        info.appendChild(nameEl);
+        info.appendChild(metaEl);
+        left.appendChild(thumb);
+        left.appendChild(info);
+
+        const actions = document.createElement("div");
+        actions.className = "cm-batch-actions";
+
+        if (item.outBlob) {
+          const badge = document.createElement("span");
+          badge.className = "cm-badge-pct" + (item.passedTarget ? "" : " warn");
+          badge.textContent = item.passedTarget ? "Pass" : "Check";
+          actions.appendChild(badge);
+        }
+
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "cm-row-btn";
+        dlBtn.textContent = "Save";
+        dlBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          downloadSingleItem(item);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "cm-row-btn del";
+        delBtn.title = "Remove";
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          removeQueueItem(idx);
+        });
+
+        actions.appendChild(dlBtn);
+        actions.appendChild(delBtn);
+
+        row.addEventListener("click", function () {
+          activeIndex = idx;
+          renderBatchQueueUI();
+          renderActiveItemUI();
+        });
+
+        row.appendChild(left);
+        row.appendChild(actions);
+        batchList.appendChild(row);
+      });
+
+      const savedBytes = Math.max(0, sumOrig - sumOut);
+      batchTotalSavings.textContent = passCount + "/" + itemsQueue.length + " Ready (" + formatBytes(savedBytes) + " saved)";
+    }
+
+    function removeQueueItem(idx) {
+      const removed = itemsQueue.splice(idx, 1)[0];
+      if (removed) {
+        if (removed.origUrl) URL.revokeObjectURL(removed.origUrl);
+        if (removed.outUrl) URL.revokeObjectURL(removed.outUrl);
+      }
+      if (!itemsQueue.length) {
+        resetTool();
+        return;
+      }
+      if (activeIndex >= itemsQueue.length) activeIndex = itemsQueue.length - 1;
+      updateDownloadLabel();
+      renderBatchQueueUI();
+      renderActiveItemUI();
+    }
+
+    /* ============================================================
+       CONTROLS & DOWNLOADS
+       ============================================================ */
+    function onSettingsChanged(immediate) {
+      updateCeilingNote();
+      clearTimeout(settingsTimer);
+      if (immediate) {
+        recompressAllItems();
+      } else {
+        settingsTimer = setTimeout(recompressAllItems, 120);
+      }
+    }
+
+    function updateDownloadLabel() {
+      const kb = Math.round(Math.max(4, parseFloat(targetSizeKb.value) || 20));
+      const ext = getFormatShort(outputFormatSelect.value === "keep" ? "image/jpeg" : outputFormatSelect.value);
+      if (itemsQueue.length > 1) {
+        downloadBtn.textContent = "Download All " + itemsQueue.length + " Files (ZIP)";
+      } else {
+        downloadBtn.textContent = "Download " + kb + " KB " + ext;
+      }
+    }
+
+    function getExtForMime(mime) {
+      if (mime === "image/png") return "png";
+      if (mime === "image/webp") return "webp";
+      return "jpg";
+    }
+
+    function getFormatShort(mime) {
+      if (mime === "image/png") return "PNG";
+      if (mime === "image/webp") return "WebP";
+      return "JPG";
+    }
+
+    function downloadSingleItem(item) {
+      if (!item || !item.outBlob) return;
+      const kb = Math.round(Math.max(4, parseFloat(targetSizeKb.value) || 20));
+      const ext = getExtForMime(item.outMime);
+      triggerDownload(item.outBlob, item.baseName + "_" + kb + "kb." + ext);
+    }
+
+    async function executeDownload() {
+      if (!itemsQueue.length) return;
+      const kb = Math.round(Math.max(4, parseFloat(targetSizeKb.value) || 20));
+
+      if (itemsQueue.length === 1) {
+        const item = itemsQueue[0];
+        if (!item.outBlob) await compressSingleItem(item);
+        downloadSingleItem(item);
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "tool_action", {
+            tool_slug: "compress-image-to-20kb",
+            target_kb: kb,
+            preset: sigPresetSelect.value,
+            clean_paper: cleanPaperToggle.checked,
+            format: getExtForMime(item.outMime)
+          });
+        }
+        return;
+      }
+
+      downloadBtn.style.display = "none";
+      progressContainer.style.display = "block";
+      progressFill.style.width = "15%";
+      progressText.textContent = "Preparing ZIP archive...";
+
+      try {
+        const zip = new window.JSZip();
+        const usedNames = {};
+
+        for (let i = 0; i < itemsQueue.length; i++) {
+          const item = itemsQueue[i];
+          if (!item.outBlob) await compressSingleItem(item);
+          const pct = Math.round(15 + ((i + 1) / itemsQueue.length) * 70);
+          progressFill.style.width = pct + "%";
+          progressText.textContent = "Adding file " + (i + 1) + " of " + itemsQueue.length + "...";
+
+          const ext = getExtForMime(item.outMime);
+          let fname = item.baseName + "_" + kb + "kb." + ext;
+          if (usedNames[fname]) {
+            usedNames[fname]++;
+            fname = item.baseName + "_" + usedNames[fname] + "_" + kb + "kb." + ext;
+          } else {
+            usedNames[fname] = 1;
+          }
+          zip.file(fname, item.outBlob);
+        }
+
+        progressFill.style.width = "92%";
+        progressText.textContent = "Generating ZIP file...";
+        const zipBlob = await zip.generateAsync({ type: "blob" });
+        progressFill.style.width = "100%";
+        progressText.textContent = "Download Ready!";
+        triggerDownload(zipBlob, "PrintsJob_Signatures_" + kb + "kb.zip");
+
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "tool_action", {
+            tool_slug: "compress-image-to-20kb",
+            target_kb: kb,
+            preset: sigPresetSelect.value,
+            image_count: itemsQueue.length
+          });
+        }
+
+        setTimeout(function () {
+          progressContainer.style.display = "none";
+          downloadBtn.style.display = "inline-flex";
+          progressFill.style.width = "0%";
+        }, 1200);
+      } catch (err) {
+        console.error(err);
+        alert("Could not build the ZIP file. Try downloading files individually.");
+        progressContainer.style.display = "none";
+        downloadBtn.style.display = "inline-flex";
+        progressFill.style.width = "0%";
+      }
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    }
+
+    function resetTool() {
+      processRunId++;
+      itemsQueue.forEach(function (item) {
+        if (item.origUrl) URL.revokeObjectURL(item.origUrl);
+        if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+      });
+      itemsQueue = [];
+      activeIndex = 0;
+      cmWorkspace.style.display = "none";
+      dropZone.style.display = "flex";
+      batchCard.style.display = "none";
+      batchList.innerHTML = "";
+      imageUpload.value = "";
+      statusNote.textContent = "";
+      compareSlider.value = "50";
+      updateSplitPosition(50);
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return "0 KB";
+      const k = 1024;
+      const sizes = ["Bytes", "KB", "MB"];
+      const i = Math.min(sizes.length - 1, Math.floor(Math.log(bytes) / Math.log(k)));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+    }
+  </script>
+</body>
+</html>
