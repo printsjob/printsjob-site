@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compress Image to 50KB Online Free (JPG/PNG, Exam Presets, No Upload) | PrintsJob</title>
+  <meta name="description" content="Compress any photo or image safely under 50KB locally inside your browser with zero server uploads, no ads, and no wait timers. Includes 1-click SSC, IBPS, RRB, and PAN presets, real 200/300 DPI metadata, 20-50KB range checks, and live before/after preview." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#111317" />
+  <link rel="canonical" href="https://printsjob.com/tools/compress-image-to-50kb/" />
+
+  <!-- Root Favicons & Web Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" data-custom-favicon="true" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" data-custom-favicon="true" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" data-custom-favicon="true" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PrintsJob" />
+  <meta property="og:title" content="Compress Image to 50KB Online Free - Portal Safe &amp; Zero Upload | PrintsJob" />
+  <meta property="og:description" content="Shrink passport photos and images safely under 50KB (under 50,000 bytes) in your browser. Includes SSC, IBPS, and PAN presets, real 200/300 DPI writing, and live Before/After preview." />
+  <meta property="og:url" content="https://printsjob.com/tools/compress-image-to-50kb/" />
+  <meta property="og:image" content="https://printsjob.com/android-chrome-512x512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Compress Image to 50KB Online Free - Portal Safe &amp; Zero Upload | PrintsJob" />
+  <meta name="twitter:description" content="Shrink passport photos and images safely under 50KB locally in your browser with exact byte checks and exam presets." />
+  <meta name="twitter:image" content="https://printsjob.com/android-chrome-512x512.png" />
+
+  <!-- Zero-Flash Dark Mode Init -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("pj_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if ((saved || (prefersDark ? "dark" : "light")) === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/site.css" />
+  <link rel="stylesheet" href="/static/tool-kit.css" />
+
+  <style>
+    .cm-upload-box {
+      min-height: 235px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+    .cm-upload-cta {
+      max-width: 260px;
+      margin-top: 14px;
+      pointer-events: none;
+    }
+    .cm-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .cm-trust-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    #imageUpload { display: none; }
+    #cmWorkspace { display: none; }
+
+    .cm-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+    .cm-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cm-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cm-card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 65%;
+    }
+
+    /* Interactive Before / After Comparison Stage */
+    .cm-compare-stage {
+      position: relative;
+      width: 100%;
+      height: 390px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: repeating-conic-gradient(var(--surface-soft) 0% 25%, var(--bg) 0% 50%) 50% / 18px 18px;
+      overflow: hidden;
+      user-select: none;
+    }
+    @media (max-width: 640px) {
+      .cm-compare-stage { height: 290px; }
+    }
+    .cm-compare-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 12px;
+      pointer-events: none;
+    }
+    #imgAfter {
+      clip-path: inset(0 0 0 50%);
+    }
+    .cm-divider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      transform: translateX(-1px);
+      z-index: 4;
+    }
+    .cm-divider-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .cm-compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 6;
+    }
+    .cm-stage-pill {
+      position: absolute;
+      top: 10px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      pointer-events: none;
+      z-index: 3;
+      backdrop-filter: blur(4px);
+    }
+    .cm-stage-pill.left { left: 10px; }
+    .cm-stage-pill.right { right: 10px; }
+
+    /* Live Metrics Strip */
+    .cm-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    @media (max-width: 680px) {
+      .cm-stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .cm-stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 10px;
+      text-align: center;
+    }
+    .cm-stat-box.saved {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.08);
+    }
+    .cm-stat-box.warn {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .cm-stat-label {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .cm-stat-val {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .cm-stat-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .cm-stat-box.saved .cm-stat-val { color: #16a34a; }
+    [data-theme="dark"] .cm-stat-box.saved .cm-stat-val { color: #4ade80; }
+    .cm-stat-box.warn .cm-stat-val { color: #d97706; }
+    [data-theme="dark"] .cm-stat-box.warn .cm-stat-val { color: #fbbf24; }
+
+    /* Batch Queue */
+    .cm-batch-card { display: none; }
+    .cm-batch-summary {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #16a34a;
+    }
+    [data-theme="dark"] .cm-batch-summary { color: #4ade80; }
+    .cm-batch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .cm-batch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.14s ease;
+    }
+    .cm-batch-row.active {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+    .cm-batch-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .cm-batch-thumb {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cm-batch-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .cm-batch-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cm-batch-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .cm-batch-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .cm-badge-pct {
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      color: #16a34a;
+    }
+    [data-theme="dark"] .cm-badge-pct { color: #4ade80; }
+    .cm-badge-pct.warn {
+      background: rgba(245, 158, 11, 0.14);
+      color: #d97706;
+    }
+    [data-theme="dark"] .cm-badge-pct.warn { color: #fbbf24; }
+    .cm-row-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cm-row-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .cm-row-btn.del:hover { border-color: #ef4444; color: #ef4444; }
+
+    /* Right Control Panel */
+    .cm-panel-sticky {
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 960px) {
+      .cm-panel-sticky { position: static; }
+    }
+
+    .cm-target-banner {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 11px;
+      padding: 13px;
+      margin-bottom: 11px;
+    }
+    .cm-target-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cm-target-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .cm-target-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .cm-kb-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .cm-kb-unit {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      padding: 0 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .cm-ceiling-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.42;
+    }
+    .cm-ceiling-note strong { color: var(--text); }
+
+    .cm-preset-chips {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+    .cm-kb-chip {
+      padding: 6px 3px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cm-kb-chip:hover,
+    .cm-kb-chip.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-soft);
+    }
+
+    .cm-toggle-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.79rem;
+      color: var(--text);
+      margin-top: 10px;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .cm-toggle-row input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .cm-helper {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin: 6px 0 0;
+      line-height: 1.44;
+    }
+    .cm-status-note {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      margin-top: 9px;
+      min-height: 18px;
+      line-height: 1.4;
+    }
+
+    /* Reference Cards & Tables */
+    .cm-check-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+    @media (max-width: 720px) {
+      .cm-check-grid { grid-template-columns: 1fr; }
+    }
+    .cm-check-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .cm-check-box strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .cm-check-box p {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .cm-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .cm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 540px;
+    }
+    .cm-table th,
+    .cm-table td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .cm-table th { background: var(--surface-soft); color: var(--text); font-weight: 700; }
+    .cm-table td { color: var(--muted); }
+    .cm-table tr:last-child td { border-bottom: none; }
+    .cm-table td:first-child { color: var(--text); font-weight: 600; }
+  </style>
+
+  <!-- WebApplication + HowTo + BreadcrumbList + FAQPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PrintsJob Compress Image to 50KB Tool",
+        "url": "https://printsjob.com/tools/compress-image-to-50kb/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "featureList": [
+          "Pre-configured 50 KB target image compression with a safe ~48.5 KB (under 50,000 bytes) portal buffer",
+          "100% browser-local processing with zero server uploads, zero ads, and zero wait timers",
+          "1-click exam dimension presets for IBPS/SBI (200x230 px), SSC/RRB (276x354 px), NSDL PAN (197x276 px), and UTIITSL PAN (213x213 px)",
+          "Real 200 DPI and 300 DPI JFIF metadata header writing in pure JavaScript",
+          "Optional 20 KB minimum floor guard for strict 20 KB to 50 KB recruitment portals",
+          "Live Before and After split comparison slider, Ctrl+V clipboard paste, and unlimited batch ZIP export"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free client-side tool that compresses JPG, PNG, and WebP photos safely under 50 KB directly in your browser. Includes SSC, IBPS, RRB, and PAN dimension presets, real DPI metadata writing, and zero uploads."
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Compress a Photo to Under 50KB for Exam and ID Forms",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Drop, select, or paste your photo",
+            "text": "Upload a JPG, PNG, or WebP photo or press Ctrl+V to paste directly. Your photo stays in local browser memory with zero server upload."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Keep the 50 KB safe target and pick an optional exam preset",
+            "text": "The compressor automatically fits your photo below 50,000 bytes (~48.5 KB) in JPG format. Optionally choose an SSC, IBPS, RRB, or PAN dimension preset to apply exact pixel dimensions and 200 or 300 DPI headers."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Verify clarity with the split slider and download",
+            "text": "Drag the live Before and After divider to confirm your face and edges are sharp, check the green pass badge, and download your ready-to-upload JPG."
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://printsjob.com/" },
+          { "@type": "ListItem", "position": 2, "name": "All Utility Tools", "item": "https://printsjob.com/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Compress Image", "item": "https://printsjob.com/tools/compress-image/" },
+          { "@type": "ListItem", "position": 4, "name": "Compress Image to 50KB", "item": "https://printsjob.com/tools/compress-image-to-50kb/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why did a form reject my 49.5 KB or 50 KB photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Windows measures binary kilobytes (1 KB = 1,024 bytes), so a 49.5 KB file on your PC is actually 50,688 bytes. Many exam and government upload portals enforce a strict 50,000-byte maximum. PrintsJob enables a Safe Portal Buffer by default targeting ~48.5 KB (49,650 bytes) so both binary and decimal validators accept your photo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my exam form requires a photo between 20 KB and 50 KB, and mine shrinks below 20 KB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SSC, IBPS, SBI, and RRB portals reject photos under 20 KB as well as over 50 KB. PrintsJob uses binary search to pick the highest possible JPEG quality first. If a small dimension preset like 200x230 px still falls under 20 KB, enable the 20 KB Minimum Floor option to keep the final JPG cleanly between 22 KB and 48.5 KB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my passport photos or ID images uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Compression, resizing, and DPI header writing happen 100% locally in your web browser memory. Your personal photos never leave your phone or computer, and hidden EXIF GPS metadata is stripped automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the exact pixel and DPI dimensions for SSC, IBPS, and PAN 50 KB photos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "IBPS and SBI forms require 200 x 230 pixels at 200 DPI (20 to 50 KB JPG). SSC and RRB forms use 3.5 x 4.5 cm (276 x 354 pixels at 200 DPI, 20 to 50 KB JPG). NSDL/Protean PAN online eSign uses 2.5 x 3.5 cm (197 x 276 pixels at 200 DPI, up to 50 KB JPG). Always verify the latest official notification before submitting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I compress a PNG or WebP image to a 50 KB JPG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Output format is pre-set to JPG on this page because recruitment and ID portals require true JPEG encoding (renaming a .png file to .jpg causes upload errors). Any transparent background is cleanly filled with solid white."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does PrintsJob add watermarks, ads, or a countdown timer before download?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Downloads are immediate with zero countdown timers, zero watermarks, zero sign-ups, and unlimited batch ZIP support."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header-slot" style="min-height:64px"></div>
+
+  <main class="container tool-page">
+    <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/tools/">All Utility Tools</a>
+      <span aria-hidden="true">/</span>
+      <a href="/tools/compress-image/">Compress Image</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Compress Image to 50KB</span>
+    </nav>
+
+    <div class="tool-hero">
+      <span class="pill"><span class="pill-dot"></span> Pre-Set to Under 50 KB - Safe Portal Buffer, Real DPI &amp; Zero Uploads</span>
+      <h1>Compress Image to 50KB Online Free</h1>
+      <p class="tool-lead">
+        Shrink passport photos, ID images, and web pictures safely under <strong>50 KB</strong> right inside your browser. Zero server uploads, zero countdown timers, a built-in <strong>48.5 KB safe byte ceiling</strong>, and 1-click pixel + DPI presets for SSC, IBPS, RRB, and PAN forms.
+      </p>
+    </div>
+
+    <!-- Step 1: Drop Zone -->
+    <section class="tool-dropzone cm-upload-box" id="dropZone" onclick="document.getElementById('imageUpload').click()" aria-label="Drop images to compress to 50 KB">
+      <div class="tool-placeholder-icon">&#128444;</div>
+      <div class="tool-placeholder-title">Drop your photo here (or press Ctrl+V) to shrink under 50 KB</div>
+      <div class="tool-placeholder-sub">Supports JPG, PNG, WebP, and BMP up to any size. Runs 100% locally on your device with instant Before/After preview.</div>
+      <div class="tool-btn tool-btn-primary cm-upload-cta">Select Image(s)</div>
+      <div class="cm-trust-row">
+        <span class="cm-trust-chip">Safe Under 50,000 Bytes</span>
+        <span class="cm-trust-chip">SSC / IBPS / PAN Presets</span>
+        <span class="cm-trust-chip">True 200 / 300 DPI Header</span>
+        <span class="cm-trust-chip">Zero Server Uploads</span>
+      </div>
+      <input type="file" id="imageUpload" accept="image/png, image/jpeg, image/webp, image/bmp" multiple />
+    </section>
+
+    <!-- Step 2: Interactive 50KB Workspace -->
+    <div class="tool-workspace" id="cmWorkspace">
+      <!-- Left Column: Before/After Stage + Batch Queue -->
+      <div class="cm-left-col">
+        <section class="cm-card" aria-label="Before and after live comparison">
+          <div class="cm-card-head">
+            <h2 class="cm-card-title" id="activeFileName">photo.jpg</h2>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="tool-btn tool-btn-outline" style="width:auto;padding:6px 12px;font-size:0.78rem;" onclick="document.getElementById('imageUpload').click()">+ Add More</button>
+              <button type="button" class="tool-btn tool-btn-ghost" style="width:auto;padding:6px 12px;font-size:0.78rem;" onclick="resetTool()">Clear All</button>
+            </div>
+          </div>
+
+          <div class="cm-compare-stage" id="compareStage">
+            <span class="cm-stage-pill left" id="pillBefore">Original</span>
+            <span class="cm-stage-pill right" id="pillAfter">Compressed</span>
+            <img id="imgBefore" class="cm-compare-img" alt="Original image" />
+            <img id="imgAfter" class="cm-compare-img" alt="Compressed 50KB image preview" />
+            <div class="cm-divider-line" id="dividerLine"></div>
+            <div class="cm-divider-knob" id="dividerKnob">&harr;</div>
+            <input type="range" id="compareSlider" class="cm-compare-range" min="0" max="100" value="50" aria-label="Drag to compare original and compressed image" oninput="updateSplitPosition(this.value)" />
+          </div>
+
+          <div class="cm-stats-grid">
+            <div class="cm-stat-box">
+              <span class="cm-stat-label">Dimensions &amp; DPI</span>
+              <span class="cm-stat-val" id="statRes">0 x 0</span>
+              <span class="cm-stat-sub" id="statDpiSub">Original DPI</span>
+            </div>
+            <div class="cm-stat-box">
+              <span class="cm-stat-label">Original Size</span>
+              <span class="cm-stat-val" id="statOriginal">0 KB</span>
+              <span class="cm-stat-sub" id="statOrigBytes">0 bytes</span>
+            </div>
+            <div class="cm-stat-box">
+              <span class="cm-stat-label">Final Size</span>
+              <span class="cm-stat-val" id="statNew">0 KB</span>
+              <span class="cm-stat-sub" id="statNewBytes">0 bytes</span>
+            </div>
+            <div class="cm-stat-box saved" id="savedStatBox">
+              <span class="cm-stat-label">Portal Status</span>
+              <span class="cm-stat-val" id="statSaved">Ready</span>
+              <span class="cm-stat-sub" id="statSavedSub">Under 50 KB</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Batch Queue (Visible when 2+ images are loaded) -->
+        <section class="cm-card cm-batch-card" id="batchCard" aria-label="Batch 50 KB image queue">
+          <div class="cm-card-head">
+            <h2 class="cm-card-title" id="batchHeading">Batch Queue (0 Images)</h2>
+            <span class="cm-batch-summary" id="batchTotalSavings">Total Saved: 0 KB</span>
+          </div>
+          <div class="cm-batch-list" id="batchList"></div>
+        </section>
+      </div>
+
+      <!-- Right Column: Pre-Configured 50KB Controls -->
+      <aside class="tool-panel cm-panel-sticky" aria-label="50 KB image compression controls">
+        <div class="tool-control-group">
+          <span class="tool-label">1. Target Size Cap</span>
+          <div class="cm-target-banner">
+            <div class="cm-target-head">
+              <span class="cm-target-title">Exact Target Limit</span>
+              <span class="cm-target-pill">Pre-Set: 50 KB</span>
+            </div>
+            <div class="cm-kb-row">
+              <input type="number" id="targetSizeKb" class="tool-input" min="5" max="2048" step="1" value="50" oninput="onTargetInputChange()" />
+              <span class="cm-kb-unit">KB</span>
+            </div>
+            <div class="cm-ceiling-note" id="ceilingNote">
+              Effective ceiling: <strong>48.5 KB (49,650 bytes)</strong>. Passes both 50,000-byte and 51,200-byte portal checks.
+            </div>
+            <div class="cm-preset-chips">
+              <button type="button" class="cm-kb-chip" onclick="setQuickTarget(20, this)">20 KB</button>
+              <button type="button" class="cm-kb-chip" onclick="setQuickTarget(30, this)">30 KB</button>
+              <button type="button" class="cm-kb-chip active" onclick="setQuickTarget(50, this)">50 KB</button>
+              <button type="button" class="cm-kb-chip" onclick="setQuickTarget(100, this)">100 KB</button>
+              <button type="button" class="cm-kb-chip" onclick="setQuickTarget(200, this)">200 KB</button>
+            </div>
+          </div>
+
+          <label class="cm-toggle-row" style="margin-top:0;">
+            <input type="checkbox" id="safeBufferToggle" checked onchange="onSettingsChanged(true)" />
+            <span><strong>Safe Portal Buffer (-3%):</strong> Stay below 50,000 bytes so strict forms never reject a 49.5 KB Windows file</span>
+          </label>
+          <label class="cm-toggle-row">
+            <input type="checkbox" id="minFloorToggle" onchange="onSettingsChanged(true)" />
+            <span><strong>Enforce 20 KB Minimum Floor:</strong> Keep JPG above 20 KB for strict 20-50 KB exam portals (SSC, IBPS, RRB)</span>
+          </label>
+        </div>
+
+        <div class="tool-control-group">
+          <label class="tool-label" for="examPresetSelect">2. Exam Dimension &amp; DPI Preset</label>
+          <select id="examPresetSelect" class="tool-select" onchange="onPresetChanged()">
+            <option value="auto" selected>Keep Original Aspect Ratio (Smart Auto)</option>
+            <option value="ibps_photo">IBPS / SBI Photo (200 x 230 px, 200 DPI)</option>
+            <option value="ssc_photo">SSC / RRB Photo (276 x 354 px / 3.5x4.5 cm, 200 DPI)</option>
+            <option value="pan_nsdl">NSDL / Protean PAN Photo (197 x 276 px, 200 DPI)</option>
+            <option value="pan_uti">UTIITSL PAN Photo (213 x 213 px, 300 DPI)</option>
+            <option value="ibps_thumb">IBPS Left Thumb (240 x 240 px, 200 DPI)</option>
+          </select>
+          <p class="cm-helper" id="presetHelper">
+            Default keeps your full photo intact and only scales gently if needed to fit under 50 KB. Choosing an exam preset portrait-crops cleanly without stretching faces.
+          </p>
+
+          <label class="tool-label" for="outputFormat" style="margin-top:12px;">Output Format</label>
+          <select id="outputFormat" class="tool-select" onchange="onSettingsChanged(true)">
+            <option value="image/jpeg" selected>JPG (Required by SSC, IBPS, PAN &amp; Govt Portals)</option>
+            <option value="image/webp">WebP (Smallest for Websites &amp; Blogs)</option>
+            <option value="image/png">PNG (Quantized Lossy + Transparency)</option>
+            <option value="keep">Keep Original Format</option>
+          </select>
+
+          <label class="cm-toggle-row" id="autoScaleRow">
+            <input type="checkbox" id="autoScaleFallback" checked onchange="onSettingsChanged(true)" />
+            <span>Auto-scale oversized smartphone photos if quality alone cannot fit under 50 KB</span>
+          </label>
+        </div>
+
+        <div class="tool-control-group">
+          <span class="tool-label">3. Download Optimized Photo</span>
+          <button type="button" class="tool-btn tool-btn-primary" id="downloadBtn" onclick="executeDownload()">Download 50 KB Photo</button>
+          <div id="statusNote" class="cm-status-note"></div>
+
+          <div id="progressContainer" class="tool-progress">
+            <div id="progressText" class="tool-progress-text">Optimizing batch locally...</div>
+            <div class="tool-progress-track">
+              <div class="tool-progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Related Exam & Document Workflow Strip -->
+    <section class="tool-related" aria-label="Related Exam and Image Tools">
+      <h2>Complete Your Form Upload</h2>
+      <div class="tool-related-grid">
+        <a class="tool-related-link" href="/tools/compress-pdf-to-200kb/"><span>Compress PDF to 200KB</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/resize-image/"><span>Resize Image (Custom px &amp; DPI)</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/compress-image/"><span>General Image Compressor</span><span>&rarr;</span></a>
+        <a class="tool-related-link" href="/tools/image-editor/"><span>Crop &amp; Clean Photo</span><span>&rarr;</span></a>
+      </div>
+    </section>
+
+    <!-- Unique, High-Value SEO & Exam Upload Guide -->
+    <article class="tool-content-card">
+      <h2>Why Many "50 KB" Photos Still Fail Online Application Portals</h2>
+      <p>
+        Two silent technical traps cause most 50 KB photo upload rejections. First, Windows File Explorer calculates binary kilobytes (1 KB = 1,024 bytes), so a photo showing <strong>49.5 KB</strong> on your computer is actually <strong>50,688 bytes</strong> and gets blocked by web forms checking a strict <strong>50,000-byte</strong> ceiling. Second, recruitment portals like SSC, IBPS, SBI, and RRB also enforce a <strong>20 KB minimum floor</strong>, rejecting photos that generic compressors over-shrink to 12 KB or 15 KB.
+      </p>
+      <p>
+        PrintsJob solves both problems directly inside your browser. With the <strong>Safe Portal Buffer</strong> enabled, this tool runs an 8-step binary search to maximize sharpness right below <strong>48.5 KB (49,650 bytes)</strong> instead of crushing detail unnecessarily. And when you select an exam preset like IBPS or SSC, PrintsJob applies portrait-centered framing, writes real <strong>200 DPI</strong> or <strong>300 DPI</strong> JFIF metadata into the file header, and keeps your final JPG cleanly inside the 20 KB to 50 KB window.
+      </p>
+
+      <h2>Official 50 KB Photo Specifications by Exam &amp; ID Portal</h2>
+      <div class="cm-table-wrap">
+        <table class="cm-table">
+          <thead>
+            <tr>
+              <th>Exam / Portal</th>
+              <th>File Size Window</th>
+              <th>Dimensions &amp; DPI</th>
+              <th>Format &amp; Key Rule</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>IBPS &amp; SBI (PO, Clerk, SO)</td>
+              <td>20 KB to 50 KB</td>
+              <td>200 x 230 px (4.5 x 3.5 cm), 200 DPI</td>
+              <td>JPG only; plain light background, face centered</td>
+            </tr>
+            <tr>
+              <td>SSC (CGL, CHSL, GD, MTS) &amp; RRB</td>
+              <td>20 KB to 50 KB</td>
+              <td>3.5 x 4.5 cm (~276 x 354 px @ 200 DPI)</td>
+              <td>JPG/JPEG; frontal view, both ears visible, no cap or glasses</td>
+            </tr>
+            <tr>
+              <td>NSDL / Protean PAN Card (Online eSign)</td>
+              <td>Up to 50 KB</td>
+              <td>2.5 x 3.5 cm (~197 x 276 px @ 200 DPI)</td>
+              <td>True JPG; color photo on plain light background</td>
+            </tr>
+            <tr>
+              <td>UTIITSL PAN Card</td>
+              <td>Under 30 KB (Tap 30 KB chip)</td>
+              <td>213 x 213 px, 300 DPI</td>
+              <td>JPG only; switch quick target chip above to 30 KB</td>
+            </tr>
+            <tr>
+              <td>State Police, Agniveer &amp; University Forms</td>
+              <td>20 KB to 50 KB</td>
+              <td>3.5 x 4.5 cm passport ratio</td>
+              <td>JPG; clear lighting with no harsh background shadows</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <em>Always check your specific recruitment notification before submitting, as individual exam cycles occasionally adjust pixel or date-on-photo rules.</em>
+      </p>
+
+      <h2>3 Fast Checks Before Uploading Your 50 KB Photo</h2>
+      <div class="cm-check-grid">
+        <div class="cm-check-box">
+          <strong>1. Never Rename PNG to JPG</strong>
+          <p>Changing a file extension manually from <code>.png</code> to <code>.jpg</code> fails server MIME inspection. Keep Output Format set to <strong>JPG</strong> here for real JPEG encoding on a clean white background.</p>
+        </div>
+        <div class="cm-check-box">
+          <strong>2. Inspect Eyes &amp; Edges on the Slider</strong>
+          <p>Drag the Before/After split divider across your face before downloading. If a 12 MP camera photo looks soft, choose a matching exam dimension preset so bytes focus on your face rather than wasted background pixels.</p>
+        </div>
+        <div class="cm-check-box">
+          <strong>3. Check Both Min &amp; Max Bytes</strong>
+          <p>Verify the green status box shows under <strong>50,000 bytes</strong> (and above <strong>20,480 bytes</strong> if your exam enforces a 20 KB minimum). EXIF camera and GPS data are removed automatically.</p>
+        </div>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+
+      <h3>Why did a form reject my 49.5 KB or 50 KB photo?</h3>
+      <p>Windows reports binary kilobytes (1,024 bytes per KB), meaning 49.5 KB equals 50,688 bytes. Many portal validators check a strict 50,000-byte limit. Keeping the <strong>Safe Portal Buffer</strong> checked aims under 48.5 KB (49,650 bytes) so your upload passes every validator cleanly.</p>
+
+      <h3>What if my exam requires 20 KB to 50 KB and my photo shrinks below 20 KB?</h3>
+      <p>Small pixel presets like 200 x 230 px on a plain white background sometimes compress naturally to 14 KB to 18 KB even at high JPEG quality. Turn on <strong>Enforce 20 KB Minimum Floor</strong> (enabled automatically when you pick IBPS or SSC presets) to pad the JPEG safely above 22 KB while staying under 48.5 KB.</p>
+
+      <h3>Are my personal passport photos uploaded to a server?</h3>
+      <p>No. All resizing, compression, and DPI header writing happen locally inside your web browser memory. Your photo never leaves your device, and you can confirm zero upload requests in your browser DevTools Network tab.</p>
+
+      <h3>How do I crop unwanted walls or shoulders before compressing to 50 KB?</h3>
+      <p>If your source photo has wide background space, either pick one of the built-in exam presets above (which portrait-frames automatically) or crop it tightly first in our <a href="/tools/image-editor/">Image Editor</a> and paste it right here using <code>Ctrl+V</code>.</p>
+
+      <h3>Can I compress a signature to 20 KB on this page too?</h3>
+      <p>Yes. Tap the <strong>20 KB</strong> quick chip in Step 1 (keep the 20 KB minimum floor unchecked for signatures), set Output Format to <strong>JPG</strong>, and download your sharp under-20 KB signature file.</p>
+
+      <h3>Why is PrintsJob faster than other 50 KB photo compressors?</h3>
+      <p>Because processing runs directly on your own device CPU rather than uploading to a queued cloud server, there is no upload wait, no 5 to 7 second artificial countdown timer, and no ad clutter blocking your download button.</p>
+    </article>
+  </main>
+
+  <div id="site-footer-slot"></div>
+  <script src="/static/layout.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/upng-js@2.1.0/UPNG.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <script>
+    const dropZone = document.getElementById("dropZone");
+    const imageUpload = document.getElementById("imageUpload");
+    const cmWorkspace = document.getElementById("cmWorkspace");
+    const activeFileNameEl = document.getElementById("activeFileName");
+
+    const imgBefore = document.getElementById("imgBefore");
+    const imgAfter = document.getElementById("imgAfter");
+    const pillBefore = document.getElementById("pillBefore");
+    const pillAfter = document.getElementById("pillAfter");
+    const dividerLine = document.getElementById("dividerLine");
+    const dividerKnob = document.getElementById("dividerKnob");
+    const compareSlider = document.getElementById("compareSlider");
+
+    const statRes = document.getElementById("statRes");
+    const statDpiSub = document.getElementById("statDpiSub");
+    const statOriginal = document.getElementById("statOriginal");
+    const statOrigBytes = document.getElementById("statOrigBytes");
+    const statNew = document.getElementById("statNew");
+    const statNewBytes = document.getElementById("statNewBytes");
+    const statSaved = document.getElementById("statSaved");
+    const statSavedSub = document.getElementById("statSavedSub");
+    const savedStatBox = document.getElementById("savedStatBox");
+
+    const batchCard = document.getElementById("batchCard");
+    const batchHeading = document.getElementById("batchHeading");
+    const batchTotalSavings = document.getElementById("batchTotalSavings");
+    const batchList = document.getElementById("batchList");
+
+    const targetSizeKb = document.getElementById("targetSizeKb");
+    const ceilingNote = document.getElementById("ceilingNote");
+    const safeBufferToggle = document.getElementById("safeBufferToggle");
+    const minFloorToggle = document.getElementById("minFloorToggle");
+    const examPresetSelect = document.getElementById("examPresetSelect");
+    const presetHelper = document.getElementById("presetHelper");
+    const outputFormatSelect = document.getElementById("outputFormat");
+    const autoScaleFallback = document.getElementById("autoScaleFallback");
+    const autoScaleRow = document.getElementById("autoScaleRow");
+
+    const downloadBtn = document.getElementById("downloadBtn");
+    const statusNote = document.getElementById("statusNote");
+    const progressContainer = document.getElementById("progressContainer");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+
+    const EXAM_PRESETS = {
+      auto: { w: 0, h: 0, dpi: 0, minKb: 0, targetKb: null, label: "Original Ratio" },
+      ibps_photo: { w: 200, h: 230, dpi: 200, minKb: 20, targetKb: 50, label: "IBPS / SBI Photo (200x230, 200 DPI)" },
+      ssc_photo: { w: 276, h: 354, dpi: 200, minKb: 20, targetKb: 50, label: "SSC / RRB Photo (3.5x4.5 cm, 200 DPI)" },
+      pan_nsdl: { w: 197, h: 276, dpi: 200, minKb: 0, targetKb: 50, label: "NSDL PAN Photo (2.5x3.5 cm, 200 DPI)" },
+      pan_uti: { w: 213, h: 213, dpi: 300, minKb: 0, targetKb: 30, label: "UTIITSL PAN Photo (213x213, 300 DPI)" },
+      ibps_thumb: { w: 240, h: 240, dpi: 200, minKb: 20, targetKb: 50, label: "IBPS Left Thumb (240x240, 200 DPI)" }
+    };
+
+    let itemsQueue = [];
+    let activeIndex = 0;
+    let settingsTimer = null;
+    let processRunId = 0;
+
+    /* ============================================================
+       TARGET CEILING & SAFE PORTAL BUFFER
+       ============================================================ */
+    function getTargetConfig() {
+      const displayKb = Math.max(5, parseFloat(targetSizeKb.value) || 50);
+      const useSafe = safeBufferToggle.checked;
+      const effectiveBytes = useSafe
+        ? Math.floor(displayKb * 1000 * 0.993)
+        : Math.floor(displayKb * 1024);
+      const decimalCapBytes = Math.floor(displayKb * 1000);
+      const binaryCapBytes = Math.floor(displayKb * 1024);
+      const minFloorBytes = (minFloorToggle.checked && displayKb >= 25)
+        ? Math.min(22 * 1024, Math.floor(effectiveBytes * 0.85))
+        : 0;
+      return {
+        displayKb: displayKb,
+        useSafe: useSafe,
+        effectiveBytes: effectiveBytes,
+        decimalCapBytes: decimalCapBytes,
+        binaryCapBytes: binaryCapBytes,
+        minFloorBytes: minFloorBytes
+      };
+    }
+
+    function updateCeilingNote() {
+      const cfg = getTargetConfig();
+      if (cfg.useSafe) {
+        const effKb = (cfg.effectiveBytes / 1024).toFixed(1);
+        ceilingNote.innerHTML =
+          "Effective ceiling: <strong>" + effKb + " KB (" + cfg.effectiveBytes.toLocaleString() + " bytes)</strong>. Passes both " +
+          cfg.decimalCapBytes.toLocaleString() + "-byte and " + cfg.binaryCapBytes.toLocaleString() + "-byte checks.";
+      } else {
+        ceilingNote.innerHTML =
+          "Exact binary ceiling: <strong>" + cfg.displayKb + " KB (" + cfg.binaryCapBytes.toLocaleString() + " bytes)</strong>.";
+      }
+      updateDownloadLabel();
+    }
+
+    function onTargetInputChange() {
+      const val = parseFloat(targetSizeKb.value);
+      document.querySelectorAll(".cm-kb-chip").forEach(function (c) { c.classList.remove("active"); });
+      if ([20, 30, 50, 100, 200].indexOf(val) !== -1) {
+        document.querySelectorAll(".cm-kb-chip").forEach(function (c) {
+          if (c.getAttribute("onclick").indexOf("(" + val + ",") !== -1) c.classList.add("active");
+        });
+      }
+      if (val < 25 && minFloorToggle.checked) {
+        minFloorToggle.checked = false;
+      }
+      updateCeilingNote();
+      onSettingsChanged(false);
+    }
+
+    function setQuickTarget(kb, btnEl) {
+      targetSizeKb.value = String(kb);
+      document.querySelectorAll(".cm-kb-chip").forEach(function (c) { c.classList.remove("active"); });
+      if (btnEl) btnEl.classList.add("active");
+      if (kb < 25) minFloorToggle.checked = false;
+      updateCeilingNote();
+      onSettingsChanged(true);
+    }
+
+    function onPresetChanged() {
+      const key = examPresetSelect.value;
+      const preset = EXAM_PRESETS[key] || EXAM_PRESETS.auto;
+      const isFixed = preset.w > 0 && preset.h > 0;
+
+      autoScaleRow.style.display = isFixed ? "none" : "flex";
+      if (isFixed) {
+        outputFormatSelect.value = "image/jpeg";
+        if (preset.targetKb) {
+          targetSizeKb.value = String(preset.targetKb);
+          document.querySelectorAll(".cm-kb-chip").forEach(function (c) {
+            c.classList.toggle("active", c.getAttribute("onclick").indexOf("(" + preset.targetKb + ",") !== -1);
+          });
+        }
+        minFloorToggle.checked = preset.minKb >= 20;
+        presetHelper.textContent =
+          "Active preset: " + preset.w + " x " + preset.h + " px at " + preset.dpi + " DPI (true JPG). Portrait-centered framing preserves face proportions without stretching.";
+      } else {
+        presetHelper.textContent =
+          "Default keeps your full photo intact and only scales gently if needed to fit under your KB target. Choosing an exam preset portrait-crops cleanly without stretching faces.";
+      }
+
+      updateCeilingNote();
+      onSettingsChanged(true);
+    }
+
+    updateCeilingNote();
+
+    /* ============================================================
+       BEFORE / AFTER SPLIT SLIDER
+       ============================================================ */
+    function updateSplitPosition(val) {
+      const pct = Math.max(0, Math.min(100, Number(val)));
+      imgAfter.style.clipPath = "inset(0 0 0 " + pct + "%)";
+      dividerLine.style.left = pct + "%";
+      dividerKnob.style.left = pct + "%";
+    }
+
+    /* ============================================================
+       FILE INPUT, DRAG-DROP & CLIPBOARD PASTE (CTRL+V)
+       ============================================================ */
+    dropZone.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+    dropZone.addEventListener("dragleave", function () {
+      dropZone.classList.remove("dragover");
+    });
+    dropZone.addEventListener("drop", function (e) {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    });
+    imageUpload.addEventListener("change", function (e) {
+      if (e.target.files.length) handleFiles(e.target.files);
+      imageUpload.value = "";
+    });
+    window.addEventListener("paste", function (e) {
+      const cd = e.clipboardData;
+      if (!cd || !cd.items) return;
+      const pasted = [];
+      for (let i = 0; i < cd.items.length; i++) {
+        if (cd.items[i].type && cd.items[i].type.indexOf("image/") === 0) {
+          const f = cd.items[i].getAsFile();
+          if (f) pasted.push(f);
+        }
+      }
+      if (pasted.length) handleFiles(pasted);
+    });
+
+    function decodeImageFile(file) {
+      return new Promise(function (resolve, reject) {
+        const origUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function () {
+          let nativeMime = "image/jpeg";
+          if (file.type === "image/png") nativeMime = "image/png";
+          else if (file.type === "image/webp") nativeMime = "image/webp";
+          const safeName = file.name && file.name !== "image.png" ? file.name : "photo_" + Date.now().toString().slice(-4) + ".jpg";
+
+          resolve({
+            id: "cm50_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+            file: file,
+            name: safeName,
+            baseName: safeName.replace(/\.[^/.]+$/, "") || "photo",
+            origSize: file.size,
+            origMime: nativeMime,
+            width: img.naturalWidth || img.width,
+            height: img.naturalHeight || img.height,
+            img: img,
+            origUrl: origUrl,
+            outBlob: null,
+            outUrl: null,
+            outWidth: img.naturalWidth || img.width,
+            outHeight: img.naturalHeight || img.height,
+            outMime: "image/jpeg",
+            outDpi: 0,
+            passedTarget: false,
+            underMinFloor: false,
+            note: ""
+          });
+        };
+        img.onerror = function (err) {
+          URL.revokeObjectURL(origUrl);
+          reject(err);
+        };
+        img.src = origUrl;
+      });
+    }
+
+    async function handleFiles(fileList) {
+      const validFiles = Array.from(fileList).filter(function (f) {
+        return f.type.indexOf("image/") === 0;
+      });
+      if (!validFiles.length) {
+        alert("Please select valid JPG, PNG, WebP, or BMP images.");
+        return;
+      }
+
+      const wasEmpty = itemsQueue.length === 0;
+      for (let i = 0; i < validFiles.length; i++) {
+        try {
+          const item = await decodeImageFile(validFiles[i]);
+          itemsQueue.push(item);
+        } catch (err) {
+          console.error("Skipped unreadable image:", validFiles[i].name, err);
+        }
+      }
+
+      if (!itemsQueue.length) return;
+
+      if (wasEmpty) {
+        activeIndex = 0;
+        dropZone.style.display = "none";
+        cmWorkspace.style.display = "grid";
+        updateSplitPosition(50);
+      }
+
+      updateDownloadLabel();
+      await recompressAllItems();
+    }
+
+    /* ============================================================
+       BINARY JPEG JFIF DPI WRITER & SAFE MINIMUM-KB COM PADDING
+       ============================================================ */
+    async function patchJpegBinary(blob, targetDpi, minFloorBytes, maxCeilingBytes) {
+      if (!blob || blob.type !== "image/jpeg") return blob;
+      if (!targetDpi && (!minFloorBytes || blob.size >= minFloorBytes)) return blob;
+
+      let bytes = new Uint8Array(await blob.arrayBuffer());
+      if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return blob;
+
+      // 1. Write exact JFIF APP0 DPI metadata (200 or 300 DPI)
+      if (targetDpi && targetDpi > 0) {
+        const hi = (targetDpi >> 8) & 0xff;
+        const lo = targetDpi & 0xff;
+        const hasJfif =
+          bytes.length >= 18 &&
+          bytes[2] === 0xff && bytes[3] === 0xe0 &&
+          bytes[6] === 0x4a && bytes[7] === 0x46 && bytes[8] === 0x49 && bytes[9] === 0x46 && bytes[10] === 0x00;
+
+        if (hasJfif) {
+          bytes[13] = 1; // units: pixels per inch (DPI)
+          bytes[14] = hi;
+          bytes[15] = lo;
+          bytes[16] = hi;
+          bytes[17] = lo;
+        } else {
+          const app0 = new Uint8Array([
+            0xff, 0xe0, 0x00, 0x10,
+            0x4a, 0x46, 0x49, 0x46, 0x00,
+            0x01, 0x01, 0x01,
+            hi, lo, hi, lo,
+            0x00, 0x00
+          ]);
+          const merged = new Uint8Array(bytes.length + app0.length);
+          merged.set(bytes.subarray(0, 2), 0);
+          merged.set(app0, 2);
+          merged.set(bytes.subarray(2), 2 + app0.length);
+          bytes = merged;
+        }
+      }
+
+      // 2. If strict 20-50KB minimum floor is enabled and output is still under minFloorBytes,
+      // insert one ISO-standard JPEG COM (0xFF 0xFE) comment segment right after APP0.
+      if (minFloorBytes && bytes.length < minFloorBytes && minFloorBytes <= maxCeilingBytes) {
+        const needed = minFloorBytes - bytes.length;
+        if (needed > 4 && needed <= 65000) {
+          let insertPos = 2;
+          if (bytes[2] === 0xff && bytes[3] === 0xe0 && bytes.length > 6) {
+            const app0Len = (bytes[4] << 8) | bytes[5];
+            if (4 + app0Len < bytes.length) insertPos = 4 + app0Len;
+          }
+          const payloadLen = needed - 4;
+          const segLenField = payloadLen + 2;
+          const comSeg = new Uint8Array(4 + payloadLen);
+          comSeg[0] = 0xff;
+          comSeg[1] = 0xfe;
+          comSeg[2] = (segLenField >> 8) & 0xff;
+          comSeg[3] = segLenField & 0xff;
+          comSeg.fill(0x20, 4); // clean ASCII spaces
+
+          const padded = new Uint8Array(bytes.length + comSeg.length);
+          padded.set(bytes.subarray(0, insertPos), 0);
+          padded.set(comSeg, insertPos);
+          padded.set(bytes.subarray(insertPos), insertPos + comSeg.length);
+          bytes = padded;
+        }
+      }
+
+      return new Blob([bytes], { type: "image/jpeg" });
+    }
+
+    /* ============================================================
+       CORE COMPRESSION ENGINE (PORTRAIT CROP + BINARY SEARCH)
+       ============================================================ */
+    function resolveTargetMime(item) {
+      const chosen = outputFormatSelect.value;
+      return chosen === "keep" ? item.origMime : chosen;
+    }
+
+    function drawCanvas(img, targetW, targetH, mime, coverCrop) {
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(targetW));
+      canvas.height = Math.max(1, Math.round(targetH));
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+
+      if (mime === "image/jpeg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
+      if (coverCrop) {
+        // Portrait-aware cover crop: centers horizontally, biases slightly upward (35%) so heads are not clipped
+        const srcW = img.naturalWidth || img.width;
+        const srcH = img.naturalHeight || img.height;
+        const targetRatio = canvas.width / canvas.height;
+        const srcRatio = srcW / srcH;
+
+        let sx = 0, sy = 0, sw = srcW, sh = srcH;
+        if (srcRatio > targetRatio) {
+          sw = srcH * targetRatio;
+          sx = (srcW - sw) / 2;
+        } else {
+          sh = srcW / targetRatio;
+          sy = (srcH - sh) * 0.35;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+      } else {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      }
+
+      return canvas;
+    }
+
+    function canvasToBlobAsync(canvas, mime, quality) {
+      return new Promise(function (resolve) {
+        canvas.toBlob(function (blob) { resolve(blob); }, mime, quality);
+      });
+    }
+
+    async function encodeCanvas(canvas, mime, qualityFloat) {
+      if (mime === "image/png") {
+        if (window.UPNG && typeof window.UPNG.encode === "function") {
+          try {
+            const ctx = canvas.getContext("2d");
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const rgbaBuf = imgData.data.buffer.slice(
+              imgData.data.byteOffset,
+              imgData.data.byteOffset + imgData.data.byteLength
+            );
+            let cnum = 0;
+            if (qualityFloat < 0.99) {
+              cnum = Math.max(16, Math.min(256, Math.round(16 + ((qualityFloat - 0.1) / 0.88) * 240)));
+            }
+            const pngBuf = window.UPNG.encode([rgbaBuf], canvas.width, canvas.height, cnum);
+            return new Blob([pngBuf], { type: "image/png" });
+          } catch (err) {}
+        }
+        return await canvasToBlobAsync(canvas, "image/png");
+      }
+      return await canvasToBlobAsync(canvas, mime, Math.max(0.05, Math.min(0.98, qualityFloat)));
+    }
+
+    async function compressSingleItem(item) {
+      const cfg = getTargetConfig();
+      const preset = EXAM_PRESETS[examPresetSelect.value] || EXAM_PRESETS.auto;
+      const isFixedPreset = preset.w > 0 && preset.h > 0;
+      const mime = isFixedPreset ? "image/jpeg" : resolveTargetMime(item);
+      const targetBytes = cfg.effectiveBytes;
+      const allowScale = !isFixedPreset && autoScaleFallback.checked;
+
+      let baseW = isFixedPreset ? preset.w : item.width;
+      let baseH = isFixedPreset ? preset.h : item.height;
+      let outW = baseW;
+      let outH = baseH;
+      let scaleFactor = 1.0;
+      let foundBlob = null;
+      let usedQ = 0.85;
+
+      // Reserve tiny 32-byte headroom if DPI header might be inserted
+      const searchCap = Math.max(2048, targetBytes - 32);
+
+      for (let scalePass = 0; scalePass < (allowScale ? 7 : 1); scalePass++) {
+        outW = isFixedPreset ? baseW : Math.max(80, Math.round(baseW * scaleFactor));
+        outH = isFixedPreset ? baseH : Math.max(80, Math.round(baseH * scaleFactor));
+        const canvas = drawCanvas(item.img, outW, outH, mime, isFixedPreset);
+
+        const minQ = mime === "image/png" ? 0.12 : 0.12;
+        const minBlob = await encodeCanvas(canvas, mime, minQ);
+
+        if (minBlob.size > searchCap) {
+          foundBlob = minBlob;
+          usedQ = minQ;
+          if (!allowScale) break;
+          const shrinkRatio = Math.max(0.5, Math.min(0.82, Math.sqrt(searchCap / minBlob.size) * 0.94));
+          scaleFactor *= shrinkRatio;
+          continue;
+        }
+
+        // 8-iteration binary search finds the highest quality that still fits under target
+        let low = minQ;
+        let high = 0.98;
+        let best = minBlob;
+        let bestQ = minQ;
+
+        for (let iter = 0; iter < 8; iter++) {
+          const mid = (low + high) / 2;
+          const candidate = await encodeCanvas(canvas, mime, mid);
+          if (candidate.size <= searchCap) {
+            best = candidate;
+            bestQ = mid;
+            low = mid + 0.012;
+          } else {
+            high = mid - 0.012;
+          }
+        }
+
+        foundBlob = best;
+        usedQ = bestQ;
+        break;
+      }
+
+      // Apply JFIF DPI header and optional 20KB minimum floor for JPG
+      let finalBlob = foundBlob;
+      const dpiWritten = mime === "image/jpeg" ? preset.dpi : 0;
+      if (mime === "image/jpeg") {
+        finalBlob = await patchJpegBinary(foundBlob, dpiWritten, cfg.minFloorBytes, targetBytes);
+      }
+
+      const passedTarget = finalBlob.size <= targetBytes;
+      const underMinFloor = cfg.minFloorBytes > 0 && finalBlob.size < 20 * 1024;
+      let note = "";
+
+      if (passedTarget && !underMinFloor) {
+        note =
+          "Ready for upload: " + formatBytes(finalBlob.size) +
+          " (" + Math.round(usedQ * 100) + "% quality" +
+          (dpiWritten ? ", " + dpiWritten + " DPI" : "") +
+          (!isFixedPreset && scaleFactor < 0.99 ? ", scaled to " + outW + "x" + outH : "") + ")";
+      } else if (underMinFloor) {
+        note = "Output is under 20 KB (" + formatBytes(finalBlob.size) + "). Switch format to JPG with 20 KB minimum floor enabled.";
+      } else {
+        note = "Reached lowest size (" + formatBytes(finalBlob.size) + "). Keep Auto-scale enabled or switch format to JPG.";
+      }
+
+      if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+      item.outBlob = finalBlob;
+      item.outUrl = URL.createObjectURL(finalBlob);
+      item.outWidth = outW;
+      item.outHeight = outH;
+      item.outMime = mime;
+      item.outDpi = dpiWritten;
+      item.passedTarget = passedTarget && !underMinFloor;
+      item.underMinFloor = underMinFloor;
+      item.note = note;
+    }
+
+    async function recompressAllItems() {
+      if (!itemsQueue.length) return;
+      const runId = ++processRunId;
+      statusNote.textContent = "Fitting under target KB locally...";
+
+      await compressSingleItem(itemsQueue[activeIndex]);
+      if (runId !== processRunId) return;
+      renderActiveItemUI();
+
+      for (let i = 0; i < itemsQueue.length; i++) {
+        if (i === activeIndex) continue;
+        if (runId !== processRunId) return;
+        await new Promise(function (r) { setTimeout(r, 8); });
+        await compressSingleItem(itemsQueue[i]);
+      }
+
+      if (runId !== processRunId) return;
+      renderBatchQueueUI();
+      renderActiveItemUI();
+    }
+
+    /* ============================================================
+       UI RENDERING
+       ============================================================ */
+    function renderActiveItemUI() {
+      if (!itemsQueue.length) return;
+      const item = itemsQueue[activeIndex];
+      const cfg = getTargetConfig();
+
+      activeFileNameEl.textContent = item.name;
+      imgBefore.src = item.origUrl;
+      if (item.outUrl) imgAfter.src = item.outUrl;
+
+      statRes.textContent = item.outWidth + " x " + item.outHeight;
+      statDpiSub.textContent = item.outDpi ? item.outDpi + " DPI Header" : getFormatShort(item.outMime) + " Format";
+
+      statOriginal.textContent = formatBytes(item.origSize);
+      statOrigBytes.textContent = item.origSize.toLocaleString() + " bytes";
+      pillBefore.textContent = "Original (" + formatBytes(item.origSize) + ")";
+
+      if (item.outBlob) {
+        const newSize = item.outBlob.size;
+        statNew.textContent = formatBytes(newSize);
+        statNewBytes.textContent = newSize.toLocaleString() + " bytes";
+        pillAfter.textContent = getFormatShort(item.outMime) + " (" + formatBytes(newSize) + ")";
+
+        if (item.passedTarget) {
+          const pct = item.origSize > newSize
+            ? "-" + Math.round(((item.origSize - newSize) / item.origSize) * 100) + "% saved"
+            : "Portal Ready";
+          statSaved.textContent = cfg.minFloorBytes > 0 ? "Passes 20-" + cfg.displayKb + " KB" : "Passes " + cfg.displayKb + " KB";
+          statSavedSub.textContent = pct;
+          savedStatBox.className = "cm-stat-box saved";
+        } else {
+          statSaved.textContent = item.underMinFloor ? "Below 20 KB" : "Over Cap";
+          statSavedSub.textContent = formatBytes(newSize);
+          savedStatBox.className = "cm-stat-box warn";
+        }
+        statusNote.textContent = item.note;
+      }
+    }
+
+    function renderBatchQueueUI() {
+      if (itemsQueue.length <= 1) {
+        batchCard.style.display = "none";
+        return;
+      }
+      batchCard.style.display = "block";
+      batchHeading.textContent = "Batch Queue (" + itemsQueue.length + " Images)";
+      batchList.innerHTML = "";
+
+      let sumOrig = 0;
+      let sumOut = 0;
+      let passCount = 0;
+
+      itemsQueue.forEach(function (item, idx) {
+        sumOrig += item.origSize;
+        sumOut += item.outBlob ? item.outBlob.size : item.origSize;
+        if (item.passedTarget) passCount++;
+
+        const row = document.createElement("div");
+        row.className = "cm-batch-row" + (idx === activeIndex ? " active" : "");
+
+        const left = document.createElement("div");
+        left.className = "cm-batch-left";
+
+        const thumb = document.createElement("img");
+        thumb.className = "cm-batch-thumb";
+        thumb.src = item.origUrl;
+        thumb.alt = item.name;
+
+        const info = document.createElement("div");
+        info.className = "cm-batch-info";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "cm-batch-name";
+        nameEl.textContent = item.name;
+
+        const metaEl = document.createElement("span");
+        metaEl.className = "cm-batch-meta";
+        const outText = item.outBlob ? formatBytes(item.outBlob.size) : "...";
+        metaEl.textContent = formatBytes(item.origSize) + " -> " + outText + " (" + item.outWidth + "x" + item.outHeight + ")";
+
+        info.appendChild(nameEl);
+        info.appendChild(metaEl);
+        left.appendChild(thumb);
+        left.appendChild(info);
+
+        const actions = document.createElement("div");
+        actions.className = "cm-batch-actions";
+
+        if (item.outBlob) {
+          const badge = document.createElement("span");
+          badge.className = "cm-badge-pct" + (item.passedTarget ? "" : " warn");
+          badge.textContent = item.passedTarget ? "Pass" : "Check";
+          actions.appendChild(badge);
+        }
+
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "cm-row-btn";
+        dlBtn.textContent = "Save";
+        dlBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          downloadSingleItem(item);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "cm-row-btn del";
+        delBtn.title = "Remove";
+        delBtn.textContent = "×";
+        delBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          removeQueueItem(idx);
+        });
+
+        actions.appendChild(dlBtn);
+        actions.appendChild(delBtn);
+
+        row.addEventListener("click", function () {
+          activeIndex = idx;
+          renderBatchQueueUI();
+          renderActiveItemUI();
+        });
+
+        row.appendChild(left);
+        row.appendChild(actions);
+        batchList.appendChild(row);
+      });
+
+      const savedBytes = Math.max(0, sumOrig - sumOut);
+      batchTotalSavings.textContent = passCount + "/" + itemsQueue.length + " Ready (" + formatBytes(savedBytes) + " saved)";
+    }
+
+    function removeQueueItem(idx) {
+      const removed = itemsQueue.splice(idx, 1)[0];
+      if (removed) {
+        if (removed.origUrl) URL.revokeObjectURL(removed.origUrl);
+        if (removed.outUrl) URL.revokeObjectURL(removed.outUrl);
+      }
+      if (!itemsQueue.length) {
+        resetTool();
+        return;
+      }
+      if (activeIndex >= itemsQueue.length) activeIndex = itemsQueue.length - 1;
+      updateDownloadLabel();
+      renderBatchQueueUI();
+      renderActiveItemUI();
+    }
+
+    /* ============================================================
+       CONTROLS & DOWNLOADS
+       ============================================================ */
+    function onSettingsChanged(immediate) {
+      updateCeilingNote();
+      clearTimeout(settingsTimer);
+      if (immediate) {
+        recompressAllItems();
+      } else {
+        settingsTimer = setTimeout(recompressAllItems, 120);
+      }
+    }
+
+    function updateDownloadLabel() {
+      const kb = Math.round(Math.max(5, parseFloat(targetSizeKb.value) || 50));
+      if (itemsQueue.length > 1) {
+        downloadBtn.textContent = "Download All " + itemsQueue.length + " Photos (ZIP)";
+      } else {
+        downloadBtn.textContent = "Download " + kb + " KB Photo";
+      }
+    }
+
+    function getExtForMime(mime) {
+      if (mime === "image/png") return "png";
+      if (mime === "image/webp") return "webp";
+      return "jpg";
+    }
+
+    function getFormatShort(mime) {
+      if (mime === "image/png") return "PNG";
+      if (mime === "image/webp") return "WebP";
+      return "JPG";
+    }
+
+    function downloadSingleItem(item) {
+      if (!item || !item.outBlob) return;
+      const kb = Math.round(Math.max(5, parseFloat(targetSizeKb.value) || 50));
+      const ext = getExtForMime(item.outMime);
+      triggerDownload(item.outBlob, item.baseName + "_" + kb + "kb." + ext);
+    }
+
+    async function executeDownload() {
+      if (!itemsQueue.length) return;
+      const kb = Math.round(Math.max(5, parseFloat(targetSizeKb.value) || 50));
+
+      if (itemsQueue.length === 1) {
+        const item = itemsQueue[0];
+        if (!item.outBlob) await compressSingleItem(item);
+        downloadSingleItem(item);
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "tool_action", {
+            tool_slug: "compress-image-to-50kb",
+            target_kb: kb,
+            preset: examPresetSelect.value,
+            format: getExtForMime(item.outMime)
+          });
+        }
+        return;
+      }
+
+      downloadBtn.style.display = "none";
+      progressContainer.style.display = "block";
+      progressFill.style.width = "15%";
+      progressText.textContent = "Preparing ZIP archive...";
+
+      try {
+        const zip = new window.JSZip();
+        const usedNames = {};
+
+        for (let i = 0; i < itemsQueue.length; i++) {
+          const item = itemsQueue[i];
+          if (!item.outBlob) await compressSingleItem(item);
+          const pct = Math.round(15 + ((i + 1) / itemsQueue.length) * 70);
+          progressFill.style.width = pct + "%";
+          progressText.textContent = "Adding photo " + (i + 1) + " of " + itemsQueue.length + "...";
+
+          const ext = getExtForMime(item.outMime);
+          let fname = item.baseName + "_" + kb + "kb." + ext;
+          if (usedNames[fname]) {
+            usedNames[fname]++;
+            fname = item.baseName + "_" + usedNames[fname] + "_" + kb + "kb." + ext;
+          } else {
+            usedNames[fname] = 1;
+          }
+          zip.file(fname, item.outBlob);
+        }
+
+        progressFill.style.width = "92%";
+        progressText.textContent = "Generating ZIP file...";
+        const zipBlob = await zip.generateAsync({ type: "blob" });
+        progressFill.style.width = "100%";
+        progressText.textContent = "Download Ready!";
+        triggerDownload(zipBlob, "PrintsJob_Photos_" + kb + "kb.zip");
+
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "tool_action", {
+            tool_slug: "compress-image-to-50kb",
+            target_kb: kb,
+            preset: examPresetSelect.value,
+            image_count: itemsQueue.length
+          });
+        }
+
+        setTimeout(function () {
+          progressContainer.style.display = "none";
+          downloadBtn.style.display = "inline-flex";
+          progressFill.style.width = "0%";
+        }, 1200);
+      } catch (err) {
+        console.error(err);
+        alert("Could not build the ZIP file. Try downloading photos individually.");
+        progressContainer.style.display = "none";
+        downloadBtn.style.display = "inline-flex";
+        progressFill.style.width = "0%";
+      }
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    }
+
+    function resetTool() {
+      processRunId++;
+      itemsQueue.forEach(function (item) {
+        if (item.origUrl) URL.revokeObjectURL(item.origUrl);
+        if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+      });
+      itemsQueue = [];
+      activeIndex = 0;
+      cmWorkspace.style.display = "none";
+      dropZone.style.display = "flex";
+      batchCard.style.display = "none";
+      batchList.innerHTML = "";
+      imageUpload.value = "";
+      statusNote.textContent = "";
+      compareSlider.value = "50";
+      updateSplitPosition(50);
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return "0 KB";
+      const k = 1024;
+      const sizes = ["Bytes", "KB", "MB"];
+      const i = Math.min(sizes.length - 1, Math.floor(Math.log(bytes) / Math.log(k)));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
+    }
+  </script>
+</body>
+</html>
